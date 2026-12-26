@@ -1,0 +1,905 @@
+{
+ "id": "HP16-04",
+ "title": "Cảm biến điều khiển băng tải",
+ "minutes": 22,
+ "summary": "Băng tải chạy tới khi cảm biến thấy hàng thì dừng, lấy hàng ra thì tự chạy tiếp.",
+ "keywords": [
+  "băng tải",
+  "cảm biến quang",
+  "dừng tự động",
+  "conveyor",
+  "photoelectric",
+  "tự khởi động"
+ ],
+ "goals": [
+  "Đọc được mạch có hai điều kiện: lệnh chạy và cảm biến.",
+  "Tách được \"nhớ lệnh chạy\" với \"băng đang quay\".",
+  "Nhận ra nguy hiểm khi máy tự chạy lại."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Quầy tính tiền siêu thị: băng chạy đưa hàng tới, chạm mắt thần thì dừng. Người thu ngân nhấc món hàng lên, băng lại chạy. Không ai phải bấm nút."
+  },
+  "Mạch cần nhớ hai chuyện **khác nhau**:",
+  {
+   "type": "list",
+   "items": [
+    "**K1**: người vận hành đã cho phép chạy chưa? Đây là mạch tự giữ.",
+    "**B1**: có hàng ở cuối băng không? Đây là cảm biến."
+   ]
+  },
+  "Băng quay khi: **đã cho phép VÀ chưa có hàng ở cuối**. Viết gọn: KM1 = K1 và không B1.",
+  {
+   "type": "warn",
+   "text": "Băng đứng yên **không** có nghĩa là an toàn. K1 vẫn đang nhớ lệnh, chỉ cần hàng được nhấc ra hoặc tay che qua cảm biến là băng chạy lại ngay. Muốn dọn băng phải nhấn dừng **và khoá nguồn**."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-04-cau-tao.svg",
+  "caption": "Băng tải dừng bằng cảm biến",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Băng tải",
+    "desc": "Đưa hàng từ trái sang phải."
+   },
+   {
+    "n": 2,
+    "vi": "Cảm biến quang B1",
+    "desc": "Nhìn thấy hàng ở cuối băng. Dùng loại thu phát chung."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn của cảm biến",
+    "desc": "Sáng khi thấy hàng. Nhìn đèn này đầu tiên khi có lỗi."
+   },
+   {
+    "n": 4,
+    "vi": "Động cơ M1",
+    "desc": "Kéo băng qua dây đai."
+   },
+   {
+    "n": 5,
+    "vi": "Hàng",
+    "desc": "Phải đủ lớn và đi đúng tầm nhìn của cảm biến."
+   },
+   {
+    "n": 6,
+    "vi": "Tấm chặn",
+    "desc": "Giữ hàng không rơi nếu băng dừng chậm."
+   },
+   {
+    "n": 7,
+    "vi": "Bảng nút",
+    "desc": "S1 chạy, S0 dừng, P1 báo chờ lấy hàng."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Conveyor",
+   "say": "cần-vê-ờ",
+   "vi": "Băng tải"
+  },
+  {
+   "en": "Photoelectric sensor",
+   "say": "phâu-tâu-i-lếch-tríc xen-xờ",
+   "vi": "Cảm biến quang"
+  },
+  {
+   "en": "Run enable",
+   "say": "răn i-nê-bồ",
+   "vi": "Cho phép chạy"
+  },
+  {
+   "en": "Automatic restart",
+   "say": "o-tơ-ma-tíc ri-xta-t",
+   "vi": "Tự khởi động lại"
+  },
+  {
+   "en": "Jam",
+   "say": "giam",
+   "vi": "Kẹt hàng"
+  },
+  {
+   "en": "Belt",
+   "say": "beo-t",
+   "vi": "Dây băng, dây đai"
+  }
+ ],
+ "principle": [
+  {
+   "type": "table",
+   "head": [
+    "K1 (cho phép)",
+    "B1 (có hàng)",
+    "Băng tải",
+    "Đèn P1"
+   ],
+   "rows": [
+    [
+     "Không",
+     "Không",
+     "Đứng",
+     "Tắt"
+    ],
+    [
+     "Có",
+     "Không",
+     "**Chạy**",
+     "Tắt"
+    ],
+    [
+     "Có",
+     "Có",
+     "Đứng, đang chờ",
+     "**Sáng**"
+    ],
+    [
+     "Không",
+     "Có",
+     "Đứng",
+     "Tắt"
+    ]
+   ]
+  },
+  "Vì sao không cho B1 cắt thẳng K1? Vì khi đó mỗi lần có hàng, lệnh chạy bị quên và người vận hành phải nhấn S1 lại. Tách ra làm hai thì máy mới tự chạy tiếp.",
+  "Máy thật thường có thêm **thời gian**: chờ khoảng nửa giây sau khi hàng đi rồi mới chạy, và báo kẹt nếu chạy quá lâu mà không thấy hàng.",
+  {
+   "type": "note",
+   "text": "Nếu cảm biến hỏng kiểu **không bao giờ thấy hàng**, băng sẽ chạy mãi và dồn hàng. Vì vậy vẫn cần tấm chặn và báo kẹt."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-04-so-do.svg",
+  "caption": "Mạch rơ-le: nhớ lệnh, chạy băng, báo chờ",
+  "blocks": [
+   "Cột trái là mạch tự giữ của rơ-le K1, giống [[bai:HP16-02|bài 16-02]].",
+   "Cột giữa: K1 (23-24) nối tiếp với B1 loại **NC**. Có hàng thì B1 mở ra, KM1 nhả.",
+   "Cột phải: K1 nối tiếp với B1 loại **NO**. Có hàng thì đèn P1 sáng. Hai tiếp điểm B1 trong hình thuộc một rơ-le nhận tín hiệu cảm biến."
+  ]
+ },
+ "example": [
+  "Băng dừng, P1 sáng, nhưng cuối băng **không có hàng**. Suy luận: B1 đang báo có vật trong khi không có. Nhìn đèn cảm biến: đang sáng. Lại gần quan sát từ ngoài: một miếng băng keo dính trước mặt cảm biến.",
+  "Ngược lại: hàng tới cuối mà băng không dừng, đèn cảm biến tắt. Nghi cảm biến lệch, bẩn, hoặc hàng màu đen phản xạ kém."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng** để hiểu trình tự. Không thử trên máy thật, không đưa tay vào vùng máy, không vô hiệu hoá cửa che, rèm quang hay nút dừng khẩn cấp.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: băng tải dừng bằng cảm biến",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "DAT",
+     "label": "Đặt hàng lên",
+     "kind": "push"
+    },
+    {
+     "id": "LAY",
+     "label": "Lấy hàng ra",
+     "kind": "push"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "K1"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "K1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "K1",
+      "!B1"
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "K1",
+      "B1"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "DAT"
+     ],
+     "out": {
+      "id": "HANG",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "LAY",
+      "B1"
+     ],
+     "out": {
+      "id": "HANG",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "!v1"
+     ],
+     "out": {
+      "id": "t1",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t1"
+     ],
+     "out": {
+      "id": "v1",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v1",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v1",
+      "!v2"
+     ],
+     "out": {
+      "id": "t2",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t2"
+     ],
+     "out": {
+      "id": "v2",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v2",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v2",
+      "!v3"
+     ],
+     "out": {
+      "id": "t3",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t3"
+     ],
+     "out": {
+      "id": "v3",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v3",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v3",
+      "!v4"
+     ],
+     "out": {
+      "id": "t4",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t4"
+     ],
+     "out": {
+      "id": "v4",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v4",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v4",
+      "!v5"
+     ],
+     "out": {
+      "id": "t5",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t5"
+     ],
+     "out": {
+      "id": "v5",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v5",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v5",
+      "!v6"
+     ],
+     "out": {
+      "id": "t6",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t6"
+     ],
+     "out": {
+      "id": "v6",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v6",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v6",
+      "!v7"
+     ],
+     "out": {
+      "id": "t7",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t7"
+     ],
+     "out": {
+      "id": "v7",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v7",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v7",
+      "!v8"
+     ],
+     "out": {
+      "id": "t8",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t8"
+     ],
+     "out": {
+      "id": "v8",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v8",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "HANG",
+      "v8",
+      "!v9"
+     ],
+     "out": {
+      "id": "t9",
+      "type": "ton",
+      "ms": 300
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "t9"
+     ],
+     "out": {
+      "id": "v9",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!HANG"
+     ],
+     "out": {
+      "id": "v9",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "HANG",
+      "v9"
+     ],
+     "out": {
+      "id": "B1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "K1",
+    "B1",
+    "KM1",
+    "P1"
+   ],
+   "labels": {
+    "K1": {
+     "text": "Cho phép chạy",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    },
+    "B1": {
+     "text": "Cảm biến",
+     "on": "THẤY HÀNG",
+     "off": "TRỐNG"
+    },
+    "KM1": {
+     "text": "Băng tải",
+     "on": "CHẠY",
+     "off": "ĐỨNG"
+    },
+    "P1": {
+     "text": "Đèn chờ lấy",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "bind": {
+    "hot": {
+     "bt": [
+      "KM1"
+     ],
+     "b1": [
+      "B1"
+     ],
+     "s1": [
+      "S1"
+     ],
+     "s0": [
+      "S0"
+     ]
+    },
+    "show": {
+     "show-quay": [
+      "KM1"
+     ],
+     "show-dung": [
+      "!KM1"
+     ],
+     "show-hang": [
+      "HANG"
+     ],
+     "show-den": [
+      "B1"
+     ],
+     "show-p1": [
+      "P1"
+     ]
+    },
+    "move": {
+     "mv-hang": [
+      {
+       "when": [
+        "v8"
+       ],
+       "to": [
+        219,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v7"
+       ],
+       "to": [
+        192,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v6"
+       ],
+       "to": [
+        164,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v5"
+       ],
+       "to": [
+        137,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v4"
+       ],
+       "to": [
+        110,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v3"
+       ],
+       "to": [
+        82,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v2"
+       ],
+       "to": [
+        55,
+        0
+       ]
+      },
+      {
+       "when": [
+        "v1"
+       ],
+       "to": [
+        27,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1 khi chưa có hàng. Băng chạy.",
+     "state": {
+      "S1": true,
+      "KM1": true,
+      "HANG": false
+     }
+    },
+    {
+     "text": "Nhấn **Đặt hàng lên**. Hàng đi về bên phải.",
+     "state": {
+      "DAT": true,
+      "HANG": true,
+      "KM1": true
+     }
+    },
+    {
+     "text": "Thả tay và chờ. Hàng tới cảm biến, băng tự dừng, P1 sáng.",
+     "state": {
+      "B1": true,
+      "KM1": false,
+      "P1": true
+     }
+    },
+    {
+     "text": "Nhấn **Lấy hàng ra**. Băng **tự chạy lại**.",
+     "state": {
+      "LAY": true,
+      "HANG": false,
+      "KM1": true
+     }
+    },
+    {
+     "text": "Nhấn S0. Băng dừng và P1 không sáng.",
+     "state": {
+      "S0": true,
+      "K1": false,
+      "KM1": false,
+      "P1": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-04-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Cho phép chạy",
+    "look": "Ô \"K1\" và ô \"KM1\".",
+    "choose": "Nút **S1**.",
+    "press": "Nhấn rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 CÓ, băng CHẠY.",
+    "ifWrong": "Không chạy thì xem B1 có đang thấy hàng không."
+   },
+   {
+    "do": "Đưa hàng vào",
+    "look": "Khối màu cam ở đầu băng.",
+    "choose": "Nút **DAT**.",
+    "press": "Nhấn một lần rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Khối cam chạy sang phải, chạm tia đỏ thì dừng. B1 THẤY HÀNG, KM1 ĐỨNG, P1 SÁNG.",
+    "ifWrong": "Hàng không di chuyển thì băng chưa chạy. Nhấn S1."
+   },
+   {
+    "do": "Nhìn kỹ lúc đang chờ",
+    "look": "Ô \"K1\".",
+    "choose": "Không chọn nút nào.",
+    "press": "Không bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Băng đứng nhưng K1 vẫn CÓ. Máy đang **chờ**, chưa phải đã tắt.",
+    "ifWrong": "K1 KHÔNG thì bạn đã chạm S0."
+   },
+   {
+    "do": "Lấy hàng ra",
+    "look": "Băng tải ngay lúc hàng biến mất.",
+    "choose": "Nút **LAY**.",
+    "press": "Nhấn một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Băng chạy lại ngay dù không ai nhấn S1.",
+    "ifWrong": "Không chạy lại thì K1 đã mất. Nhấn S1."
+   },
+   {
+    "do": "Dừng hẳn giữa đường",
+    "look": "Vị trí khối cam.",
+    "choose": "Nút **DAT**, rồi **S0**.",
+    "press": "Đặt hàng, khi hàng đang đi thì nhấn S0.",
+    "input": "Không cần nhập số.",
+    "expect": "Hàng đứng giữa băng, P1 tắt. Nhấn S1 thì hàng đi tiếp.",
+    "ifWrong": "Hàng đã tới cuối thì nhấn LAY rồi làm lại, nhấn S0 sớm hơn."
+   }
+  ]
+ },
+ "expected": [
+  "Năm việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Giải thích được vì sao băng đứng yên vẫn nguy hiểm."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thò tay gỡ hàng kẹt lúc băng đứng",
+   "why": "Thấy đứng là tưởng đã tắt.",
+   "fix": "Nhấn S0, khoá nguồn rồi mới gỡ."
+  },
+  {
+   "wrong": "Che tay trước cảm biến để thử máy đang chạy",
+   "why": "Muốn xem nó có ăn không.",
+   "fix": "Rút tay ra là băng chạy ngay. Thử theo quy trình, có người phụ trách."
+  },
+  {
+   "wrong": "Nối B1 làm mất luôn lệnh chạy",
+   "why": "Không tách \"cho phép\" và \"đang quay\".",
+   "fix": "K1 nhớ lệnh, B1 chỉ tạm dừng KM1."
+  }
+ ],
+ "check": [
+  "Điền lại bảng ở mục 7 mà không nhìn, rồi dùng mô phỏng để kiểm tra.",
+  "Trả lời: đang chờ lấy hàng mà nhấn S0 rồi lấy hàng ra, băng có chạy không? Đáp án: không, vì K1 đã mất."
+ ],
+ "mnemonic": "**Đứng vì chờ, không phải đứng vì tắt.**",
+ "remember": "Băng tải đang chờ có thể tự chạy lại bất cứ lúc nào.",
+ "quiz": [
+  {
+   "q": "Băng tải trong bài chạy khi nào?",
+   "options": [
+    "Đã cho phép và cảm biến chưa thấy hàng",
+    "Có hàng ở cuối băng",
+    "Chỉ khi giữ S1",
+    "Khi đèn P1 sáng"
+   ],
+   "answer": 0,
+   "explain": "KM1 = K1 và không B1."
+  },
+  {
+   "q": "Băng đứng, P1 sáng, cuối băng trống. Nghi gì trước?",
+   "options": [
+    "Có vật che hoặc bẩn trước cảm biến",
+    "Động cơ cháy",
+    "Mất nguồn 24 V",
+    "Nút S1 hỏng"
+   ],
+   "answer": 0,
+   "explain": "P1 sáng nghĩa là B1 đang báo có hàng."
+  },
+  {
+   "q": "Vì sao tách K1 riêng với KM1?",
+   "options": [
+    "Để lấy hàng ra thì băng tự chạy tiếp",
+    "Để tốn thêm rơ-le",
+    "Để băng chạy nhanh hơn",
+    "Vì cảm biến cần hai nguồn"
+   ],
+   "answer": 0,
+   "explain": "K1 nhớ lệnh cho phép trong lúc băng tạm dừng."
+  },
+  {
+   "q": "Muốn gỡ hàng kẹt an toàn thì làm gì?",
+   "options": [
+    "Dừng và khoá nguồn trước",
+    "Gỡ nhanh khi băng đứng chờ",
+    "Che cảm biến rồi gỡ",
+    "Kéo hàng khi băng đang chạy"
+   ],
+   "answer": 0,
+   "explain": "Băng đang chờ có thể tự chạy lại."
+  },
+  {
+   "q": "Hàng tới cuối mà băng không dừng, đèn cảm biến tắt. Xem gì?",
+   "options": [
+    "Cảm biến lệch, bẩn, hoặc hàng khó phản xạ",
+    "Đèn P1",
+    "Nút dừng",
+    "Tấm chặn"
+   ],
+   "answer": 0,
+   "explain": "Cảm biến không thấy hàng nên băng vẫn chạy."
+  }
+ ],
+ "symbols": [
+  "cb-quang-3day",
+  "no",
+  "nc",
+  "den-bao",
+  "w-tu-chay"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

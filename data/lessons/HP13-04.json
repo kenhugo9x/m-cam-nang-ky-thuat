@@ -1,0 +1,596 @@
+{
+ "id": "HP13-04",
+ "title": "Tìm lỗi máy ép",
+ "minutes": 22,
+ "summary": "Ba lỗi lớn: không ép, thiếu lực, không hồi. Nhìn đầu ép, đồng hồ và màn hình rồi mới kết luận.",
+ "keywords": [
+  "không ép",
+  "thiếu lực",
+  "không hồi",
+  "tụt áp",
+  "van tràn",
+  "tìm lỗi máy ép"
+ ],
+ "goals": [
+  "Phân biệt ba nhóm lỗi: không ép, thiếu lực, không hồi.",
+  "Liệt kê được chỗ cần nhìn cho từng nhóm.",
+  "Biết ngay khi nào phải **dừng, lùi ra, gọi kỹ thuật viên**."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xe đạp có ba kiểu hỏng: đạp mà bánh không quay, quay mà yếu, hoặc bóp phanh rồi phanh không nhả. Biết đúng kiểu thì biết xem xích, xem lốp hay xem dây phanh. Máy ép cũng vậy."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nhóm lỗi",
+    "Mắt thấy"
+   ],
+   "rows": [
+    [
+     "**Không ép**",
+     "Nhấn hai nút, đầu ép không xuống"
+    ],
+    [
+     "**Thiếu lực**",
+     "Đầu ép xuống nhưng ép không tới mức"
+    ],
+    [
+     "**Không hồi**",
+     "Ép xong, đầu ép không lên hoặc lên lưng chừng"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "**Dừng ngay, lùi ra và gọi kỹ thuật viên** khi: đầu ép tự tụt, đầu ép kẹt giữa đường, phôi kẹt trong khuôn, dầu phun hoặc chảy nhiều, có mùi khét, khung nứt, máy vẫn chạy khi rèm quang bị cắt. Để nguyên hiện trạng và cảnh báo người xung quanh."
+  },
+  {
+   "type": "warn",
+   "text": "**Không bao giờ:** đưa tay vào gỡ phôi kẹt, che hoặc nối tắt rèm quang, chèn nút hai tay, ấn tay vào van, tự vặn van tràn để tăng lực, sờ tay tìm chỗ rò dầu."
+  },
+  "**Người mới được làm:** nhìn từ ngoài, đọc màn hình, đọc đồng hồ, nghe tiếng, ghi lại."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp13-04-cau-tao.svg",
+  "caption": "Tám chỗ cần nhìn khi máy ép báo lỗi",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Màn hình",
+    "desc": "Mã lỗi và dòng chữ. Ghi hoặc chụp lại trước."
+   },
+   {
+    "n": 2,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Có đang bị nhấn không?"
+   },
+   {
+    "n": 3,
+    "vi": "Rèm quang",
+    "desc": "Đèn báo thông hay bị che? Kính có bẩn không?"
+   },
+   {
+    "n": 4,
+    "vi": "Nút hai tay",
+    "desc": "Có nút nào kẹt, không bật lên không?"
+   },
+   {
+    "n": 5,
+    "vi": "Đồng hồ áp suất",
+    "desc": "Chỉ bao nhiêu lúc đứng yên và lúc đang ép?"
+   },
+   {
+    "n": 6,
+    "vi": "Bộ nguồn thủy lực",
+    "desc": "Mức dầu, tiếng kêu, motor có quay không?"
+   },
+   {
+    "n": 7,
+    "vi": "Cảm biến hành trình trên",
+    "desc": "Đèn có sáng khi đầu ép ở trên không?"
+   },
+   {
+    "n": 8,
+    "vi": "Khuôn và phôi",
+    "desc": "Phôi đặt đúng chưa? Có mảnh vụn không? Chỉ nhìn từ ngoài."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Troubleshooting",
+   "say": "trắp-bồ-su-tinh",
+   "vi": "Tìm lỗi"
+  },
+  {
+   "en": "Low pressure",
+   "say": "lâu pre-sờ",
+   "vi": "Áp suất thấp"
+  },
+  {
+   "en": "Internal leakage",
+   "say": "in-tơ-nồ li-kích",
+   "vi": "Rò bên trong"
+  },
+  {
+   "en": "Stuck",
+   "say": "x-tấc",
+   "vi": "Kẹt"
+  },
+  {
+   "en": "Return stroke",
+   "say": "ri-tơn x-trâu-k",
+   "vi": "Hành trình về"
+  },
+  {
+   "en": "Safety block",
+   "say": "xây-phờ-ti blóc",
+   "vi": "Khối chèn đỡ"
+  },
+  {
+   "en": "Relief valve",
+   "say": "ri-líp vanv",
+   "vi": "Van tràn"
+  },
+  {
+   "en": "Lockout",
+   "say": "lóc-ao",
+   "vi": "Khoá nguồn"
+  }
+ ],
+ "principle": [
+  "**Nhóm 1. Không ép.** Nghĩ tới **điều kiện** trước, hỏng hóc sau:",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn vào",
+    "Nếu thấy",
+    "Thì nghi"
+   ],
+   "rows": [
+    [
+     "Màn hình, đèn",
+     "Báo dừng khẩn, cửa, rèm",
+     "Liên động chưa đủ"
+    ],
+    [
+     "Hai nút",
+     "Một nút kẹt, hoặc nhấn lệch nhau",
+     "Nhiều máy bắt nhấn gần như cùng lúc"
+    ],
+    [
+     "Đèn cảm biến trên",
+     "Không sáng dù đầu ép ở trên",
+     "Cảm biến xê dịch, bẩn, đứt dây"
+    ],
+    [
+     "Motor bơm",
+     "Không quay",
+     "Chưa bật bơm, hoặc bảo vệ động cơ đã ngắt"
+    ],
+    [
+     "Tất cả đều đủ, van không động",
+     "Đèn van tối",
+     "Dây, ngõ ra PLC. Gọi kỹ thuật"
+    ]
+   ]
+  },
+  "**Nhóm 2. Thiếu lực.** Nhìn **đồng hồ lúc đang ép**:",
+  {
+   "type": "table",
+   "head": [
+    "Đồng hồ",
+    "Nghi điều gì"
+   ],
+   "rows": [
+    [
+     "Thấp hơn mức đặt, bơm kêu rít",
+     "Thiếu dầu, lọc hút nghẹt"
+    ],
+    [
+     "Thấp, dầu nóng nhanh",
+     "Van tràn kẹt mở, hoặc dầu rò bên trong xi lanh, van"
+    ],
+    [
+     "Lên chậm",
+     "Bơm mòn, dầu quá đặc vì lạnh"
+    ],
+    [
+     "Lên đúng rồi **tụt dần** khi giữ",
+     "Phớt xi lanh hoặc van bị rò"
+    ],
+    [
+     "Đúng mức mà sản phẩm vẫn thiếu",
+     "Chạm cữ chặn trước, đặt sai chương trình, sai phôi, cảm biến lực sai"
+    ]
+   ]
+  },
+  "Máy khí nén thì nhìn đồng hồ khí: áp suất nhà máy tụt, bộ lọc nghẹt, ống rò.",
+  "**Nhóm 3. Không hồi.**",
+  {
+   "type": "table",
+   "head": [
+    "Mắt thấy",
+    "Nghi điều gì"
+   ],
+   "rows": [
+    [
+     "Đứng im ở dưới, đồng hồ còn áp",
+     "Van chưa đổi chiều, chưa đủ thời gian giữ"
+    ],
+    [
+     "Đứng im, bơm đã dừng",
+     "Motor bơm bị ngắt"
+    ],
+    [
+     "Lên rất chậm",
+     "Áp phía về yếu, đường xả nghẹt, van tiết lưu khép"
+    ],
+    [
+     "Nhích rồi kẹt",
+     "Phôi dính khuôn, dẫn hướng khô hoặc lệch"
+    ],
+    [
+     "Đã lên hết mà vẫn báo chưa hồi",
+     "Cảm biến hành trình trên"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Phôi kẹt phải được lấy ra bằng **dụng cụ**, sau khi máy đã khoá nguồn, xả áp và **chèn đỡ** đầu ép. Đây là việc của người được đào tạo."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp13-04-so-do.svg",
+  "caption": "Cây câu hỏi ba nhóm lỗi",
+  "blocks": [
+   "Bắt đầu từ trên. Chỉ cần nhìn đầu ép là trả lời được cả ba câu.",
+   "Biết nhóm rồi thì quay lại đúng bảng của nhóm đó ở mục 7."
+  ]
+ },
+ "example": [
+  "Sáng thứ Hai trời lạnh, máy ép thủy lực báo \"Không đạt lực\". Người vận hành ghi lại:",
+  {
+   "type": "list",
+   "items": [
+    "Nhóm nào? Đầu ép có xuống, vậy là **thiếu lực**.",
+    "Đồng hồ lúc ép: 70 bar, phiếu yêu cầu 100 bar.",
+    "Tiếng bơm: kêu rít to hơn thứ Sáu.",
+    "Mắt dầu: thấp hơn vạch dưới.",
+    "Sàn: có vết dầu mới dưới ống bên phải."
+   ],
+   "ordered": true
+  },
+  "Câu báo: \"Máy ép số 2 thiếu lực, 70 trên 100 bar, bơm rít, dầu dưới vạch, có vết dầu dưới ống phải. Em đã dừng máy.\" Kỹ thuật viên biết ngay: có chỗ rò, dầu thiếu nên bơm hút phải khí. Châm dầu mà không sửa chỗ rò thì hôm sau lại hỏng."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy ép thật: đứng ngoài vùng ép, chỉ nhìn. Không đưa tay vào khuôn, không che hay nối tắt rèm quang, không chèn nút hai tay. Đây là mô phỏng để hiểu ý. Trên máy thật, nút hai tay, rèm quang và dừng khẩn cấp đi qua mạch an toàn riêng.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: điều kiện để đầu ép đi xuống và đi lên",
+   "inputs": [
+    {
+     "id": "S0",
+     "label": "Dừng khẩn đang bị nhấn",
+     "kind": "toggle",
+     "color": "red"
+    },
+    {
+     "id": "B1",
+     "label": "Rèm quang thông",
+     "kind": "toggle"
+    },
+    {
+     "id": "B2",
+     "label": "Đủ áp suất nguồn",
+     "kind": "toggle",
+     "init": true
+    },
+    {
+     "id": "S1",
+     "label": "Tay trái giữ nút",
+     "kind": "toggle",
+     "color": "green"
+    },
+    {
+     "id": "S2",
+     "label": "Tay phải giữ nút",
+     "kind": "toggle",
+     "color": "green"
+    },
+    {
+     "id": "B3",
+     "label": "Đầu ép đã ở trên",
+     "kind": "toggle",
+     "init": true
+    },
+    {
+     "id": "B4",
+     "label": "Đầu ép đã xuống hết",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!S0",
+      "B1",
+      "B2"
+     ],
+     "out": {
+      "id": "K1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "K1",
+      "S1",
+      "S2",
+      "!B4"
+     ],
+     "out": {
+      "id": "Y1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "K1",
+      {
+       "or": [
+        [
+         "!S1"
+        ],
+        [
+         "!S2"
+        ],
+        [
+         "B4"
+        ]
+       ]
+      },
+      "!B3"
+     ],
+     "out": {
+      "id": "Y2",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "K1",
+    "Y1",
+    "Y2"
+   ],
+   "labels": {
+    "K1": {
+     "text": "Cho phép chạy",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    },
+    "Y1": {
+     "text": "Van xuống",
+     "on": "ĐANG ÉP",
+     "off": "TẮT"
+    },
+    "Y2": {
+     "text": "Van lên",
+     "on": "ĐANG LÊN",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "**Lỗi không ép:** bật S1 và S2 khi rèm B1 chưa thông. Van xuống phải tắt.",
+     "state": {
+      "S1": true,
+      "S2": true,
+      "B1": false,
+      "Y1": false
+     }
+    },
+    {
+     "text": "Bật B1. Van xuống phải mở.",
+     "state": {
+      "S1": true,
+      "S2": true,
+      "B1": true,
+      "Y1": true
+     }
+    },
+    {
+     "text": "Nhấc một tay: tắt S2. Van xuống phải tắt ngay.",
+     "state": {
+      "S1": true,
+      "S2": false,
+      "Y1": false
+     }
+    },
+    {
+     "text": "Đầu ép rời vị trí trên: tắt B3. Van lên phải mở.",
+     "state": {
+      "S2": false,
+      "B3": false,
+      "Y2": true
+     }
+    },
+    {
+     "text": "**Lỗi không hồi:** tắt B2 (mất áp). Van lên phải tắt, đầu ép đứng giữa đường.",
+     "state": {
+      "B2": false,
+      "B3": false,
+      "Y2": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tạo lỗi không ép",
+    "look": "Hàng thứ hai của sơ đồ và chữ K1.",
+    "choose": "Chọn S1, S2.",
+    "press": "Bấm **S1**, rồi bấm **S2**.",
+    "input": "Không cần nhập số.",
+    "expect": "Y1 vẫn TẮT. K1 ghi KHÔNG vì B1 đang hở.",
+    "ifWrong": "Y1 đã mở thì B1 đang bật. Bấm B1 để tắt."
+   },
+   {
+    "do": "Cho đủ điều kiện",
+    "look": "Hàng đầu tiên, đường màu cam.",
+    "choose": "Chọn B1.",
+    "press": "Bấm **B1** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 ghi CÓ, Y1 ghi ĐANG ÉP.",
+    "ifWrong": "Vẫn tắt thì xem đường cam dừng trước tiếp điểm nào."
+   },
+   {
+    "do": "Nhấc một tay",
+    "look": "Chữ của Y1.",
+    "choose": "Chọn S2.",
+    "press": "Bấm **S2** một lần để tắt.",
+    "input": "Không cần nhập số.",
+    "expect": "Y1 TẮT ngay.",
+    "ifWrong": "Vẫn ép thì S2 còn đang bật."
+   },
+   {
+    "do": "Cho đầu ép đi lên",
+    "look": "Hàng thứ ba.",
+    "choose": "Chọn B3, vì đầu ép không còn ở trên.",
+    "press": "Bấm **B3** một lần để tắt.",
+    "input": "Không cần nhập số.",
+    "expect": "Y2 ghi ĐANG LÊN.",
+    "ifWrong": "Không lên thì xem K1 còn ghi CÓ không."
+   },
+   {
+    "do": "Tạo lỗi không hồi",
+    "look": "Chữ của Y2 và K1.",
+    "choose": "Chọn B2.",
+    "press": "Bấm **B2** một lần để tắt.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 KHÔNG, Y2 TẮT. Đầu ép đứng giữa đường. Trên máy thật, lúc này nó còn có thể **tụt xuống**.",
+    "ifWrong": "Y2 còn mở thì B2 vẫn đang bật."
+   }
+  ]
+ },
+ "expected": [
+  "Năm việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nói được ba nhóm lỗi và nhìn vào đâu trước ở mỗi nhóm."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thiếu lực thì vặn van tràn lên",
+   "why": "Thấy kim lên là mừng.",
+   "fix": "Van tràn là lớp bảo vệ. Vặn lên có thể nổ ống, nứt khung. Phải tìm chỗ mất áp."
+  },
+  {
+   "wrong": "Phôi kẹt, thò tay giật ra",
+   "why": "Chỉ mất một giây.",
+   "fix": "Phôi vừa rời ra là đầu ép có thể sập xuống. Dừng, khoá, chèn đỡ, rồi người được giao mới lấy bằng dụng cụ."
+  },
+  {
+   "wrong": "Đầu ép kẹt giữa đường, nhấn đủ thứ nút",
+   "why": "Muốn cho nó lên.",
+   "fix": "Mỗi lần nhấn là một lần đầu ép có thể chạy bất ngờ. Để yên và gọi kỹ thuật."
+  },
+  {
+   "wrong": "Châm dầu rồi chạy tiếp",
+   "why": "Thấy đủ dầu là máy hết rít.",
+   "fix": "Dầu mất đi đâu? Phải tìm chỗ rò trước."
+  }
+ ],
+ "check": [
+  "Xếp nhóm: \"Đầu ép xuống, đồng hồ lên 100 bar rồi tụt dần còn 60\". Đáp án: thiếu lực, nghi rò phớt hoặc van.",
+  "Xếp nhóm: \"Đầu ép ở trên cùng, máy báo chưa về vị trí\". Đáp án: cảm biến hành trình trên, không phải xi lanh."
+ ],
+ "mnemonic": "**Không xuống xem điều kiện. Không đủ xem đồng hồ. Không lên thì đứng xa.**",
+ "remember": "Phôi kẹt hoặc đầu ép kẹt: lùi ra và gọi người. Không đưa tay vào.",
+ "quiz": [
+  {
+   "q": "Nhấn hai nút, đầu ép không xuống. Xem gì trước?",
+   "options": [
+    "Dừng khẩn, rèm quang, cửa và đèn cảm biến trên",
+    "Tháo xi lanh",
+    "Vặn van tràn",
+    "Thay bơm"
+   ],
+   "answer": 0,
+   "explain": "Thiếu một điều kiện là máy không ép. Đó là thứ dễ nhìn nhất."
+  },
+  {
+   "q": "Áp suất lên đủ rồi tụt dần khi đang giữ. Nghi gì?",
+   "options": [
+    "Rò ở phớt xi lanh hoặc ở van",
+    "Thiếu phôi",
+    "Nút hai tay hỏng",
+    "Màn hình mờ"
+   ],
+   "answer": 0,
+   "explain": "Giữ mà áp giảm nghĩa là dầu đang lọt đi đâu đó."
+  },
+  {
+   "q": "Phôi kẹt trong khuôn. Bạn làm gì?",
+   "options": [
+    "Dừng máy, lùi ra, gọi người được đào tạo",
+    "Thò tay lấy thật nhanh",
+    "Nhấn ép thêm lần nữa",
+    "Dùng tay đỡ đầu ép"
+   ],
+   "answer": 0,
+   "explain": "Chỉ lấy phôi khi đã khoá nguồn, xả áp, chèn đỡ, và lấy bằng dụng cụ."
+  },
+  {
+   "q": "Vì sao không tự vặn van tràn để tăng lực?",
+   "options": [
+    "Van tràn là lớp bảo vệ, vặn lên có thể gây nổ ống hoặc nứt khung",
+    "Vì van rất đẹp",
+    "Vì sẽ hết dầu",
+    "Vì máy sẽ chạy chậm"
+   ],
+   "answer": 0,
+   "explain": "Van tràn giữ cho áp suất không vượt mức an toàn."
+  },
+  {
+   "q": "Đầu ép đã lên hết nhưng máy báo \"chưa hồi\". Nghi gì?",
+   "options": [
+    "Cảm biến hành trình trên",
+    "Bơm dầu",
+    "Khuôn dưới",
+    "Lực ép"
+   ],
+   "answer": 0,
+   "explain": "Việc đã xong mà tín hiệu không về, vậy lỗi ở đường báo về."
+  }
+ ],
+ "symbols": [
+  "dung-khan",
+  "w-nghien",
+  "m-ngat-dien",
+  "cb-hanh-trinh-no",
+  "dong-ho-ap"
+ ],
+ "sources": [
+  {
+   "title": "Valmet: bảng tìm lỗi hệ thống thủy lực",
+   "url": "https://www.valmet.com/media/articles/up-and-running/reliability/RTHydrTrouble/"
+  },
+  {
+   "title": "OSHA 1910.217: máy ép cơ khí, chèn đỡ và dụng cụ gắp phôi kẹt",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.217"
+  },
+  {
+   "title": "OSHA: điều khiển hai tay trên máy ép (tiếng Anh)",
+   "url": "https://www.osha.gov/etools/machine-guarding/presses/two-hand-controls"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

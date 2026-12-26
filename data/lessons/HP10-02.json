@@ -1,0 +1,486 @@
+{
+ "id": "HP10-02",
+ "title": "Các thông số biến tần cơ bản",
+ "minutes": 25,
+ "summary": "Thông số là những ô nhớ có đánh số, cho biến tần biết chạy nhanh tối đa bao nhiêu, tăng tốc trong mấy giây và bảo vệ động cơ ở mức nào.",
+ "keywords": [
+  "thông số",
+  "parameter",
+  "Pr.1",
+  "Pr.7",
+  "Pr.9",
+  "Pr.79",
+  "P1080",
+  "P1120",
+  "tăng tốc",
+  "giảm tốc",
+  "FR-D700",
+  "V20"
+ ],
+ "goals": [
+  "Hiểu thông số là gì và vì sao mỗi hãng một mã.",
+  "Giải thích được 6 thông số hay gặp nhất.",
+  "Tính được thời gian tăng tốc thật.",
+  "Tập đổi một thông số trên bảng phím mô phỏng."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đồng hồ báo thức có nhiều mục: giờ, phút, giờ báo, âm lượng. Mỗi mục bạn chọn rồi chỉnh số. Biến tần cũng vậy, chỉ là có rất nhiều mục và mỗi mục mang một mã số."
+  },
+  "**Thông số** (Parameter) là một ô cài đặt có mã riêng. Có sáu ô nên biết trước:",
+  {
+   "type": "table",
+   "head": [
+    "Ý nghĩa",
+    "Mitsubishi FR-D700",
+    "Siemens V20"
+   ],
+   "rows": [
+    [
+     "Tần số lớn nhất",
+     "Pr.1",
+     "P1082"
+    ],
+    [
+     "Tần số nhỏ nhất",
+     "Pr.2",
+     "P1080"
+    ],
+    [
+     "Thời gian tăng tốc",
+     "Pr.7",
+     "P1120"
+    ],
+    [
+     "Thời gian giảm tốc",
+     "Pr.8",
+     "P1121"
+    ],
+    [
+     "Dòng định mức động cơ",
+     "Pr.9",
+     "P0305"
+    ],
+    [
+     "Lệnh chạy lấy từ đâu",
+     "Pr.79",
+     "P0700"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Cùng một ý nghĩa mà hai hãng ghi hai mã khác nhau. **Mã ở bài này chỉ đúng cho hai dòng máy đã ghi.** Máy của bạn: đọc nhãn lấy hãng và model, rồi mở đúng tài liệu của model đó."
+  },
+  {
+   "type": "warn",
+   "text": "Đổi thông số có thể làm máy chạy nhanh bất ngờ hoặc mất bảo vệ. Không tự đổi trên máy sản xuất. Chỉ người được giao mới đổi, và phải **ghi lại số cũ trước**."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp10-02-cau-tao.svg",
+  "caption": "Bảng phím của Mitsubishi FR-D700",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Màn hình số",
+    "desc": "Hiện tần số, mã thông số hoặc giá trị."
+   },
+   {
+    "n": 2,
+    "vi": "Đèn RUN, MON, PRM",
+    "desc": "RUN: đang chạy. MON: đang xem số liệu. PRM: đang ở phần thông số."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn PU, EXT, NET",
+    "desc": "Cho biết lệnh đang lấy từ đâu: bảng phím, dây bên ngoài hay mạng."
+   },
+   {
+    "n": 4,
+    "vi": "Phím PU/EXT",
+    "desc": "Đổi giữa điều khiển bằng bảng phím và bằng dây ngoài."
+   },
+   {
+    "n": 5,
+    "vi": "Phím MODE",
+    "desc": "Chuyển trang: số liệu, thông số."
+   },
+   {
+    "n": 6,
+    "vi": "Phím SET",
+    "desc": "Mở một mục, hoặc lưu giá trị."
+   },
+   {
+    "n": 7,
+    "vi": "Núm xoay",
+    "desc": "Chọn mã và chỉnh con số."
+   },
+   {
+    "n": 8,
+    "vi": "Phím RUN",
+    "desc": "Lệnh chạy khi đang ở PU."
+   },
+   {
+    "n": 9,
+    "vi": "Phím STOP/RESET",
+    "desc": "Dừng hoặc xoá lỗi."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Parameter",
+   "say": "pờ-ra-mi-tờ",
+   "vi": "Thông số cài đặt"
+  },
+  {
+   "en": "Maximum frequency",
+   "say": "mách-xi-mầm phri-quần-xi",
+   "vi": "Tần số lớn nhất"
+  },
+  {
+   "en": "Acceleration time",
+   "say": "ắc-xe-lờ-rây-sần tham",
+   "vi": "Thời gian tăng tốc"
+  },
+  {
+   "en": "Deceleration time",
+   "say": "đi-xe-lờ-rây-sần tham",
+   "vi": "Thời gian giảm tốc"
+  },
+  {
+   "en": "Rated current",
+   "say": "rây-tịt ca-rần",
+   "vi": "Dòng định mức"
+  },
+  {
+   "en": "Setpoint",
+   "say": "xét-poi-n",
+   "vi": "Giá trị đặt"
+  }
+ ],
+ "principle": [
+  "**Tần số lớn nhất và nhỏ nhất** là hàng rào. Có vặn núm quá tay thì tần số cũng không vượt ra ngoài.",
+  "**Dòng định mức động cơ** (Pr.9, P0305) lấy từ nhãn động cơ, xem [[bai:HP05-03|bài 05-03]]. Biến tần dựa vào số này để tính động cơ có quá tải không, giống việc của [[kh:role-nhiet|rơ-le nhiệt]]. Đặt lớn hơn nhãn thì động cơ cháy trước khi biến tần kịp ngắt. Với Pr.9, đặt bằng 0 là **tắt hẳn** bảo vệ này.",
+  "**Thời gian tăng tốc** có một chỗ dễ hiểu nhầm. Pr.7 là số giây để đi từ 0 tới **tần số chuẩn Pr.20**, không phải tới tốc độ bạn đang đặt.",
+  {
+   "type": "formula",
+   "formula": "t = T × f : F",
+   "where": [
+    "**t** là thời gian tăng tốc thật, giây.",
+    "**T** là số cài ở Pr.7, giây.",
+    "**f** là tần số muốn chạy tới, Hz.",
+    "**F** là tần số chuẩn ở Pr.20, ví dụ 50 Hz."
+   ],
+   "calc": "T = 5 giây, f = 30 Hz, F = 50 Hz: t = 5 × 30 : 50 = 3 giây."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Pr.79 của FR-D700",
+    "Lệnh lấy từ đâu"
+   ],
+   "rows": [
+    [
+     "0",
+     "Mở máy ở chế độ dây ngoài, đổi qua lại bằng phím PU/EXT"
+    ],
+    [
+     "1",
+     "Chỉ bảng phím (PU)"
+    ],
+    [
+     "2",
+     "Chỉ dây ngoài (EXT)"
+    ],
+    [
+     "3 và 4",
+     "Kết hợp: một bên cho lệnh chạy, một bên cho tốc độ"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Giá trị lúc xuất xưởng cũng khác nhau. Pr.3 (tần số cơ bản) trong tài liệu châu Âu ghi 50 Hz, trong catalogue châu Á ghi 60 Hz. Vì vậy luôn đọc con số **đang có trên máy**, đừng đoán."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp10-02-so-do.svg",
+  "caption": "Đường tốc độ khi Pr.7 = Pr.8 = 5 giây, chạy 30 Hz",
+  "blocks": [
+   "Trục đứng là tần số, trục ngang là thời gian.",
+   {
+    "type": "list",
+    "items": [
+     "Đường xanh dương: tốc độ thật. Lên 30 Hz mất 3 giây.",
+     "Đường chấm nối tiếp lên 50 Hz: nếu đi hết mới đủ 5 giây.",
+     "Dốc xuống là giảm tốc, cũng 3 giây."
+    ]
+   },
+   "Dốc càng đứng thì tăng tốc càng gấp, dòng điện càng lớn."
+  ]
+ },
+ "example": [
+  "Băng tải dùng FR-D700. Mỗi lần dừng, biến tần báo **E.OV3**: quá áp khi giảm tốc.",
+  {
+   "type": "list",
+   "items": [
+    "Khi giảm tốc gấp, băng tải nặng còn trớn nên kéo động cơ quay theo.",
+    "Lúc đó động cơ biến thành máy phát, đẩy điện ngược về tụ. Điện áp tụ tăng cao.",
+    "Người phụ trách xem Pr.8, thấy đặt 0,5 giây.",
+    "Tăng lên 3 giây, dừng êm hơn, hết lỗi."
+   ],
+   "ordered": true
+  },
+  "Nếu máy bắt buộc phải dừng nhanh thì cần thiết bị hãm. Việc chọn thiết bị do kỹ sư quyết định."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình này. Không mở nắp biến tần, driver hay tủ điện. Không thử trên máy đang sản xuất.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đổi Pr.1 từ 120 xuống 50 Hz",
+   "diagram": "assets/diagrams/hp10-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Máy đang dừng",
+     "text": "Màn hình hiện 0.00. Đèn EXT sáng: lệnh đang lấy từ dây ngoài.",
+     "on": [
+      "led-ext",
+      "led-mon"
+     ],
+     "show": [
+      "show-d0"
+     ]
+    },
+    {
+     "title": "Nhấn PU/EXT",
+     "text": "Đèn PU sáng. Giờ bảng phím có quyền chỉnh.",
+     "on": [
+      "led-pu",
+      "led-mon",
+      "b-pu"
+     ],
+     "show": [
+      "show-d0"
+     ]
+    },
+    {
+     "title": "Nhấn MODE",
+     "text": "Vào phần thông số. Đèn PRM sáng, màn hình hiện mã thông số.",
+     "on": [
+      "led-pu",
+      "led-prm",
+      "b-mode"
+     ],
+     "show": [
+      "show-p0"
+     ]
+    },
+    {
+     "title": "Xoay núm tới P. 1",
+     "text": "P. 1 là tần số lớn nhất.",
+     "on": [
+      "led-pu",
+      "led-prm",
+      "b-num"
+     ],
+     "show": [
+      "show-p1"
+     ]
+    },
+    {
+     "title": "Nhấn SET để đọc",
+     "text": "Hiện giá trị cũ là 120.0. **Ghi số này ra giấy.**",
+     "on": [
+      "led-pu",
+      "led-prm",
+      "b-set"
+     ],
+     "show": [
+      "show-v120"
+     ]
+    },
+    {
+     "title": "Xoay núm về 50.00",
+     "text": "Con số thay đổi nhưng **chưa được lưu**.",
+     "on": [
+      "led-pu",
+      "led-prm",
+      "b-num"
+     ],
+     "show": [
+      "show-v50"
+     ]
+    },
+    {
+     "title": "Nhấn SET để lưu",
+     "text": "Trên máy thật, màn hình nhấp nháy để báo đã lưu xong.",
+     "on": [
+      "led-pu",
+      "led-prm",
+      "b-set"
+     ],
+     "show": [
+      "show-v50"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Lấy quyền chỉnh",
+    "look": "Hàng đèn PU, EXT, NET dưới màn hình.",
+    "choose": "Phím PU/EXT.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đèn PU chuyển vàng, đèn EXT tắt.",
+    "ifWrong": "Đèn EXT còn vàng thì bạn vẫn ở bước 1."
+   },
+   {
+    "do": "Tìm thông số số 1",
+    "look": "Màn hình số.",
+    "choose": "Phím MODE, rồi núm xoay.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Màn hình hiện \"P. 1\".",
+    "ifWrong": "Hiện \"P. 0\" thì bấm thêm một lần."
+   },
+   {
+    "do": "Đọc và ghi số cũ",
+    "look": "Màn hình số.",
+    "choose": "Phím SET.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Viết ra giấy: Pr.1 cũ = 120.0.",
+    "expect": "Màn hình hiện 120.0.",
+    "ifWrong": "Lỡ đi quá thì bấm **Lùi**."
+   },
+   {
+    "do": "Đổi và lưu",
+    "look": "Màn hình số và phím SET.",
+    "choose": "Núm xoay, rồi phím SET.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Giá trị mới: 50.00.",
+    "expect": "Tới \"Bước 7/7\", phím SET sáng vàng.",
+    "ifWrong": "Dừng ở bước 6 nghĩa là chưa lưu. Trên máy thật, thoát ra lúc này là mất số mới."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được thứ tự: PU, MODE, xoay chọn, SET đọc, xoay chỉnh, SET lưu.",
+  "Tính được thời gian tăng tốc thật từ Pr.7 và Pr.20."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lấy mã của hãng này áp vào hãng kia",
+   "why": "Nghĩ biến tần nào cũng giống nhau.",
+   "fix": "Pr.1 chỉ có nghĩa ở Mitsubishi. Đọc hãng, model trên nhãn trước."
+  },
+  {
+   "wrong": "Đổi mà không ghi số cũ",
+   "why": "Tin là mình nhớ được.",
+   "fix": "Ghi mã, số cũ, số mới, ngày và tên người đổi."
+  },
+  {
+   "wrong": "Đặt thời gian tăng tốc thật ngắn cho nhanh",
+   "why": "Muốn tăng năng suất.",
+   "fix": "Tăng tốc gấp gây quá dòng (E.OC1). Giảm tốc gấp gây quá áp (E.OV3)."
+  },
+  {
+   "wrong": "Tăng dòng định mức cho hết báo lỗi",
+   "why": "Thấy E.THM khó chịu.",
+   "fix": "E.THM báo động cơ quá tải. Phải tìm vì sao nặng tải, không được nới bảo vệ."
+  }
+ ],
+ "check": [
+  "Che cột bên phải của bảng 6 thông số, tự nói ý nghĩa từng mã Pr.",
+  "Tính: Pr.7 = 10 giây, Pr.20 = 50 Hz, chạy 25 Hz. Đáp án: 5 giây."
+ ],
+ "mnemonic": "**Đọc nhãn – Ghi cũ – Chỉnh mới – SET lưu.**",
+ "remember": "Mỗi hãng một mã thông số. Ghi lại số cũ trước khi đổi.",
+ "quiz": [
+  {
+   "q": "Trên Mitsubishi FR-D700, Pr.7 là gì?",
+   "options": [
+    "Thời gian tăng tốc",
+    "Tần số lớn nhất",
+    "Dòng định mức",
+    "Mã lỗi quá áp"
+   ],
+   "answer": 0,
+   "explain": "Pr.7 tăng tốc, Pr.8 giảm tốc. Siemens V20 dùng P1120 và P1121."
+  },
+  {
+   "q": "Con số đặt vào Pr.9 lấy từ đâu?",
+   "options": [
+    "Dòng định mức trên nhãn động cơ",
+    "Dòng của áp tô mát",
+    "Công suất trên nhãn biến tần",
+    "Đoán theo cỡ động cơ"
+   ],
+   "answer": 0,
+   "explain": "Biến tần dùng số này để bảo vệ động cơ khỏi quá tải."
+  },
+  {
+   "q": "Pr.7 = 5 giây, Pr.20 = 50 Hz. Chạy tới 30 Hz mất bao lâu?",
+   "options": [
+    "3 giây",
+    "5 giây",
+    "8,3 giây",
+    "30 giây"
+   ],
+   "answer": 0,
+   "explain": "5 × 30 : 50 = 3 giây. Pr.7 tính tới mức chuẩn 50 Hz."
+  },
+  {
+   "q": "Biến tần báo quá áp mỗi lần dừng. Nghi gì trước?",
+   "options": [
+    "Thời gian giảm tốc quá ngắn",
+    "Màn hình hỏng",
+    "Thiếu mỡ vòng bi",
+    "Dây tín hiệu sai màu"
+   ],
+   "answer": 0,
+   "explain": "Giảm tốc gấp thì động cơ phát điện ngược về tụ, điện áp tăng."
+  },
+  {
+   "q": "Việc đầu tiên trước khi đổi một thông số là gì?",
+   "options": [
+    "Xác nhận đúng model, được phép đổi, và ghi lại giá trị cũ",
+    "Nhấn RUN xem có chạy không",
+    "Đặt lại toàn bộ về xuất xưởng",
+    "Rút dây điều khiển"
+   ],
+   "answer": 0,
+   "explain": "Có số cũ thì luôn quay lại được."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha",
+  "role-nhiet",
+  "m-doc",
+  "w-tu-chay"
+ ],
+ "sources": [
+  {
+   "title": "Mitsubishi Electric, Beginner's Guide for Frequency Inverters, Art. 203603, bản C 04/2011 (FR-D700, FR-E700, FR-F700, FR-A700)",
+   "url": "https://eu-assets.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt08b460f7390937b0/6171833c99d38b0f5a49511f/203603.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric, catalogue FR-D700 L(NA)06055ENG-H: danh sách thông số",
+   "url": "https://sg.mitsubishielectric.com/fa/en/download_files/drv/inv/l06055engh.pdf"
+  },
+  {
+   "title": "Siemens, SINAMICS V20 Compact Operating Instructions, 12/2024: thông số và mã lỗi",
+   "url": "https://cache.industry.siemens.com/dl/files/915/109977915/att_1309695/v1/V20_cmpct_op_instr_1224_en-US.pdf"
+  },
+  {
+   "title": "Các phép tính trong bài là kiến thức máy điện phổ thông, số đã được tính lại"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

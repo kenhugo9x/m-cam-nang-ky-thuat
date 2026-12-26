@@ -1,0 +1,429 @@
+{
+ "id": "HP11-03",
+ "title": "Trục, ổ bi và vòng bi",
+ "minutes": 22,
+ "summary": "Trục mang chi tiết quay. Vòng bi đỡ trục để quay nhẹ. \"Ổ bi\" và \"vòng bi\" thường là hai cách gọi cùng một thứ.",
+ "keywords": [
+  "trục",
+  "vòng bi",
+  "ổ bi",
+  "bạc đạn",
+  "ổ lăn",
+  "bearing",
+  "shaft",
+  "6205",
+  "2RS",
+  "ZZ",
+  "C3",
+  "bạc lót"
+ ],
+ "goals": [
+  "Hiểu các tên gọi: vòng bi, ổ bi, bạc đạn, ổ lăn, ổ trượt.",
+  "Kể được các phần của một vòng bi.",
+  "Đọc được mã vòng bi như 6205-2RS C3.",
+  "Nhận ra dấu hiệu vòng bi sắp hỏng."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đẩy thùng hàng trên sàn thì nặng. Lót vài cây ống tròn bên dưới thì lăn rất nhẹ. Vòng bi cũng vậy: biến **trượt** thành **lăn**."
+  },
+  "**Trục** (Shaft) là thanh tròn mang bánh răng, puli và quay cùng chúng.",
+  "**Vòng bi** (Bearing) đỡ trục, cho trục quay nhẹ và đúng tâm.",
+  {
+   "type": "note",
+   "text": "**Ổ bi hay vòng bi?** Trong xưởng, hai tên này thường chỉ **cùng một món**. Miền Nam hay gọi là **bạc đạn**. Sách kỹ thuật gọi chung là **ổ lăn**. Có người dùng chữ \"ổ bi\" để chỉ cả cụm gồm vòng bi và gối đỡ. Khi đặt hàng, đừng dựa vào tên gọi, hãy đọc **mã số**.",
+   "title": "Tên gọi"
+  },
+  "Cái khác thật sự nằm ở **thứ lăn bên trong**:",
+  {
+   "type": "table",
+   "head": [
+    "Tên đúng",
+    "Bên trong",
+    "Đặc điểm"
+   ],
+   "rows": [
+    [
+     "Ổ lăn bi cầu",
+     "Viên bi tròn",
+     "Quay nhanh, thông dụng nhất"
+    ],
+    [
+     "Ổ lăn đũa (con lăn)",
+     "Con lăn hình trụ hoặc côn",
+     "Chịu lực lớn hơn"
+    ],
+    [
+     "Ổ lăn chặn",
+     "Bi hoặc con lăn nằm giữa hai đĩa",
+     "Chịu lực dọc theo trục"
+    ],
+    [
+     "**Ổ trượt**, bạc lót",
+     "Không có bi",
+     "Trục trượt trong ống lót có dầu"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Trục đang quay trông trơn láng nhưng vẫn cuốn được tóc, dây đeo thẻ, tay áo. Vòng bi hỏng có thể **rất nóng**. Không chạm tay để thử."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp11-03-cau-tao.svg",
+  "caption": "Vòng bi và trục",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Vòng ngoài",
+    "desc": "Nằm yên trong gối đỡ hoặc vỏ máy."
+   },
+   {
+    "n": 2,
+    "vi": "Vòng trong",
+    "desc": "Ôm chặt trục và quay theo trục."
+   },
+   {
+    "n": 3,
+    "vi": "Viên bi",
+    "desc": "Lăn giữa hai vòng."
+   },
+   {
+    "n": 4,
+    "vi": "Vòng cách",
+    "desc": "Giữ các viên bi cách đều, không cọ vào nhau."
+   },
+   {
+    "n": 5,
+    "vi": "Phớt hoặc nắp chắn",
+    "desc": "Giữ mỡ bên trong, chắn bụi. Hình chỉ vẽ một nửa."
+   },
+   {
+    "n": 6,
+    "vi": "Lỗ và trục",
+    "desc": "Đường kính lỗ là số quan trọng nhất khi chọn vòng bi."
+   },
+   {
+    "n": 7,
+    "vi": "Đầu trục",
+    "desc": "Phần nhỏ, lắp vòng bi hoặc khớp nối."
+   },
+   {
+    "n": 8,
+    "vi": "Rãnh then",
+    "desc": "Chỗ đặt thanh **then** để bánh răng, puli không xoay trơn trên trục."
+   },
+   {
+    "n": 9,
+    "vi": "Vị trí lắp vòng bi",
+    "desc": "Vòng bi tựa vào **vai trục**, chỗ trục đổi từ nhỏ sang to."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Shaft",
+   "say": "sáp-t",
+   "vi": "Trục"
+  },
+  {
+   "en": "Bearing",
+   "say": "be-rinh",
+   "vi": "Vòng bi, ổ bi, bạc đạn"
+  },
+  {
+   "en": "Ball bearing",
+   "say": "bôn be-rinh",
+   "vi": "Vòng bi cầu"
+  },
+  {
+   "en": "Roller bearing",
+   "say": "râu-lờ be-rinh",
+   "vi": "Vòng bi đũa, con lăn"
+  },
+  {
+   "en": "Plain bearing, bushing",
+   "say": "plê-in be-rinh, bu-shinh",
+   "vi": "Ổ trượt, bạc lót"
+  },
+  {
+   "en": "Key",
+   "say": "ki",
+   "vi": "Then"
+  },
+  {
+   "en": "Seal, shield",
+   "say": "xiu, siu-đ",
+   "vi": "Phớt cao su, nắp chắn"
+  }
+ ],
+ "principle": [
+  "Bi lăn trên rãnh nhẵn, giữa bi và rãnh có một lớp **mỡ** cực mỏng. Mất lớp mỡ đó thì kim loại chạm kim loại, nóng lên và tróc rỗ.",
+  "**Đọc mã 6205-2RS C3:**",
+  {
+   "type": "table",
+   "head": [
+    "Phần mã",
+    "Ý nghĩa"
+   ],
+   "rows": [
+    [
+     "6",
+     "Vòng bi cầu một dãy, loại rãnh sâu"
+    ],
+    [
+     "2",
+     "Dòng cỡ: cùng lỗ, số lớn hơn thì to và khoẻ hơn"
+    ],
+    [
+     "05",
+     "Mã lỗ. Lấy 05 × 5 = **25 mm**"
+    ],
+    [
+     "2RS",
+     "Phớt cao su hai bên. SKF ghi 2RS1. Nắp thép hai bên ghi 2Z hoặc ZZ"
+    ],
+    [
+     "C3",
+     "Khe hở bên trong lớn hơn loại thường"
+    ]
+   ]
+  },
+  {
+   "type": "formula",
+   "formula": "d = mã lỗ × 5",
+   "where": [
+    "**d** là đường kính lỗ, mm.",
+    "**mã lỗ** là hai số cuối của phần số. Chỉ dùng từ **04** trở lên."
+   ],
+   "calc": "6204: 04 × 5 = 20 mm."
+  },
+  "Bốn mã nhỏ phải nhớ riêng: **00** = 10 mm, **01** = 12 mm, **02** = 15 mm, **03** = 17 mm.",
+  {
+   "type": "note",
+   "text": "Đừng bỏ qua phần đuôi. 6205-2RS và 6205 trần cùng kích thước nhưng loại trần không có phớt, lắp vào chỗ bụi sẽ hỏng nhanh."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp11-03-so-do.svg",
+  "caption": "Bốn kiểu ổ đỡ, cắt dọc theo trục",
+  "blocks": [
+   "Nhìn phần ở giữa: bi tròn, con lăn, hay không có gì.",
+   "Mũi tên đỏ ở ổ chặn chỉ lực đẩy dọc theo trục."
+  ]
+ },
+ "example": [
+  "Động cơ băng tải kêu lạo xạo ở đầu trục. Kỹ thuật viên khoá nguồn, tháo ra, đọc trên mép vòng bi: **6204-2RS**.",
+  {
+   "type": "list",
+   "items": [
+    "Lỗ trong: 04 × 5 = 20 mm. Đo trục đúng 20 mm.",
+    "Tra danh mục hãng: đường kính ngoài 47 mm, dày 14 mm.",
+    "Đặt đúng 6204, có phớt hai bên.",
+    "Trước khi lắp, tìm vì sao hỏng: đai quá căng, thiếu mỡ, bụi hay trục lệch."
+   ],
+   "ordered": true
+  },
+  "Thay mà không tìm nguyên nhân thì vài tuần sau lại hỏng."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "Giấy, bút"
+  ],
+  "safety": "Chỉ làm trên màn hình và giấy. Không mở nắp che, không chạm vào bộ truyền động của máy thật.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đọc mã vòng bi từng phần",
+   "diagram": "assets/diagrams/hp11-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Số 6: loại",
+     "text": "Vòng bi cầu một dãy, rãnh sâu. Đây là loại gặp nhiều nhất.",
+     "on": [
+      "ma-6"
+     ],
+     "show": [
+      "show-0"
+     ]
+    },
+    {
+     "title": "Số 2: dòng cỡ",
+     "text": "So cùng lỗ 25 mm: 6005 mỏng nhẹ, 6205 vừa, 6305 to và khoẻ hơn.",
+     "on": [
+      "ma-2"
+     ],
+     "show": [
+      "show-1"
+     ]
+    },
+    {
+     "title": "Số 05: mã lỗ",
+     "text": "05 × 5 = 25 mm. Trục phải là 25 mm.",
+     "on": [
+      "ma-05"
+     ],
+     "show": [
+      "show-2"
+     ]
+    },
+    {
+     "title": "2RS: phớt",
+     "text": "Phớt cao su hai bên, giữ mỡ và chắn bụi.",
+     "on": [
+      "ma-rs"
+     ],
+     "show": [
+      "show-3"
+     ]
+    },
+    {
+     "title": "C3: khe hở",
+     "text": "Khe hở trong lớn hơn loại thường, hay dùng khi chạy nóng hoặc nhanh.",
+     "on": [
+      "ma-c3"
+     ],
+     "show": [
+      "show-4"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đọc từng phần mã",
+    "look": "Ô màu vàng và dòng chữ dưới.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** bốn lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Lần lượt sáng 6, 2, 05, 2RS, C3.",
+    "ifWrong": "Bấm quá thì hình quay lại số 6."
+   },
+   {
+    "do": "Tự tính lỗ trong",
+    "look": "Quy tắc ở mục 7.",
+    "choose": "Ba mã: 6308 ZZ, 6003, 6210.",
+    "press": "Viết đáp án ra giấy.",
+    "input": "08 × 5; tra bảng 03; 10 × 5.",
+    "expect": "40 mm, 17 mm, 50 mm.",
+    "ifWrong": "6003 ra 15 mm là bạn đã nhân 5. Mã 03 phải nhớ riêng: 17 mm."
+   },
+   {
+    "do": "Đọc phần đuôi",
+    "look": "Chữ sau phần số.",
+    "choose": "Mã 6308 ZZ.",
+    "press": "Trả lời: ZZ là gì?",
+    "input": "Không cần nhập số.",
+    "expect": "Nắp thép chắn hai bên.",
+    "ifWrong": "Nói phớt cao su là nhầm với 2RS."
+   }
+  ]
+ },
+ "expected": [
+  "Đọc được loại, lỗ trong và kiểu chắn từ một mã.",
+  "Giải thích được vì sao vòng bi và ổ bi thường là một."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lấy búa gõ vào vòng ngoài để đóng vòng bi vào trục",
+   "why": "Thấy vòng ngoài to, dễ gõ.",
+   "fix": "Lực đi qua các viên bi làm rỗ rãnh ngay. Phải ép vào đúng vòng đang lắp chặt, bằng dụng cụ. Việc này do người đã được hướng dẫn làm."
+  },
+  {
+   "wrong": "Lấy hơi khí nén thổi cho vòng bi quay tít",
+   "why": "Thấy vui và nhanh khô.",
+   "fix": "Rất nguy hiểm, bi có thể văng ra. Không bao giờ làm."
+  },
+  {
+   "wrong": "Bơm mỡ càng nhiều càng tốt",
+   "why": "Sợ khô.",
+   "fix": "Quá nhiều mỡ làm nóng. Loại 2RS, ZZ đã có sẵn mỡ, thường không bơm thêm."
+  }
+ ],
+ "check": [
+  "Che bảng mã, đọc 6206-2RS. Đáp án: bi cầu một dãy, lỗ 30 mm, phớt cao su hai bên.",
+  "Trả lời: \"ổ trượt\" có phải vòng bi không? Đáp án: không, nó không có bi."
+ ],
+ "mnemonic": "**Từ 04 trở lên nhân 5. Dưới đó thuộc lòng: 10, 12, 15, 17.**",
+ "remember": "Ổ bi, vòng bi, bạc đạn thường là một. Đặt hàng theo mã số, không theo tên gọi.",
+ "quiz": [
+  {
+   "q": "Trong xưởng, \"ổ bi\" và \"vòng bi\" thường là gì?",
+   "options": [
+    "Hai cách gọi cùng một món",
+    "Hai món luôn khác nhau",
+    "Ổ bi có dầu, vòng bi có mỡ",
+    "Vòng bi chỉ dùng cho xe"
+   ],
+   "answer": 0,
+   "explain": "Muốn chắc chắn thì đọc mã số khắc trên mép."
+  },
+  {
+   "q": "Vòng bi 6206 có lỗ trong bao nhiêu?",
+   "options": [
+    "30 mm",
+    "6 mm",
+    "62 mm",
+    "26 mm"
+   ],
+   "answer": 0,
+   "explain": "06 × 5 = 30 mm."
+  },
+  {
+   "q": "Chữ 2RS trong mã nghĩa là gì?",
+   "options": [
+    "Phớt cao su hai bên",
+    "Hai dãy bi",
+    "Quay được hai chiều",
+    "Dùng được hai năm"
+   ],
+   "answer": 0,
+   "explain": "Phớt giữ mỡ bên trong và chắn bụi."
+  },
+  {
+   "q": "Bộ phận nào giữ các viên bi cách đều nhau?",
+   "options": [
+    "Vòng cách",
+    "Vòng ngoài",
+    "Then",
+    "Phớt"
+   ],
+   "answer": 0,
+   "explain": "Vòng cách không chịu tải, chỉ giữ khoảng cách."
+  },
+  {
+   "q": "Động cơ kêu lạo xạo ở đầu trục và nóng hơn bình thường. Nghi gì trước?",
+   "options": [
+    "Vòng bi khô mỡ hoặc mòn",
+    "Nút nhấn hỏng",
+    "Đèn báo cháy",
+    "Sai màu dây"
+   ],
+   "answer": 0,
+   "explain": "Dừng máy, báo kỹ thuật. Không chạm tay thử vì có thể rất nóng."
+  }
+ ],
+ "symbols": [
+  "lien-ket",
+  "w-nong",
+  "w-cuon",
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "PartMatch, How to Read a Bearing Part Number: cách đọc mã vòng bi",
+   "url": "https://partmatch.io/blog/how-to-read-a-bearing-part-number-with-examples"
+  },
+  {
+   "title": "RS, trang sản phẩm SKF 6205-2Z: lỗ 25 mm, ngoài 52 mm",
+   "url": "https://uk.rs-online.com/web/p/ball-bearings/2080478"
+  },
+  {
+   "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -1,0 +1,774 @@
+{
+ "id": "HP16-06",
+ "title": "Điều khiển trình tự nhiều công đoạn",
+ "minutes": 28,
+ "summary": "Kẹp, hạ, giữ, nâng, nhả. Mỗi lúc chỉ một bước đang làm việc, xong mới sang bước sau.",
+ "keywords": [
+  "trình tự",
+  "tuần tự",
+  "grafcet",
+  "SFC",
+  "sequence",
+  "bước",
+  "điều kiện chuyển bước"
+ ],
+ "goals": [
+  "Đọc được sơ đồ bước gồm ô bước và vạch điều kiện.",
+  "Phân biệt việc làm trong bước và điều kiện chuyển bước.",
+  "Nhìn bước đang kẹt là biết máy thiếu tín hiệu nào."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Chạy tiếp sức bốn người: người sau chỉ chạy khi đã **cầm được gậy**. Không ai chạy trước, không có hai người cùng cầm gậy. Cây gậy là \"bước đang hoạt động\"."
+  },
+  "Máy trong bài dập dấu lên sản phẩm. Có hai xi lanh: **Y1** kẹp sản phẩm, **Y2** hạ đầu dập.",
+  "Sơ đồ bước có hai thứ:",
+  {
+   "type": "list",
+   "items": [
+    "**Ô vuông** là bước: lúc này máy đang làm gì.",
+    "**Vạch ngang** là điều kiện: phải có tín hiệu gì mới được sang bước sau."
+   ]
+  },
+  "Sơ đồ kiểu này có tên **GRAFCET** hoặc SFC (Sequential Function Chart). Máy nhiều bước nên vẽ nó trước, viết chương trình sau.",
+  {
+   "type": "warn",
+   "text": "Kẹp và dập đều có thể nghiền tay. Trên máy thật vùng này phải có che chắn. Khi máy kẹt giữa bước, xi lanh **vẫn còn lực**."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-06-cau-tao.svg",
+  "caption": "Trạm kẹp và dập dấu",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Xi lanh kẹp",
+    "desc": "Van Y1 điều khiển."
+   },
+   {
+    "n": 2,
+    "vi": "Má kẹp",
+    "desc": "Ép sản phẩm vào thành cố định."
+   },
+   {
+    "n": 3,
+    "vi": "Xi lanh hạ",
+    "desc": "Van Y2 điều khiển."
+   },
+   {
+    "n": 4,
+    "vi": "Đầu dập",
+    "desc": "Đi xuống dập dấu lên sản phẩm."
+   },
+   {
+    "n": 5,
+    "vi": "Thành cố định",
+    "desc": "Chặn phía sau để sản phẩm không trượt."
+   },
+   {
+    "n": 6,
+    "vi": "B1",
+    "desc": "Sáng khi kẹp đã mở hết."
+   },
+   {
+    "n": 7,
+    "vi": "B2",
+    "desc": "Sáng khi đã kẹp chặt."
+   },
+   {
+    "n": 8,
+    "vi": "B3",
+    "desc": "Sáng khi đầu dập ở trên cùng."
+   },
+   {
+    "n": 9,
+    "vi": "B4",
+    "desc": "Sáng khi đầu dập đã xuống tới."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Sequence control",
+   "say": "xi-quần-xờ cần-trâu",
+   "vi": "Điều khiển trình tự"
+  },
+  {
+   "en": "Step",
+   "say": "xtép",
+   "vi": "Bước"
+  },
+  {
+   "en": "Transition",
+   "say": "tran-zi-sần",
+   "vi": "Điều kiện chuyển bước"
+  },
+  {
+   "en": "Action",
+   "say": "ác-sần",
+   "vi": "Việc làm trong bước"
+  },
+  {
+   "en": "Clamp",
+   "say": "clam",
+   "vi": "Kẹp"
+  },
+  {
+   "en": "Dwell time",
+   "say": "đuê-l tham",
+   "vi": "Thời gian giữ"
+  },
+  {
+   "en": "End of cycle stop",
+   "say": "en-đ ợp xai-cồ xtóp",
+   "vi": "Dừng cuối chu trình"
+  }
+ ],
+ "principle": [
+  "Hai quy tắc làm nên điều khiển trình tự:",
+  {
+   "type": "list",
+   "items": [
+    "Muốn **vào** bước mới: bước trước đang chạy **và** điều kiện đã đủ.",
+    "Khi bước mới bắt đầu, nó **tắt** bước trước."
+   ],
+   "ordered": true
+  },
+  "Trong Ladder, dòng của bước 2 viết thế này: (M1 và B2) hoặc M2 đang giữ, và chưa tới M3. Mỗi bước đều có cùng một khuôn, nên máy 5 bước hay 50 bước đọc như nhau.",
+  {
+   "type": "table",
+   "head": [
+    "Bước",
+    "Y1 kẹp",
+    "Y2 hạ",
+    "Sang bước sau khi"
+   ],
+   "rows": [
+    [
+     "0 Chờ",
+     "Tắt",
+     "Tắt",
+     "Có lệnh chạy, B1 và B3 sáng"
+    ],
+    [
+     "1 Kẹp",
+     "Bật",
+     "Tắt",
+     "B2 sáng"
+    ],
+    [
+     "2 Hạ",
+     "Bật",
+     "Bật",
+     "B4 sáng"
+    ],
+    [
+     "3 Giữ",
+     "Bật",
+     "Bật",
+     "T1 đủ 2 giây"
+    ],
+    [
+     "4 Nâng",
+     "Bật",
+     "Tắt",
+     "B3 sáng"
+    ],
+    [
+     "5 Nhả",
+     "Tắt",
+     "Tắt",
+     "B1 sáng"
+    ]
+   ]
+  },
+  "**Dừng cuối chu trình:** nhấn S0, máy làm nốt sản phẩm rồi mới nghỉ. Khác với dừng khẩn cấp là cắt ngay lập tức.",
+  {
+   "type": "note",
+   "text": "Vì sao không nhả kẹp trước khi nâng? Đầu dập còn nằm trong sản phẩm, nhả sớm thì sản phẩm bị kéo lên theo. **Thứ tự bước** chính là kinh nghiệm của người làm máy."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-06-so-do.svg",
+  "caption": "Sơ đồ bước và việc làm trong từng bước",
+  "blocks": [
+   "Ô có viền đôi là **bước đầu tiên**, máy đứng ở đây khi mới bật.",
+   "Chữ đỏ cạnh vạch ngang là điều kiện. Đọc: \"đang ở bước 1, B2 sáng thì sang bước 2\"."
+  ]
+ },
+ "example": [
+  "Máy đứng, màn hình ghi \"Bước 2: Hạ đầu dập\". Bạn mở sơ đồ bước: sau bước 2 là điều kiện **B4 đã xuống**. Vậy máy đang chờ B4.",
+  {
+   "type": "list",
+   "items": [
+    "Đầu dập đã xuống thật mà B4 tắt: nghi cảm biến B4 lệch.",
+    "Đầu dập chưa xuống: nghi van Y2, khí hoặc bị kẹt."
+   ]
+  },
+  "Chỉ mất 10 giây để biết phải nhìn vào đâu."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng** để hiểu trình tự. Không thử trên máy thật, không đưa tay vào vùng máy, không vô hiệu hoá cửa che, rèm quang hay nút dừng khẩn cấp.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: trạm kẹp và dập 5 bước",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Chạy liên tục",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Dừng cuối chu trình",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "LECH",
+     "label": "B4 bị lệch",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "hidden": true,
+     "in": [
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "A0"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "A0",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "A0",
+         "B1",
+         "B3"
+        ],
+        [
+         "M1"
+        ]
+       ]
+      },
+      "!M2"
+     ],
+     "out": {
+      "id": "M1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "M1",
+         "B2"
+        ],
+        [
+         "M2"
+        ]
+       ]
+      },
+      "!M3"
+     ],
+     "out": {
+      "id": "M2",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "M2",
+         "B4"
+        ],
+        [
+         "M3"
+        ]
+       ]
+      },
+      "!M4"
+     ],
+     "out": {
+      "id": "M3",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "M3"
+     ],
+     "out": {
+      "id": "T1",
+      "type": "ton",
+      "ms": 2000
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M3",
+         "T1"
+        ],
+        [
+         "M4"
+        ]
+       ]
+      },
+      "!M5"
+     ],
+     "out": {
+      "id": "M4",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M4",
+         "B3"
+        ],
+        [
+         "M5"
+        ]
+       ]
+      },
+      "!B1"
+     ],
+     "out": {
+      "id": "M5",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!M1",
+      "!M2",
+      "!M3",
+      "!M4",
+      "!M5"
+     ],
+     "out": {
+      "id": "M0",
+      "type": "coil",
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M1"
+        ],
+        [
+         "M2"
+        ],
+        [
+         "M3"
+        ],
+        [
+         "M4"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "Y1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "M2"
+        ],
+        [
+         "M3"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "Y2",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!Y1"
+     ],
+     "out": {
+      "id": "B1",
+      "type": "ton",
+      "ms": 800,
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Y1"
+     ],
+     "out": {
+      "id": "B2",
+      "type": "ton",
+      "ms": 800
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!Y2"
+     ],
+     "out": {
+      "id": "B3",
+      "type": "ton",
+      "ms": 800,
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Y2"
+     ],
+     "out": {
+      "id": "toi",
+      "type": "ton",
+      "ms": 800
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "toi",
+      "!LECH"
+     ],
+     "out": {
+      "id": "B4",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "A0",
+    "Y1",
+    "Y2",
+    "T1"
+   ],
+   "labels": {
+    "A0": {
+     "text": "Lệnh chạy",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    },
+    "Y1": {
+     "text": "Van kẹp",
+     "on": "KẸP",
+     "off": "MỞ"
+    },
+    "Y2": {
+     "text": "Van hạ",
+     "on": "HẠ",
+     "off": "NÂNG"
+    },
+    "T1": {
+     "text": "Giữ 2 giây",
+     "on": "ĐỦ GIỜ",
+     "off": "CHƯA"
+    }
+   },
+   "bind": {
+    "hot": {
+     "m0": [
+      "M0"
+     ],
+     "m1": [
+      "M1"
+     ],
+     "m2": [
+      "M2"
+     ],
+     "m3": [
+      "M3"
+     ],
+     "m4": [
+      "M4"
+     ],
+     "m5": [
+      "M5"
+     ]
+    },
+    "show": {
+     "show-b1": [
+      "B1"
+     ],
+     "show-b2": [
+      "B2"
+     ],
+     "show-b3": [
+      "B3"
+     ],
+     "show-b4": [
+      "B4"
+     ]
+    },
+    "move": {
+     "mv-kep": [
+      {
+       "when": [
+        "Y1"
+       ],
+       "to": [
+        16,
+        0
+       ]
+      }
+     ],
+     "mv-dau": [
+      {
+       "when": [
+        "Y2"
+       ],
+       "to": [
+        0,
+        42
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1. Bước 1 sáng vàng, má kẹp đi ra.",
+     "state": {
+      "S1": true,
+      "M1": true
+     }
+    },
+    {
+     "text": "Thả S1, chờ tới bước 3 \"Giữ 2 giây\".",
+     "state": {
+      "S1": false,
+      "M3": true
+     }
+    },
+    {
+     "text": "Nhấn S0. Lệnh chạy mất nhưng máy **làm nốt** chu trình.",
+     "state": {
+      "S0": true,
+      "A0": false,
+      "M0": false
+     }
+    },
+    {
+     "text": "Thả S0, chờ máy tự về bước 0.",
+     "state": {
+      "S0": false,
+      "A0": false,
+      "M0": true
+     }
+    },
+    {
+     "text": "Bật **B4 bị lệch** rồi nhấn S1 và chờ. Máy kẹt ở bước 2.",
+     "state": {
+      "LECH": true,
+      "M2": true,
+      "toi": true,
+      "B4": false
+     }
+    },
+    {
+     "text": "Tắt B4 bị lệch. Máy đi tiếp ngay.",
+     "state": {
+      "LECH": false,
+      "M3": true
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-06-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Chạy và đọc theo",
+    "look": "Ô vàng trong sơ đồ bước bên trái hình.",
+    "choose": "Nút **S1**.",
+    "press": "Nhấn rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Ô vàng nhảy lần lượt 1, 2, 3, 4, 5 rồi lặp lại từ 1.",
+    "ifWrong": "Không chạy thì chờ B1 và B3 cùng sáng rồi nhấn lại."
+   },
+   {
+    "do": "Ghép đèn với bước",
+    "look": "Bốn đèn B1 tới B4.",
+    "choose": "Bước 3 \"Giữ 2 giây\".",
+    "press": "Không bấm, chỉ nhìn.",
+    "input": "Không cần nhập số.",
+    "expect": "B2 và B4 cùng sáng. Sau 2 giây sang bước 4.",
+    "ifWrong": "Chạy nhanh quá thì xem thêm một vòng nữa."
+   },
+   {
+    "do": "Dừng cuối chu trình",
+    "look": "Ô \"A0\" và ô vàng.",
+    "choose": "Nút **S0**.",
+    "press": "Nhấn khi máy đang ở bước 2 hoặc 3.",
+    "input": "Không cần nhập số.",
+    "expect": "A0 KHÔNG, nhưng máy vẫn đi tới bước 5 rồi mới về 0.",
+    "ifWrong": "Máy chạy vòng mới thì S0 chưa được nhấn."
+   },
+   {
+    "do": "Tạo kẹt",
+    "look": "Ô vàng đứng yên ở đâu?",
+    "choose": "Nút **LECH**, rồi **S1**.",
+    "press": "Bấm LECH, nhấn S1, chờ 5 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "Đầu dập đã xuống nhưng máy đứng mãi ở **bước 2**, đèn B4 tắt.",
+    "ifWrong": "Máy vẫn chạy hết vòng thì LECH chưa bật."
+   },
+   {
+    "do": "Khắc phục",
+    "look": "Đèn B4.",
+    "choose": "Nút **LECH**.",
+    "press": "Bấm lần nữa để tắt.",
+    "input": "Không cần nhập số.",
+    "expect": "B4 sáng và máy **sang bước 3 ngay**. Đây là lý do không được để tay trong máy khi chỉnh cảm biến.",
+    "ifWrong": "Không đi tiếp thì xem LECH đã tắt chưa."
+   }
+  ]
+ },
+ "expected": [
+  "Sáu việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nhìn số bước kẹt, nói được cảm biến cần xem."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tắt bước cũ trước khi vào bước mới",
+   "why": "Sợ hai bước trùng nhau.",
+   "fix": "Bước mới vào rồi mới tắt bước cũ. Tắt trước thì mất gậy, máy đứng im."
+  },
+  {
+   "wrong": "Chuyển bước chỉ bằng thời gian",
+   "why": "Lập trình cho nhanh.",
+   "fix": "Dùng cảm biến xác nhận. Thời gian chỉ dùng cho việc giữ và canh lỗi."
+  },
+  {
+   "wrong": "Dùng nút dừng cuối chu trình khi có nguy hiểm",
+   "why": "Lẫn hai kiểu dừng.",
+   "fix": "Có nguy hiểm phải nhấn **dừng khẩn cấp**."
+  }
+ ],
+ "check": [
+  "Vẽ lại 6 ô bước từ trí nhớ, ghi điều kiện cạnh từng vạch.",
+  "Trả lời: B3 hỏng, không bao giờ sáng. Máy kẹt ở đâu? Đáp án: bước 4, vì chờ đầu dập lên. Nếu hỏng từ đầu thì không bắt đầu được."
+ ],
+ "mnemonic": "**Ô là đang làm, vạch là đang chờ.**",
+ "remember": "Máy kẹt ở bước nào thì xem điều kiện ngay dưới bước đó.",
+ "quiz": [
+  {
+   "q": "Trong sơ đồ bước, vạch ngang có nghĩa là gì?",
+   "options": [
+    "Điều kiện để sang bước sau",
+    "Dây điện",
+    "Bước bị cấm",
+    "Thời gian nghỉ"
+   ],
+   "answer": 0,
+   "explain": "Đủ điều kiện ở vạch thì mới chuyển."
+  },
+  {
+   "q": "Máy kẹt ở bước 1 \"Kẹp\". Đang chờ tín hiệu nào?",
+   "options": [
+    "B2 kẹp chặt",
+    "B4 đã xuống",
+    "T1 đủ giờ",
+    "B3 đã lên"
+   ],
+   "answer": 0,
+   "explain": "Dưới ô bước 1 là điều kiện B2."
+  },
+  {
+   "q": "Vì sao phải nâng đầu dập rồi mới nhả kẹp?",
+   "options": [
+    "Để sản phẩm không bị kéo lên theo",
+    "Để tiết kiệm khí",
+    "Vì Y1 hỏng",
+    "Để máy kêu nhỏ"
+   ],
+   "answer": 0,
+   "explain": "Sản phẩm được giữ cho tới khi đầu dập rời hẳn."
+  },
+  {
+   "q": "Nhấn \"Dừng cuối chu trình\" khi đang ở bước 3 thì sao?",
+   "options": [
+    "Máy làm nốt rồi mới dừng",
+    "Dừng ngay tức khắc",
+    "Chạy lùi",
+    "Bỏ qua bước 4"
+   ],
+   "answer": 0,
+   "explain": "Đây là dừng thông thường, không phải dừng khẩn cấp."
+  },
+  {
+   "q": "Cùng một lúc trong trình tự này có mấy bước hoạt động?",
+   "options": [
+    "Một",
+    "Hai",
+    "Năm",
+    "Không có bước nào"
+   ],
+   "answer": 0,
+   "explain": "Bước mới bắt đầu thì tắt bước cũ."
+  }
+ ],
+ "symbols": [
+  "ld-no",
+  "ld-out",
+  "ld-s",
+  "ld-r",
+  "cb-tu",
+  "xl-tac-dong-kep"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

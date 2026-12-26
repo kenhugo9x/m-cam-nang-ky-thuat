@@ -1,0 +1,421 @@
+{
+ "id": "HP15-05",
+ "title": "Bảo trì định kỳ và checklist",
+ "minutes": 20,
+ "summary": "Chăm máy theo lịch thì rẻ và an toàn hơn nhiều so với chờ hỏng mới sửa.",
+ "keywords": [
+  "bảo trì định kỳ",
+  "checklist",
+  "bôi trơn",
+  "khoá nguồn",
+  "LOTO",
+  "bảo dưỡng",
+  "kiểm tra đầu ca"
+ ],
+ "goals": [
+  "Phân biệt ba kiểu bảo trì.",
+  "Đi được một vòng kiểm tra 8 điểm đầu ca bằng mắt và tai.",
+  "Biết việc nào phải khoá nguồn và phải để người có thẩm quyền làm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xe máy thay nhớt đúng hẹn thì bền. Quên thay thì một ngày máy bó cứng, tiền sửa bằng mấy chục lần tiền nhớt. Máy trong xưởng cũng vậy."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Kiểu bảo trì",
+    "Nghĩa là",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "**Sửa khi hỏng**",
+     "Hỏng mới sửa",
+     "Cháy bóng đèn báo thì thay"
+    ],
+    [
+     "**Định kỳ**",
+     "Làm theo lịch, chưa hỏng cũng làm",
+     "Thay lõi lọc mỗi 6 tháng"
+    ],
+    [
+     "**Theo tình trạng**",
+     "Đo, nghe, thấy dấu hiệu thì làm",
+     "Vòng bi nóng dần lên thì lên kế hoạch thay"
+    ]
+   ]
+  },
+  "**Checklist** là tờ giấy liệt kê từng điểm phải xem. Người giỏi vẫn dùng, vì con người hay quên, nhất là cuối ca.",
+  "Một dòng checklist tốt có đủ: **xem gì, xem ở đâu, thế nào là đạt, không đạt thì báo ai**.",
+  {
+   "type": "warn",
+   "text": "Lau chùi, bôi trơn, căng đai trong vùng chuyển động chỉ được làm khi máy đã **khoá nguồn**. Nhấn nút Stop hay dừng khẩn cấp **không phải** là khoá nguồn. Người mới không tự khoá, không tự mở khoá của người khác."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp15-05-cau-tao.svg",
+  "caption": "Tám điểm nhìn trong vòng kiểm tra đầu ca",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Không bị che, không vỡ, với tay tới được."
+   },
+   {
+    "n": 2,
+    "vi": "Cửa che và vùng máy",
+    "desc": "Cửa đóng kín, không có dụng cụ bỏ quên."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn tháp",
+    "desc": "Màu nào đang sáng? Có đèn nào cháy không?"
+   },
+   {
+    "n": 4,
+    "vi": "Đồng hồ áp và bộ lọc khí",
+    "desc": "Kim trong vùng ghi trên máy, cốc lọc không đầy nước."
+   },
+   {
+    "n": 5,
+    "vi": "Động cơ và bộ truyền",
+    "desc": "Nghe tiếng lạ, thấy rung, có mùi khét không. **Không sờ vào.**"
+   },
+   {
+    "n": 6,
+    "vi": "Tủ điện",
+    "desc": "Cửa tủ khoá kín, không có tiếng rè, không mùi khét. Không mở."
+   },
+   {
+    "n": 7,
+    "vi": "Sổ kiểm tra",
+    "desc": "Đọc ghi chú ca trước, ghi kết quả ca này."
+   },
+   {
+    "n": 8,
+    "vi": "Sàn quanh máy",
+    "desc": "Khô, không dầu, không dây vướng chân."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Preventive maintenance",
+   "say": "pri-ven-tiv mên-tần-nần-xờ",
+   "vi": "Bảo trì định kỳ"
+  },
+  {
+   "en": "Checklist",
+   "say": "chéc-lít-xt",
+   "vi": "Phiếu kiểm tra"
+  },
+  {
+   "en": "Lubrication",
+   "say": "lu-bri-kê-sần",
+   "vi": "Bôi trơn"
+  },
+  {
+   "en": "Lockout / Tagout",
+   "say": "lóc-ao / thác-ao",
+   "vi": "Khoá nguồn, treo thẻ"
+  },
+  {
+   "en": "Stored energy",
+   "say": "xto-đ e-nơ-ji",
+   "vi": "Năng lượng còn tích lại"
+  },
+  {
+   "en": "Inspection",
+   "say": "in-xpéc-sần",
+   "vi": "Kiểm tra bằng mắt"
+  },
+  {
+   "en": "Shift",
+   "say": "síp-t",
+   "vi": "Ca làm việc"
+  }
+ ],
+ "principle": [
+  "Hầu hết hỏng hóc đều **báo trước**: ồn hơn, nóng hơn, rung hơn, chậm hơn, rỉ dầu. Đi vòng kiểm tra là để nghe lời báo trước đó.",
+  "**Khoá nguồn và treo thẻ** (LOTO) là quy trình bắt buộc trước khi làm việc trong vùng nguy hiểm. Bạn cần **biết** để không vô tình bật máy khi có người bên trong:",
+  {
+   "type": "list",
+   "items": [
+    "Chuẩn bị: biết máy có những nguồn năng lượng nào.",
+    "Dừng máy đúng cách.",
+    "Ngắt mọi nguồn: điện, khí, thủy lực.",
+    "Mỗi người gắn **ổ khoá và thẻ của chính mình**.",
+    "Xả năng lượng còn lại: khí trong bình, tụ điện, vật treo cao, lò xo.",
+    "**Thử lại** để chắc chắn máy không thể chạy, rồi mới bắt đầu."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Thấy ổ khoá và thẻ trên cầu dao hay van khí: **không chạm vào**, dù đang vội tới đâu. Ổ khoá đó đang giữ mạng sống của một người."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp15-05-so-do.svg",
+  "caption": "Việc theo chu kỳ và người làm",
+  "blocks": [
+   "Màu xanh là việc bằng mắt và tai. Càng xuống dưới càng cần tay nghề và quyền hạn.",
+   "Lịch này là ví dụ. Chu kỳ thật phải lấy từ sổ tay của từng máy, và phụ thuộc máy chạy bao nhiêu giờ một ngày."
+  ]
+ },
+ "example": [
+  "Một phiếu kiểm tra đầu ca của máy ép:",
+  {
+   "type": "table",
+   "head": [
+    "Điểm",
+    "Thế nào là đạt",
+    "Kết quả"
+   ],
+   "rows": [
+    [
+     "Dừng khẩn cấp",
+     "Không bị che, không vỡ",
+     "Đạt"
+    ],
+    [
+     "Áp suất khí",
+     "Kim trong vùng xanh trên đồng hồ",
+     "Đạt"
+    ],
+    [
+     "Cốc lọc khí",
+     "Nước dưới vạch MAX",
+     "**Không đạt**, báo anh Bình 7:10"
+    ],
+    [
+     "Tiếng động cơ",
+     "Êm như hôm qua",
+     "Đạt"
+    ],
+    [
+     "Sàn",
+     "Khô",
+     "Đạt"
+    ]
+   ]
+  },
+  "Dòng \"không đạt\" có ghi báo ai, lúc mấy giờ. Nhờ vậy lõi lọc được xử lý trước khi máy dừng."
+ ],
+ "practice": {
+  "mode": "supervised",
+  "tools": [
+   "phiếu kiểm tra của máy",
+   "bút",
+   "đồ bảo hộ theo quy định của xưởng"
+  ],
+  "safety": "Làm mô phỏng trước. Ở xưởng, chỉ đi vòng khi có người phụ trách đi cùng và cho phép. **Chỉ nhìn, nghe, ngửi.** Đứng ngoài cửa che, không chạm vào máy, không mở tủ, không xả lọc khi chưa được hướng dẫn.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một vòng kiểm tra đầu ca",
+   "steps": [
+    {
+     "title": "Đọc sổ ca trước",
+     "text": "\"22:15, động cơ kêu hơi to.\" Bạn biết chỗ cần để ý hơn.",
+     "on": [
+      "so"
+     ]
+    },
+    {
+     "title": "Nhìn sàn",
+     "text": "Khô, không dầu. Có vết dầu mới thì báo, vì đâu đó đang rò.",
+     "on": [],
+     "show": [
+      "show-san"
+     ]
+    },
+    {
+     "title": "Nút dừng khẩn cấp",
+     "text": "Không bị thùng hàng che. Việc nhấn thử do người phụ trách làm theo lịch.",
+     "on": [
+      "nut"
+     ]
+    },
+    {
+     "title": "Cửa che",
+     "text": "Đóng kín, không ai buộc dây hay dán băng keo lên công tắc cửa. Thấy vậy thì **báo ngay**, không chạy máy.",
+     "on": [],
+     "show": [
+      "show-cua"
+     ]
+    },
+    {
+     "title": "Đồng hồ áp và lọc",
+     "text": "Kim trong vùng cho phép. Cốc lọc gần đầy nước: ghi \"không đạt\".",
+     "on": [
+      "khi"
+     ]
+    },
+    {
+     "title": "Động cơ",
+     "text": "Đứng ngoài nghe. Tiếng lạo xạo đều đều có thể là vòng bi mòn. Ghi lại.",
+     "on": [
+      "dc"
+     ]
+    },
+    {
+     "title": "Tủ điện và đèn tháp",
+     "text": "Tủ khoá kín, không mùi khét. Đèn xanh sáng.",
+     "on": [
+      "tu",
+      "den"
+     ]
+    },
+    {
+     "title": "Ghi và báo",
+     "text": "Hai điểm không đạt: lọc khí và tiếng động cơ. Báo người phụ trách trước khi cho máy chạy.",
+     "on": [
+      "so",
+      "khi",
+      "dc"
+     ]
+    }
+   ],
+   "diagram": "assets/diagrams/hp15-05-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Đi vòng trên màn hình",
+    "look": "Bộ phận màu vàng.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** tới 8/8.",
+    "input": "Không cần nhập số.",
+    "expect": "Kể lại được hai điểm không đạt.",
+    "ifWrong": "Quên thì bấm **Lùi** xem lại bước 5 và 6."
+   },
+   {
+    "do": "Tự soạn phiếu",
+    "look": "Bảng ở mục 9.",
+    "choose": "Một máy bạn hay đứng cạnh.",
+    "press": "Kẻ 4 cột: xem gì, ở đâu, thế nào là đạt, báo ai.",
+    "input": "Viết 5 tới 8 dòng.",
+    "expect": "Mỗi dòng có tiêu chuẩn đạt nhìn thấy được.",
+    "ifWrong": "Dòng nào ghi \"kiểm tra máy\" là quá chung, phải tách nhỏ ra."
+   },
+   {
+    "do": "Đi vòng ở xưởng cùng người phụ trách",
+    "look": "Từng điểm trên phiếu, từ ngoài cửa che.",
+    "choose": "Lúc đầu ca, khi được cho phép.",
+    "press": "Không nhấn nút nào trên máy. Chỉ đánh dấu vào phiếu.",
+    "input": "Ghi giờ và số đọc trên đồng hồ áp.",
+    "expect": "Phiếu điền đủ, không bỏ trống dòng nào.",
+    "ifWrong": "Không chắc đạt hay không thì hỏi người phụ trách, đừng đánh dấu bừa."
+   },
+   {
+    "do": "Báo lại",
+    "look": "Các dòng \"không đạt\".",
+    "choose": "Người phụ trách ca.",
+    "press": "Nói rõ: máy nào, chỗ nào, thấy gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Có người nhận việc và bạn ghi tên, giờ vào phiếu.",
+    "ifWrong": "Chưa ai nhận thì báo tổ trưởng."
+   }
+  ]
+ },
+ "expected": [
+  "Một phiếu 5 tới 8 dòng có tiêu chuẩn đạt rõ ràng.",
+  "Nói được vì sao nút Stop không thay được khoá nguồn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đánh dấu \"đạt\" hết cho nhanh",
+   "why": "Ngày nào cũng giống nhau nên chủ quan.",
+   "fix": "Đi đúng vòng, nhìn tận nơi rồi mới đánh dấu từng dòng."
+  },
+  {
+   "wrong": "Bơm thật nhiều mỡ cho chắc",
+   "why": "Nghĩ càng nhiều càng tốt.",
+   "fix": "Thừa mỡ làm vòng bi nóng, đẩy hỏng phớt. Đúng loại, đúng lượng theo sổ tay."
+  },
+  {
+   "wrong": "Lau máy khi máy chỉ đang dừng chờ",
+   "why": "Nghĩ dừng là an toàn.",
+   "fix": "Máy chờ có thể tự chạy. Phải khoá nguồn trước."
+  }
+ ],
+ "check": [
+  "Đưa phiếu cho người chưa biết máy. Người đó tự kiểm tra được là phiếu tốt.",
+  "Trả lời: thấy thẻ \"Đang sửa chữa\" trên cầu dao mà không thấy ai, có được đóng không? Đáp án: không, chỉ người gắn mới được tháo."
+ ],
+ "mnemonic": "**Nhìn, nghe, ngửi, ghi, báo.** Tay để yên.",
+ "remember": "Dừng máy chưa phải là khoá nguồn.",
+ "quiz": [
+  {
+   "q": "Thay lõi lọc mỗi 6 tháng dù chưa hỏng là kiểu bảo trì nào?",
+   "options": [
+    "Bảo trì định kỳ",
+    "Sửa khi hỏng",
+    "Không cần thiết",
+    "Chẩn đoán lỗi"
+   ],
+   "answer": 0,
+   "explain": "Làm theo lịch để ngăn hỏng."
+  },
+  {
+   "q": "Muốn lau phoi trong vùng ép, điều nào đúng?",
+   "options": [
+    "Chỉ làm khi máy đã được khoá nguồn đúng quy trình",
+    "Nhấn Stop là đủ",
+    "Làm nhanh giữa hai chu trình",
+    "Nhờ người khác canh nút"
+   ],
+   "answer": 0,
+   "explain": "Stop không cắt hết năng lượng, máy có thể chạy lại."
+  },
+  {
+   "q": "Dòng checklist nào tốt nhất?",
+   "options": [
+    "Áp suất khí: kim trong vùng xanh trên đồng hồ",
+    "Kiểm tra máy",
+    "Xem khí",
+    "Máy bình thường"
+   ],
+   "answer": 0,
+   "explain": "Có nơi nhìn và tiêu chuẩn đạt rõ ràng."
+  },
+  {
+   "q": "Thấy công tắc cửa che bị dán băng keo, bạn làm gì?",
+   "options": [
+    "Không chạy máy và báo ngay",
+    "Để nguyên vì máy chạy nhanh hơn",
+    "Dán chắc thêm",
+    "Ghi sổ rồi vẫn chạy"
+   ],
+   "answer": 0,
+   "explain": "Cửa đã mất tác dụng bảo vệ, chạy máy là nguy hiểm."
+  },
+  {
+   "q": "Động cơ kêu lạo xạo hơn hôm qua nhưng vẫn chạy. Nên làm gì?",
+   "options": [
+    "Ghi lại và báo để lên kế hoạch kiểm tra",
+    "Bỏ qua vì vẫn chạy",
+    "Sờ tay vào trục xem",
+    "Đổ dầu vào quạt"
+   ],
+   "answer": 0,
+   "explain": "Tiếng ồn tăng là lời báo trước, sửa sớm rẻ hơn."
+  }
+ ],
+ "symbols": [
+  "loc-khi",
+  "dong-ho-ap",
+  "dung-khan",
+  "m-ngat-dien",
+  "m-doc"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "OSHA: các bước khoá nguồn và kiểm tra không còn năng lượng",
+   "url": "https://www.osha.gov/etools/lockout-tagout/tutorial/application-energy-control"
+  }
+ ]
+}

@@ -1,0 +1,456 @@
+{
+ "id": "HP12-02",
+ "title": "Đầu bắt vít, motor và điều khiển lực siết",
+ "minutes": 20,
+ "summary": "Đầu bắt vít đo hai thứ: mô-men và góc quay. Cả hai cùng đúng thì mới là vít đạt.",
+ "keywords": [
+  "lực siết",
+  "mô-men",
+  "torque",
+  "góc quay",
+  "đầu bắt vít",
+  "tuôn ren",
+  "chéo ren"
+ ],
+ "goals": [
+  "Kể được đầu bắt vít gồm những phần nào.",
+  "Đọc được đường cong mô-men theo góc quay.",
+  "Tính được vít phải quay bao nhiêu vòng.",
+  "Phân biệt vít **chéo ren** và vít **tuôn ren** qua con số."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn vặn nắp chai. Lúc đầu nhẹ tay, nắp xoay nhiều vòng. Tới khi nắp chạm miệng chai thì nặng hẳn lên, chỉ nhích thêm một chút là chặt. Nếu mới xoay nửa vòng đã cứng ngắc, bạn biết nắp bị lệch. Nếu xoay mãi không chặt, bạn biết ren đã hỏng."
+  },
+  "Máy cảm nhận giống tay bạn, nhưng bằng hai con số:",
+  {
+   "type": "list",
+   "items": [
+    "**Mô-men** (Torque): vặn nặng hay nhẹ. Đơn vị N·m, đã học ở [[bai:HP05-04|bài Mô-men xoắn]]. Vít nhỏ hay dùng số nhỏ hơn như N·cm hoặc cN·m.",
+    "**Góc quay** (Angle): vít đã xoay bao nhiêu. Một vòng là 360 độ."
+   ]
+  },
+  "Người trong xưởng hay gọi mô-men là **lực siết**.",
+  {
+   "type": "note",
+   "text": "Đổi đơn vị: 1 N·m = 100 N·cm = 100 cN·m. Ví dụ 0,6 N·m = 60 N·cm."
+  },
+  {
+   "type": "warn",
+   "text": "Mức lực siết là thông số chất lượng của sản phẩm. Người vận hành **không tự tăng giảm**. Số trong bài chỉ là ví dụ để học."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp12-02-cau-tao.svg",
+  "caption": "Đầu bắt vít kiểu hút, cắt cho dễ nhìn",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Motor",
+    "desc": "Tạo chuyển động quay. Thường là motor điện chỉnh được tốc độ và mô-men."
+   },
+   {
+    "n": 2,
+    "vi": "Hộp số",
+    "desc": "Giảm tốc độ, tăng mô-men."
+   },
+   {
+    "n": 3,
+    "vi": "Cảm biến mô-men",
+    "desc": "Đo sức vặn. Có máy không có cảm biến này mà tính từ dòng điện của motor."
+   },
+   {
+    "n": 4,
+    "vi": "Lò xo đệm",
+    "desc": "Giúp mũi vít tì nhẹ lên đầu vít và đi theo vít khi vít lún xuống."
+   },
+   {
+    "n": 5,
+    "vi": "Mũi vít (bit)",
+    "desc": "Phần cắm vào rãnh đầu vít. Mòn dần nên phải thay định kỳ."
+   },
+   {
+    "n": 6,
+    "vi": "Ống hút",
+    "desc": "Bao quanh mũi vít, giữ con vít bằng khí hút."
+   },
+   {
+    "n": 7,
+    "vi": "Cổng chân không",
+    "desc": "Nối ống mềm tới bơm hút hoặc bộ tạo chân không."
+   },
+   {
+    "n": 8,
+    "vi": "Con vít",
+    "desc": "Đang được giữ ở đầu ống hút."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Torque",
+   "say": "to-k",
+   "vi": "Mô-men, lực siết"
+  },
+  {
+   "en": "Angle",
+   "say": "en-gồ",
+   "vi": "Góc quay"
+  },
+  {
+   "en": "Bit",
+   "say": "bít",
+   "vi": "Mũi vít"
+  },
+  {
+   "en": "Rundown",
+   "say": "răn-đao",
+   "vi": "Giai đoạn vặn xuống"
+  },
+  {
+   "en": "Seating",
+   "say": "xi-tinh",
+   "vi": "Đầu vít chạm mặt"
+  },
+  {
+   "en": "Clamp force",
+   "say": "clem pho-x",
+   "vi": "Lực kẹp"
+  },
+  {
+   "en": "Cross-threading",
+   "say": "cờ-ro-x thờ-re-đinh",
+   "vi": "Chéo ren, vít vào lệch"
+  },
+  {
+   "en": "Stripped thread",
+   "say": "x-tríp thờ-re-đ",
+   "vi": "Tuôn ren, cháy ren"
+  }
+ ],
+ "principle": [
+  "**Bốn giai đoạn của một con vít:**",
+  {
+   "type": "list",
+   "items": [
+    "**Bắt ren**: quay chậm để ren vít ăn vào ren lỗ.",
+    "**Vặn xuống**: quay nhanh, mô-men thấp.",
+    "**Đầu vít chạm mặt**: mô-men bắt đầu tăng.",
+    "**Siết chặt**: quay chậm lại, tới đúng mức đặt thì dừng."
+   ],
+   "ordered": true
+  },
+  "**Tính số vòng.** Mỗi vòng, vít đi xuống một đoạn bằng **bước ren**.",
+  {
+   "type": "formula",
+   "formula": "Số vòng = L : P",
+   "where": [
+    "**L** là chiều dài phần vít đi vào, tính bằng mm.",
+    "**P** là bước ren, khoảng cách giữa hai vòng ren, tính bằng mm."
+   ],
+   "calc": "Vít M3 ren thường có P = 0,5 mm. Đi vào 6 mm thì quay 6 : 0,5 = 12 vòng, tức 12 × 360 = 4320 độ."
+  },
+  "**Vì sao cần cả hai con số?** Vì chỉ nhìn mô-men thì dễ bị lừa:",
+  {
+   "type": "table",
+   "head": [
+    "Mô-men",
+    "Góc quay",
+    "Nghi điều gì"
+   ],
+   "rows": [
+    [
+     "Đúng",
+     "Đúng",
+     "Vít đạt"
+    ],
+    [
+     "Đúng",
+     "Quá **ít**",
+     "Chéo ren, lỗ có vật lạ, vít có gờ sắc hoặc sai loại ren"
+    ],
+    [
+     "Đúng",
+     "Quá **nhiều**",
+     "Vít dài hơn, thiếu vòng đệm"
+    ],
+    [
+     "Không lên tới",
+     "Quá **nhiều**",
+     "Tuôn ren, lỗ to, hoặc mũi vít trượt trong rãnh"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Đủ mô-men **chưa chắc** đã chặt. Vít kẹt giữa chừng cũng làm mô-men tăng, trong khi đầu vít còn nhô cao."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp12-02-so-do.svg",
+  "caption": "Mô-men thay đổi theo góc quay ở một con vít tốt",
+  "blocks": [
+   "Đọc từ trái sang phải. Trục ngang là vít đã quay được bao nhiêu. Trục đứng là vặn nặng hay nhẹ.",
+   "**Ô ĐẠT** là vùng cho phép. Điểm cuối nằm trong ô thì máy báo OK. Nằm ngoài ô, dù cao hơn, thấp hơn, sớm hơn hay muộn hơn, đều là NG.",
+   "Hình vẽ để hiểu dạng đường cong. Đường cong thật tuỳ loại vít và vật liệu."
+  ]
+ },
+ "example": [
+  "Mức đặt: mô-men 0,5 đến 0,7 N·m, số vòng 11 đến 13. Bốn con vít cho kết quả:",
+  {
+   "type": "table",
+   "head": [
+    "Vít",
+    "Mô-men",
+    "Số vòng",
+    "Đọc kết quả"
+   ],
+   "rows": [
+    [
+     "1",
+     "0,60",
+     "12,1",
+     "Đạt"
+    ],
+    [
+     "2",
+     "0,61",
+     "**3,0**",
+     "Kẹt sớm. Nghi chéo ren, đầu vít còn nhô cao"
+    ],
+    [
+     "3",
+     "**0,12**",
+     "**20**",
+     "Quay mãi không chặt. Nghi tuôn ren hoặc mũi vít trượt"
+    ],
+    [
+     "4",
+     "0,59",
+     "12,0",
+     "Đạt"
+    ]
+   ]
+  },
+  "Con vít số 2 có mô-men rất đẹp. Nếu chỉ xem mô-men thì hàng lỗi đã lọt."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy thật: chỉ quan sát từ ngoài cửa che. Không mở cửa, không thò tay lấy vít, không ấn hay che cảm biến để máy chạy tiếp.",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: máy chấm điểm con vít",
+   "diagram": "assets/diagrams/hp12-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Bắt ren",
+     "text": "Quay chậm. Mô-men nhích lên một chút khi ren ăn vào.",
+     "on": [],
+     "show": [
+      "show-a",
+      "show-cho"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Vặn xuống",
+     "text": "Quay nhanh, mô-men thấp và đều. Góc quay tăng nhanh.",
+     "on": [],
+     "show": [
+      "show-a",
+      "show-b",
+      "show-cho"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Đầu vít chạm mặt",
+     "text": "Mô-men bắt đầu tăng. Máy giảm tốc độ.",
+     "on": [],
+     "show": [
+      "show-a",
+      "show-b",
+      "show-c",
+      "show-cho"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Siết chặt, đạt",
+     "text": "Điểm cuối nằm trong ô xanh: đủ mô-men **và** đúng góc.",
+     "on": [],
+     "show": [
+      "show-a",
+      "show-b",
+      "show-c",
+      "show-d",
+      "show-ok"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Vít chéo ren",
+     "text": "Mô-men vọt lên khi mới quay một chút. Đủ mô-men nhưng quá sớm, ngoài ô xanh.",
+     "on": [],
+     "show": [
+      "show-cheo",
+      "show-ng"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Vít tuôn ren",
+     "text": "Mô-men tăng rồi **tụt xuống**. Vít quay mãi mà không chặt.",
+     "on": [],
+     "show": [
+      "show-tuon",
+      "show-ng"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Theo dõi một con vít tốt",
+    "look": "Đường màu cam dài dần.",
+    "choose": "Bước 1 tới 4.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường cam kết thúc bằng chấm xanh trong ô ĐẠT, bên dưới hiện ĐẠT (OK).",
+    "ifWrong": "Chưa thấy chấm xanh thì bấm tiếp cho tới \"Bước 4/6\"."
+   },
+   {
+    "do": "Nhận ra vít chéo ren",
+    "look": "Đường màu đỏ và vị trí chấm đỏ.",
+    "choose": "Bước 5.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Chấm đỏ **cao bằng** ô xanh nhưng nằm **bên trái**.",
+    "ifWrong": "Thấy đường đỏ đi dài sang phải là bạn đã sang bước 6. Bấm **Lùi**."
+   },
+   {
+    "do": "Nhận ra vít tuôn ren",
+    "look": "Đoạn cuối của đường đỏ.",
+    "choose": "Bước 6.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường đỏ tăng, rồi tụt xuống và chạy dài sang **phải**.",
+    "ifWrong": "Chưa rõ thì bấm **Lùi** và so hai hình đỏ với nhau."
+   },
+   {
+    "do": "Tính số vòng",
+    "look": "Đề bài: vít có bước ren 0,7 mm, đi vào 7 mm.",
+    "choose": "Dùng công thức L : P.",
+    "press": "Bấm máy tính 7 ÷ 0,7 =",
+    "input": "L = 7, P = 0,7.",
+    "expect": "10 vòng, tức 3600 độ.",
+    "ifWrong": "Ra 0,1 là bạn đã chia ngược. Ra 4,9 là bạn đã nhân."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn đường cong nói được: tốt, chéo ren hay tuôn ren.",
+  "Tính đúng 10 vòng cho bài tập ở trên."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy đủ mô-men là cho qua",
+   "why": "Quen chỉ nhìn một con số.",
+   "fix": "Luôn xem cả góc quay hoặc số vòng, và nhìn đầu vít có nằm sát mặt không."
+  },
+  {
+   "wrong": "Vít lỏng thì xin tăng lực siết",
+   "why": "Nghĩ lỏng là do lực yếu.",
+   "fix": "Ren đã tuôn thì tăng lực chỉ hỏng thêm. Tìm nguyên nhân trước: vít, lỗ, mũi vít."
+  },
+  {
+   "wrong": "Dùng mũi vít mòn thêm vài ngày",
+   "why": "Mòn từ từ nên khó thấy.",
+   "fix": "Mũi mòn làm trượt rãnh và toét đầu vít. Ghi số lần dùng và thay theo lịch nhà máy."
+  }
+ ],
+ "check": [
+  "Trả lời: mô-men đúng, quay được 3 vòng thay vì 12. Vít thế nào? Đáp án: kẹt sớm, nghi chéo ren hoặc lỗ có vật lạ.",
+  "Đổi 0,45 N·m sang N·cm. Đáp án: 45 N·cm."
+ ],
+ "mnemonic": "**Đủ nặng, đủ vòng mới là vít đạt.** Kẹt sớm là chéo, quay mãi là tuôn.",
+ "remember": "Vít đạt khi mô-men đúng VÀ góc quay đúng.",
+ "quiz": [
+  {
+   "q": "Mô-men đạt nhưng số vòng quá ít. Nghi gì trước?",
+   "options": [
+    "Vít bị chéo ren hoặc kẹt giữa chừng",
+    "Vít rất tốt",
+    "Bơm hút yếu",
+    "Motor quay quá chậm nên đạt sớm"
+   ],
+   "answer": 0,
+   "explain": "Vít kẹt sớm cũng làm mô-men tăng, dù đầu vít chưa sát mặt."
+  },
+  {
+   "q": "Vít quay mãi, mô-men không lên. Nghi gì?",
+   "options": [
+    "Ren đã tuôn hoặc mũi vít trượt",
+    "Vít quá chặt",
+    "Khí nén quá mạnh",
+    "Màn hình quá tối"
+   ],
+   "answer": 0,
+   "explain": "Không còn gì cản lại thì mô-men không tăng được."
+  },
+  {
+   "q": "Bước ren 0,5 mm, vít đi vào 8 mm. Quay mấy vòng?",
+   "options": [
+    "16 vòng",
+    "4 vòng",
+    "8 vòng",
+    "40 vòng"
+   ],
+   "answer": 0,
+   "explain": "8 : 0,5 = 16."
+  },
+  {
+   "q": "0,8 N·m bằng bao nhiêu N·cm?",
+   "options": [
+    "80 N·cm",
+    "8 N·cm",
+    "800 N·cm",
+    "0,008 N·cm"
+   ],
+   "answer": 0,
+   "explain": "1 N·m = 100 N·cm, nên 0,8 × 100 = 80."
+  },
+  {
+   "q": "Lò xo đệm trong đầu bắt vít để làm gì?",
+   "options": [
+    "Giữ mũi vít tì nhẹ và đi theo vít khi vít lún xuống",
+    "Tăng điện áp",
+    "Đếm số vít",
+    "Làm mát motor"
+   ],
+   "answer": 0,
+   "explain": "Vít đi xuống thì mũi vít phải xuống theo, nếu không sẽ tuột khỏi rãnh."
+  }
+ ],
+ "symbols": [
+  "banh-rang",
+  "dung-khan"
+ ],
+ "sources": [
+  {
+   "title": "Atlas Copco: giới hạn góc quay khi vặn vít xuống",
+   "url": "https://picontent.atlascopco.com/cont/external/short/html/Power_Focus_8/en-US/60880523.html"
+  },
+  {
+   "title": "Assembly Magazine: tìm lỗi quá trình bắt vít",
+   "url": "https://www.assemblymag.com/articles/98679-troubleshooting-the-screwdriving-process"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

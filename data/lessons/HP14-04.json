@@ -1,0 +1,562 @@
+{
+ "id": "HP14-04",
+ "title": "Nhận biết lỗi máy laser",
+ "minutes": 22,
+ "summary": "Bốn lỗi: mất kết nối, không đánh dấu, dấu mờ, sai vị trí. Tìm nguyên nhân mà không mở lớp bảo vệ nào.",
+ "keywords": [
+  "lỗi laser",
+  "mất kết nối",
+  "không đánh dấu",
+  "dấu mờ",
+  "sai vị trí",
+  "interlock"
+ ],
+ "goals": [
+  "Xếp được lỗi vào một trong bốn nhóm.",
+  "Kiểm tra được những thứ nhìn thấy từ **bên ngoài** máy.",
+  "Biết rõ ranh giới: việc nào phải để người được đào tạo laser làm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Máy in ở nhà không in: bạn xem dây cắm chưa, còn giấy không, chọn đúng máy in chưa. Bạn không tháo máy in ra. Với máy laser càng phải như vậy, vì bên trong có thứ làm mù mắt."
+  },
+  {
+   "type": "warn",
+   "text": "**An toàn laser.** Tia laser công nghiệp có thể làm **mù mắt vĩnh viễn** trong nháy mắt, nhanh hơn lúc bạn kịp chớp mắt. Nhiều loại **không nhìn thấy được**. Tia **dội lại** từ kim loại cũng nguy hiểm. Tia còn làm bỏng da và gây cháy. Không nhìn vào đầu laser, kể cả khi thấy không sáng."
+  },
+  {
+   "type": "warn",
+   "text": "**Khoá liên động** ở cửa sẽ tắt laser khi cửa mở. Không cắm chìa giả, không dán nam châm, không nối tắt, không tháo tấm che. Khoá hỏng thì **ngừng dùng máy** và báo người phụ trách an toàn."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nhóm lỗi",
+    "Dấu hiệu"
+   ],
+   "rows": [
+    [
+     "**Mất kết nối**",
+     "Màn hình báo không thấy bộ điều khiển hoặc đầu laser"
+    ],
+    [
+     "**Không đánh dấu**",
+     "Máy chạy hết chu trình mà sản phẩm trống trơn, hoặc máy không chịu chạy"
+    ],
+    [
+     "**Dấu mờ**",
+     "Có dấu nhưng nhạt, đứt nét, máy không đọc được"
+    ],
+    [
+     "**Sai vị trí**",
+     "Dấu rõ nhưng lệch, nghiêng, nằm ngoài khung"
+    ]
+   ]
+  },
+  "**Người vận hành được làm:** đọc màn hình, xem đèn, xem cửa đã đóng khít chưa, xem máy hút khói, so mẫu, ghi lại.",
+  "**Chỉ người được đào tạo về laser mới làm:** mở buồng che, lau kính, chỉnh tiêu cự, tháo giắc, đo điện, sửa khoá liên động, thay thông số."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp14-04-cau-tao.svg",
+  "caption": "Chín chỗ cần nhìn, tất cả đều từ bên ngoài máy",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Màn hình",
+    "desc": "Dòng báo lỗi và **tên mẫu** đang chọn. Chụp lại."
+   },
+   {
+    "n": 2,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Có đang bị nhấn không?"
+   },
+   {
+    "n": 3,
+    "vi": "Khoá chìa",
+    "desc": "Nhiều máy có khoá chìa để cho phép laser. Đang ở vị trí nào?"
+   },
+   {
+    "n": 4,
+    "vi": "Cửa và khoá liên động",
+    "desc": "Cửa đã đóng khít chưa? Có vật gì kẹt ở mép không?"
+   },
+   {
+    "n": 5,
+    "vi": "Kính bảo vệ ở đầu laser",
+    "desc": "**Không tự kiểm tra.** Chỉ báo nếu lâu rồi chưa được vệ sinh."
+   },
+   {
+    "n": 6,
+    "vi": "Máy hút khói",
+    "desc": "Đang chạy không? Có báo nghẹt lọc không?"
+   },
+   {
+    "n": 7,
+    "vi": "Sản phẩm",
+    "desc": "Đúng loại, đặt sát đồ gá, bề mặt sạch, khô."
+   },
+   {
+    "n": 8,
+    "vi": "Bộ điều khiển",
+    "desc": "Đèn nguồn và đèn báo lỗi. Không mở tủ."
+   },
+   {
+    "n": 9,
+    "vi": "Đèn trạng thái",
+    "desc": "Laser đang sẵn sàng, đang phát hay đang lỗi. Màu xem bảng của máy."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Connection lost",
+   "say": "cờ-néc-sần lót",
+   "vi": "Mất kết nối"
+  },
+  {
+   "en": "No marking",
+   "say": "nâu mác-kinh",
+   "vi": "Không đánh dấu"
+  },
+  {
+   "en": "Faint mark",
+   "say": "phên mác",
+   "vi": "Dấu mờ"
+  },
+  {
+   "en": "Misalignment",
+   "say": "mít-ờ-lai-mần",
+   "vi": "Lệch vị trí"
+  },
+  {
+   "en": "Contrast",
+   "say": "con-trát",
+   "vi": "Độ tương phản"
+  },
+  {
+   "en": "Key switch",
+   "say": "ki xuých",
+   "vi": "Công tắc chìa khoá"
+  },
+  {
+   "en": "Laser ready",
+   "say": "lây-dờ re-đi",
+   "vi": "Laser sẵn sàng"
+  },
+  {
+   "en": "Laser safety officer",
+   "say": "lây-dờ xây-phờ-ti óp-phi-xờ",
+   "vi": "Người phụ trách an toàn laser"
+  }
+ ],
+ "principle": [
+  "**1. Mất kết nối.** Các máy nói chuyện qua dây mạng và dây tín hiệu:",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn từ ngoài",
+    "Nghi"
+   ],
+   "rows": [
+    [
+     "Đèn nguồn bộ điều khiển tắt",
+     "Mất điện hoặc bộ nguồn lỗi"
+    ],
+    [
+     "Đèn sáng, màn hình vẫn báo mất",
+     "Dây mạng lỏng, công tắc mạng tắt"
+    ],
+    [
+     "Mất lúc có lúc không",
+     "Dây bị kéo, giắc lỏng, máy gần đó gây nhiễu"
+    ],
+    [
+     "Mất sau khi cập nhật máy tính",
+     "Địa chỉ mạng hoặc phần mềm bị đổi. Gọi kỹ thuật"
+    ]
+   ]
+  },
+  "**2. Không đánh dấu.** Hầu hết là do **chưa đủ điều kiện**:",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn từ ngoài",
+    "Nghi"
+   ],
+   "rows": [
+    [
+     "Đèn sẵn sàng không sáng",
+     "Cửa, dừng khẩn, khoá chìa, hút khói"
+    ],
+    [
+     "Sẵn sàng nhưng không chạy",
+     "Cảm biến sản phẩm không thấy hàng"
+    ],
+    [
+     "Chạy hết chu trình, hàng trống",
+     "Mẫu rỗng, công suất trong mẫu sai, nguồn laser lỗi"
+    ],
+    [
+     "Có mã lỗi nguồn laser",
+     "Quá nhiệt hoặc hỏng. Dừng và gọi kỹ thuật"
+    ]
+   ]
+  },
+  "**3. Dấu mờ.**",
+  {
+   "type": "table",
+   "head": [
+    "Mờ kiểu nào",
+    "Nghi"
+   ],
+   "rows": [
+    [
+     "Mờ ngay sau khi đổi hàng",
+     "Sai mẫu, sai khoảng cách"
+    ],
+    [
+     "Mờ **dần dần** nhiều ngày",
+     "Kính bảo vệ bẩn, nguồn yếu dần"
+    ],
+    [
+     "Mờ ở một góc",
+     "Sản phẩm nghiêng, bẩn một phía"
+    ],
+    [
+     "Mờ lúc có lúc không",
+     "Bề mặt dính dầu, ẩm, lô vật liệu khác nhau"
+    ]
+   ]
+  },
+  "**4. Sai vị trí.**",
+  {
+   "type": "table",
+   "head": [
+    "Lệch kiểu nào",
+    "Nghi"
+   ],
+   "rows": [
+    [
+     "Lệch đều mọi sản phẩm",
+     "Đồ gá xê dịch, vị trí trong mẫu bị đổi"
+    ],
+    [
+     "Lệch lung tung",
+     "Hàng lỏng trong đồ gá, cảm biến chập chờn"
+    ],
+    [
+     "Lệch theo tốc độ băng tải",
+     "Encoder hoặc thời gian chờ"
+    ],
+    [
+     "Chữ bị méo, giãn",
+     "Băng tải không đều, encoder trượt"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Mẹo phân biệt: thay đổi **đột ngột** thường do ai đó vừa đổi thứ gì. Thay đổi **từ từ** thường do bẩn hoặc mòn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp14-04-so-do.svg",
+  "caption": "Cây câu hỏi bốn nhóm lỗi",
+  "blocks": [
+   "Đọc màn hình trước vì không cần mở gì cả.",
+   "Tới được ô vàng nào thì lật lại bảng của nhóm đó ở mục 7."
+  ]
+ },
+ "example": [
+  "Máy báo \"không sẵn sàng\", không khắc được. Người vận hành đứng ngoài và xem lần lượt:",
+  {
+   "type": "list",
+   "items": [
+    "Dừng khẩn cấp: đang nhả. Tốt.",
+    "Khoá chìa: đúng vị trí. Tốt.",
+    "Cửa: nhìn thì đóng, nhưng mép dưới hở chừng 3 mm. Có **mẩu nhựa** kẹt ở mép.",
+    "Người vận hành báo tổ trưởng. Mở cửa theo đúng cách bình thường, lấy mẩu nhựa ra, đóng lại."
+   ],
+   "ordered": true
+  },
+  "Đèn sẵn sàng sáng. Khoá liên động **không hỏng**, nó đang làm đúng việc. Nếu có người dán nam châm vào khoá để \"chữa\", tia laser đã có thể lọt qua khe 3 mm đó."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại, không có tia laser. Khi đứng trước máy thật: chỉ chạy khi cửa che đã đóng và máy hút khói đang bật. Không mở cửa, không nhìn vào đầu laser, không vô hiệu hoá khoá liên động. Đây là mô phỏng để hiểu ý. Trên máy thật, khoá cửa và dừng khẩn cấp cắt laser bằng mạch an toàn riêng.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: vì sao laser không phát",
+   "inputs": [
+    {
+     "id": "S0",
+     "label": "Dừng khẩn đang bị nhấn",
+     "kind": "toggle",
+     "color": "red"
+    },
+    {
+     "id": "B1",
+     "label": "Cửa đóng khít",
+     "kind": "toggle"
+    },
+    {
+     "id": "B2",
+     "label": "Hút khói đang chạy",
+     "kind": "toggle",
+     "init": true
+    },
+    {
+     "id": "B3",
+     "label": "Còn kết nối",
+     "kind": "toggle",
+     "init": true
+    },
+    {
+     "id": "B4",
+     "label": "Cảm biến thấy hàng",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!S0",
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "out": {
+      "id": "K1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "K1",
+      "B4"
+     ],
+     "out": {
+      "id": "L1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "K1",
+    "L1"
+   ],
+   "labels": {
+    "K1": {
+     "text": "Sẵn sàng",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    },
+    "L1": {
+     "text": "Laser",
+     "on": "ĐANG KHẮC",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Bật B4 khi cửa chưa đóng. Laser phải **tắt**.",
+     "state": {
+      "B4": true,
+      "B1": false,
+      "L1": false
+     }
+    },
+    {
+     "text": "Đóng cửa B1. Laser khắc.",
+     "state": {
+      "B1": true,
+      "B4": true,
+      "L1": true
+     }
+    },
+    {
+     "text": "Mở cửa B1 khi đang khắc. Laser phải tắt **ngay**.",
+     "state": {
+      "B1": false,
+      "L1": false
+     }
+    },
+    {
+     "text": "Đóng cửa lại, rồi tắt B3. Sẵn sàng phải mất.",
+     "state": {
+      "B1": true,
+      "B3": false,
+      "K1": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Thử khi cửa mở",
+    "look": "Đường màu cam ở hàng trên.",
+    "choose": "Chọn B4.",
+    "press": "Bấm **B4** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 KHÔNG, laser TẮT. Đường cam dừng trước B1.",
+    "ifWrong": "Laser đã khắc thì B1 đang bật. Bấm B1 để tắt."
+   },
+   {
+    "do": "Đóng cửa",
+    "look": "Chữ của K1 và L1.",
+    "choose": "Chọn B1.",
+    "press": "Bấm **B1** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 CÓ, L1 ĐANG KHẮC.",
+    "ifWrong": "L1 vẫn tắt thì B4 chưa bật."
+   },
+   {
+    "do": "Mở cửa khi đang khắc",
+    "look": "Chữ của L1.",
+    "choose": "Chọn B1.",
+    "press": "Bấm **B1** một lần để tắt.",
+    "input": "Không cần nhập số.",
+    "expect": "Laser TẮT ngay lập tức.",
+    "ifWrong": "Còn khắc thì B1 vẫn đang bật."
+   },
+   {
+    "do": "Tạo lỗi mất kết nối",
+    "look": "Đường cam ở hàng trên.",
+    "choose": "Chọn B1 rồi B3.",
+    "press": "Bấm **B1** để đóng cửa, rồi bấm **B3** để ngắt kết nối.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 KHÔNG. Đường cam dừng trước B3.",
+    "ifWrong": "Đường cam dừng trước B1 thì cửa chưa đóng."
+   },
+   {
+    "do": "Viết phiếu báo lỗi",
+    "look": "Ví dụ ở mục 9.",
+    "choose": "Chọn một trong bốn nhóm lỗi.",
+    "press": "Không nhấn nút. Viết ra giấy.",
+    "input": "Ghi: model, số máy, dòng lỗi, tên mẫu, bắt đầu lúc nào, đột ngột hay từ từ, vừa thay đổi gì.",
+    "expect": "Đủ 7 ý và có ảnh chụp màn hình.",
+    "ifWrong": "Chưa có model thì làm lại bước cuối của [[bai:HP14-01|bài 1]]."
+   }
+  ]
+ },
+ "expected": [
+  "Bốn việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Có một phiếu báo lỗi đủ 7 ý."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Mở cửa nhìn xem laser có phát không",
+   "why": "Muốn biết chắc.",
+   "fix": "Tuyệt đối không. Có thể không thấy tia mà mắt vẫn hỏng. Chỉ xem đèn trạng thái và sản phẩm sau khi khắc."
+  },
+  {
+   "wrong": "Tự lau kính vì thấy dấu mờ",
+   "why": "Nghe nói kính bẩn làm mờ.",
+   "fix": "Đúng là kính bẩn làm mờ, nhưng lau là việc của người được đào tạo, khi laser đã khoá nguồn."
+  },
+  {
+   "wrong": "Tắt mở máy liên tục khi mất kết nối",
+   "why": "Hay làm với điện thoại.",
+   "fix": "Ghi dòng lỗi trước. Khởi động lại một lần theo hướng dẫn của xưởng. Không hết thì gọi kỹ thuật."
+  },
+  {
+   "wrong": "Chạy khi máy hút khói hỏng",
+   "why": "Dấu vẫn đẹp.",
+   "fix": "Khói có thể độc, lại bám vào kính làm dấu mờ dần. Dừng và báo."
+  }
+ ],
+ "check": [
+  "Xếp nhóm: \"Dấu nhạt dần suốt hai tuần\". Đáp án: dấu mờ, nghi kính bảo vệ bẩn hoặc nguồn yếu dần.",
+  "Xếp nhóm: \"Mọi sản phẩm đều lệch sang trái 2 mm từ sau khi thay đồ gá\". Đáp án: sai vị trí, nghi đồ gá."
+ ],
+ "mnemonic": "**Nối – Đủ – Đậm – Đúng.** Kết nối, đủ điều kiện, độ đậm, đúng chỗ.",
+ "remember": "Đột ngột là do vừa đổi gì đó. Từ từ là do bẩn hoặc mòn. Không bao giờ mở che để xem tia.",
+ "quiz": [
+  {
+   "q": "Máy báo chưa sẵn sàng. Kiểm tra gì trước?",
+   "options": [
+    "Cửa, dừng khẩn cấp, khoá chìa, máy hút khói",
+    "Mở buồng che nhìn đầu laser",
+    "Tăng công suất",
+    "Nối tắt khoá cửa"
+   ],
+   "answer": 0,
+   "explain": "Thiếu một điều kiện là laser bị khoá. Các thứ này nhìn được từ ngoài."
+  },
+  {
+   "q": "Dấu mờ dần trong nhiều ngày. Nghi gì trước?",
+   "options": [
+    "Kính bảo vệ bẩn dần hoặc nguồn yếu dần",
+    "Chọn sai mẫu sáng nay",
+    "Mất kết nối",
+    "Băng tải quá nhanh hôm nay"
+   ],
+   "answer": 0,
+   "explain": "Thay đổi từ từ thường do bẩn hoặc mòn."
+  },
+  {
+   "q": "Dấu rõ nhưng lệch đều ở mọi sản phẩm. Nghi gì?",
+   "options": [
+    "Đồ gá xê dịch hoặc vị trí trong mẫu bị đổi",
+    "Kính bẩn",
+    "Hết khói",
+    "Mất điện"
+   ],
+   "answer": 0,
+   "explain": "Lệch đều nghĩa là gốc vị trí đã thay đổi."
+  },
+  {
+   "q": "Muốn biết laser có phát không, cách nào đúng?",
+   "options": [
+    "Xem đèn trạng thái và sản phẩm sau khi khắc",
+    "Mở cửa nhìn vào",
+    "Đưa tay vào thử nóng",
+    "Dùng gương soi vào đầu laser"
+   ],
+   "answer": 0,
+   "explain": "Tia có thể không thấy được mà vẫn làm mù mắt."
+  },
+  {
+   "q": "Cửa có mẩu nhựa kẹt nên máy không chạy. Điều này nói lên gì?",
+   "options": [
+    "Khoá liên động đang làm đúng việc",
+    "Khoá liên động hỏng, cần tháo",
+    "Laser hỏng",
+    "Phải dán nam châm"
+   ],
+   "answer": 0,
+   "explain": "Cửa hở thì laser phải bị khoá. Lấy vật kẹt ra rồi đóng lại cho khít."
+  }
+ ],
+ "symbols": [
+  "w-laser",
+  "khoa-lien-dong",
+  "dung-khan",
+  "m-doc"
+ ],
+ "sources": [
+  {
+   "title": "Keyence: vì sao dấu laser bị mờ",
+   "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
+  },
+  {
+   "title": "OSHA: sổ tay kỹ thuật, chương Nguy hiểm từ laser",
+   "url": "https://www.osha.gov/otm/section-3-health-hazards/chapter-6"
+  },
+  {
+   "title": "CAJO: bộ điều khiển Cajo Control Board",
+   "url": "https://cajotechnologies.com/technology/cajo-control-board/"
+  },
+  {
+   "title": "CAJO: trang chủ, có liên kết tới cổng hỗ trợ",
+   "url": "https://cajotechnologies.com/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

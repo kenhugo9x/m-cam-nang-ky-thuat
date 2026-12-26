@@ -1,0 +1,449 @@
+{
+ "id": "HP13-01",
+ "title": "Ba loại máy ép: khí nén, thủy lực, servo",
+ "minutes": 18,
+ "summary": "Ba loại máy ép khác nhau ở thứ tạo ra lực: khí nén, dầu, hoặc motor servo quay trục vít.",
+ "keywords": [
+  "máy ép",
+  "khí nén",
+  "thủy lực",
+  "servo",
+  "press"
+ ],
+ "goals": [
+  "Nhìn máy ép biết nó thuộc loại nào.",
+  "Kể được lực đi từ đâu tới đầu ép ở mỗi loại.",
+  "Biết điểm mạnh, điểm yếu của từng loại."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Có ba cách ấn nắp hộp thật chặt: thổi căng quả bóng đè lên nắp, dùng con đội dầu của thợ sửa xe, hoặc vặn chiếc ê-tô. Ba cách đó chính là khí nén, thủy lực và servo."
+  },
+  "**Máy ép** (Press machine) dùng lực lớn để ép, dập, lắp chặt hoặc tạo hình sản phẩm. Phần đi lên đi xuống gọi là **đầu ép** hay **bàn trượt**.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Khí nén",
+    "Thủy lực",
+    "Servo"
+   ],
+   "rows": [
+    [
+     "Thứ tạo lực",
+     "Khí nén",
+     "Dầu có áp",
+     "Motor quay trục vít"
+    ],
+    [
+     "Lực",
+     "Nhỏ và vừa",
+     "Rất lớn",
+     "Nhỏ tới lớn, tuỳ máy"
+    ],
+    [
+     "Tốc độ",
+     "Nhanh",
+     "Thường chậm hơn",
+     "Nhanh, đổi được giữa đường"
+    ],
+    [
+     "Dừng giữa đường",
+     "Khó chính xác",
+     "Được, tuỳ van",
+     "Rất chính xác"
+    ],
+    [
+     "Dễ gặp",
+     "Rò khí, khí yếu",
+     "Rò dầu, dầu nóng",
+     "Lỗi driver, quá tải"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Máy ép có thể nghiền nát tay trong chưa tới một giây. **Không đưa tay vào vùng ép**, kể cả khi máy đang đứng yên. Tắt điện chưa chắc đầu ép đã đứng yên: hết khí hoặc hở dầu thì nó có thể **tự tụt xuống**."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp13-01-cau-tao.svg",
+  "caption": "Ba loại máy ép đặt cạnh nhau",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Xi lanh khí",
+    "desc": "Biến áp suất khí thành lực đẩy."
+   },
+   {
+    "n": 2,
+    "vi": "Van điện từ và ống khí",
+    "desc": "Nhận tín hiệu điện, đổi đường khí."
+   },
+   {
+    "n": 3,
+    "vi": "Xi lanh dầu",
+    "desc": "To và dày hơn xi lanh khí, chịu áp suất cao."
+   },
+   {
+    "n": 4,
+    "vi": "Bộ nguồn thủy lực",
+    "desc": "Thùng dầu, bơm và motor điện nằm chung một cụm."
+   },
+   {
+    "n": 5,
+    "vi": "Servo motor",
+    "desc": "Motor biết mình đang quay tới góc nào."
+   },
+   {
+    "n": 6,
+    "vi": "Trục vít",
+    "desc": "Motor quay thì đai ốc và đầu ép đi thẳng lên, xuống."
+   },
+   {
+    "n": 7,
+    "vi": "Đầu ép",
+    "desc": "Phần đi xuống ép sản phẩm. Vùng dưới nó là **vùng nguy hiểm**."
+   },
+   {
+    "n": 8,
+    "vi": "Bàn máy",
+    "desc": "Đỡ khuôn và sản phẩm."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Press machine",
+   "say": "prét mờ-sin",
+   "vi": "Máy ép"
+  },
+  {
+   "en": "Pneumatic press",
+   "say": "niu-ma-tíc prét",
+   "vi": "Máy ép khí nén"
+  },
+  {
+   "en": "Hydraulic press",
+   "say": "hai-đro-lích prét",
+   "vi": "Máy ép thủy lực"
+  },
+  {
+   "en": "Servo press",
+   "say": "xơ-vâu prét",
+   "vi": "Máy ép servo"
+  },
+  {
+   "en": "Ram",
+   "say": "rem",
+   "vi": "Đầu ép, bàn trượt"
+  },
+  {
+   "en": "Ball screw",
+   "say": "bôn x-cờ-ru",
+   "vi": "Trục vít me bi"
+  },
+  {
+   "en": "Hydraulic power unit",
+   "say": "hai-đro-lích pao-ờ diu-nít",
+   "vi": "Bộ nguồn thủy lực"
+  }
+ ],
+ "principle": [
+  "**Khí nén.** Khí vào xi lanh đẩy đầu ép. Khí nén lại được nên đầu ép có độ nhún và lực phụ thuộc áp suất khí của nhà máy.",
+  "**Thủy lực.** Bơm đẩy dầu vào xi lanh. Dầu gần như không nén lại nên đẩy rất chắc. Áp suất hàng trăm bar nên xi lanh nhỏ vẫn ra lực rất lớn.",
+  "**Servo.** Motor quay trục vít. Trục vít biến chuyển động quay thành đi thẳng, giống vặn ê-tô. Bộ điều khiển biết đầu ép đang ở đâu và đang ép mạnh bao nhiêu.",
+  "**So lực** của hai xi lanh cùng đường kính 100 mm (diện tích 78,5 cm²):",
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Áp suất",
+    "Lực tính trên giấy"
+   ],
+   "rows": [
+    [
+     "Khí nén",
+     "6 bar = 60 N/cm²",
+     "60 × 78,5 = 4710 N, khoảng 470 kg"
+    ],
+    [
+     "Thủy lực",
+     "200 bar = 2000 N/cm²",
+     "2000 × 78,5 = 157 000 N, khoảng 16 tấn"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Có máy ép khí nén dùng thêm bộ tăng áp khí - dầu hoặc đòn bẩy để ra lực lớn hơn nhiều. Muốn biết chắc, hãy đọc **nhãn máy**, đừng đoán theo kích thước."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp13-01-so-do.svg",
+  "caption": "Lực đi từ nguồn tới đầu ép",
+  "blocks": [
+   "Mỗi cột là một loại máy. Đọc từ trên xuống.",
+   "Cả ba cột giống nhau ở ô cuối cùng là **đầu ép**. Khác nhau là ba ô phía trên. Khi máy thiếu lực, ba ô đó là chỗ cần xem."
+  ]
+ },
+ "example": [
+  "Xưởng có ba việc. Chọn loại máy nào?",
+  {
+   "type": "table",
+   "head": [
+    "Việc",
+    "Loại hợp lý",
+    "Vì sao"
+   ],
+   "rows": [
+    [
+     "Dập nhẹ, đóng dấu nhựa, thật nhanh",
+     "Khí nén",
+     "Lực vừa, chạy nhanh, rẻ"
+    ],
+    [
+     "Dập chậu thép dày",
+     "Thủy lực",
+     "Cần lực rất lớn"
+    ],
+    [
+     "Ép vòng bi vào vỏ, phải ghi lại lực từng cái",
+     "Servo",
+     "Đo và lưu được lực cùng vị trí"
+    ]
+   ]
+  },
+  "Đây là cách chọn thường gặp. Kỹ sư còn xét thêm giá tiền, độ ồn, độ sạch và tiền điện."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy ép thật: đứng ngoài vùng ép, chỉ nhìn. Không đưa tay vào khuôn, không che hay nối tắt rèm quang, không chèn nút hai tay.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: lực đi qua đâu",
+   "diagram": "assets/diagrams/hp13-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Khí nén: van mở",
+     "text": "Van nhận điện, khí nén chạy theo ống xanh lên xi lanh.",
+     "on": [
+      "van"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Khí nén: đầu ép xuống",
+     "text": "Khí đẩy pít-tông, đầu ép chạm sản phẩm.",
+     "on": [
+      "van",
+      "khi"
+     ],
+     "show": [],
+     "move": {
+      "mv-a": [
+       0,
+       32
+      ]
+     }
+    },
+    {
+     "title": "Thủy lực: bơm đẩy dầu",
+     "text": "Motor quay bơm, dầu chạy theo ống cam.",
+     "on": [
+      "bom"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Thủy lực: đầu ép xuống",
+     "text": "Dầu đẩy pít-tông. Chạm sản phẩm rồi thì áp suất mới tăng cao.",
+     "on": [
+      "bom",
+      "dau"
+     ],
+     "show": [],
+     "move": {
+      "mv-b": [
+       0,
+       32
+      ]
+     }
+    },
+    {
+     "title": "Servo: driver ra lệnh",
+     "text": "Driver cấp điện cho motor theo đúng góc cần quay.",
+     "on": [
+      "driver",
+      "motor"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Servo: trục vít đẩy xuống",
+     "text": "Trục vít quay, đầu ép đi thẳng xuống tới đúng vị trí đã cài.",
+     "on": [
+      "driver",
+      "motor"
+     ],
+     "show": [],
+     "move": {
+      "mv-c": [
+       0,
+       32
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Theo dõi máy khí nén",
+    "look": "Cột bên trái.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đầu ép bên trái hạ xuống chạm miếng cam.",
+    "ifWrong": "Đầu ép chưa hạ thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Theo dõi máy thủy lực",
+    "look": "Cột giữa.",
+    "choose": "Bước 3 và 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Cụm bơm dầu sáng trước, đầu ép hạ sau.",
+    "ifWrong": "Lẫn cột thì nhìn chữ THỦY LỰC phía trên."
+   },
+   {
+    "do": "Theo dõi máy servo",
+    "look": "Cột bên phải.",
+    "choose": "Bước 5 và 6.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Driver và motor sáng, đầu ép hạ xuống. Không có ống khí hay ống dầu.",
+    "ifWrong": "Không thấy đổi thì xem đã tới \"Bước 6/6\" chưa."
+   },
+   {
+    "do": "Nhận dạng máy ép ở xưởng",
+    "look": "Đứng ngoài vạch an toàn, nhìn phần trên cùng của máy.",
+    "choose": "Tìm: ống nhựa màu, ống cao su dày có thùng dầu, hay motor có dây cáp.",
+    "press": "Không nhấn nút nào trên máy.",
+    "input": "Ghi tên loại máy và số lực trên nhãn, ví dụ kN hoặc tấn.",
+    "expect": "Bạn nói được máy thuộc loại nào và vì sao.",
+    "ifWrong": "Thấy cả ống khí lẫn thùng dầu thì ghi lại và hỏi kỹ thuật. Có thể là loại kết hợp."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn hình ba máy và gọi đúng tên.",
+  "Nói được: cùng cỡ xi lanh, dầu mạnh hơn khí vì áp suất cao hơn nhiều."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ máy nhỏ thì lực nhỏ",
+   "why": "Nhìn kích thước bên ngoài.",
+   "fix": "Máy dầu nhỏ vẫn có thể ép hàng tấn. Đọc số lực trên nhãn."
+  },
+  {
+   "wrong": "Nghĩ máy khí nén thì an toàn",
+   "why": "Khí nghe có vẻ nhẹ.",
+   "fix": "470 kg đủ nghiền nát bàn tay. Mọi máy ép đều phải coi là nguy hiểm."
+  },
+  {
+   "wrong": "Tắt điện rồi đưa tay vào",
+   "why": "Quên khí và dầu còn áp, quên đầu ép nặng.",
+   "fix": "Phải khoá nguồn, xả áp và **chèn đỡ** đầu ép theo quy trình, do người được giao làm."
+  }
+ ],
+ "check": [
+  "Che chữ trên hình mục 4, chỉ từng số và đọc tên.",
+  "Tính: xi lanh khí 78,5 cm², áp suất 5 bar. Đáp án: 50 × 78,5 = 3925 N."
+ ],
+ "mnemonic": "**Khí thì nhanh, dầu thì khoẻ, servo thì khéo.**",
+ "remember": "Dầu ép mạnh hơn khí vì áp suất dầu cao hơn hàng chục lần.",
+ "quiz": [
+  {
+   "q": "Máy ép servo tạo lực bằng cách nào?",
+   "options": [
+    "Motor quay trục vít đẩy đầu ép",
+    "Khí nén đẩy pít-tông",
+    "Dầu đẩy pít-tông",
+    "Nam châm hút sản phẩm"
+   ],
+   "answer": 0,
+   "explain": "Trục vít biến chuyển động quay thành đi thẳng."
+  },
+  {
+   "q": "Cùng cỡ xi lanh, vì sao thủy lực mạnh hơn khí nén?",
+   "options": [
+    "Áp suất dầu cao hơn nhiều",
+    "Dầu nặng hơn khí",
+    "Dầu có màu đậm hơn",
+    "Xi lanh dầu dài hơn"
+   ],
+   "answer": 0,
+   "explain": "Lực = áp suất × diện tích. Cùng diện tích thì áp suất quyết định."
+  },
+  {
+   "q": "Cần ép vòng bi và lưu lại lực từng cái. Loại nào hợp nhất?",
+   "options": [
+    "Servo",
+    "Khí nén không có cảm biến",
+    "Búa tay",
+    "Kẹp tay"
+   ],
+   "answer": 0,
+   "explain": "Máy servo thường đo và lưu được lực cùng vị trí."
+  },
+  {
+   "q": "Máy ép đã tắt điện. Điều nào đúng?",
+   "options": [
+    "Đầu ép vẫn có thể tụt xuống",
+    "An toàn tuyệt đối",
+    "Dầu tự biến mất",
+    "Khí tự xả hết"
+   ],
+   "answer": 0,
+   "explain": "Còn áp suất và sức nặng của đầu ép. Phải xả áp và chèn đỡ."
+  },
+  {
+   "q": "Thấy ống cao su dày và thùng dầu cạnh máy. Đây là loại nào?",
+   "options": [
+    "Thủy lực",
+    "Servo",
+    "Khí nén",
+    "Máy laser"
+   ],
+   "answer": 0,
+   "explain": "Thùng dầu, bơm và ống áp suất cao là dấu hiệu của thủy lực."
+  }
+ ],
+ "symbols": [
+  "xl-tac-dong-kep",
+  "xl-dau",
+  "bom-dau",
+  "w-nghien",
+  "w-kep-tay"
+ ],
+ "sources": [
+  {
+   "title": "Assembly Magazine: chọn máy ép servo",
+   "url": "https://www.assemblymag.com/articles/93295-how-to-select-the-right-electromechanical-servo-press-for-your-assembly-operation"
+  },
+  {
+   "title": "OSHA 1910.217: máy ép cơ khí, chèn đỡ và dụng cụ gắp phôi kẹt",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.217"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

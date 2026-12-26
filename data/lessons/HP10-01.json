@@ -1,0 +1,393 @@
+{
+ "id": "HP10-01",
+ "title": "Biến tần và điều khiển tốc độ",
+ "minutes": 22,
+ "summary": "Biến tần đổi tần số và điện áp cấp cho động cơ 3 pha, nhờ đó đổi được tốc độ quay.",
+ "keywords": [
+  "biến tần",
+  "inverter",
+  "VFD",
+  "tần số",
+  "Hz",
+  "tốc độ",
+  "chỉnh lưu",
+  "nghịch lưu",
+  "U/f"
+ ],
+ "goals": [
+  "Nói được biến tần làm việc gì.",
+  "Kể được ba khối bên trong: chỉnh lưu, tụ điện, nghịch lưu.",
+  "Tính được tốc độ từ trường khi đổi tần số.",
+  "Biết vì sao tắt điện rồi biến tần vẫn còn nguy hiểm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Quạt bàn có nút 1, 2, 3 để quay chậm hay nhanh. Động cơ 3 pha nối thẳng vào lưới thì chỉ có một tốc độ. Biến tần giống một núm xoay cho động cơ đó: muốn nhanh bao nhiêu thì vặn bấy nhiêu."
+  },
+  "**Biến tần** (Inverter, VFD) là thiết bị nhận điện lưới có tần số cố định và cho ra điện 3 pha có **tần số thay đổi được**.",
+  "Nhắc lại [[bai:HP05-04|bài 05-04]]: tốc độ từ trường phụ thuộc tần số.",
+  {
+   "type": "formula",
+   "formula": "n = 60 × f : p",
+   "where": [
+    "**n** là tốc độ từ trường, vòng/phút.",
+    "**f** là tần số, héc (Hz).",
+    "**p** là số **cặp** cực. Động cơ 4 cực thì p = 2."
+   ],
+   "calc": "f = 25 Hz, p = 2: n = 60 × 25 : 2 = 750 vòng/phút."
+  },
+  "Giảm tần số còn một nửa thì động cơ quay chậm còn khoảng một nửa.",
+  "Biến tần còn giúp máy **khởi động êm**, **dừng êm**, **đảo chiều** mà không cần khởi động từ thứ hai, và **tự ngắt** khi quá dòng, quá tải.",
+  {
+   "type": "warn",
+   "text": "Bên trong biến tần có tụ điện chứa điện áp cao. **Tắt điện rồi, đèn tắt rồi, tụ vẫn còn điện giết người.** Không mở nắp, không chạm vào cầu đấu."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp10-01-cau-tao.svg",
+  "caption": "Mặt trước một biến tần cỡ nhỏ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Màn hình",
+    "desc": "Hiện tần số, dòng điện hoặc mã lỗi."
+   },
+   {
+    "n": 2,
+    "vi": "Núm xoay",
+    "desc": "Tăng, giảm con số. Có hãng dùng nút mũi tên."
+   },
+   {
+    "n": 3,
+    "vi": "Nút RUN",
+    "desc": "Cho chạy khi biến tần đang nhận lệnh từ bảng phím."
+   },
+   {
+    "n": 4,
+    "vi": "Nút STOP/RESET",
+    "desc": "Dừng, hoặc xoá lỗi. Đây **không phải** nút dừng khẩn cấp."
+   },
+   {
+    "n": 5,
+    "vi": "Cầu đấu điều khiển",
+    "desc": "Dây nhỏ từ PLC, nút nhấn: lệnh chạy, lệnh tốc độ, tín hiệu báo lỗi."
+   },
+   {
+    "n": 6,
+    "vi": "Đầu vào R, S, T",
+    "desc": "Nhận điện lưới. Hãng khác ghi L1, L2, L3."
+   },
+   {
+    "n": 7,
+    "vi": "Đầu ra U, V, W",
+    "desc": "Đưa điện tới động cơ."
+   },
+   {
+    "n": 8,
+    "vi": "Cánh tản nhiệt",
+    "desc": "Thoát nóng. Bụi bít cánh thì biến tần báo quá nhiệt."
+   },
+   {
+    "n": 9,
+    "vi": "Đầu nối đất PE",
+    "desc": "Dây xanh sọc vàng, bảo vệ người khi điện rò ra vỏ."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Inverter",
+   "say": "in-vơ-tờ",
+   "vi": "Biến tần, bộ nghịch lưu"
+  },
+  {
+   "en": "Variable frequency drive (VFD)",
+   "say": "ve-ri-ờ-bồ phri-quần-xi đrai-v",
+   "vi": "Biến tần"
+  },
+  {
+   "en": "Frequency",
+   "say": "phri-quần-xi",
+   "vi": "Tần số"
+  },
+  {
+   "en": "Rectifier",
+   "say": "réc-ti-phai-ờ",
+   "vi": "Bộ chỉnh lưu"
+  },
+  {
+   "en": "DC bus",
+   "say": "đi-xi bớt",
+   "vi": "Mạch điện một chiều ở giữa"
+  },
+  {
+   "en": "Capacitor",
+   "say": "cờ-pa-xi-tờ",
+   "vi": "Tụ điện"
+  }
+ ],
+ "principle": [
+  "Điện đi qua ba khối, theo thứ tự:",
+  {
+   "type": "list",
+   "items": [
+    "**Chỉnh lưu**: biến điện xoay chiều thành một chiều.",
+    "**Tụ điện**: san cho phẳng và giữ điện. Với lưới 400 V, điện áp ở đây khoảng 540 V một chiều.",
+    "**Nghịch lưu**: các công tắc điện tử đóng cắt hàng nghìn lần mỗi giây, cắt điện một chiều thành những xung dài ngắn khác nhau. Động cơ cảm nhận như một dòng xoay chiều có tần số mới."
+   ],
+   "ordered": true
+  },
+  "**Vì sao phải đổi cả điện áp?** Giảm tần số mà giữ nguyên điện áp thì dòng điện tăng cao, động cơ nóng. Vì vậy biến tần giảm cả hai theo cùng tỉ lệ. Cách này gọi là **điều khiển U/f**.",
+  {
+   "type": "table",
+   "head": [
+    "Tần số",
+    "Điện áp ra",
+    "Từ trường, động cơ 4 cực"
+   ],
+   "rows": [
+    [
+     "50 Hz",
+     "400 V",
+     "1500 vòng/phút"
+    ],
+    [
+     "25 Hz",
+     "200 V",
+     "750 vòng/phút"
+    ],
+    [
+     "10 Hz",
+     "80 V",
+     "300 vòng/phút"
+    ]
+   ]
+  },
+  "Tỉ lệ ở bảng là 400 : 50 = 8 V cho mỗi héc. Đây là đường lý tưởng. Máy thật thường cộng thêm chút điện áp khi chạy rất chậm để đủ sức kéo.",
+  {
+   "type": "note",
+   "text": "Trên 50 Hz, điện áp không tăng thêm được nữa vì lưới chỉ có vậy. Động cơ quay nhanh hơn nhưng **yếu đi**. Chạy rất chậm trong thời gian dài thì quạt gắn trên trục cũng quay chậm, động cơ dễ nóng."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp10-01-so-do.svg",
+  "caption": "Điện thay đổi hình dạng qua từng khối",
+  "blocks": [
+   "Đi từ trên xuống. Nhìn đường cong bên phải để thấy điện đổi dạng.",
+   {
+    "type": "list",
+    "items": [
+     "[[kh:chinh-luu|Bộ chỉnh lưu]]: AC vào, DC ra.",
+     "[[kh:tu-dien|Tụ điện]]: hai vạch song song.",
+     "[[kh:nghich-luu|Bộ nghịch lưu]]: DC vào, AC ra.",
+     "[[kh:dong-co-3pha|Động cơ 3 pha]]."
+    ]
+   },
+   "Trên bản vẽ tủ điện, cả biến tần thường chỉ là **một khung chữ nhật** có ghi tên đầu dây R, S, T (hoặc L1, L2, L3) và U, V, W. Chữ đặt tên khung tuỳ bản vẽ, hãy xem trang chú giải."
+  ]
+ },
+ "example": [
+  "Băng tải đưa hàng vào máy bắt vít chạy quá nhanh, hàng tới nơi bị xô. Động cơ 4 cực, đang chạy 50 Hz.",
+  {
+   "type": "list",
+   "items": [
+    "Ở 50 Hz: từ trường quay 60 × 50 : 2 = 1500 vòng/phút.",
+    "Muốn chậm còn 60 %: 50 × 0,6 = **30 Hz**.",
+    "Ở 30 Hz: 60 × 30 : 2 = **900 vòng/phút**."
+   ]
+  },
+  "Người phụ trách chỉ đổi con số tần số đặt. Không phải thay puli hay hộp số."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình này. Không mở nắp biến tần, driver hay tủ điện. Không thử trên máy đang sản xuất.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: tăng tần số từ 0 tới 50 Hz",
+   "diagram": "assets/diagrams/hp10-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "0 Hz",
+     "text": "Biến tần có điện nhưng chưa ra lệnh chạy. Động cơ đứng yên. **Đứng yên không có nghĩa là hết điện.**",
+     "show": [
+      "show-f0"
+     ]
+    },
+    {
+     "title": "10 Hz",
+     "text": "Điện áp ra khoảng 80 V. Từ trường quay 300 vòng/phút.",
+     "on": [
+      "m"
+     ],
+     "show": [
+      "show-f10"
+     ]
+    },
+    {
+     "title": "25 Hz",
+     "text": "Điện áp ra khoảng 200 V. Từ trường quay 750 vòng/phút, đúng một nửa.",
+     "on": [
+      "m"
+     ],
+     "show": [
+      "show-f25"
+     ]
+    },
+    {
+     "title": "50 Hz",
+     "text": "Điện áp ra đủ 400 V. Từ trường quay 1500 vòng/phút.",
+     "on": [
+      "m"
+     ],
+     "show": [
+      "show-f50"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lúc đứng yên",
+    "look": "Màn hình biến tần và hai cột bên phải.",
+    "choose": "Khung mô phỏng phía trên.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Màn hình hiện 0.00, hai cột trống, chữ \"đứng yên\".",
+    "ifWrong": "Đang ở bước khác thì bấm **Lùi** cho tới \"Bước 1/4\"."
+   },
+   {
+    "do": "Tăng lên 25 Hz",
+    "look": "Cột đỏ (điện áp) và cột xanh (tốc độ).",
+    "choose": "Dừng ở \"Bước 3/4\".",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Hai cột cùng cao một nửa: 200 V và 750.",
+    "ifWrong": "Cột cao kín khung thì bạn đã sang 50 Hz. Bấm **Lùi**."
+   },
+   {
+    "do": "Tự tính 40 Hz",
+    "look": "Công thức ở mục 2.",
+    "choose": "Lấy p = 2.",
+    "press": "Tính ra giấy.",
+    "input": "f = 40.",
+    "expect": "60 × 40 : 2 = 1200 vòng/phút. Điện áp 40 × 8 = 320 V.",
+    "ifWrong": "Ra 2400 thì bạn quên chia cho số cặp cực."
+   }
+  ]
+ },
+ "expected": [
+  "Kể được ba khối theo thứ tự: chỉnh lưu, tụ, nghịch lưu.",
+  "Tính được tốc độ từ trường ở 25, 30 và 40 Hz.",
+  "Nói được vì sao không mở nắp ngay sau khi tắt điện."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tắt áp tô mát xong mở nắp ngay",
+   "why": "Thấy màn hình tắt nên tưởng hết điện.",
+   "fix": "Chỉ người có thẩm quyền mới mở. Họ phải khoá nguồn, chờ đủ số phút ghi trên nhãn của **đúng máy đó**, rồi đo xác nhận hết điện. Ví dụ tài liệu Mitsubishi FR-700 ghi ít nhất 10 phút, Siemens V20 ghi 5 phút."
+  },
+  {
+   "wrong": "Dùng nút STOP của biến tần thay nút dừng khẩn cấp",
+   "why": "Cả hai đều làm động cơ dừng.",
+   "fix": "STOP chỉ là lệnh dừng thường. Có nguy hiểm thì nhấn nút dừng khẩn cấp màu đỏ."
+  },
+  {
+   "wrong": "Nghĩ động cơ đứng yên thì U, V, W không có điện",
+   "why": "Không thấy quay.",
+   "fix": "Biến tần còn nguồn thì đầu ra vẫn có thể nguy hiểm. Coi như luôn có điện."
+  }
+ ],
+ "check": [
+  "Che cột tên ở sơ đồ, nhìn đường cong rồi nói tên khối.",
+  "Tính: động cơ 4 cực chạy 20 Hz. Đáp án: 600 vòng/phút.",
+  "Trả lời: nối nhầm điện lưới vào U, V, W thì sao? Đáp án: hỏng biến tần và nguy hiểm cho người."
+ ],
+ "mnemonic": "**Nắn thẳng – Tích lại – Cắt ra.** Chỉnh lưu, tụ điện, nghịch lưu.",
+ "remember": "Đổi tần số là đổi tốc độ. Tắt điện rồi, tụ trong biến tần vẫn còn điện.",
+ "quiz": [
+  {
+   "q": "Biến tần đổi tốc độ động cơ 3 pha bằng cách nào?",
+   "options": [
+    "Đổi tần số và điện áp cấp cho động cơ",
+    "Đổi số răng của hộp số",
+    "Cắt bớt một pha",
+    "Đổi màu dây"
+   ],
+   "answer": 0,
+   "explain": "Tốc độ từ trường tỉ lệ với tần số. Điện áp đổi theo để động cơ không nóng."
+  },
+  {
+   "q": "Động cơ 4 cực chạy ở 30 Hz. Từ trường quay bao nhiêu?",
+   "options": [
+    "900 vòng/phút",
+    "1800 vòng/phút",
+    "1500 vòng/phút",
+    "450 vòng/phút"
+   ],
+   "answer": 0,
+   "explain": "60 × 30 : 2 = 900. Nhớ 4 cực là 2 cặp cực."
+  },
+  {
+   "q": "Vừa tắt điện biến tần, vì sao chưa được mở nắp?",
+   "options": [
+    "Tụ điện bên trong còn giữ điện áp cao",
+    "Màn hình chưa nguội",
+    "Quạt còn quay",
+    "Sẽ mất dữ liệu"
+   ],
+   "answer": 0,
+   "explain": "Phải chờ đủ thời gian ghi trên nhãn và đo lại. Việc này do người có thẩm quyền làm."
+  },
+  {
+   "q": "Thứ tự các khối trong biến tần là?",
+   "options": [
+    "Chỉnh lưu, tụ điện, nghịch lưu",
+    "Nghịch lưu, tụ điện, chỉnh lưu",
+    "Tụ điện, chỉnh lưu, nghịch lưu",
+    "Nghịch lưu, chỉnh lưu, tụ điện"
+   ],
+   "answer": 0,
+   "explain": "AC thành DC, san phẳng, rồi cắt lại thành AC có tần số mới."
+  },
+  {
+   "q": "Ba đầu U, V, W của biến tần nối tới đâu?",
+   "options": [
+    "Động cơ",
+    "Điện lưới",
+    "Cảm biến",
+    "Nút dừng khẩn cấp"
+   ],
+   "answer": 0,
+   "explain": "U, V, W là đầu ra. Đưa điện lưới vào đây sẽ làm hỏng biến tần."
+  }
+ ],
+ "symbols": [
+  "chinh-luu",
+  "tu-dien",
+  "nghich-luu",
+  "dong-co-3pha",
+  "pe",
+  "w-dien"
+ ],
+ "sources": [
+  {
+   "title": "Mitsubishi Electric, Beginner's Guide for Frequency Inverters, Art. 203603, bản C 04/2011 (FR-D700, FR-E700, FR-F700, FR-A700)",
+   "url": "https://eu-assets.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt08b460f7390937b0/6171833c99d38b0f5a49511f/203603.pdf"
+  },
+  {
+   "title": "Siemens, SINAMICS V20 Operating Instructions, 05/2022: thời gian chờ sau khi ngắt điện",
+   "url": "https://support.industry.siemens.com/cs/attachments/109811111/V20_op_instr_0522_en-US.pdf"
+  },
+  {
+   "title": "Các phép tính trong bài là kiến thức máy điện phổ thông, số đã được tính lại"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

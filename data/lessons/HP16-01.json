@@ -1,0 +1,505 @@
+{
+ "id": "HP16-01",
+ "title": "Mạch điều khiển động cơ",
+ "minutes": 22,
+ "summary": "Một mạch nhỏ 24 V ra lệnh, một mạch lớn 3 pha làm việc. Khởi động từ đứng giữa.",
+ "keywords": [
+  "mạch điều khiển động cơ",
+  "mạch động lực",
+  "contactor",
+  "KM1",
+  "nhấp",
+  "jog",
+  "rơ-le nhiệt"
+ ],
+ "goals": [
+  "Chỉ ra mạch động lực và mạch điều khiển trên cùng một sơ đồ.",
+  "Giải thích vì sao KM1 đã hút mà động cơ vẫn chưa chạy.",
+  "Thấy rơ-le nhiệt cắt lệnh chạy như thế nào."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn không tự tay đẩy đoàn tàu. Bạn gạt một cái cần nhỏ, đầu máy lớn mới kéo tàu. Nút nhấn là cái cần nhỏ, khởi động từ là chỗ chuyển lệnh, động cơ là đầu máy."
+  },
+  "Mạch động cơ luôn có **hai phần** tách nhau:",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Mạch động lực",
+    "Mạch điều khiển"
+   ],
+   "rows": [
+    [
+     "Việc",
+     "Đưa điện mạnh tới động cơ",
+     "Quyết định khi nào chạy"
+    ],
+    [
+     "Điện áp thường gặp",
+     "380 tới 400 V, 3 pha",
+     "24 V DC, có máy dùng 110 hoặc 220 V"
+    ],
+    [
+     "Có gì",
+     "Q1, tiếp điểm chính KM1, F2, M1",
+     "F2 95-96, S0, S1, cuộn dây KM1"
+    ]
+   ]
+  },
+  "Mạch trong bài này chỉ chạy **khi còn giữ nút**. Người ta gọi là chạy **nhấp** (Jog), dùng để nhích máy từng chút. Muốn thả tay mà máy vẫn chạy thì cần mạch tự giữ ở [[bai:HP16-02|bài 16-02]].",
+  {
+   "type": "warn",
+   "text": "Điện 3 pha có thể giết người. Bài này để **hiểu sơ đồ**, không phải hướng dẫn đấu dây. Không mở tủ điện để đối chiếu."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-01-cau-tao.svg",
+  "caption": "Các thiết bị trong mạch chạy một động cơ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Máy cắt Q1",
+    "desc": "Cấp và ngắt điện 3 pha. Tự nhảy khi có ngắn mạch."
+   },
+   {
+    "n": 2,
+    "vi": "Khởi động từ KM1",
+    "desc": "Đóng cắt điện vào động cơ theo lệnh 24 V."
+   },
+   {
+    "n": 3,
+    "vi": "Rơ-le nhiệt F2",
+    "desc": "Theo dõi dòng điện. Quá tải lâu thì ngắt lệnh chạy."
+   },
+   {
+    "n": 4,
+    "vi": "Động cơ M1",
+    "desc": "Biến điện thành chuyển động quay."
+   },
+   {
+    "n": 5,
+    "vi": "Nút chạy S1",
+    "desc": "Màu xanh, tiếp điểm NO."
+   },
+   {
+    "n": 6,
+    "vi": "Nút dừng S0",
+    "desc": "Màu đỏ, tiếp điểm NC."
+   },
+   {
+    "n": 7,
+    "vi": "Đèn P1 và P2",
+    "desc": "P1 báo KM1 đang hút. P2 báo quá tải."
+   },
+   {
+    "n": 8,
+    "vi": "Dây tới động cơ",
+    "desc": "Chỉ có điện khi Q1 và KM1 cùng đóng."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Power circuit",
+   "say": "pao-ờ xơ-kịt",
+   "vi": "Mạch động lực"
+  },
+  {
+   "en": "Control circuit",
+   "say": "cần-trâu xơ-kịt",
+   "vi": "Mạch điều khiển"
+  },
+  {
+   "en": "Jog",
+   "say": "giốc",
+   "vi": "Chạy nhấp"
+  },
+  {
+   "en": "Contactor",
+   "say": "con-tắc-tờ",
+   "vi": "Khởi động từ"
+  },
+  {
+   "en": "Overload relay",
+   "say": "âu-vờ-lâu-đ ri-lây",
+   "vi": "Rơ-le quá tải, rơ-le nhiệt"
+  },
+  {
+   "en": "Start button",
+   "say": "xta-t bắt-tần",
+   "vi": "Nút chạy"
+  },
+  {
+   "en": "Stop button",
+   "say": "xtóp bắt-tần",
+   "vi": "Nút dừng"
+  }
+ ],
+ "principle": [
+  "**Đường của lệnh:** 24 V đi qua F2 (95-96), S0, S1 rồi tới cuộn dây KM1. Bốn thứ mắc **nối tiếp**, nên một chỗ hở là KM1 nhả.",
+  "**Đường của sức mạnh:** L1, L2, L3 đi qua Q1, tiếp điểm chính KM1, F2 rồi tới động cơ.",
+  "Động cơ quay khi đủ **cả hai**: KM1 hút **và** Q1 đang đóng.",
+  {
+   "type": "note",
+   "text": "Đèn P1 lấy tín hiệu từ tiếp điểm phụ của KM1. P1 sáng chỉ nói **KM1 đã hút**, không bảo đảm động cơ đang quay. Muốn biết chắc phải nhìn động cơ hoặc có cảm biến tốc độ."
+  },
+  "**Khi quá tải:** F2 nóng lên, tiếp điểm 95-96 mở ra cắt KM1, đồng thời 97-98 đóng lại làm sáng đèn P2."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-01-so-do.svg",
+  "caption": "Sơ đồ nguyên lý: động lực bên trái, điều khiển bên phải",
+  "blocks": [
+   "Cùng tên **KM1** nhưng xuất hiện ba chỗ: cuộn dây, tiếp điểm chính và tiếp điểm phụ 23-24. Chúng là một thiết bị, cuộn dây hút thì tất cả cùng đổi.",
+   "**F2** cũng vậy: phần đo dòng nằm bên trái, tiếp điểm 95-96 và 97-98 nằm bên phải.",
+   "Ký hiệu: [[kh:contactor|tiếp điểm chính]], [[kh:cuon-day|cuộn dây]], [[kh:nut-nhan|nút nhấn]], [[kh:nc|tiếp điểm NC]]."
+  ]
+ },
+ "example": [
+  "Nhấn S1, đèn P1 sáng, nghe KM1 kêu \"cạch\", nhưng động cơ đứng yên. Suy luận:",
+  {
+   "type": "table",
+   "head": [
+    "Biết gì",
+    "Kết luận"
+   ],
+   "rows": [
+    [
+     "P1 sáng, KM1 kêu",
+     "Mạch điều khiển tốt"
+    ],
+    [
+     "Động cơ không quay",
+     "Lỗi nằm bên mạch động lực"
+    ],
+    [
+     "Nghi chỗ nào",
+     "Q1 chưa đóng hoặc đã nhảy, mất pha, tiếp điểm chính cháy, dây tới động cơ"
+    ]
+   ]
+  },
+  "Phần động lực là điện mạnh, nên người mới dừng ở đây và báo thợ điện. Bạn đã giúp họ bỏ được một nửa chỗ phải tìm."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng**. Không tự đấu mạch này với điện lưới. Mạch thật do thợ điện có chứng chỉ làm, khi đã khoá nguồn.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: chạy nhấp một động cơ",
+   "inputs": [
+    {
+     "id": "Q1",
+     "label": "Máy cắt động lực",
+     "kind": "toggle"
+    },
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "F2",
+     "label": "Quá tải: F2 nhảy",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!F2",
+      "!S0",
+      "S1"
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "KM1"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "F2"
+     ],
+     "out": {
+      "id": "P2",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Q1",
+      "KM1"
+     ],
+     "out": {
+      "id": "M1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "KM1",
+    "M1",
+    "P1",
+    "P2"
+   ],
+   "labels": {
+    "KM1": {
+     "text": "Khởi động từ",
+     "on": "HÚT",
+     "off": "NHẢ"
+    },
+    "M1": {
+     "text": "Động cơ",
+     "on": "QUAY",
+     "off": "ĐỨNG YÊN"
+    },
+    "P1": {
+     "text": "Đèn chạy",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "P2": {
+     "text": "Đèn lỗi",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "bind": {
+    "hot": {
+     "km1": [
+      "KM1"
+     ],
+     "f2": [
+      "F2"
+     ],
+     "s1": [
+      "S1"
+     ],
+     "s0": [
+      "S0"
+     ]
+    },
+    "show": {
+     "show-quay": [
+      "M1"
+     ],
+     "show-dung": [
+      "!M1"
+     ],
+     "show-p1": [
+      "P1"
+     ],
+     "show-p2": [
+      "P2"
+     ]
+    },
+    "move": {
+     "mv-q1": [
+      {
+       "when": [
+        "Q1"
+       ],
+       "to": [
+        0,
+        -9
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Chưa đóng Q1, giữ S1. KM1 hút nhưng động cơ **đứng yên**.",
+     "state": {
+      "Q1": false,
+      "S1": true,
+      "KM1": true,
+      "M1": false
+     }
+    },
+    {
+     "text": "Đóng Q1 rồi giữ S1. Động cơ quay.",
+     "state": {
+      "Q1": true,
+      "S1": true,
+      "M1": true
+     }
+    },
+    {
+     "text": "Thả S1. Động cơ dừng ngay.",
+     "state": {
+      "Q1": true,
+      "S1": false,
+      "M1": false
+     }
+    },
+    {
+     "text": "Bật F2 rồi giữ S1. KM1 không hút, đèn P2 sáng.",
+     "state": {
+      "F2": true,
+      "S1": true,
+      "KM1": false,
+      "P2": true
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-01-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Ra lệnh khi chưa có điện động lực",
+    "look": "Hình động cơ và ô \"KM1\".",
+    "choose": "Để Q1 như lúc đầu (chưa đóng).",
+    "press": "Giữ nút **S1**.",
+    "input": "Không cần nhập số.",
+    "expect": "KM1 HÚT, P1 sáng, nhưng M1 ĐỨNG YÊN.",
+    "ifWrong": "Động cơ quay thì Q1 đang đóng. Bấm Q1 để ngắt."
+   },
+   {
+    "do": "Cho động cơ chạy",
+    "look": "Cần gạt trên hình Q1.",
+    "choose": "Nút **Q1**, sau đó **S1**.",
+    "press": "Bấm Q1 một lần. Giữ S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Cần gạt Q1 nhích lên, cánh quạt trên động cơ quay.",
+    "ifWrong": "Không quay thì xem F2 có đang bật không."
+   },
+   {
+    "do": "Thả tay",
+    "look": "Ô \"M1\".",
+    "choose": "Không chọn nút nào.",
+    "press": "Nhấc tay khỏi S1.",
+    "input": "Không cần nhập số.",
+    "expect": "M1 ĐỨNG YÊN. Đây là chạy nhấp.",
+    "ifWrong": "Vẫn quay thì tay còn chạm nút."
+   },
+   {
+    "do": "Giả quá tải",
+    "look": "Tiếp điểm F2 ở đầu dòng thứ nhất của sơ đồ bậc thang.",
+    "choose": "Nút **F2**.",
+    "press": "Bấm F2, rồi giữ S1.",
+    "input": "Không cần nhập số.",
+    "expect": "KM1 NHẢ, P2 SÁNG. Đường màu cam bị chặn ngay ở F2.",
+    "ifWrong": "KM1 vẫn hút thì F2 chưa bật."
+   }
+  ]
+ },
+ "expected": [
+  "Bốn việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Chỉ được trên sơ đồ: phần nào là động lực, phần nào là điều khiển."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đèn chạy sáng nên tin chắc động cơ đang quay",
+   "why": "Đèn lấy tín hiệu từ KM1.",
+   "fix": "Nhìn trục hoặc quạt động cơ từ ngoài cửa che."
+  },
+  {
+   "wrong": "Thấy KM1 ở ba chỗ, tưởng ba thiết bị",
+   "why": "Sơ đồ tách các phần của một thiết bị ra.",
+   "fix": "Tên giống nhau là cùng một thiết bị."
+  },
+  {
+   "wrong": "F2 nhảy thì nhấn đặt lại liên tục",
+   "why": "Muốn chạy tiếp cho nhanh.",
+   "fix": "F2 nhảy vì động cơ quá tải. Báo kỹ thuật tìm nguyên nhân trước khi đặt lại."
+  }
+ ],
+ "check": [
+  "Che phần chữ, chỉ vào từng ký hiệu trên sơ đồ và nói tên.",
+  "Trả lời: S0 bị đứt dây thì nhấn S1 có chạy không? Đáp án: không, vì mạch nối tiếp bị hở."
+ ],
+ "mnemonic": "**Mạch nhỏ ra lệnh, mạch lớn ra sức.** KM1 là cây cầu giữa hai bên.",
+ "remember": "Động cơ chỉ quay khi có cả lệnh điều khiển và điện động lực.",
+ "quiz": [
+  {
+   "q": "KM1 đã hút nhưng động cơ không quay. Lỗi nằm bên nào?",
+   "options": [
+    "Mạch động lực",
+    "Mạch điều khiển",
+    "Nút S1",
+    "Đèn P1"
+   ],
+   "answer": 0,
+   "explain": "KM1 hút được nghĩa là phần ra lệnh đã làm xong việc."
+  },
+  {
+   "q": "Bốn thứ F2, S0, S1, cuộn KM1 mắc nối tiếp. Nghĩa là gì?",
+   "options": [
+    "Hở một chỗ là KM1 không hút",
+    "Hở một chỗ vẫn chạy",
+    "Mỗi thứ chạy riêng",
+    "Điện áp tăng gấp bốn"
+   ],
+   "answer": 0,
+   "explain": "Nối tiếp chỉ có một đường đi."
+  },
+  {
+   "q": "Chạy nhấp (Jog) là gì?",
+   "options": [
+    "Giữ nút thì chạy, thả nút thì dừng",
+    "Nhấn một lần chạy mãi",
+    "Chạy ngược chiều",
+    "Chạy khi quá tải"
+   ],
+   "answer": 0,
+   "explain": "Dùng để nhích máy từng chút."
+  },
+  {
+   "q": "Rơ-le nhiệt F2 nhảy thì chuyện gì xảy ra?",
+   "options": [
+    "Tiếp điểm 95-96 mở, KM1 nhả",
+    "Q1 cháy",
+    "Động cơ chạy nhanh hơn",
+    "Nút S1 tự nhấn"
+   ],
+   "answer": 0,
+   "explain": "F2 cắt mạch điều khiển, KM1 nhả nên động cơ mất điện."
+  },
+  {
+   "q": "Đèn P1 trong bài báo điều gì?",
+   "options": [
+    "Khởi động từ KM1 đang hút",
+    "Động cơ chắc chắn đang quay",
+    "Điện áp đủ 3 pha",
+    "Có người nhấn S0"
+   ],
+   "answer": 0,
+   "explain": "P1 nối qua tiếp điểm phụ của KM1."
+  }
+ ],
+ "symbols": [
+  "cb",
+  "contactor",
+  "role-nhiet",
+  "cuon-day",
+  "nut-nhan",
+  "dong-co-3pha"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

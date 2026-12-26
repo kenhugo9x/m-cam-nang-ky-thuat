@@ -1,0 +1,483 @@
+{
+ "id": "HP12-01",
+ "title": "Cấu tạo máy bắt vít và bộ cấp vít",
+ "minutes": 18,
+ "summary": "Máy bắt vít gồm bộ cấp vít, đầu bắt vít, trục di chuyển, đồ gá và bộ điều khiển. Bộ cấp vít đưa ra từng con một.",
+ "keywords": [
+  "bắt vít",
+  "phễu rung",
+  "cấp vít",
+  "ray dẫn",
+  "tách vít",
+  "screw feeder"
+ ],
+ "goals": [
+  "Chỉ được 8 cụm chính của máy bắt vít.",
+  "Kể được con vít đi từ phễu tới đầu bắt vít qua những chặng nào.",
+  "Phân biệt kiểu **hút** vít và kiểu **thổi** vít."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Thợ mộc làm việc cần ba thứ: hộp vít, bàn tay nhặt từng con vít, và tuốc nơ vít. Máy bắt vít cũng vậy. Bộ cấp vít là hộp vít cộng bàn tay nhặt. Đầu bắt vít là tuốc nơ vít."
+  },
+  "**Máy bắt vít tự động** làm bốn việc, lặp đi lặp lại:",
+  {
+   "type": "list",
+   "items": [
+    "**Xếp** vít cho đúng chiều.",
+    "**Lấy** đúng một con vít.",
+    "**Đưa** vít tới đúng lỗ.",
+    "**Siết** tới đúng lực rồi kiểm tra."
+   ],
+   "ordered": true
+  },
+  "Bài này học việc 1 và 2. Việc 4 ở [[bai:HP12-02|bài 2]], việc 3 ở [[bai:HP12-03|bài 3]].",
+  {
+   "type": "note",
+   "text": "Máy ở mỗi nhà máy có hình dáng khác nhau: loại để bàn, loại dây chuyền, loại tay máy. Tên các cụm thì gần như giống nhau."
+  },
+  {
+   "type": "warn",
+   "text": "Đầu bắt vít chạy rất nhanh và mũi vít cứng, nhọn. Không đưa tay vào khi máy còn điện hoặc còn khí nén, kể cả lúc máy đang đứng yên."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp12-01-cau-tao.svg",
+  "caption": "Máy bắt vít nhìn từ phía trước (cửa che được bỏ đi cho dễ nhìn)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Khung máy",
+    "desc": "Giữ mọi cụm đúng chỗ. Khung rung lắc thì vít bắt lệch."
+   },
+   {
+    "n": 2,
+    "vi": "Phễu rung",
+    "desc": "Chứa vít. Rung nhẹ để vít tự bò lên và xếp hàng."
+   },
+   {
+    "n": 3,
+    "vi": "Ray dẫn",
+    "desc": "Đường cho vít xếp hàng một, đầu vít nằm trên, thân vít thõng xuống."
+   },
+   {
+    "n": 4,
+    "vi": "Bộ tách vít",
+    "desc": "Cho qua đúng **một** con mỗi lần."
+   },
+   {
+    "n": 5,
+    "vi": "Đầu bắt vít",
+    "desc": "Có motor và mũi vít để siết."
+   },
+   {
+    "n": 6,
+    "vi": "Trục di chuyển",
+    "desc": "Đưa đầu bắt vít từ chỗ lấy vít tới lỗ cần bắt."
+   },
+   {
+    "n": 7,
+    "vi": "Đồ gá",
+    "desc": "Khuôn giữ sản phẩm nằm đúng một chỗ."
+   },
+   {
+    "n": 8,
+    "vi": "Bộ điều khiển và màn hình",
+    "desc": "Ra lệnh, hiện kết quả OK hay NG."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Screwdriving machine",
+   "say": "x-cờ-ru đrai-vinh mờ-sin",
+   "vi": "Máy bắt vít"
+  },
+  {
+   "en": "Screw feeder",
+   "say": "x-cờ-ru phi-đờ",
+   "vi": "Bộ cấp vít"
+  },
+  {
+   "en": "Vibratory bowl",
+   "say": "vai-brờ-tơ-ri bâu",
+   "vi": "Phễu rung"
+  },
+  {
+   "en": "Rail",
+   "say": "rêu",
+   "vi": "Ray dẫn"
+  },
+  {
+   "en": "Escapement",
+   "say": "ít-xờ-kếp-mần",
+   "vi": "Bộ tách từng con"
+  },
+  {
+   "en": "Vacuum pick-up",
+   "say": "va-kiu-ầm píc-ắp",
+   "vi": "Lấy vít bằng khí hút"
+  },
+  {
+   "en": "Blow feed",
+   "say": "blâu phít",
+   "vi": "Cấp vít bằng khí thổi"
+  },
+  {
+   "en": "Jig",
+   "say": "chích",
+   "vi": "Đồ gá"
+  }
+ ],
+ "principle": [
+  "**Phễu rung.** Lòng phễu có một đường dốc xoắn. Phễu rung rất nhanh với biên độ nhỏ làm vít nhích dần lên dốc. Con nào nằm sai chiều sẽ rơi trở lại lòng phễu.",
+  "**Ray dẫn.** Hai thanh song song, khe ở giữa **rộng hơn thân vít nhưng hẹp hơn đầu vít**. Nhờ vậy vít treo bằng đầu và luôn đứng thẳng.",
+  "**Bộ tách vít.** Thanh trượt có một rãnh chỉ vừa một con. Vít rơi vào rãnh, thanh trượt mang nó ra chỗ lấy và cùng lúc chặn con sau.",
+  "**Đưa vít tới đầu bắt vít** có hai kiểu hay gặp:",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Kiểu hút",
+    "Kiểu thổi"
+   ],
+   "rows": [
+    [
+     "Cách làm",
+     "Đầu vít chạy tới, hút hoặc dùng nam châm giữ vít",
+     "Khí nén đẩy vít qua ống mềm tới đầu vít"
+    ],
+    [
+     "Hay dùng khi",
+     "Vít nhỏ, lỗ ở chỗ hẹp",
+     "Cần nhanh, đầu vít ở xa bộ cấp"
+    ],
+    [
+     "Hay hỏng ở",
+     "Ống hút hở, nghẹt, mòn",
+     "Ống gập, vít xoay ngang trong ống"
+    ],
+    [
+     "Nhìn vào đâu",
+     "Trị số chân không trên màn hình",
+     "Ống trong suốt có vít kẹt không"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Vít càng ngắn so với đầu vít thì càng dễ lật ngang trong ống thổi. Vì vậy đổi loại vít phải do kỹ thuật chỉnh lại bộ cấp."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp12-01-so-do.svg",
+  "caption": "Đường đi của con vít",
+  "blocks": [
+   "Đi theo mũi tên từ ô đầu tiên. Sau **bộ tách vít** đường chia làm hai. Máy của bạn thường chỉ dùng **một** trong hai kiểu.",
+   "Khi máy báo thiếu vít, hãy lần đúng theo hình này: phễu còn vít không, ray có vít không, bộ tách có thả vít không, đầu hút có giữ vít không."
+  ]
+ },
+ "example": [
+  "Máy đang chạy tốt thì cứ vài chục con lại dừng, báo \"Không có vít\". Người vận hành đứng ngoài cửa che và nhìn từng chặng:",
+  {
+   "type": "table",
+   "head": [
+    "Chặng",
+    "Thấy gì",
+    "Kết luận"
+   ],
+   "rows": [
+    [
+     "Phễu",
+     "Còn nửa phễu vít, đang rung",
+     "Tốt"
+    ],
+    [
+     "Đầu ray",
+     "Có một con nằm **nghiêng**, chặn con sau",
+     "Kẹt ở đây"
+    ],
+    [
+     "Bộ tách",
+     "Rãnh trống",
+     "Trống vì ray bị chặn"
+    ]
+   ]
+  },
+  "Người vận hành nhấn dừng theo quy trình và báo đúng một câu: \"Vít kẹt nghiêng ở đầu ray, bộ tách trống\". Kỹ thuật viên biết ngay phải mang gì và xem chỗ nào. Sau đó phát hiện lô vít mới lẫn vài con cong."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy thật: chỉ quan sát từ ngoài cửa che. Không mở cửa, không thò tay lấy vít, không ấn hay che cảm biến để máy chạy tiếp.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: bộ cấp thả ra từng con vít",
+   "diagram": "assets/diagrams/hp12-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Phễu rung",
+     "text": "Vít bò lên và rơi vào ray. Trên ray đang có 3 con xếp hàng.",
+     "on": [
+      "pheu"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Vít xếp hàng chờ",
+     "text": "Cảm biến phía trên ray thấy vít nên đèn sáng: **còn vít**.",
+     "on": [
+      "ray",
+      "cb"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Một con rơi vào rãnh",
+     "text": "Con đầu tiên vào rãnh của thanh trượt. Rãnh chỉ vừa một con.",
+     "on": [
+      "truot"
+     ],
+     "show": [],
+     "move": {
+      "mv-v1": [
+       42,
+       0
+      ],
+      "mv-v2": [
+       12,
+       0
+      ],
+      "mv-v3": [
+       12,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Thanh trượt mang vít ra",
+     "text": "Thanh trượt chạy sang phải. Thân của nó chặn con vít kế tiếp lại.",
+     "on": [
+      "truot"
+     ],
+     "show": [],
+     "move": {
+      "mv-v1": [
+       108,
+       0
+      ],
+      "mv-truot": [
+       66,
+       0
+      ],
+      "mv-v2": [
+       30,
+       0
+      ],
+      "mv-v3": [
+       30,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Đầu hút xuống lấy vít",
+     "text": "Đầu hút chạm đầu vít và giữ lại bằng khí hút.",
+     "on": [
+      "cb"
+     ],
+     "show": [],
+     "move": {
+      "mv-v1": [
+       108,
+       0
+      ],
+      "mv-truot": [
+       66,
+       0
+      ],
+      "mv-hut": [
+       0,
+       22
+      ],
+      "mv-v2": [
+       30,
+       0
+      ],
+      "mv-v3": [
+       30,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Nhấc vít đi, thanh trượt về",
+     "text": "Đầu hút mang vít lên. Thanh trượt về chỗ cũ để nhận con tiếp theo.",
+     "on": [
+      "truot"
+     ],
+     "show": [],
+     "move": {
+      "mv-v1": [
+       108,
+       -22
+      ],
+      "mv-v2": [
+       30,
+       0
+      ],
+      "mv-v3": [
+       30,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem vít xếp hàng",
+    "look": "Ba con vít trên ray và ô vuông xanh ghi \"cảm biến có vít\".",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Ray và cảm biến chuyển vàng ở bước 2.",
+    "ifWrong": "Không thấy đổi màu thì xem dòng chữ đã ghi \"Bước 2/6\" chưa."
+   },
+   {
+    "do": "Xem việc tách một con",
+    "look": "Ô vàng có rãnh trắng, là thanh trượt.",
+    "choose": "Bước 3 và 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Chỉ **một** con vít đi theo thanh trượt. Hai con kia dừng lại.",
+    "ifWrong": "Bấm nhanh quá không kịp nhìn thì bấm **Lùi** hai lần rồi xem lại."
+   },
+   {
+    "do": "Xem đầu hút lấy vít",
+    "look": "Khối xanh dương phía trên bên phải.",
+    "choose": "Bước 5 và 6.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đầu hút xuống, rồi vít đi lên cùng nó. Thanh trượt quay về.",
+    "ifWrong": "Vít không đi lên thì bạn đang ở bước 5, bấm thêm một lần."
+   },
+   {
+    "do": "Tự vẽ lại đường đi của vít",
+    "look": "Hình ở mục 8.",
+    "choose": "Chọn kiểu hút hoặc kiểu thổi mà bạn đã thấy ở xưởng.",
+    "press": "Không nhấn nút. Dùng bút vẽ 5 ô nối bằng mũi tên.",
+    "input": "Ghi: Phễu, Ray, Bộ tách, Đầu bắt vít, Sản phẩm.",
+    "expect": "Đủ 5 ô đúng thứ tự.",
+    "ifWrong": "Quên ô nào thì chạy lại mô phỏng từ đầu và đọc tên từng bước."
+   }
+  ]
+ },
+ "expected": [
+  "Kể được 5 chặng của con vít mà không nhìn hình.",
+  "Nói được vì sao vít treo được trên ray: khe rộng hơn thân, hẹp hơn đầu."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đổ thật đầy vít vào phễu",
+   "why": "Nghĩ đầy thì đỡ phải châm.",
+   "fix": "Quá đầy thì vít đè nhau, không bò lên được. Châm tới vạch mà nhà máy quy định."
+  },
+  {
+   "wrong": "Đổ lẫn hai loại vít",
+   "why": "Nhìn hai loại gần giống nhau.",
+   "fix": "So mã trên bao vít với phiếu sản xuất trước khi đổ. Lỡ đổ lẫn thì dừng và báo ngay, đừng tự nhặt."
+  },
+  {
+   "wrong": "Thò tay gạt con vít kẹt",
+   "why": "Thấy máy đang đứng yên.",
+   "fix": "Máy đứng yên vì đang chờ vít. Có vít là nó chạy ngay. Phải dừng máy và khoá nguồn theo quy trình, do người được giao làm."
+  }
+ ],
+ "check": [
+  "Che chữ, chỉ vào từng số trên hình mục 4 và đọc tên.",
+  "Lần tới ở xưởng, đứng ngoài cửa che và tìm 3 thứ: phễu, ray, bộ tách. Hỏi người phụ trách máy dùng kiểu hút hay kiểu thổi."
+ ],
+ "mnemonic": "**Phễu xếp – Ray chờ – Tách một – Đầu lấy.**",
+ "remember": "Bộ cấp vít có một việc: đưa ra đúng một con vít, đúng chiều, đúng lúc.",
+ "quiz": [
+  {
+   "q": "Bộ tách vít dùng để làm gì?",
+   "options": [
+    "Cho qua đúng một con vít mỗi lần",
+    "Siết vít chặt hơn",
+    "Đếm số sản phẩm",
+    "Làm sạch vít"
+   ],
+   "answer": 0,
+   "explain": "Thanh trượt chỉ vừa một con, nên con sau phải chờ."
+  },
+  {
+   "q": "Vì sao vít treo được trên ray?",
+   "options": [
+    "Khe ray rộng hơn thân vít nhưng hẹp hơn đầu vít",
+    "Vì ray có keo dính",
+    "Vì vít nhẹ hơn không khí",
+    "Vì motor giữ vít"
+   ],
+   "answer": 0,
+   "explain": "Thân lọt qua khe, đầu bị giữ lại nên vít đứng thẳng."
+  },
+  {
+   "q": "Kiểu thổi vít hay hỏng ở đâu?",
+   "options": [
+    "Ống mềm bị gập hoặc vít xoay ngang trong ống",
+    "Đồ gá sản phẩm",
+    "Màn hình",
+    "Nút dừng khẩn cấp"
+   ],
+   "answer": 0,
+   "explain": "Vít đi trong ống bằng khí nén nên ống là chỗ cần nhìn đầu tiên."
+  },
+  {
+   "q": "Phễu còn vít, ray trống. Nghi chỗ nào?",
+   "options": [
+    "Đoạn từ phễu ra ray, hoặc phễu không rung",
+    "Motor siết vít",
+    "Đồ gá",
+    "Cảm biến lực siết"
+   ],
+   "answer": 0,
+   "explain": "Vít có trong phễu mà không ra ray, vậy chỗ tắc nằm ở giữa hai cụm này."
+  },
+  {
+   "q": "Thấy một con vít kẹt ở ray, máy đang đứng yên. Bạn làm gì?",
+   "options": [
+    "Dừng máy theo quy trình và báo đúng chỗ kẹt",
+    "Thò tay gạt nhanh",
+    "Dùng tua vít chọc vào khi máy còn điện",
+    "Tăng độ rung thật mạnh"
+   ],
+   "answer": 0,
+   "explain": "Máy đang chờ vít, vít thông là nó chạy ngay."
+  }
+ ],
+ "symbols": [
+  "w-kep-tay",
+  "w-tu-chay",
+  "cb-tiem-can"
+ ],
+ "sources": [
+  {
+   "title": "Assembly Magazine: các kiểu cấp vít",
+   "url": "https://www.assemblymag.com/articles/97453-options-for-screwfeeding"
+  },
+  {
+   "title": "Assembly Magazine: cấp và siết vít nhỏ",
+   "url": "https://www.assemblymag.com/articles/99106-tips-for-feeding-and-driving-small-screws"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

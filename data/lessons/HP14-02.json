@@ -1,0 +1,420 @@
+{
+ "id": "HP14-02",
+ "title": "Nguồn laser, đầu laser và quang học",
+ "minutes": 20,
+ "summary": "Tia đi từ nguồn, qua hai gương quay và thấu kính, tới sản phẩm. Sai khoảng cách là mờ ngay.",
+ "keywords": [
+  "nguồn laser",
+  "galvo",
+  "gương quét",
+  "thấu kính",
+  "f-theta",
+  "tiêu cự",
+  "CO2",
+  "fiber"
+ ],
+ "goals": [
+  "Kể đường đi của tia từ nguồn tới sản phẩm.",
+  "Nói được hai gương làm việc gì.",
+  "Hiểu tiêu cự và vì sao sai khoảng cách thì dấu mờ."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn cầm gương nhỏ hứng nắng rồi chiếu lên tường. Tay chỉ xoay nhẹ mà đốm nắng trên tường chạy rất xa và rất nhanh. Đầu laser có hai chiếc gương như vậy, do motor xoay."
+  },
+  {
+   "type": "warn",
+   "text": "**An toàn laser.** Tia laser công nghiệp có thể làm **mù mắt vĩnh viễn** trong nháy mắt, nhanh hơn lúc bạn kịp chớp mắt. Nhiều loại **không nhìn thấy được**. Tia **dội lại** từ kim loại cũng nguy hiểm. Tia còn làm bỏng da và gây cháy. Không nhìn vào đầu laser, kể cả khi thấy không sáng."
+  },
+  "Đường đi của tia qua ba phần:",
+  {
+   "type": "list",
+   "items": [
+    "**Nguồn laser**: nơi tạo ra tia.",
+    "**Đầu laser**: hai gương xoay để chỉ hướng tia.",
+    "**Quang học**: thấu kính gom tia thành chấm nhỏ trên sản phẩm."
+   ],
+   "ordered": true
+  },
+  "Đầu laser đứng yên mà chữ vẫn chạy khắp bề mặt, vì chỉ có hai gương nhỏ bên trong chuyển động.",
+  {
+   "type": "note",
+   "text": "Có máy gắn cả đầu laser lên trục để đánh dấu vùng rộng hơn. Hai cách này có thể dùng chung."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp14-02-cau-tao.svg",
+  "caption": "Bên trong đầu laser (kiểu dẫn tia bằng sợi quang)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nguồn laser",
+    "desc": "Tạo ra tia. Có thể nằm trong tủ, cách xa đầu laser."
+   },
+   {
+    "n": 2,
+    "vi": "Sợi quang",
+    "desc": "Dẫn tia từ nguồn tới đầu. **Không bẻ gập, không giẫm lên**. Máy CO2 thường dùng gương thay cho sợi quang."
+   },
+   {
+    "n": 3,
+    "vi": "Bộ mở rộng chùm tia",
+    "desc": "Làm chùm tia to ra trước khi gom lại, nhờ vậy chấm cuối cùng nhỏ hơn."
+   },
+   {
+    "n": 4,
+    "vi": "Gương X",
+    "desc": "Xoay thì chấm chạy ngang."
+   },
+   {
+    "n": 5,
+    "vi": "Gương Y",
+    "desc": "Xoay thì chấm chạy dọc."
+   },
+   {
+    "n": 6,
+    "vi": "Thấu kính f-theta",
+    "desc": "Gom tia thành chấm nhỏ, giữ nét trên cả một mặt phẳng."
+   },
+   {
+    "n": 7,
+    "vi": "Kính bảo vệ",
+    "desc": "Che thấu kính khỏi khói và bụi. Bẩn là dấu mờ."
+   },
+   {
+    "n": 8,
+    "vi": "Khoảng cách làm việc",
+    "desc": "Từ đầu laser tới bề mặt. Phải đúng theo tài liệu."
+   },
+   {
+    "n": 9,
+    "vi": "Sản phẩm",
+    "desc": "Bề mặt nằm đúng chỗ tia hội tụ."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Laser source",
+   "say": "lây-dờ xo-x",
+   "vi": "Nguồn laser"
+  },
+  {
+   "en": "Fiber laser",
+   "say": "phai-bờ lây-dờ",
+   "vi": "Laser sợi quang"
+  },
+  {
+   "en": "Galvo scanner",
+   "say": "gan-vâu x-ke-nờ",
+   "vi": "Bộ gương quét"
+  },
+  {
+   "en": "Beam expander",
+   "say": "bim ích-pen-đờ",
+   "vi": "Bộ mở rộng chùm tia"
+  },
+  {
+   "en": "F-theta lens",
+   "say": "ép-thê-tờ len-z",
+   "vi": "Thấu kính quét phẳng"
+  },
+  {
+   "en": "Focal length",
+   "say": "phâu-cồ leng",
+   "vi": "Tiêu cự"
+  },
+  {
+   "en": "Working distance",
+   "say": "uốc-kinh đít-tần-x",
+   "vi": "Khoảng cách làm việc"
+  },
+  {
+   "en": "Protective window",
+   "say": "prâu-tếch-tiv uyn-đâu",
+   "vi": "Kính bảo vệ"
+  }
+ ],
+ "principle": [
+  "**Các loại nguồn hay gặp.** Tên gọi nói về cách tạo ra tia:",
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Hay dùng cho",
+    "Ghi nhớ"
+   ],
+   "rows": [
+    [
+     "Sợi quang (Fiber)",
+     "Kim loại, nhiều loại nhựa",
+     "Tia không nhìn thấy"
+    ],
+    [
+     "CO2",
+     "Giấy, gỗ, thuỷ tinh, một số nhựa",
+     "Tia không nhìn thấy"
+    ],
+    [
+     "UV",
+     "Nhựa và vật liệu dễ cháy sém",
+     "Ít làm nóng"
+    ],
+    [
+     "Xanh lục (Green)",
+     "Vật liệu đặc biệt",
+     "Mắt thấy màu xanh, vẫn rất nguy hiểm"
+    ]
+   ]
+  },
+  "Trang của CAJO liệt kê cả bốn loại này. **Máy của bạn là loại nào thì phải đọc nhãn.**",
+  "**Hai gương quét** (Galvo). Mỗi gương gắn trên một motor nhỏ xoay qua xoay lại rất nhanh. Gương X lo chiều ngang, gương Y lo chiều dọc. Phối hợp hai chiều thì vẽ được mọi hình.",
+  "**Tiêu cự.** Sau thấu kính, tia hẹp dần, nhỏ nhất ở một khoảng cách nhất định, rồi lại toè ra. Chỗ nhỏ nhất là chỗ **nét**.",
+  "**Vì sao chấm to thì mờ?** Vẫn bấy nhiêu năng lượng nhưng trải ra diện tích rộng hơn. Chấm to gấp đôi về đường kính thì diện tích gấp **bốn**, sức nóng mỗi chỗ chỉ còn **một phần tư**.",
+  {
+   "type": "note",
+   "text": "Sản phẩm dày thêm, đồ gá mòn hay đặt kênh đều làm đổi khoảng cách. Không ai chạm vào máy mà dấu vẫn mờ là vì vậy."
+  },
+  {
+   "type": "warn",
+   "text": "**Khoá liên động** ở cửa sẽ tắt laser khi cửa mở. Không cắm chìa giả, không dán nam châm, không nối tắt, không tháo tấm che. Khoá hỏng thì **ngừng dùng máy** và báo người phụ trách an toàn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp14-02-so-do.svg",
+  "caption": "Khoảng cách quyết định độ nét",
+  "blocks": [
+   "Nhìn thanh cam, là bề mặt sản phẩm. Hình giữa: thanh cam nằm đúng chỗ tia nhỏ nhất.",
+   "Hai hình bên: quá gần hay quá xa đều cho chấm to và mờ như nhau. Vì vậy chỉ nhìn dấu mờ thì **chưa biết** phải nâng hay hạ."
+  ]
+ },
+ "example": [
+  "Sáng nay dấu mờ. Hôm qua vẫn rõ. Kỹ thuật viên hỏi: \"Có đổi hàng không?\" Có, từ nắp dày 5 mm sang nắp dày 8 mm.",
+  "Bề mặt cao lên 3 mm, tức là gần đầu laser hơn 3 mm. Tia chưa kịp hội tụ. Laser không yếu, kính không bẩn, chỉ sai **khoảng cách làm việc**.",
+  "Người được giao sẽ chỉnh lại chiều cao theo tài liệu, hoặc chọn đúng chương trình của nắp 8 mm. Người vận hành chỉ cần nhớ báo: \"Vừa đổi sang hàng dày hơn\"."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại, không có tia laser. Khi đứng trước máy thật: chỉ chạy khi cửa che đã đóng và máy hút khói đang bật. Không mở cửa, không nhìn vào đầu laser, không vô hiệu hoá khoá liên động.",
+  "tools": [
+   "tờ giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đường đi của tia và gương quét",
+   "diagram": "assets/diagrams/hp14-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Nguồn tạo tia",
+     "text": "Nguồn laser phát tia vào sợi quang.",
+     "on": [
+      "nguon"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Qua bộ mở rộng",
+     "text": "Chùm tia được làm to ra.",
+     "on": [
+      "nguon",
+      "gian"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Gặp hai gương",
+     "text": "Tia dội qua gương X rồi gương Y, sau đó đi xuống.",
+     "on": [
+      "gian"
+     ],
+     "show": [
+      "show-tia"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Qua thấu kính, tới sản phẩm",
+     "text": "Thấu kính gom tia thành chấm nhỏ ở **giữa** sản phẩm.",
+     "on": [
+      "kinh"
+     ],
+     "show": [
+      "show-tia",
+      "show-giua"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Gương xoay, chấm chạy sang trái",
+     "text": "Đầu laser đứng yên. Chỉ gương xoay nhẹ mà chấm đã dời đi.",
+     "on": [
+      "kinh"
+     ],
+     "show": [
+      "show-tia",
+      "show-trai"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Gương xoay ngược lại",
+     "text": "Chấm chạy sang phải. Lặp lại rất nhanh thì thành nét chữ.",
+     "on": [
+      "kinh"
+     ],
+     "show": [
+      "show-tia",
+      "show-phai"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Lần đường đi của tia",
+    "look": "Đường màu đỏ.",
+    "choose": "Bước 1 tới 4.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường đỏ đi qua hai gương, thấu kính, tới giữa miếng cam.",
+    "ifWrong": "Chưa tới miếng cam thì bạn chưa ở \"Bước 4/6\"."
+   },
+   {
+    "do": "Xem gương làm chấm di chuyển",
+    "look": "Chấm đỏ trên miếng cam.",
+    "choose": "Bước 5 và 6.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Chấm chạy sang trái rồi sang phải. Nguồn và thấu kính không di chuyển.",
+    "ifWrong": "Chấm vẫn ở giữa thì bấm thêm một lần."
+   },
+   {
+    "do": "Thử tiêu cự bằng giấy",
+    "look": "Hai ngón tay và một tờ giấy.",
+    "choose": "Chụm hai cây bút thành hình chữ V ngược, điểm chụm là chỗ hội tụ.",
+    "press": "Không nhấn nút. Đưa tờ giấy lên xuống qua điểm chụm.",
+    "input": "Không cần nhập số.",
+    "expect": "Ở đúng điểm chụm, hai đầu bút chạm nhau. Cao hơn hay thấp hơn thì hai bút cách xa nhau.",
+    "ifWrong": "Không hình dung được thì xem lại ba hình ở mục 8."
+   },
+   {
+    "do": "Tự kể lại",
+    "look": "Hình ở mục 4.",
+    "choose": "Che phần chú thích.",
+    "press": "Không nhấn nút. Đọc tên từ số 1 tới số 9.",
+    "input": "Không cần nhập số.",
+    "expect": "Đúng thứ tự: nguồn, sợi quang, mở rộng, gương X, gương Y, thấu kính, kính bảo vệ, khoảng cách, sản phẩm.",
+    "ifWrong": "Lẫn gương với thấu kính thì nhớ: gương **bẻ hướng**, kính **gom lại**."
+   }
+  ]
+ },
+ "expected": [
+  "Kể được đường đi của tia không nhìn hình.",
+  "Giải thích được vì sao đổi hàng dày hơn thì dấu mờ."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dấu mờ là tăng công suất ngay",
+   "why": "Nghĩ laser yếu.",
+   "fix": "Xem khoảng cách và kính bảo vệ trước. Tăng công suất khi sai tiêu cự chỉ làm vết cháy to thêm."
+  },
+  {
+   "wrong": "Lau thấu kính bằng vạt áo",
+   "why": "Thấy kính bẩn.",
+   "fix": "Kính sẽ xước và hỏng, lại còn đứng gần chỗ tia ra. Chỉ người được đào tạo mới lau, khi máy đã khoá nguồn, bằng vật liệu hãng chỉ định."
+  },
+  {
+   "wrong": "Cuộn gập dây sợi quang cho gọn",
+   "why": "Trông giống dây điện.",
+   "fix": "Bên trong là sợi thuỷ tinh. Gãy là tia có thể thoát ra. Để nguyên và báo nếu dây bị đè."
+  }
+ ],
+ "check": [
+  "Trả lời: chấm chạy ngang được nhưng không chạy dọc. Nghi gì? Đáp án: gương Y hoặc phần điều khiển của nó.",
+  "Trả lời: dấu rõ ở giữa, mờ ở một góc. Đáp án: nghi sản phẩm đặt nghiêng, góc đó sai khoảng cách."
+ ],
+ "mnemonic": "**Nguồn – Gương – Kính – Hàng.** Gương bẻ hướng, kính gom lại.",
+ "remember": "Đúng khoảng cách thì nét. Gần quá hay xa quá đều mờ.",
+ "quiz": [
+  {
+   "q": "Bộ phận nào làm chấm laser chạy thành chữ?",
+   "options": [
+    "Hai gương quét X và Y",
+    "Kính bảo vệ",
+    "Máy hút khói",
+    "Nhãn máy"
+   ],
+   "answer": 0,
+   "explain": "Gương xoay thì tia đổi hướng, chấm chạy trên bề mặt."
+  },
+  {
+   "q": "Thấu kính f-theta dùng để làm gì?",
+   "options": [
+    "Gom tia thành chấm nhỏ trên mặt phẳng",
+    "Tạo ra tia laser",
+    "Hút khói",
+    "Đếm sản phẩm"
+   ],
+   "answer": 0,
+   "explain": "Thấu kính gom tia, còn nguồn mới tạo ra tia."
+  },
+  {
+   "q": "Đổi sang hàng dày hơn, dấu bị mờ. Nghi gì trước?",
+   "options": [
+    "Sai khoảng cách làm việc",
+    "Nguồn laser hỏng",
+    "Mất kết nối",
+    "Hết mực"
+   ],
+   "answer": 0,
+   "explain": "Bề mặt cao lên nên không còn nằm ở chỗ tia hội tụ."
+  },
+  {
+   "q": "Chấm sáng to gấp đôi đường kính thì sức nóng ở mỗi chỗ thế nào?",
+   "options": [
+    "Còn khoảng một phần tư",
+    "Gấp đôi",
+    "Không đổi",
+    "Gấp bốn"
+   ],
+   "answer": 0,
+   "explain": "Diện tích gấp bốn mà năng lượng như cũ nên chia ra ít đi."
+  },
+  {
+   "q": "Vì sao không được bẻ gập sợi quang?",
+   "options": [
+    "Bên trong là sợi thuỷ tinh dẫn tia laser, gãy là rất nguy hiểm",
+    "Vì nó đắt màu",
+    "Vì nó dẫn nước",
+    "Vì nó chứa khí nén"
+   ],
+   "answer": 0,
+   "explain": "Sợi gãy có thể để tia thoát ra ngoài."
+  }
+ ],
+ "symbols": [
+  "w-laser",
+  "khoa-lien-dong"
+ ],
+ "sources": [
+  {
+   "title": "CAJO: các hệ thống gắn vào dây chuyền (loại nguồn laser)",
+   "url": "https://cajotechnologies.com/products/laser-marking-system/integrable-marking-systems/"
+  },
+  {
+   "title": "OSHA: sổ tay kỹ thuật, chương Nguy hiểm từ laser",
+   "url": "https://www.osha.gov/otm/section-3-health-hazards/chapter-6"
+  },
+  {
+   "title": "Keyence: vì sao dấu laser bị mờ",
+   "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

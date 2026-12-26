@@ -1,0 +1,485 @@
+{
+ "id": "HP13-03",
+ "title": "Cảm biến và điều khiển lực ép",
+ "minutes": 22,
+ "summary": "Máy ép cần biết hai điều: đầu ép đang ở đâu và đang ép mạnh bao nhiêu. Ghép lại thành đường cong lực.",
+ "keywords": [
+  "cảm biến hành trình",
+  "cảm biến áp suất",
+  "load cell",
+  "đường cong lực",
+  "điều khiển lực",
+  "OK NG"
+ ],
+ "goals": [
+  "Phân biệt cảm biến vị trí và cảm biến lực.",
+  "Tính được lực từ tín hiệu 4 đến 20 mA.",
+  "Đọc được đường cong lực và đoán được lỗi."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn đóng nút bần vào chai. Tay cảm thấy nặng dần, mắt thấy nút lún dần. Mới lún một chút đã cứng ngắc thì nút quá to. Lún tuột vào nhẹ tênh thì nút quá nhỏ. Máy ép cũng xét đúng hai điều đó."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Câu hỏi",
+    "Cảm biến",
+    "Cho biết"
+   ],
+   "rows": [
+    [
+     "Đã về trên chưa? Đã xuống dưới chưa?",
+     "Cảm biến hành trình trên, dưới",
+     "Có hoặc không"
+    ],
+    [
+     "Đang ở mi-li-mét thứ mấy?",
+     "Thước đo vị trí, hoặc encoder của servo",
+     "Một con số"
+    ],
+    [
+     "Dầu ép mạnh bao nhiêu?",
+     "Cảm biến áp suất",
+     "Một con số, tính bằng bar"
+    ],
+    [
+     "Lực lên sản phẩm bao nhiêu?",
+     "Cảm biến lực (Load cell)",
+     "Một con số, tính bằng N hoặc kN"
+    ]
+   ]
+  },
+  "Hai loại đầu nói về **vị trí**. Hai loại sau nói về **lực**.",
+  {
+   "type": "note",
+   "text": "Cảm biến áp suất đo **dầu**, load cell đo **lực thật ở đầu ép**. Có ma sát ở phớt và dẫn hướng nên hai số có thể hơi khác nhau."
+  },
+  {
+   "type": "warn",
+   "text": "Máy ép có thể nghiền nát tay trong chưa tới một giây. **Không đưa tay vào vùng ép**, kể cả khi máy đang đứng yên. Tắt điện chưa chắc đầu ép đã đứng yên: hết khí hoặc hở dầu thì nó có thể **tự tụt xuống**."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp13-03-cau-tao.svg",
+  "caption": "Cảm biến trên máy ép",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cảm biến hành trình trên",
+    "desc": "Báo đầu ép đã về trên. Có tín hiệu này mới được bắt đầu lần ép mới."
+   },
+   {
+    "n": 2,
+    "vi": "Cảm biến hành trình dưới",
+    "desc": "Báo đầu ép đã xuống tới mức dưới."
+   },
+   {
+    "n": 3,
+    "vi": "Thước đo vị trí",
+    "desc": "Cho biết đầu ép đang ở mi-li-mét nào."
+   },
+   {
+    "n": 4,
+    "vi": "Cảm biến áp suất",
+    "desc": "Gắn trên đường dầu."
+   },
+   {
+    "n": 5,
+    "vi": "Cảm biến lực (Load cell)",
+    "desc": "Nằm giữa đầu ép và khuôn, bị ép thì đổi tín hiệu."
+   },
+   {
+    "n": 6,
+    "vi": "Màn hình lực và vị trí",
+    "desc": "Vẽ đường cong, báo OK hoặc NG."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Limit switch",
+   "say": "li-mít xuých",
+   "vi": "Công tắc hành trình"
+  },
+  {
+   "en": "Linear scale",
+   "say": "li-ni-ờ x-kêu",
+   "vi": "Thước đo vị trí"
+  },
+  {
+   "en": "Pressure sensor",
+   "say": "pre-sờ xen-xờ",
+   "vi": "Cảm biến áp suất"
+  },
+  {
+   "en": "Load cell",
+   "say": "lâu-đ xeo",
+   "vi": "Cảm biến lực"
+  },
+  {
+   "en": "Force-displacement curve",
+   "say": "pho-x đít-pờ-lây-x-mần cơ-v",
+   "vi": "Đường cong lực theo vị trí"
+  },
+  {
+   "en": "Press fit",
+   "say": "prét phít",
+   "vi": "Lắp ép chặt"
+  },
+  {
+   "en": "Setpoint",
+   "say": "xét-poi",
+   "vi": "Giá trị đặt"
+  },
+  {
+   "en": "Tolerance",
+   "say": "to-lơ-rần-x",
+   "vi": "Khoảng cho phép"
+  }
+ ],
+ "principle": [
+  "**Từ tín hiệu ra lực.** Cảm biến áp suất 0 đến 200 bar, tín hiệu 4 đến 20 mA. PLC đang nhận 12 mA:",
+  {
+   "type": "formula",
+   "formula": "p = (I − 4) : 16 × dải đo",
+   "where": [
+    "**p** là áp suất, bar.",
+    "**I** là dòng điện, mA.",
+    "**Dải đo** là áp suất lớn nhất của cảm biến."
+   ],
+   "calc": "(12 − 4) : 16 × 200 = 0,5 × 200 = 100 bar. Với pít-tông 78,5 cm²: F = 1000 × 78,5 = 78 500 N = 78,5 kN."
+  },
+  "**Ba cách quyết định khi nào dừng ép:**",
+  {
+   "type": "table",
+   "head": [
+    "Cách",
+    "Dừng khi",
+    "Hay dùng cho"
+   ],
+   "rows": [
+    [
+     "Theo vị trí",
+     "Tới đúng mi-li-mét đã cài",
+     "Lắp sâu bao nhiêu là quan trọng"
+    ],
+    [
+     "Theo lực hoặc áp suất",
+     "Tới đúng lực đã cài",
+     "Ép sát đáy, dán, nén"
+    ],
+    [
+     "Chạm cữ chặn cứng",
+     "Khuôn chạm cữ",
+     "Máy đơn giản"
+    ]
+   ]
+  },
+  "**Đường cong lực.** Máy ghi lực ở từng vị trí rồi vẽ thành đường. Người ta ép vài sản phẩm chuẩn trước để biết đường cong **tốt** trông ra sao, rồi đặt **ô cho phép**. Sản phẩm nào có điểm cuối nằm ngoài ô thì báo NG.",
+  {
+   "type": "table",
+   "head": [
+    "Đường cong",
+    "Nghi điều gì"
+   ],
+   "rows": [
+    [
+     "Cao hơn bình thường",
+     "Lắp quá chặt: trục to, lỗ nhỏ, thiếu dầu bôi"
+    ],
+    [
+     "Thấp hơn bình thường",
+     "Lắp quá lỏng: trục nhỏ, lỗ rộng"
+    ],
+    [
+     "Lực tăng **quá sớm**",
+     "Phôi lệch, đặt chồng hai phôi, có vật lạ"
+    ],
+    [
+     "Gần như không có lực",
+     "Thiếu phôi"
+    ]
+   ]
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp13-03-so-do.svg",
+  "caption": "Đường cong lực của một lần ép tốt",
+  "blocks": [
+   "Trục ngang là vị trí đầu ép, càng sang phải là càng xuống sâu. Trục đứng là lực.",
+   "Đọc từ trái: **đi không** nên lực gần 0, **chạm phôi** thì lực bắt đầu tăng, **ép vào** tăng từ từ, **ép sát đáy** tăng vọt. Điểm cuối nằm trong ô xanh là đạt."
+  ]
+ },
+ "example": [
+  "Máy ép vòng bi. Ô cho phép: lực cuối 20 đến 26 kN, vị trí 48 đến 50 mm. Bốn sản phẩm:",
+  {
+   "type": "table",
+   "head": [
+    "Số",
+    "Lực cuối",
+    "Vị trí",
+    "Đọc kết quả"
+   ],
+   "rows": [
+    [
+     "1",
+     "23 kN",
+     "49 mm",
+     "Đạt"
+    ],
+    [
+     "2",
+     "**31 kN**",
+     "48,5 mm",
+     "Quá chặt. Đo lại trục và lỗ"
+    ],
+    [
+     "3",
+     "**12 kN**",
+     "49 mm",
+     "Quá lỏng, hoặc chưa ép sát đáy"
+    ],
+    [
+     "4",
+     "28 kN",
+     "**31 mm**",
+     "Kẹt giữa đường. Phôi lệch hoặc có vật lạ"
+    ]
+   ]
+  },
+  "Sản phẩm số 3 nhìn bằng mắt giống hệt số 1. Chỉ có đường cong mới cho thấy nó lỏng."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy ép thật: đứng ngoài vùng ép, chỉ nhìn. Không đưa tay vào khuôn, không che hay nối tắt rèm quang, không chèn nút hai tay.",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đọc đường cong lực",
+   "diagram": "assets/diagrams/hp13-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Đi không",
+     "text": "Đầu ép đi xuống, chưa chạm gì. Lực gần bằng 0.",
+     "on": [],
+     "show": [
+      "show-g1",
+      "show-dang"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Chạm phôi và ép vào",
+     "text": "Lực tăng từ từ khi chi tiết trượt vào lỗ.",
+     "on": [],
+     "show": [
+      "show-g1",
+      "show-g2",
+      "show-dang"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Ép sát đáy, đạt",
+     "text": "Lực tăng vọt rồi dừng trong ô xanh.",
+     "on": [],
+     "show": [
+      "show-g1",
+      "show-g2",
+      "show-g3",
+      "show-ok"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Lắp quá chặt",
+     "text": "Cả đường nằm **cao hơn**. Lực cuối vượt ô.",
+     "on": [],
+     "show": [
+      "show-chat",
+      "show-ng"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Lắp quá lỏng",
+     "text": "Cả đường nằm **thấp hơn**. Lực cuối không tới ô.",
+     "on": [],
+     "show": [
+      "show-long",
+      "show-ng"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Phôi lệch hoặc có vật lạ",
+     "text": "Lực vọt lên **quá sớm**, khi đầu ép còn ở cao.",
+     "on": [],
+     "show": [
+      "show-som",
+      "show-ng"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Thiếu phôi",
+     "text": "Đầu ép đi hết đường mà lực vẫn gần bằng 0.",
+     "on": [],
+     "show": [
+      "show-thieu",
+      "show-ng"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem một lần ép tốt",
+    "look": "Đường cam và ô xanh.",
+    "choose": "Bước 1 tới 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Chấm xanh nằm trong ô, bên dưới ghi ĐẠT (OK).",
+    "ifWrong": "Chưa thấy chấm thì bấm tiếp tới \"Bước 3/7\"."
+   },
+   {
+    "do": "So quá chặt với quá lỏng",
+    "look": "Đường đỏ cao hay thấp hơn ô xanh.",
+    "choose": "Bước 4 và 5.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 4 đường đỏ vượt lên trên ô. Bước 5 nằm dưới ô.",
+    "ifWrong": "Lẫn thì bấm **Lùi** và chỉ nhìn chấm cuối."
+   },
+   {
+    "do": "Nhận ra phôi lệch và thiếu phôi",
+    "look": "Chỗ đường đỏ bắt đầu đi lên.",
+    "choose": "Bước 6 và 7.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 6 đi lên rất sớm. Bước 7 gần như nằm ngang.",
+    "ifWrong": "Không thấy đường nằm ngang thì nhìn sát trục dưới, nó màu đỏ."
+   },
+   {
+    "do": "Đổi mA ra lực",
+    "look": "Đề bài: cảm biến 0 đến 200 bar, I = 8 mA, S = 78,5 cm².",
+    "choose": "Hai phép tính: ra bar trước, ra lực sau.",
+    "press": "Bấm (8 − 4) ÷ 16 × 200 = , rồi nhân 10, nhân 78,5.",
+    "input": "I = 8.",
+    "expect": "50 bar, rồi 39 250 N, khoảng 39 kN.",
+    "ifWrong": "Ra 80 bar là bạn quên trừ 4 và đã chia cho 20."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn một đường cong đỏ và gọi được tên lỗi.",
+  "Tính đúng 50 bar và khoảng 39 kN."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Chỉ nhìn lực cuối cùng",
+   "why": "Tưởng đủ lực là xong.",
+   "fix": "Kẹt giữa đường cũng đủ lực. Phải nhìn cả vị trí."
+  },
+  {
+   "wrong": "Nới rộng ô cho phép để hết báo NG",
+   "why": "Muốn chạy kịp sản lượng.",
+   "fix": "Hàng lỗi sẽ lọt. Ô cho phép chỉ do người phụ trách chất lượng hoặc kỹ thuật thay đổi."
+  },
+  {
+   "wrong": "Dùng tay ấn cảm biến hành trình để máy chạy tiếp",
+   "why": "Thấy máy đứng chờ.",
+   "fix": "Không bao giờ. Máy tưởng đầu ép đã về trên và có thể bắt đầu lần ép mới."
+  }
+ ],
+ "check": [
+  "Trả lời: lực đúng nhưng vị trí mới 31 mm thay vì 49 mm. Đáp án: kẹt sớm, nghi phôi lệch hoặc vật lạ.",
+  "Trả lời: màn hình báo 0 bar và dòng là 0 mA. Đáp án: nghi đứt dây hoặc lỏng giắc, vì 0 bar thật phải là 4 mA."
+ ],
+ "mnemonic": "**Cao là chặt, thấp là lỏng, sớm là lệch, phẳng là thiếu.**",
+ "remember": "Đủ lực chưa đủ. Phải đủ lực ở đúng vị trí.",
+ "quiz": [
+  {
+   "q": "Đường cong nằm thấp hơn bình thường. Nghi gì?",
+   "options": [
+    "Lắp quá lỏng",
+    "Lắp quá chặt",
+    "Có vật lạ",
+    "Mất điện"
+   ],
+   "answer": 0,
+   "explain": "Ít cản thì lực thấp."
+  },
+  {
+   "q": "Cảm biến 0 đến 100 bar, đang ra 12 mA. Áp suất bao nhiêu?",
+   "options": [
+    "50 bar",
+    "12 bar",
+    "60 bar",
+    "100 bar"
+   ],
+   "answer": 0,
+   "explain": "(12 − 4) : 16 × 100 = 50 bar."
+  },
+  {
+   "q": "Load cell đo gì?",
+   "options": [
+    "Lực thật ở đầu ép",
+    "Vị trí đầu ép",
+    "Nhiệt độ dầu",
+    "Số sản phẩm"
+   ],
+   "answer": 0,
+   "explain": "Load cell bị ép thì đổi tín hiệu theo lực."
+  },
+  {
+   "q": "Lực vọt lên khi đầu ép còn ở rất cao. Nghi gì?",
+   "options": [
+    "Phôi đặt lệch, đặt chồng hoặc có vật lạ",
+    "Thiếu phôi",
+    "Dầu quá ít",
+    "Lắp quá lỏng"
+   ],
+   "answer": 0,
+   "explain": "Chạm quá sớm nghĩa là có thứ gì đó cao hơn bình thường."
+  },
+  {
+   "q": "Cảm biến hành trình trên có nhiệm vụ gì?",
+   "options": [
+    "Báo đầu ép đã về trên để được phép ép lần mới",
+    "Đo lực ép",
+    "Đo áp suất khí",
+    "Bật đèn xưởng"
+   ],
+   "answer": 0,
+   "explain": "Chưa về trên thì không được bắt đầu chu trình mới."
+  }
+ ],
+ "symbols": [
+  "cb-hanh-trinh-no",
+  "cb-ap-suat",
+  "dong-ho-ap",
+  "xl-dau"
+ ],
+ "sources": [
+  {
+   "title": "Assembly Magazine: đọc đường cong lực ép",
+   "url": "https://www.assemblymag.com/articles/98867-how-to-evaluate-a-press-fit-curve"
+  },
+  {
+   "title": "FUTEK: đo lực khi lắp ép",
+   "url": "https://www.futek.com/applications/Determining-Press-Fit-Force-Assembly"
+  },
+  {
+   "title": "Assembly Magazine: chọn máy ép servo",
+   "url": "https://www.assemblymag.com/articles/93295-how-to-select-the-right-electromechanical-servo-press-for-your-assembly-operation"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -1,0 +1,410 @@
+{
+ "id": "HP10-03",
+ "title": "Servo, động cơ bước và driver",
+ "minutes": 24,
+ "summary": "Động cơ bước đi theo từng nấc và không báo về. Servo có encoder báo vị trí thật nên biết mình sai và tự sửa.",
+ "keywords": [
+  "servo",
+  "động cơ bước",
+  "step motor",
+  "stepper",
+  "driver",
+  "vòng kín",
+  "vòng hở",
+  "mất bước",
+  "xung",
+  "AL.52"
+ ],
+ "goals": [
+  "Phân biệt động cơ bước và servo.",
+  "Nói được driver làm việc gì.",
+  "Hiểu \"mất bước\" là gì.",
+  "Tính được quãng đường từ số xung."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Nhắm mắt đi 10 bước rồi bảo \"tôi đã tới cửa\". Lỡ vấp ở bước thứ 6 thì bạn vẫn tưởng mình tới nơi. Đó là động cơ bước. Mở mắt mà đi, thấy chưa tới thì bước thêm. Đó là servo."
+  },
+  "Hai loại này không chỉ quay, mà còn **dừng đúng vị trí**. Máy bắt vít, máy gắp đặt, máy khắc laser đều cần.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Động cơ bước",
+    "Servo"
+   ],
+   "rows": [
+    [
+     "Tên tiếng Anh",
+     "Step motor, Stepper motor",
+     "Servo motor"
+    ],
+    [
+     "Cách đi",
+     "Từng nấc theo xung",
+     "Quay mượt, luôn so vị trí"
+    ],
+    [
+     "Báo vị trí về",
+     "Loại thông thường: không",
+     "Có, nhờ [[bai:HP10-04|encoder]]"
+    ],
+    [
+     "Khi bị kẹt",
+     "Bỏ mất bước mà không biết",
+     "Cố thêm lực, không được thì báo lỗi"
+    ],
+    [
+     "Hợp với",
+     "Tải nhẹ, chậm, giá thấp",
+     "Tải thay đổi, nhanh, cần chắc chắn"
+    ]
+   ]
+  },
+  "**Driver** (bộ điều khiển động cơ, còn gọi là bộ khuếch đại) đứng giữa PLC và động cơ. PLC chỉ gửi lệnh nhỏ. Driver biến lệnh thành dòng điện lớn cho động cơ.",
+  {
+   "type": "warn",
+   "text": "Động cơ servo đang **đứng yên giữ vị trí** vẫn có điện và có lực rất mạnh. Nó có thể giật chạy bất cứ lúc nào. Không đưa tay vào khi máy chưa được khoá nguồn."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp10-03-cau-tao.svg",
+  "caption": "Các phần của một trục servo",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "PLC hoặc bộ phát lệnh",
+    "desc": "Ra lệnh: đi tới đâu, nhanh bao nhiêu."
+   },
+   {
+    "n": 2,
+    "vi": "Driver servo",
+    "desc": "Cấp dòng cho động cơ, so vị trí thật với lệnh, hiện mã lỗi."
+   },
+   {
+    "n": 3,
+    "vi": "Cáp động lực",
+    "desc": "Dây to U, V, W đưa điện tới động cơ."
+   },
+   {
+    "n": 4,
+    "vi": "Cáp encoder",
+    "desc": "Dây nhỏ có vỏ chống nhiễu, đưa vị trí về driver."
+   },
+   {
+    "n": 5,
+    "vi": "Thân động cơ servo",
+    "desc": "Stato và rô-to nam châm."
+   },
+   {
+    "n": 6,
+    "vi": "Encoder",
+    "desc": "Nằm ở đuôi động cơ, đo góc quay."
+   },
+   {
+    "n": 7,
+    "vi": "Phanh giữ",
+    "desc": "Chỉ có ở một số động cơ. Giữ trục khi mất điện."
+   },
+   {
+    "n": 8,
+    "vi": "Khớp nối và trục tải",
+    "desc": "Truyền chuyển động ra máy."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Servo motor",
+   "say": "xơ-vô mâu-tờ",
+   "vi": "Động cơ servo"
+  },
+  {
+   "en": "Stepper motor",
+   "say": "xtép-pờ mâu-tờ",
+   "vi": "Động cơ bước"
+  },
+  {
+   "en": "Driver, amplifier",
+   "say": "đrai-vờ, am-pli-phai-ờ",
+   "vi": "Bộ điều khiển động cơ"
+  },
+  {
+   "en": "Pulse",
+   "say": "pân-x",
+   "vi": "Xung điện"
+  },
+  {
+   "en": "Closed loop",
+   "say": "clâu-z lúp",
+   "vi": "Vòng kín, có báo về"
+  },
+  {
+   "en": "Open loop",
+   "say": "âu-pần lúp",
+   "vi": "Vòng hở, không báo về"
+  },
+  {
+   "en": "Holding torque",
+   "say": "hâu-đinh toóc",
+   "vi": "Mô-men giữ"
+  }
+ ],
+ "principle": [
+  "**Động cơ bước.** Mỗi xung điện làm trục quay đúng một nấc. Loại 2 pha phổ biến có nấc 1,8°.",
+  {
+   "type": "formula",
+   "formula": "số bước một vòng = 360 : góc bước",
+   "where": [
+    "**360** là số độ của một vòng.",
+    "**góc bước** là góc của một nấc, độ (°)."
+   ],
+   "calc": "360 : 1,8 = 200 bước."
+  },
+  "Driver còn chia nhỏ một nấc thành nhiều phần cho êm, gọi là **vi bước** (microstep). Chia 10 thì cần 200 × 10 = 2000 xung cho một vòng.",
+  "Tải quá nặng hoặc tăng tốc quá gấp thì rô-to không theo kịp xung. Đó là **mất bước**. PLC không hề biết.",
+  "**Servo.** Driver lặp đi lặp lại rất nhanh ba việc: đọc encoder, so với lệnh, sửa dòng điện. Phần chênh giữa lệnh và vị trí thật gọi là **sai lệch vị trí**. Sai lệch lớn quá mức cho phép thì driver dừng và báo lỗi.",
+  {
+   "type": "note",
+   "text": "Có loại động cơ bước gắn thêm encoder, gọi là bước vòng kín. Vì vậy đừng nhìn vỏ mà đoán, hãy đọc nhãn động cơ và driver."
+  },
+  {
+   "type": "warn",
+   "text": "Trục đứng (đi lên xuống): khi tắt servo, phần treo có thể **rơi xuống**. Phanh trong động cơ chỉ để giữ, không thay cho chốt chặn cơ khí."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp10-03-so-do.svg",
+  "caption": "Vòng hở và vòng kín",
+  "blocks": [
+   "Tìm mũi tên xanh lá. Sơ đồ trên không có. Sơ đồ dưới có đường báo **vị trí thật** quay về driver.",
+   "Trên bản vẽ điện, xem [[kh:dong-co-buoc|ký hiệu động cơ bước]]. Servo thường vẽ là vòng tròn chữ M kèm một ô encoder. Cách vẽ tuỳ hãng, hãy xem trang chú giải."
+  ]
+ },
+ "example": [
+  "Động cơ bước 200 bước mỗi vòng, driver chia 10, kéo [[bai:HP11-04|vít me]] mỗi vòng đi 5 mm. Cần đi 100 mm.",
+  {
+   "type": "list",
+   "items": [
+    "Số vòng: 100 : 5 = **20 vòng**.",
+    "Số xung một vòng: 200 × 10 = **2000 xung**.",
+    "Tổng: 20 × 2000 = **40 000 xung**."
+   ]
+  },
+  "Kiểm tra: mỗi xung đi 5 : 2000 = 0,0025 mm.",
+  "Gõ nhầm vi bước 20 trên driver mà PLC vẫn phát 40 000 xung thì máy chỉ đi 50 mm. Máy đi **đúng một nửa** hay **gấp đôi** thì nghi cài đặt này trước."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình này. Không mở nắp biến tần, driver hay tủ điện. Không thử trên máy đang sản xuất.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đi 100 mm, gặp vật kẹt ở 60 mm",
+   "diagram": "assets/diagrams/hp10-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Ở vị trí gốc",
+     "text": "Hai bàn trượt đều ở 0 mm.",
+     "show": [
+      "show-b0",
+      "show-s0"
+     ]
+    },
+    {
+     "title": "Đi tới 100 mm",
+     "text": "Đường trống. Cả hai đều tới đúng 100 mm.",
+     "on": [
+      "mv-buoc",
+      "mv-servo"
+     ],
+     "show": [
+      "show-b100",
+      "show-s100"
+     ],
+     "move": {
+      "mv-buoc": [
+       200,
+       0
+      ],
+      "mv-servo": [
+       200,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Về gốc",
+     "text": "Cả hai quay lại 0 mm.",
+     "show": [
+      "show-b0",
+      "show-s0"
+     ]
+    },
+    {
+     "title": "Có vật kẹt ở 60 mm",
+     "text": "Lại lệnh đi 100 mm. Động cơ bước bị chặn ở 60 mm nhưng PLC đã phát đủ xung nên **vẫn tưởng tới nơi**. Servo thấy sai lệch lớn nên dừng và báo lỗi.",
+     "on": [
+      "mv-buoc",
+      "mv-servo"
+     ],
+     "show": [
+      "show-ket",
+      "show-bsai",
+      "show-s60"
+     ],
+     "move": {
+      "mv-buoc": [
+       120,
+       0
+      ],
+      "mv-servo": [
+       120,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lúc bình thường",
+    "look": "Vạch đỏ trên hai bàn trượt và thước bên dưới.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Hai vạch đỏ cùng ở số 100.",
+    "ifWrong": "Bàn chưa chạy xong thì chờ một giây."
+   },
+   {
+    "do": "Gây kẹt",
+    "look": "Hai dòng chữ dưới hai thước.",
+    "choose": "Dừng ở \"Bước 4/4\".",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Cả hai dừng ở 60. Chữ của động cơ bước ghi \"vẫn nghĩ 100 mm\", servo ghi \"báo lỗi\".",
+    "ifWrong": "Không thấy vật đỏ thì bạn chưa tới bước 4."
+   },
+   {
+    "do": "Tính số xung",
+    "look": "Phần ví dụ ở mục 9.",
+    "choose": "Vẫn vít me 5 mm, 2000 xung một vòng.",
+    "press": "Tính ra giấy.",
+    "input": "Quãng đường: 30 mm.",
+    "expect": "30 : 5 × 2000 = 12 000 xung.",
+    "ifWrong": "Ra 60 000 thì bạn quên chia cho 5."
+   }
+  ]
+ },
+ "expected": [
+  "Giải thích được vì sao servo biết bị kẹt còn động cơ bước thì không.",
+  "Tính được số xung khi biết quãng đường."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy servo đứng yên là đưa tay vào",
+   "why": "Nghĩ đứng yên là tắt.",
+   "fix": "Servo đang giữ vị trí bằng lực. Phải khoá nguồn theo quy trình rồi mới lại gần."
+  },
+  {
+   "wrong": "Rút giắc cáp encoder khi có điện",
+   "why": "Muốn thử xem có lỗi không.",
+   "fix": "Có thể làm hỏng encoder hoặc driver. Chỉ người phụ trách tháo khi đã ngắt điện và chờ đủ thời gian ghi trong tài liệu, ví dụ MR-J5 ghi ít nhất 15 phút."
+  },
+  {
+   "wrong": "Dùng búa gõ lắp khớp nối vào trục servo",
+   "why": "Lắp chặt cho nhanh.",
+   "fix": "Chấn động làm vỡ encoder ở đuôi. Phải dùng dụng cụ ép hoặc khớp kẹp."
+  }
+ ],
+ "check": [
+  "Che bảng so sánh, kể ba điểm khác nhau giữa động cơ bước và servo.",
+  "Trả lời: máy dùng động cơ bước bắt đầu đặt hàng lệch dần, về gốc xong lại đúng. Nghi gì? Đáp án: mất bước."
+ ],
+ "mnemonic": "**Bước đi nhắm mắt, servo đi mở mắt.**",
+ "remember": "Servo có encoder báo về nên biết mình sai. Động cơ bước thường thì không.",
+ "quiz": [
+  {
+   "q": "Điểm khác nhau lớn nhất giữa servo và động cơ bước thông thường?",
+   "options": [
+    "Servo có báo vị trí thật về driver",
+    "Servo không cần điện",
+    "Động cơ bước luôn to hơn",
+    "Servo chỉ quay một chiều"
+   ],
+   "answer": 0,
+   "explain": "Encoder ở đuôi servo gửi vị trí về, tạo thành vòng kín."
+  },
+  {
+   "q": "Động cơ bước có góc bước 1,8°. Một vòng cần bao nhiêu bước?",
+   "options": [
+    "200",
+    "180",
+    "360",
+    "18"
+   ],
+   "answer": 0,
+   "explain": "360 : 1,8 = 200."
+  },
+  {
+   "q": "\"Mất bước\" nghĩa là gì?",
+   "options": [
+    "Rô-to không theo kịp xung nên vị trí thật sai mà PLC không biết",
+    "PLC quên chương trình",
+    "Động cơ mất một pha điện lưới",
+    "Driver tự giảm tốc độ"
+   ],
+   "answer": 0,
+   "explain": "Hay gặp khi tải nặng, kẹt hoặc tăng tốc quá gấp."
+  },
+  {
+   "q": "Driver làm việc gì?",
+   "options": [
+    "Biến lệnh nhỏ từ PLC thành dòng điện cho động cơ",
+    "Đo áp suất khí",
+    "Lưu sản lượng",
+    "Làm mát động cơ"
+   ],
+   "answer": 0,
+   "explain": "PLC không đủ sức kéo động cơ nên cần driver đứng giữa."
+  },
+  {
+   "q": "Trục servo đi lên xuống, tắt servo thì có nguy hiểm gì?",
+   "options": [
+    "Phần treo có thể rơi xuống",
+    "Không có gì",
+    "Trục tự bay lên",
+    "Encoder phát sáng"
+   ],
+   "answer": 0,
+   "explain": "Cần phanh giữ và chốt chặn. Không đứng, không đưa tay phía dưới."
+  }
+ ],
+ "symbols": [
+  "dong-co-buoc",
+  "phanh",
+  "ly-hop",
+  "w-tu-chay",
+  "w-kep-tay"
+ ],
+ "sources": [
+  {
+   "title": "Oriental Motor, Stepper Motor Basics",
+   "url": "https://orientalmotor.com/stepper-motors/technology/stepper-motor-basics.html"
+  },
+  {
+   "title": "Mitsubishi Electric, MR-J5 User's Manual (Troubleshooting), SH-030312ENG: mã cảnh báo servo",
+   "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030312eng/sh030312engp.pdf"
+  },
+  {
+   "title": "Các phép tính trong bài là kiến thức máy điện phổ thông, số đã được tính lại"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

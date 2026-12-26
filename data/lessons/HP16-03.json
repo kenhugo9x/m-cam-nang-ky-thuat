@@ -1,0 +1,470 @@
+{
+ "id": "HP16-03",
+ "title": "Mạch đảo chiều",
+ "minutes": 25,
+ "summary": "Đổi chỗ hai dây pha thì động cơ quay ngược. Khoá chéo giữ cho hai khởi động từ không bao giờ cùng đóng.",
+ "keywords": [
+  "đảo chiều",
+  "quay thuận",
+  "quay nghịch",
+  "khoá chéo",
+  "khoá liên động",
+  "interlock",
+  "KM1 KM2"
+ ],
+ "goals": [
+  "Biết vì sao đổi hai pha thì động cơ quay ngược.",
+  "Giải thích được khoá chéo và vì sao bắt buộc phải có.",
+  "Thử trên mô phỏng: nhấn chiều kia khi đang chạy thì không có gì xảy ra."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Phòng thử đồ có hai cửa, mở cửa này thì cửa kia phải khoá. Hai khởi động từ thuận và nghịch cũng vậy: cái này đang đóng thì cái kia bị khoá."
+  },
+  "Động cơ 3 pha quay theo thứ tự ba pha. **Đổi chỗ hai pha bất kỳ** thì nó quay ngược. Bạn đã xem ở [[bai:HP05-02|bài 05-02]].",
+  "Người ta không tháo dây ra đổi. Người ta dùng hai khởi động từ:",
+  {
+   "type": "list",
+   "items": [
+    "**KM1** đưa L1, L2, L3 vào đúng thứ tự: quay **thuận**.",
+    "**KM2** đưa vào nhưng đổi chỗ L1 với L3: quay **nghịch**."
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Nếu KM1 và KM2 **cùng đóng**, L1 chạm thẳng L3. Đó là ngắn mạch hai pha: nổ hồ quang, cháy tiếp điểm, nguy hiểm tới người. Vì vậy mạch đảo chiều **bắt buộc** có khoá liên động, và không ai được tháo bỏ nó."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-03-cau-tao.svg",
+  "caption": "Hai khởi động từ dùng chung một động cơ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "KM1, chiều thuận",
+    "desc": "Cho ba pha đi thẳng."
+   },
+   {
+    "n": 2,
+    "vi": "KM2, chiều nghịch",
+    "desc": "Đổi chỗ hai pha ngoài cùng."
+   },
+   {
+    "n": 3,
+    "vi": "Khoá cơ khí",
+    "desc": "Thanh gạt nằm giữa. Một bên hút thì bên kia bị chặn không ấn xuống được."
+   },
+   {
+    "n": 4,
+    "vi": "Dây tới động cơ",
+    "desc": "Nhìn màu dây từ KM2: nâu và xám đã đổi chỗ cho nhau."
+   },
+   {
+    "n": 5,
+    "vi": "Động cơ M1",
+    "desc": "Quay theo thứ tự ba pha nó nhận được."
+   },
+   {
+    "n": 6,
+    "vi": "Nút thuận S1",
+    "desc": "Ra lệnh cho KM1."
+   },
+   {
+    "n": 7,
+    "vi": "Nút nghịch S2",
+    "desc": "Ra lệnh cho KM2."
+   },
+   {
+    "n": 8,
+    "vi": "Nút dừng S0",
+    "desc": "Cắt cả hai. Phải nhấn trước khi đổi chiều."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Forward",
+   "say": "pho-quợt",
+   "vi": "Chiều thuận"
+  },
+  {
+   "en": "Reverse",
+   "say": "ri-vơ-s",
+   "vi": "Chiều nghịch"
+  },
+  {
+   "en": "Interlock",
+   "say": "in-tờ-lóc",
+   "vi": "Khoá liên động, khoá chéo"
+  },
+  {
+   "en": "Phase sequence",
+   "say": "phê-z xi-quần-xờ",
+   "vi": "Thứ tự pha"
+  },
+  {
+   "en": "Short circuit",
+   "say": "so-t xơ-kịt",
+   "vi": "Ngắn mạch"
+  },
+  {
+   "en": "Mechanical interlock",
+   "say": "mơ-ca-ni-cồ in-tờ-lóc",
+   "vi": "Khoá cơ khí"
+  }
+ ],
+ "principle": [
+  "**Khoá chéo bằng điện:** tiếp điểm NC của KM2 nằm trên đường tới cuộn KM1, và ngược lại.",
+  {
+   "type": "list",
+   "items": [
+    "Nhấn S1, KM1 hút, động cơ quay thuận và tự giữ.",
+    "Tiếp điểm NC 21-22 của KM1 **mở ra**, cắt đường tới cuộn KM2.",
+    "Lúc này nhấn S2 không có gì xảy ra.",
+    "Nhấn S0, KM1 nhả, 21-22 đóng lại. Giờ mới nhấn S2 được."
+   ],
+   "ordered": true
+  },
+  "**Khoá cơ khí** là lớp thứ hai. Tiếp điểm chính có khi bị **dính** do cháy, cuộn dây đã mất điện mà nó vẫn đóng. Khi đó khoá bằng điện có thể không nhận ra, còn thanh gạt cơ khí vẫn chặn được bên kia.",
+  {
+   "type": "note",
+   "text": "Động cơ đang quay nhanh có quán tính. Nên chờ **dừng hẳn** rồi mới đổi chiều. Nhiều máy có thêm rơ-le thời gian để bắt buộc chờ. Rơ-le thời gian chỉ hỗ trợ, không thay được khoá liên động."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-03-so-do.svg",
+  "caption": "Sơ đồ mạch đảo chiều có khoá chéo",
+  "blocks": [
+   "Bên trái: dây màu đỏ cho thấy KM2 đổi chỗ pha L1 và L3 trước khi xuống động cơ.",
+   "Bên phải: dò từ trên xuống ở cột KM1, bạn gặp **KM2 21-22** ngay trước cuộn dây. Ở cột KM2, bạn gặp **KM1 21-22**. Đó là hình chữ X của khoá chéo.",
+   "F2 và S0 nằm chung phía trên nên cắt được cả hai chiều."
+  ]
+ },
+ "example": [
+  "Cửa cuốn nhà xưởng: S1 cho cửa lên, S2 cho cửa xuống. Đang lên mà nhấn xuống thì cửa vẫn lên, phải nhấn dừng trước. Công nhân than \"nút xuống hỏng\".",
+  "Nút không hỏng. Đó là khoá chéo đang bảo vệ mạch. Giải thích đúng thì không ai đòi \"sửa\" bằng cách bỏ khoá."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng**. Không tự đấu mạch này với điện lưới. Mạch thật do thợ điện có chứng chỉ làm, khi đã khoá nguồn.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: đảo chiều có khoá chéo",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Thuận",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Dừng",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "S2",
+     "label": "Nghịch",
+     "kind": "push"
+    },
+    {
+     "id": "F2",
+     "label": "Quá tải: F2 nhảy",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!F2",
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "KM1"
+        ]
+       ]
+      },
+      "!KM2"
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "!F2",
+      "!S0",
+      {
+       "or": [
+        [
+         "S2"
+        ],
+        [
+         "KM2"
+        ]
+       ]
+      },
+      "!KM1"
+     ],
+     "out": {
+      "id": "KM2",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "KM1",
+    "KM2"
+   ],
+   "labels": {
+    "KM1": {
+     "text": "Quay thuận",
+     "on": "HÚT",
+     "off": "NHẢ"
+    },
+    "KM2": {
+     "text": "Quay nghịch",
+     "on": "HÚT",
+     "off": "NHẢ"
+    }
+   },
+   "bind": {
+    "hot": {
+     "km1": [
+      "KM1"
+     ],
+     "km2": [
+      "KM2"
+     ],
+     "s1": [
+      "S1"
+     ],
+     "s0": [
+      "S0"
+     ],
+     "s2": [
+      "S2"
+     ]
+    },
+    "show": {
+     "show-thuan": [
+      "KM1"
+     ],
+     "show-nghich": [
+      "KM2"
+     ],
+     "show-dung": [
+      "!KM1",
+      "!KM2"
+     ],
+     "show-c1": [
+      "KM1"
+     ],
+     "show-c2": [
+      "KM2"
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1. Động cơ quay thuận, KM2 hiện \"bị khoá\".",
+     "state": {
+      "S1": true,
+      "KM1": true,
+      "KM2": false
+     }
+    },
+    {
+     "text": "Đang quay thuận, nhấn S2. **Không có gì xảy ra**.",
+     "state": {
+      "S2": true,
+      "KM1": true,
+      "KM2": false
+     }
+    },
+    {
+     "text": "Nhấn S0. Động cơ dừng.",
+     "state": {
+      "S0": true,
+      "KM1": false,
+      "KM2": false
+     }
+    },
+    {
+     "text": "Nhấn S2. Động cơ quay nghịch.",
+     "state": {
+      "S2": true,
+      "KM2": true,
+      "KM1": false
+     }
+    },
+    {
+     "text": "Đang quay nghịch, nhấn S1. Vẫn quay nghịch.",
+     "state": {
+      "S1": true,
+      "KM2": true,
+      "KM1": false
+     }
+    },
+    {
+     "text": "Bật F2. Dừng ở cả hai chiều.",
+     "state": {
+      "F2": true,
+      "KM1": false,
+      "KM2": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-03-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Quay thuận",
+    "look": "Mũi tên cong trên động cơ.",
+    "choose": "Nút **S1**.",
+    "press": "Nhấn rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Quay theo chiều kim đồng hồ trong hình, chữ đỏ \"bị khoá\" hiện dưới KM2.",
+    "ifWrong": "Không quay thì F2 đang bật."
+   },
+   {
+    "do": "Thử phá khoá chéo",
+    "look": "Dòng thứ hai của sơ đồ bậc thang, tiếp điểm KM1 có gạch chéo.",
+    "choose": "Nút **S2**.",
+    "press": "Giữ S2 khi đang quay thuận.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường cam đi qua S2 rồi dừng trước tiếp điểm KM1. KM2 vẫn NHẢ.",
+    "ifWrong": "KM2 hút thì động cơ chưa quay thuận. Làm lại từ S1."
+   },
+   {
+    "do": "Đổi chiều đúng cách",
+    "look": "Chờ hình động cơ đứng yên.",
+    "choose": "Nút **S0**, sau đó **S2**.",
+    "press": "Nhấn S0, thả ra, rồi nhấn S2.",
+    "input": "Không cần nhập số.",
+    "expect": "Mũi tên đổi hướng, chữ \"bị khoá\" chuyển sang KM1.",
+    "ifWrong": "Vẫn quay thuận thì S0 chưa được nhấn."
+   },
+   {
+    "do": "Kiểm tra quá tải",
+    "look": "Hai ô KM1 và KM2.",
+    "choose": "Nút **F2**.",
+    "press": "Bấm F2 khi đang quay.",
+    "input": "Không cần nhập số.",
+    "expect": "Cả hai cùng NHẢ. Tắt F2, động cơ không tự chạy lại.",
+    "ifWrong": "Còn quay thì F2 chưa bật."
+   }
+  ]
+ },
+ "expected": [
+  "Sáu việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Chỉ được hai tiếp điểm khoá chéo trên sơ đồ."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đang chạy thuận, nhấn nghịch không ăn nên nhấn thật mạnh",
+   "why": "Không biết có khoá chéo.",
+   "fix": "Nhấn dừng, chờ đứng hẳn, rồi nhấn chiều kia."
+  },
+  {
+   "wrong": "Đổi cả ba pha",
+   "why": "Nghĩ đổi nhiều thì chắc.",
+   "fix": "Chỉ đổi **hai** pha. Xoay vòng cả ba pha thì chiều quay vẫn như cũ."
+  },
+  {
+   "wrong": "Chỉ tin khoá trong chương trình PLC",
+   "why": "Nghĩ PLC không bao giờ sai.",
+   "fix": "Vẫn cần khoá bằng dây thật và khoá cơ khí, vì PLC không thấy tiếp điểm bị dính."
+  }
+ ],
+ "check": [
+  "Che chữ, chỉ vào hai tiếp điểm khoá chéo và nói mỗi cái khoá bên nào.",
+  "Trả lời: tiếp điểm NC của KM1 nằm trên đường tới cuộn dây nào? Đáp án: cuộn KM2."
+ ],
+ "mnemonic": "**Mình chạy thì khoá bạn.** NC của KM1 đứng canh cửa KM2, và ngược lại.",
+ "remember": "Muốn đổi chiều: dừng, chờ đứng hẳn, rồi mới nhấn chiều kia.",
+ "quiz": [
+  {
+   "q": "Làm sao cho động cơ 3 pha quay ngược?",
+   "options": [
+    "Đổi chỗ hai dây pha",
+    "Đổi chỗ cả ba dây theo vòng",
+    "Giảm điện áp",
+    "Đảo dây tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Đổi hai pha làm thứ tự pha ngược lại."
+  },
+  {
+   "q": "KM1 và KM2 cùng đóng thì sao?",
+   "options": [
+    "Ngắn mạch hai pha",
+    "Động cơ chạy nhanh gấp đôi",
+    "Động cơ đứng yên an toàn",
+    "Không có gì"
+   ],
+   "answer": 0,
+   "explain": "Hai pha chạm thẳng nhau qua các tiếp điểm."
+  },
+  {
+   "q": "Khoá chéo bằng điện dùng tiếp điểm loại nào của khởi động từ bên kia?",
+   "options": [
+    "Thường đóng NC",
+    "Thường mở NO",
+    "Tiếp điểm chính",
+    "Tiếp điểm nhiệt"
+   ],
+   "answer": 0,
+   "explain": "Bên kia hút thì NC mở ra, cắt đường của bên này."
+  },
+  {
+   "q": "Đang quay thuận, nhấn nút nghịch. Mạch đúng sẽ thế nào?",
+   "options": [
+    "Vẫn quay thuận",
+    "Đổi chiều ngay",
+    "Cháy cầu chì",
+    "Dừng lại"
+   ],
+   "answer": 0,
+   "explain": "Khoá chéo chặn KM2, phải nhấn dừng trước."
+  },
+  {
+   "q": "Vì sao cần thêm khoá cơ khí?",
+   "options": [
+    "Phòng khi tiếp điểm chính bị dính",
+    "Cho đẹp",
+    "Để tiết kiệm điện",
+    "Để quay nhanh hơn"
+   ],
+   "answer": 0,
+   "explain": "Tiếp điểm dính vẫn đóng dù cuộn dây đã mất điện."
+  }
+ ],
+ "symbols": [
+  "contactor",
+  "nc",
+  "cuon-day",
+  "role-nhiet",
+  "dong-co-3pha"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Control.com: khoá liên động cho mạch đảo chiều",
+   "url": "https://control.com/industry-articles/reversing-motor-contactors-interlocking-methods-that-prevent-short-circuits/"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "id": "HP11-04",
+ "title": "Vít me và ray trượt",
+ "minutes": 22,
+ "summary": "Vít me biến quay thành đi thẳng. Ray trượt giữ cho bàn máy đi thẳng và nhẹ. Hai món thường đi cùng nhau.",
+ "keywords": [
+  "vít me",
+  "vít me bi",
+  "ball screw",
+  "bước dẫn",
+  "ray trượt",
+  "linear guide",
+  "con trượt",
+  "bàn trượt",
+  "trục servo"
+ ],
+ "goals": [
+  "Kể được các phần của một trục dùng vít me và ray trượt.",
+  "Hiểu bước dẫn và tính được quãng đường.",
+  "Phân biệt vít me bi và vít me thường.",
+  "Biết vì sao trục đứng dễ rơi."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Vặn con ốc vào bu lông: ốc quay một vòng thì tiến một chút. Nếu giữ con ốc không cho quay và xoay cây bu lông, con ốc sẽ chạy thẳng dọc theo cây. Đó chính là vít me."
+  },
+  "**Vít me** (Lead screw) là trục có ren. Trục quay, đai ốc bị giữ không cho xoay nên phải **đi thẳng** và kéo bàn máy theo.",
+  "**Ray trượt** (Linear guide) là thanh thép thẳng có **con trượt** chạy trên đó. Ray đỡ sức nặng và giữ hướng. Vít me chỉ lo đẩy.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Vít me thường (ren thang)",
+    "Vít me bi"
+   ],
+   "rows": [
+    [
+     "Tiếp xúc",
+     "Ren trượt lên ren",
+     "Bi lăn giữa hai rãnh"
+    ],
+    [
+     "Hao vì ma sát",
+     "Nhiều",
+     "Ít, hiệu suất có thể tới 90 %"
+    ],
+    [
+     "Tự trôi khi mất lực giữ",
+     "Thường khó trôi",
+     "**Dễ trôi**"
+    ],
+    [
+     "Hay gặp ở",
+     "Ê tô, kích, bàn nâng tay",
+     "Trục servo, máy bắt vít, máy ép servo"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Bàn máy chạy bằng vít me có lực đẩy rất lớn và **không dừng khi chạm tay bạn**. Khe giữa bàn và cữ chặn là điểm kẹp. Trục đứng có thể tự rơi khi tắt điện."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp11-04-cau-tao.svg",
+  "caption": "Một trục chuyển động thẳng",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Động cơ",
+    "desc": "Thường là servo hoặc động cơ bước, xem [[bai:HP10-03|bài 10-03]]."
+   },
+   {
+    "n": 2,
+    "vi": "Khớp nối",
+    "desc": "Nối trục động cơ với vít me, bù lệch nhỏ."
+   },
+   {
+    "n": 3,
+    "vi": "Gối đỡ",
+    "desc": "Có vòng bi, giữ hai đầu vít me."
+   },
+   {
+    "n": 4,
+    "vi": "Vít me",
+    "desc": "Trục có ren, quay tại chỗ."
+   },
+   {
+    "n": 5,
+    "vi": "Đai ốc bi",
+    "desc": "Ôm vít me, chạy thẳng."
+   },
+   {
+    "n": 6,
+    "vi": "Bàn trượt",
+    "desc": "Mang đồ gá, đầu vít hoặc đầu ép."
+   },
+   {
+    "n": 7,
+    "vi": "Ray trượt",
+    "desc": "Thanh thép cố định trên đế máy."
+   },
+   {
+    "n": 8,
+    "vi": "Con trượt",
+    "desc": "Chạy trên ray, bên trong có bi lăn."
+   },
+   {
+    "n": 9,
+    "vi": "Cảm biến giới hạn",
+    "desc": "Báo bàn sắp tới cuối đường."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Lead screw",
+   "say": "lít xcru",
+   "vi": "Vít me"
+  },
+  {
+   "en": "Ball screw",
+   "say": "bôn xcru",
+   "vi": "Vít me bi"
+  },
+  {
+   "en": "Lead",
+   "say": "lít",
+   "vi": "Bước dẫn"
+  },
+  {
+   "en": "Nut",
+   "say": "nắt",
+   "vi": "Đai ốc"
+  },
+  {
+   "en": "Linear guide",
+   "say": "li-ni-ờ gai-đ",
+   "vi": "Ray trượt"
+  },
+  {
+   "en": "Slide block, carriage",
+   "say": "xlai-đ blóc, ke-rịt",
+   "vi": "Con trượt"
+  },
+  {
+   "en": "Preload",
+   "say": "pri-lâu-đ",
+   "vi": "Dự ứng lực, ép sẵn cho hết khe hở"
+  }
+ ],
+ "principle": [
+  "**Bước dẫn** (Lead) là quãng đường đai ốc đi được khi vít me quay **một vòng**. Đây là con số quan trọng nhất.",
+  {
+   "type": "formula",
+   "formula": "s = v × l",
+   "where": [
+    "**s** là quãng đường, mm.",
+    "**v** là số vòng quay.",
+    "**l** là bước dẫn, mm mỗi vòng."
+   ],
+   "calc": "5 vòng × 10 mm = 50 mm."
+  },
+  "Tốc độ cũng tính như vậy: 3000 vòng/phút × 10 mm = 30 000 mm/phút, tức 30 m mỗi phút hay 0,5 m mỗi giây.",
+  "Trong đai ốc bi, các viên bi lăn hết một đoạn thì chui vào **đường hồi** để quay lại đầu. Vì vậy bi chạy mãi mà không rơi ra.",
+  "Con trượt cũng có bi lăn và đường hồi. Hãng HIWIN cho biết ma sát của ray lăn có thể chỉ bằng **1/50** so với kiểu trượt thường.",
+  {
+   "type": "note",
+   "text": "Vì lăn quá nhẹ nên vít me bi **quay ngược được**: đẩy bàn thì trục quay theo. Trục đứng bắt buộc có phanh giữ, và phải chèn chốt đỡ trước khi làm việc phía dưới."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp11-04-so-do.svg",
+  "caption": "Cắt dọc đai ốc bi",
+  "blocks": [
+   "Ô vàng là đai ốc, thanh ở giữa là vít me, chấm trắng là bi.",
+   "Theo mũi tên đỏ để thấy bi đi qua đường hồi rồi trở lại đầu kia."
+  ]
+ },
+ "example": [
+  "Trục Z của máy bắt vít: servo gắn vít me bước dẫn 5 mm. Cần hạ 80 mm trong 1 giây.",
+  {
+   "type": "list",
+   "items": [
+    "Số vòng: 80 : 5 = **16 vòng**.",
+    "16 vòng trong 1 giây là 16 × 60 = **960 vòng/phút** (chưa tính lúc tăng và giảm tốc)."
+   ]
+  },
+  "Bàn chạy có tiếng rột rột và servo ăn dòng cao hơn trước: nghi khô mỡ hoặc bụi lọt vào con trượt. Báo kỹ thuật kiểm tra khi máy đã khoá nguồn."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình và giấy. Không mở nắp che, không chạm vào bộ truyền động của máy thật.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: vít me bước dẫn 10 mm",
+   "diagram": "assets/diagrams/hp11-04-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Ở gốc",
+     "text": "Bàn ở 0 mm.",
+     "show": [
+      "show-v0"
+     ]
+    },
+    {
+     "title": "Quay 1 vòng",
+     "text": "Bàn đi 10 mm.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-v1"
+     ],
+     "move": {
+      "mv-ban": [
+       20,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Quay thêm 1 vòng",
+     "text": "Tổng 2 vòng, bàn ở 20 mm.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-v2"
+     ],
+     "move": {
+      "mv-ban": [
+       40,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Quay tới đủ 4 vòng",
+     "text": "Bàn ở 40 mm, sắp chạm cảm biến giới hạn.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-v3"
+     ],
+     "move": {
+      "mv-ban": [
+       80,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đếm vòng và quãng đường",
+    "look": "Ô chữ phía trên và vạch chia phía dưới.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "\"Đã quay 4 vòng, ở 40 mm\".",
+    "ifWrong": "Bàn đứng yên thì chờ một giây cho hình chạy."
+   },
+   {
+    "do": "Đổi bước dẫn",
+    "look": "Công thức ở mục 7.",
+    "choose": "l = 5 mm, vẫn 4 vòng.",
+    "press": "Tính ra giấy.",
+    "input": "4 × 5.",
+    "expect": "20 mm, chỉ bằng một nửa.",
+    "ifWrong": "Ra 0,8 mm là bạn đã chia."
+   },
+   {
+    "do": "Tính ngược",
+    "look": "Công thức ở mục 7.",
+    "choose": "Cần đi 120 mm, l = 10 mm.",
+    "press": "Tính ra giấy.",
+    "input": "120 : 10.",
+    "expect": "12 vòng.",
+    "ifWrong": "Ra 1200 là bạn đã nhân."
+   }
+  ]
+ },
+ "expected": [
+  "Tính được quãng đường và số vòng.",
+  "Nói được vít me lo việc gì, ray trượt lo việc gì."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Vặn đai ốc bi ra khỏi đầu vít me để xem",
+   "why": "Tò mò.",
+   "fix": "Bi rơi ra hết, rất khó lắp lại đúng. Không tháo."
+  },
+  {
+   "wrong": "Cầm nghiêng thanh ray khi vận chuyển",
+   "why": "Không biết con trượt chạy tự do.",
+   "fix": "Con trượt tuột khỏi ray, rơi và hỏng. HIWIN nhắc phải giữ ray nằm ngang."
+  },
+  {
+   "wrong": "Lau sạch bóng mỡ trên vít me",
+   "why": "Thấy mỡ bẩn.",
+   "fix": "Mất mỡ là mòn rất nhanh. Lau bụi bẩn khi máy khoá nguồn, rồi tra lại đúng loại mỡ."
+  },
+  {
+   "wrong": "Đứng dưới trục đứng khi máy tắt điện",
+   "why": "Nghĩ tắt điện là an toàn.",
+   "fix": "Trục có thể trôi xuống. Phải chèn chốt đỡ theo quy định."
+  }
+ ],
+ "check": [
+  "Che hình, kể đường truyền lực từ động cơ tới bàn trượt.",
+  "Tính: bước dẫn 5 mm, quay 24 vòng. Đáp án: 120 mm."
+ ],
+ "mnemonic": "**Vít me đẩy, ray trượt đỡ.** Một vòng bằng một bước dẫn.",
+ "remember": "Quãng đường = số vòng × bước dẫn.",
+ "quiz": [
+  {
+   "q": "Bước dẫn 10 mm, vít me quay 8 vòng. Bàn đi bao xa?",
+   "options": [
+    "80 mm",
+    "18 mm",
+    "0,8 mm",
+    "800 mm"
+   ],
+   "answer": 0,
+   "explain": "8 × 10 = 80 mm."
+  },
+  {
+   "q": "Ray trượt làm việc gì?",
+   "options": [
+    "Đỡ và dẫn hướng cho bàn đi thẳng",
+    "Tạo lực đẩy bàn",
+    "Đo vị trí",
+    "Cấp điện cho động cơ"
+   ],
+   "answer": 0,
+   "explain": "Lực đẩy là việc của vít me. Ray lo đỡ và giữ hướng."
+  },
+  {
+   "q": "Vì sao vít me bi nhẹ hơn vít me thường?",
+   "options": [
+    "Bi lăn thay cho ren trượt",
+    "Nó làm bằng nhựa",
+    "Nó không cần mỡ",
+    "Nó ngắn hơn"
+   ],
+   "answer": 0,
+   "explain": "Lăn ít ma sát hơn trượt nhiều."
+  },
+  {
+   "q": "Trục đứng dùng vít me bi, tắt điện và không có phanh thì sao?",
+   "options": [
+    "Bàn có thể tự trôi xuống",
+    "Bàn đứng yên tuyệt đối",
+    "Bàn tự đi lên",
+    "Vít me gãy"
+   ],
+   "answer": 0,
+   "explain": "Vít me bi quay ngược dễ dàng dưới sức nặng."
+  },
+  {
+   "q": "Bi trong đai ốc lăn hết đoạn rồi đi đâu?",
+   "options": [
+    "Theo đường hồi quay lại đầu",
+    "Rơi ra ngoài",
+    "Đứng yên ở cuối",
+    "Tan vào mỡ"
+   ],
+   "answer": 0,
+   "explain": "Đường hồi giúp bi chạy tuần hoàn."
+  }
+ ],
+ "symbols": [
+  "ly-hop",
+  "phanh",
+  "cb-hanh-trinh-no",
+  "w-kep-tay",
+  "w-nghien"
+ ],
+ "sources": [
+  {
+   "title": "HIWIN, Ballscrew Catalog: bước dẫn, hiệu suất, dự ứng lực, bôi trơn",
+   "url": "https://hiwin.com/wp-content/uploads/Ballscrew-Catalog.pdf"
+  },
+  {
+   "title": "HIWIN, Linear Guideway: ma sát lăn, cấu tạo, bôi trơn, lưu ý cầm giữ",
+   "url": "https://hiwin.com/wp-content/uploads/Linear_Guideway-E.pdf"
+  },
+  {
+   "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

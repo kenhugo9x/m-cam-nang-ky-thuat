@@ -1,0 +1,373 @@
+{
+ "id": "HP11-02",
+ "title": "Dây đai và xích",
+ "minutes": 22,
+ "summary": "Đai và xích nối hai trục ở xa nhau. Đai chạy êm, xích kéo nặng. Cả hai phải căng đúng và thẳng hàng.",
+ "keywords": [
+  "dây đai",
+  "cu-roa",
+  "xích",
+  "puli",
+  "đĩa xích",
+  "belt",
+  "chain",
+  "đai răng",
+  "độ căng",
+  "đai thang"
+ ],
+ "goals": [
+  "Phân biệt đai thang, đai răng và xích.",
+  "Tính được tốc độ puli bị kéo.",
+  "Nhận ra đai quá chùng, quá căng, lệch puli.",
+  "Hiểu vì sao xích mòn thì dài ra."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xe đạp dùng xích: đạp là đi, không trượt, nhưng phải tra dầu và dính tay. Máy may đạp chân dùng dây đai: êm, sạch, lúc nặng quá thì dây trượt."
+  },
+  "Khi hai trục ở xa nhau, bánh răng không với tới, người ta dùng **dây đai** (còn gọi dây cu-roa) hoặc **xích**.",
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Kéo nhờ",
+    "Có trượt không",
+    "Bôi trơn"
+   ],
+   "rows": [
+    [
+     "Đai thang (V-belt)",
+     "Ma sát ở hai vách rãnh",
+     "Có thể trượt khi quá tải",
+     "Không. Dính dầu là trượt"
+    ],
+    [
+     "Đai răng (Timing belt)",
+     "Răng ăn khớp puli",
+     "Không, nhưng chùng quá thì nhảy răng",
+     "Không"
+    ],
+    [
+     "Xích (Chain)",
+     "Con lăn ăn khớp răng đĩa",
+     "Không",
+     "Phải có, trừ loại ghi không cần bôi trơn"
+    ]
+   ]
+  },
+  "Bánh cho đai chạy gọi là **puli**. Bánh cho xích chạy gọi là **đĩa xích**, còn gọi là nhông.",
+  {
+   "type": "warn",
+   "text": "Chỗ đai chạy vào puli và xích chạy vào đĩa sẽ **cuốn tay** nhanh hơn bạn kịp rút. Bộ truyền phải luôn có che. Không mở che, không ấn thử đai khi máy chưa được khoá nguồn."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp11-02-cau-tao.svg",
+  "caption": "Bộ truyền đai",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Puli chủ động",
+    "desc": "Gắn trên trục động cơ, kéo đai."
+   },
+   {
+    "n": 2,
+    "vi": "Puli bị động",
+    "desc": "Gắn trên trục máy, được đai kéo."
+   },
+   {
+    "n": 3,
+    "vi": "Dây đai",
+    "desc": "Ôm quanh hai puli."
+   },
+   {
+    "n": 4,
+    "vi": "Nhánh căng",
+    "desc": "Bên đai đang được kéo **vào** puli chủ động."
+   },
+   {
+    "n": 5,
+    "vi": "Nhánh chùng",
+    "desc": "Bên đai vừa **rời** puli chủ động."
+   },
+   {
+    "n": 6,
+    "vi": "Bánh căng đai",
+    "desc": "Ấn đai cho đủ căng, thường đặt ở nhánh chùng."
+   },
+   {
+    "n": 7,
+    "vi": "Che chắn",
+    "desc": "Vỏ bọc kín bộ truyền. Không được tháo khi máy chạy."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Belt",
+   "say": "ben-t",
+   "vi": "Dây đai"
+  },
+  {
+   "en": "V-belt",
+   "say": "vi ben-t",
+   "vi": "Đai thang"
+  },
+  {
+   "en": "Timing belt",
+   "say": "tham-minh ben-t",
+   "vi": "Đai răng"
+  },
+  {
+   "en": "Pulley",
+   "say": "pu-li",
+   "vi": "Puli"
+  },
+  {
+   "en": "Chain",
+   "say": "chê-in",
+   "vi": "Xích"
+  },
+  {
+   "en": "Sprocket",
+   "say": "xpróc-kịt",
+   "vi": "Đĩa xích, nhông"
+  },
+  {
+   "en": "Tension",
+   "say": "ten-sần",
+   "vi": "Độ căng"
+  }
+ ],
+ "principle": [
+  "**Tốc độ.** Đai đi qua hai puli cùng một vận tốc. Puli to thì quay ít vòng hơn.",
+  {
+   "type": "formula",
+   "formula": "n₂ = n₁ × d₁ : d₂",
+   "where": [
+    "**n₁** là tốc độ puli chủ động, vòng/phút.",
+    "**n₂** là tốc độ puli bị động, vòng/phút.",
+    "**d₁** là đường kính puli chủ động, mm.",
+    "**d₂** là đường kính puli bị động, mm."
+   ],
+   "calc": "1450 × 100 : 250 = 580 vòng/phút."
+  },
+  "Với xích và đai răng, thay đường kính bằng **số răng**. Đai thang thật chậm hơn tính toán một chút vì có trượt nhẹ.",
+  "**Độ căng.** Chùng quá thì trượt, nóng, rít. Căng quá thì kéo lệch trục, hỏng vòng bi. Kỹ thuật viên ấn giữa nhịp với một lực do hãng quy định rồi đo độ võng. Một cách tính hay dùng cho đai thang: độ võng bằng **1/64 chiều dài nhịp**.",
+  {
+   "type": "formula",
+   "formula": "độ võng = nhịp : 64",
+   "where": [
+    "**nhịp** là đoạn đai thẳng giữa hai puli, mm.",
+    "**64** là con số kinh nghiệm hãng đai đưa ra."
+   ],
+   "calc": "640 : 64 = 10 mm."
+  },
+  "**Xích mòn thì dài ra.** Không phải sắt bị kéo dãn, mà các chốt và ống lót bên trong mòn, mỗi mắt rộng thêm một chút. Hãng Tsubaki khuyên thay xích khi dài thêm tới **1,5 %**."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp11-02-so-do.svg",
+  "caption": "Ba kiểu kéo khác nhau",
+  "blocks": [
+   "Đai thang: nhìn khe trống dưới đáy rãnh. Đai chỉ ép vào **hai vách**, không chạm đáy. Đai mòn tụt xuống chạm đáy là phải thay.",
+   "Đai răng và xích: răng lọt vào nhau nên không trượt."
+  ]
+ },
+ "example": [
+  "Kiểm tra xích bước 12,7 mm, đo 20 mắt khi máy đã khoá nguồn và tháo che:",
+  {
+   "type": "list",
+   "items": [
+    "Xích mới: 12,7 × 20 = 254 mm.",
+    "Mức cho phép dài thêm 1,5 %: 254 × 0,015 ≈ 3,8 mm.",
+    "Vậy đo được từ **257,8 mm** trở lên là phải thay.",
+    "Đo thực tế 258,5 mm: thay xích, đồng thời xem răng đĩa có nhọn như móc câu không."
+   ],
+   "ordered": true
+  },
+  "Lắp xích mới lên đĩa đã mòn thì xích mới cũng mau hỏng. Tài liệu Tsubaki khuyên thay cả hai khi đều mòn."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình và giấy. Không mở nắp che, không chạm vào bộ truyền động của máy thật.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: nhìn đai đoán bệnh",
+   "diagram": "assets/diagrams/hp11-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Căng đúng",
+     "text": "Ấn giữa nhịp thì võng ít, đúng số hãng cho. Chạy êm.",
+     "show": [
+      "show-dung",
+      "show-s1"
+     ]
+    },
+    {
+     "title": "Quá chùng",
+     "text": "Đai trượt trên puli nhỏ, rít to lúc khởi động, có bụi đen, puli nóng.",
+     "show": [
+      "show-chung",
+      "show-s2"
+     ]
+    },
+    {
+     "title": "Quá căng",
+     "text": "Đai không trượt nhưng kéo trục rất mạnh. Vòng bi nóng, kêu và mau hỏng.",
+     "show": [
+      "show-cang",
+      "show-s3"
+     ]
+    },
+    {
+     "title": "Lệch puli",
+     "text": "Hai puli không thẳng hàng. Đai cọ một bên, mòn mép, có khi tuột ra.",
+     "show": [
+      "show-lech",
+      "show-s4"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "So căng đúng với quá chùng",
+    "look": "Đoạn đai phía trên giữa hai puli.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đai từ thẳng thành võng xuống, có dấu đỏ trên puli nhỏ.",
+    "ifWrong": "Khung dưới ghi \"CĂNG ĐÚNG\" thì bạn chưa bấm."
+   },
+   {
+    "do": "Tìm lỗi lệch puli",
+    "look": "Hình nhìn từ trên xuống, đường nét đứt.",
+    "choose": "Dừng ở \"Bước 4/4\".",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Puli lớn nằm lệch khỏi đường nét đứt, đai chạy xiên.",
+    "ifWrong": "Còn thấy hai vòng tròn thì đang ở bước 3."
+   },
+   {
+    "do": "Tính tốc độ",
+    "look": "Công thức ở mục 7.",
+    "choose": "d₁ = 80 mm, d₂ = 160 mm, n₁ = 1400.",
+    "press": "Tính ra giấy.",
+    "input": "1400 × 80 : 160.",
+    "expect": "700 vòng/phút.",
+    "ifWrong": "Ra 2800 thì bạn đổi chỗ hai đường kính."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn hình nói được đai bị bệnh gì.",
+  "Tính được tốc độ puli bị động."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đai rít thì xịt dầu cho êm",
+   "why": "Quen tra dầu cho bản lề cửa.",
+   "fix": "Dầu làm đai trượt thêm và mủn cao su. Đai rít là do chùng, mòn hoặc lệch. Báo kỹ thuật."
+  },
+  {
+   "wrong": "Bộ có nhiều đai song song mà chỉ thay sợi đứt",
+   "why": "Muốn tiết kiệm.",
+   "fix": "Sợi mới và sợi cũ dài khác nhau nên gánh không đều. Thường phải thay cả bộ, cùng một hãng."
+  },
+  {
+   "wrong": "Dùng tuốc nơ vít nạy đai qua mép puli",
+   "why": "Lắp cho nhanh.",
+   "fix": "Làm đứt lớp sợi bên trong. Phải nới khoảng cách hai trục rồi mới lồng đai."
+  }
+ ],
+ "check": [
+  "Che bảng, kể loại nào có thể trượt, loại nào phải bôi trơn.",
+  "Tính độ võng cho nhịp 320 mm. Đáp án: 5 mm."
+ ],
+ "mnemonic": "**Chùng thì trượt, căng thì hại bi, lệch thì mòn mép.**",
+ "remember": "Đai kỵ dầu, xích cần dầu. Cả hai đều phải có che chắn.",
+ "quiz": [
+  {
+   "q": "Puli chủ động 100 mm, bị động 200 mm, động cơ 1500 vòng/phút. Trục bị động quay?",
+   "options": [
+    "750 vòng/phút",
+    "3000 vòng/phút",
+    "1500 vòng/phút",
+    "200 vòng/phút"
+   ],
+   "answer": 0,
+   "explain": "1500 × 100 : 200 = 750."
+  },
+  {
+   "q": "Máy cần giữ đúng vị trí, không được trượt. Chọn loại đai nào?",
+   "options": [
+    "Đai răng",
+    "Đai thang",
+    "Đai dẹt trơn",
+    "Đai nào cũng như nhau"
+   ],
+   "answer": 0,
+   "explain": "Răng đai ăn khớp với puli nên không trượt."
+  },
+  {
+   "q": "Đai thang rít to mỗi lần khởi động, có bụi đen. Nghi gì trước?",
+   "options": [
+    "Đai chùng hoặc mòn",
+    "Hộp số thừa dầu",
+    "PLC hỏng",
+    "Đai quá mới"
+   ],
+   "answer": 0,
+   "explain": "Đai trượt trên puli tạo tiếng rít và bụi cao su."
+  },
+  {
+   "q": "Vì sao xích mòn lại dài ra?",
+   "options": [
+    "Chốt và ống lót ở từng mắt bị mòn",
+    "Sắt nở vì trời nóng",
+    "Xích tự mọc thêm mắt",
+    "Dầu làm sắt mềm ra"
+   ],
+   "answer": 0,
+   "explain": "Mỗi mắt rộng thêm một chút, cộng lại thành dài hơn."
+  },
+  {
+   "q": "Cần kiểm tra độ căng đai. Điều kiện nào phải có trước?",
+   "options": [
+    "Máy đã dừng và được khoá nguồn",
+    "Máy đang chạy chậm",
+    "Có người đứng xem",
+    "Đeo găng len"
+   ],
+   "answer": 0,
+   "explain": "Đai cuốn tay rất nhanh, găng còn dễ bị kéo vào hơn."
+  }
+ ],
+ "symbols": [
+  "lien-ket",
+  "w-cuon",
+  "w-kep-tay",
+  "m-ngat-dien"
+ ],
+ "sources": [
+  {
+   "title": "Dayco, Step-by-Step Industrial Belt Drive Maintenance: khoá nguồn, soi đai, độ võng 1/64 nhịp",
+   "url": "https://www.dayco.com/na-en/techhub/step-by-step-industrial-belt-drive-maintenance/"
+  },
+  {
+   "title": "U.S. Tsubaki, Chain Wear Indicator: thay xích khi dãn tới 1,5 %",
+   "url": "https://www.ustsubaki.com/wp-content/uploads/chain-wear-indicator.pdf"
+  },
+  {
+   "title": "Tsubaki Canada, Roller Chain Troubleshooting Guide",
+   "url": "https://tsubaki.ca/wp-content/uploads/roller-chain-troubleshooting-guide-tsubaki-canada.pdf"
+  },
+  {
+   "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

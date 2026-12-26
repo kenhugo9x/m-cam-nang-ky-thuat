@@ -1,0 +1,438 @@
+{
+ "id": "HP15-01",
+ "title": "Phân biệt lỗi điện, cơ khí, khí nén, điều khiển",
+ "minutes": 20,
+ "summary": "Khoanh lỗi vào một trong bốn nhóm trước khi chạm vào bất cứ thứ gì.",
+ "keywords": [
+  "tìm lỗi",
+  "chẩn đoán",
+  "lỗi điện",
+  "lỗi cơ khí",
+  "lỗi khí nén",
+  "lỗi điều khiển",
+  "troubleshooting"
+ ],
+ "goals": [
+  "Kể được dấu hiệu của 4 nhóm lỗi: điện, điều khiển, khí nén, cơ khí.",
+  "Biết hỏi theo thứ tự từ nguồn tới cơ cấu.",
+  "Dùng đèn báo để khoanh vùng lỗi mà không tháo gì."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đèn phòng không sáng. Bạn không đập tường tìm dây ngay. Bạn xem nhà hàng xóm có điện không, rồi cầu dao, rồi bóng đèn. Tìm lỗi máy cũng đi từng chặng như vậy."
+  },
+  "Muốn một xi lanh chạy, tín hiệu phải đi qua một **chuỗi**: có điện, PLC ra lệnh, van đổi vị trí, khí đẩy xi lanh, xi lanh kéo cơ cấu. Đứt ở mắt nào thì lỗi thuộc nhóm đó.",
+  {
+   "type": "table",
+   "head": [
+    "Nhóm lỗi",
+    "Dấu hiệu hay gặp",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "**Điện**",
+     "Không đèn nào sáng, cầu chì đứt, máy cắt nhảy",
+     "Mất nguồn 24 V, dây lỏng"
+    ],
+    [
+     "**Điều khiển**",
+     "Đèn PLC vẫn chạy nhưng máy đứng chờ, có thông báo",
+     "Cảm biến lệch, thiếu điều kiện"
+    ],
+    [
+     "**Khí nén**",
+     "Tiếng xì, đồng hồ áp thấp, xi lanh yếu hoặc chậm",
+     "Ống gập, lọc nghẹt, van kẹt"
+    ],
+    [
+     "**Cơ khí**",
+     "Tiếng kêu lạ, rung, nóng, kẹt",
+     "Vòng bi mòn, ray bẩn, bu lông lỏng"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Tìm lỗi không có nghĩa là được thò tay vào máy. Máy đang đứng chờ có thể **tự chạy lại bất ngờ** khi điều kiện đủ. Khí nén, lò xo và vật nặng treo cao vẫn còn năng lượng khi đã tắt điện."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp15-01-cau-tao.svg",
+  "caption": "Một trạm xi lanh và các chỗ lỗi có thể nằm",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nguồn 24 V",
+    "desc": "Mất nguồn này thì PLC, cảm biến và van đều chết. Thuộc nhóm điện."
+   },
+   {
+    "n": 2,
+    "vi": "PLC",
+    "desc": "Có đèn cho từng ngõ vào và ngõ ra. Đây là chỗ khoanh vùng nhanh nhất."
+   },
+   {
+    "n": 3,
+    "vi": "Màn hình HMI",
+    "desc": "Cho biết máy đang ở bước nào và chờ gì."
+   },
+   {
+    "n": 4,
+    "vi": "Cảm biến B1",
+    "desc": "Báo vị trí về PLC. Lệch hoặc bẩn thì PLC đứng chờ."
+   },
+   {
+    "n": 5,
+    "vi": "Cuộn điện Y1",
+    "desc": "Nhận lệnh từ PLC. Dây đứt thì van không đổi."
+   },
+   {
+    "n": 6,
+    "vi": "Ống khí",
+    "desc": "Gập, hở hoặc tuột thì xi lanh yếu."
+   },
+   {
+    "n": 7,
+    "vi": "Xi lanh",
+    "desc": "Phớt hở thì yếu, cần cong thì kẹt."
+   },
+   {
+    "n": 8,
+    "vi": "Ray trượt",
+    "desc": "Khô dầu hoặc bẩn thì nặng, rung. Thuộc nhóm cơ khí."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Troubleshooting",
+   "say": "trắp-bồ-su-ting",
+   "vi": "Chẩn đoán sự cố"
+  },
+  {
+   "en": "Symptom",
+   "say": "xim-tầm",
+   "vi": "Hiện tượng, triệu chứng"
+  },
+  {
+   "en": "Cause",
+   "say": "co-z",
+   "vi": "Nguyên nhân"
+  },
+  {
+   "en": "Electrical fault",
+   "say": "i-lếch-tri-cồ phon-t",
+   "vi": "Lỗi điện"
+  },
+  {
+   "en": "Mechanical fault",
+   "say": "mơ-ca-ni-cồ phon-t",
+   "vi": "Lỗi cơ khí"
+  },
+  {
+   "en": "Isolate",
+   "say": "ai-xơ-lết",
+   "vi": "Khoanh vùng; cô lập nguồn"
+  },
+  {
+   "en": "Leak",
+   "say": "líc",
+   "vi": "Rò rỉ"
+  }
+ ],
+ "principle": [
+  "**Sáu bước tìm lỗi:**",
+  {
+   "type": "list",
+   "items": [
+    "**Dừng và làm an toàn.** Có người bị thương hoặc nguy hiểm thì nhấn dừng khẩn cấp trước.",
+    "**Hỏi và nhìn.** Lỗi xảy ra lúc nào? Vừa thay gì? Màn hình ghi gì?",
+    "**Biết lúc bình thường ra sao.** Không biết thế nào là đúng thì không thấy cái sai.",
+    "**Khoanh nhóm.** Đi theo chuỗi, tìm mắt xích đầu tiên không làm việc.",
+    "**Thử một giả thiết mỗi lần.** Thay hai thứ cùng lúc thì không biết cái nào hỏng.",
+    "**Sửa, chạy thử, ghi lại.** Lần sau người khác đỡ mất công."
+   ],
+   "ordered": true
+  },
+  "**Mẹo chia đôi:** chuỗi dài thì kiểm tra ở **giữa** trước. Giữa còn tốt thì lỗi ở nửa sau. Giữa đã hỏng thì lỗi ở nửa trước. Đèn ngõ ra PLC thường nằm đúng ở giữa.",
+  {
+   "type": "note",
+   "text": "Bước 5 và 6 trên máy thật là việc của người được đào tạo và được giao. Người mới làm tốt bước 1 tới 4 đã giúp sửa nhanh hơn rất nhiều."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp15-01-so-do.svg",
+  "caption": "Cây hỏi: đi từ trên xuống, dừng ở chữ \"không\" đầu tiên",
+  "blocks": [
+   "Cây này dùng cho một hiện tượng: **PLC đã tới bước đó mà xi lanh không chạy**.",
+   "Đọc ô trên cùng, nhìn đèn thật rồi trả lời. \"Có\" thì xuống ô dưới. \"Không\" thì sang phải, đó là nhóm cần tìm.",
+   "Đèn sáng chỉ cho biết **tới chỗ đó có tín hiệu**. Đèn trên van sáng mà cuộn điện đứt thì van vẫn không đổi, vì vậy ô thứ tư hỏi thêm van có đổi vị trí không."
+  ]
+ },
+ "example": [
+  "Máy bắt vít dừng, đầu vít không hạ. Kỹ thuật viên đứng ngoài cửa che và quan sát:",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn thấy",
+    "Suy ra"
+   ],
+   "rows": [
+    [
+     "Đèn nguồn 24 V sáng",
+     "Không phải mất nguồn"
+    ],
+    [
+     "Đèn ngõ ra của van hạ **không** sáng",
+     "PLC chưa ra lệnh"
+    ],
+    [
+     "HMI ghi \"Chờ: đã kẹp sản phẩm\"",
+     "PLC đang thiếu tín hiệu kẹp"
+    ],
+    [
+     "Sản phẩm bị đặt lệch",
+     "Kẹp không đóng hết nên cảm biến kẹp không sáng"
+    ]
+   ]
+  },
+  "Đặt lại sản phẩm cho đúng là máy chạy. Nếu thay van hạ ngay từ đầu thì vừa mất tiền vừa không hết lỗi."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình. Ở máy thật, người mới chỉ **nhìn đèn, nghe tiếng, đọc màn hình** từ bên ngoài. Không mở tủ điện, không thò tay vào vùng máy, không tháo ống khí.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đi tìm vì sao xi lanh không ra",
+   "steps": [
+    {
+     "title": "Hiện tượng",
+     "text": "Máy đứng ở bước \"Xi lanh ra\". Xi lanh nằm yên. Bạn nghi nhóm nào? Khoan đoán, đi theo chuỗi.",
+     "on": [
+      "hmi",
+      "xl"
+     ],
+     "show": []
+    },
+    {
+     "title": "Hỏi về điện",
+     "text": "Đèn trên bộ nguồn 24 V sáng. Vậy **không** phải mất nguồn.",
+     "on": [
+      "ng"
+     ],
+     "show": [
+      "show-i"
+     ]
+    },
+    {
+     "title": "Hỏi về điều khiển",
+     "text": "Đèn ngõ ra Q0.0 sáng cam. PLC **đã** ra lệnh, vậy nó không đứng chờ.",
+     "on": [
+      "plc"
+     ],
+     "show": [
+      "show-i",
+      "show-q"
+     ]
+    },
+    {
+     "title": "Hỏi về van",
+     "text": "Đèn trên cuộn Y1 sáng và nghe tiếng \"tạch\". Van đã đổi vị trí.",
+     "on": [
+      "van"
+     ],
+     "show": [
+      "show-i",
+      "show-q"
+     ]
+    },
+    {
+     "title": "Hỏi về khí",
+     "text": "Đồng hồ áp chỉ gần 0 bar. Khí không tới. Lỗi thuộc nhóm **khí nén**.",
+     "on": [],
+     "show": [
+      "show-i",
+      "show-q",
+      "show-khi"
+     ]
+    },
+    {
+     "title": "Tìm thấy",
+     "text": "Van khoá khí đầu máy đang ở vị trí đóng vì ca trước bảo trì. Người phụ trách xác nhận không còn ai trong máy rồi mới mở lại.",
+     "on": [],
+     "show": [
+      "show-i",
+      "show-q",
+      "show-khi",
+      "show-ong"
+     ]
+    },
+    {
+     "title": "Chạy thử",
+     "text": "Có khí, xi lanh đi ra. Ghi vào sổ: \"Sau bảo trì, chưa mở lại khí.\"",
+     "on": [
+      "xl"
+     ],
+     "show": [
+      "show-q",
+      "show-ong"
+     ],
+     "move": {
+      "mv-pt": [
+       18,
+       0
+      ]
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp15-01-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Ghi hiện tượng trước khi tìm",
+    "look": "Màn hình HMI và xi lanh trong hình.",
+    "choose": "Bước 1 của mô phỏng.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Bạn nói được một câu: \"Máy ở bước xi lanh ra, xi lanh không chạy\".",
+    "ifWrong": "Nếu bạn nói \"van hỏng\" thì đó là đoán. Hãy nói cái mình **nhìn thấy**."
+   },
+   {
+    "do": "Đi qua từng mắt xích",
+    "look": "Bộ phận có màu vàng ở mỗi bước.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** ba lần, tới bước 4/7.",
+    "input": "Không cần nhập số.",
+    "expect": "Ở mỗi bước bạn trả lời được: mắt xích này làm việc hay không.",
+    "ifWrong": "Đèn Q0.0 chưa sáng thì bạn đang ở bước 2. Bấm **Bước tiếp**."
+   },
+   {
+    "do": "Dừng ở chữ \"không\" đầu tiên",
+    "look": "Đồng hồ áp dưới van, có viền cam.",
+    "choose": "Bước 5/7.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Bạn nói được: \"Có điện, có lệnh, van có đổi, nhưng không có khí. Nhóm khí nén.\"",
+    "ifWrong": "Chưa rõ thì mở sơ đồ ở mục 8, đi lại từ ô trên cùng."
+   },
+   {
+    "do": "Tập với tình huống khác",
+    "look": "Sơ đồ cây hỏi ở mục 8.",
+    "choose": "Tình huống: đèn nguồn sáng, đèn Q0.0 **không** sáng.",
+    "press": "Lấy ngón tay dò từ ô trên xuống.",
+    "input": "Không cần nhập số.",
+    "expect": "Ngón tay dừng ở ô \"Nhóm ĐIỀU KHIỂN\".",
+    "ifWrong": "Ra nhóm khác thì bạn đã bỏ qua một ô."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được nhóm lỗi trong mô phỏng và lý do.",
+  "Dò đúng cây hỏi cho tình huống Q0.0 không sáng."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thay thử từng món cho tới khi hết lỗi",
+   "why": "Muốn nhanh, không khoanh vùng.",
+   "fix": "Đi theo chuỗi. Chỉ thay khi đã có bằng chứng món đó hỏng."
+  },
+  {
+   "wrong": "Sửa xong không ghi lại",
+   "why": "Nghĩ mình sẽ nhớ.",
+   "fix": "Ghi hiện tượng, nguyên nhân, cách sửa. Lỗi hay quay lại."
+  },
+  {
+   "wrong": "Đứng trong vùng máy để xem cho rõ",
+   "why": "Quên máy đang chờ, chưa phải đã tắt.",
+   "fix": "Đứng ngoài cửa che. Cần vào thì phải khoá nguồn đúng quy trình."
+  }
+ ],
+ "check": [
+  "Che cột phải của sơ đồ, tự nói nhóm lỗi ứng với từng ô.",
+  "Trả lời: đèn van sáng, có tiếng \"tạch\", áp đủ, xi lanh vẫn đứng. Nhóm nào? Đáp án: cơ khí, xi lanh hoặc cơ cấu bị kẹt."
+ ],
+ "mnemonic": "**Điện, lệnh, van, khí, cơ.** Đi đúng thứ tự, dừng ở mắt xích đứt đầu tiên.",
+ "remember": "Khoanh nhóm lỗi trước, tháo máy sau.",
+ "quiz": [
+  {
+   "q": "Đèn nguồn 24 V sáng, đèn ngõ ra PLC không sáng, xi lanh đứng yên. Nên tìm ở nhóm nào trước?",
+   "options": [
+    "Điều khiển: xem PLC đang chờ điều kiện gì",
+    "Khí nén: thay van",
+    "Cơ khí: tháo xi lanh",
+    "Điện: thay bộ nguồn"
+   ],
+   "answer": 0,
+   "explain": "PLC chưa ra lệnh. Phải tìm xem nó thiếu điều kiện nào."
+  },
+  {
+   "q": "Đi tìm lỗi, việc đầu tiên là gì?",
+   "options": [
+    "Bảo đảm an toàn và quan sát hiện tượng",
+    "Thay linh kiện rẻ nhất",
+    "Tháo ống khí",
+    "Nhấn Start nhiều lần"
+   ],
+   "answer": 0,
+   "explain": "An toàn trước, rồi mới tìm hiểu."
+  },
+  {
+   "q": "Vì sao mỗi lần chỉ thử một giả thiết?",
+   "options": [
+    "Để biết chính xác cái gì gây lỗi",
+    "Để kéo dài thời gian",
+    "Vì chỉ có một dụng cụ",
+    "Vì PLC chỉ có một ngõ vào"
+   ],
+   "answer": 0,
+   "explain": "Thay hai thứ cùng lúc mà hết lỗi thì không biết cái nào hỏng."
+  },
+  {
+   "q": "Xi lanh chạy yếu, nghe tiếng xì gần ống. Nhóm nào đáng nghi nhất?",
+   "options": [
+    "Khí nén",
+    "Điều khiển",
+    "Điện",
+    "Phần mềm"
+   ],
+   "answer": 0,
+   "explain": "Tiếng xì là dấu hiệu khí rò ra ngoài."
+  },
+  {
+   "q": "Mẹo chia đôi nghĩa là gì?",
+   "options": [
+    "Kiểm tra ở giữa chuỗi để bỏ được một nửa",
+    "Cắt đôi sợi dây",
+    "Hai người cùng sửa",
+    "Giảm áp suất còn một nửa"
+   ],
+   "answer": 0,
+   "explain": "Biết nửa nào còn tốt thì chỉ phải tìm trong nửa kia."
+  }
+ ],
+ "symbols": [
+  "cb-hanh-trinh-no",
+  "van-5-2",
+  "xl-tac-dong-kep",
+  "w-tu-chay",
+  "m-ngat-dien"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Control.com: đọc đèn trạng thái trên PLC",
+   "url": "https://control.com/technical-articles/troubleshooting-plcs-recognizing-visual-status-indicators-and-leds/"
+  },
+  {
+   "title": "OSHA: các bước khoá nguồn và kiểm tra không còn năng lượng",
+   "url": "https://www.osha.gov/etools/lockout-tagout/tutorial/application-energy-control"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

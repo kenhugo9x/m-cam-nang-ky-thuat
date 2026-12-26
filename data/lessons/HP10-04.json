@@ -1,0 +1,405 @@
+{
+ "id": "HP10-04",
+ "title": "Encoder: con mắt đo góc quay",
+ "minutes": 20,
+ "summary": "Encoder biến góc quay thành xung điện hoặc mã số để máy đếm và biết trục đang ở đâu.",
+ "keywords": [
+  "encoder",
+  "xung A B Z",
+  "độ phân giải",
+  "tương đối",
+  "tuyệt đối",
+  "incremental",
+  "absolute",
+  "về gốc",
+  "homing"
+ ],
+ "goals": [
+  "Kể được các phần của encoder quang.",
+  "Hiểu xung A, B, Z dùng để làm gì.",
+  "Phân biệt encoder tương đối và tuyệt đối.",
+  "Tính được một xung ứng với bao nhiêu độ, bao nhiêu mm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Gắn một mảnh bìa vào nan hoa xe đạp, bánh quay thì kêu tạch tạch. Đếm tiếng tạch là biết bánh quay được bao nhiêu. Encoder cũng đếm như vậy, nhưng bằng ánh sáng."
+  },
+  "**Encoder** là cảm biến gắn vào trục, biến góc quay thành tín hiệu điện. Có hai loại chính:",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Tương đối (Incremental)",
+    "Tuyệt đối (Absolute)"
+   ],
+   "rows": [
+    [
+     "Cho ra",
+     "Chuỗi xung để đếm",
+     "Một mã số riêng cho mỗi vị trí"
+    ],
+    [
+     "Vừa bật điện",
+     "Chưa biết đang ở đâu, thường phải **về gốc**",
+     "Đọc được vị trí ngay"
+    ],
+    [
+     "Giống như",
+     "Đếm bước chân",
+     "Nhìn số nhà"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Loại tuyệt đối nhiều vòng còn phải nhớ đã quay bao nhiêu vòng. Một số loại dùng **pin** để nhớ. Hết pin hoặc rút pin thì mất vị trí gốc."
+  },
+  {
+   "type": "warn",
+   "text": "Encoder nằm cạnh trục quay. Không đưa tay vào kiểm tra khi máy đang chạy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp10-04-cau-tao.svg",
+  "caption": "Encoder quang nhìn nghiêng, đã mở vỏ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đèn LED",
+    "desc": "Chiếu sáng liên tục vào đĩa."
+   },
+   {
+    "n": 2,
+    "vi": "Đĩa có khe",
+    "desc": "Quay cùng trục. Khe cho sáng qua, chỗ kín thì chặn."
+   },
+   {
+    "n": 3,
+    "vi": "Mắt thu sáng",
+    "desc": "Có hai mắt đặt lệch nhau, sinh ra xung A và xung B."
+   },
+   {
+    "n": 4,
+    "vi": "Mạch điện",
+    "desc": "Biến sáng tối thành xung vuông gọn gàng."
+   },
+   {
+    "n": 5,
+    "vi": "Trục",
+    "desc": "Nối với trục động cơ hoặc con lăn."
+   },
+   {
+    "n": 6,
+    "vi": "Vỏ",
+    "desc": "Chắn bụi và dầu."
+   },
+   {
+    "n": 7,
+    "vi": "Cáp tín hiệu",
+    "desc": "Đưa xung về PLC hoặc driver. Dễ nhiễu nên có vỏ chống nhiễu."
+   },
+   {
+    "n": 8,
+    "vi": "Khe gốc Z",
+    "desc": "Chỉ có một khe, mỗi vòng cho đúng một xung."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Encoder",
+   "say": "en-câu-đờ",
+   "vi": "Bộ mã hoá vòng quay"
+  },
+  {
+   "en": "Incremental",
+   "say": "in-cri-men-tồ",
+   "vi": "Kiểu tương đối, đếm xung"
+  },
+  {
+   "en": "Absolute",
+   "say": "áp-xô-lút",
+   "vi": "Kiểu tuyệt đối"
+  },
+  {
+   "en": "Resolution",
+   "say": "re-dô-lu-sần",
+   "vi": "Độ phân giải"
+  },
+  {
+   "en": "Phase A, B, Z",
+   "say": "phây-d ây, bi, dét",
+   "vi": "Kênh xung A, B, Z"
+  },
+  {
+   "en": "Homing",
+   "say": "hâu-minh",
+   "vi": "Đưa về vị trí gốc"
+  }
+ ],
+ "principle": [
+  "Đĩa quay, ánh sáng lúc qua lúc bị chặn. Mắt thu thấy sáng thì ra mức cao, thấy tối thì ra mức thấp. Đó là **xung**.",
+  "**Vì sao cần hai kênh A và B?** Một kênh chỉ biết quay bao nhiêu, không biết quay chiều nào. Hai mắt đặt lệch nhau một phần tư xung (90°). Kênh nào lên trước thì cho biết chiều quay.",
+  "**Kênh Z** cho một xung mỗi vòng, dùng làm mốc khi về gốc.",
+  "**Độ phân giải** là số xung của một kênh trong một vòng. Bộ đếm có thể đếm mọi lần lên và xuống của cả A và B, gọi là **nhân 4**.",
+  {
+   "type": "formula",
+   "formula": "góc một số đếm = 360 : (N × 4)",
+   "where": [
+    "**360** là số độ một vòng.",
+    "**N** là số xung một vòng ghi trên nhãn encoder.",
+    "**4** là do đếm nhân 4. Bộ đếm không nhân thì bỏ số 4."
+   ],
+   "calc": "N = 1000: 360 : 4000 = 0,09°."
+  },
+  {
+   "type": "note",
+   "text": "Chiều nào gọi là \"thuận\" do hãng quy định. Đổi chỗ dây A và B thì bộ đếm chạy ngược."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp10-04-so-do.svg",
+  "caption": "Xung A, B và Z khi trục quay đều",
+  "blocks": [
+   "Nhìn hai vạch đứng đầu tiên: A lên trước, B lên sau đúng một phần tư xung.",
+   "Kênh Z gần như lúc nào cũng thấp, mỗi vòng chỉ lên một lần.",
+   "Trên bản vẽ, encoder thường là một ô chữ nhật hoặc vòng tròn nối trục động cơ bằng [[kh:lien-ket|nét đứt]], ghi tên dây A, B, Z, nguồn và 0 V."
+  ]
+ },
+ "example": [
+  "Encoder 1000 xung một vòng gắn vào vít me mỗi vòng đi 10 mm, bộ đếm nhân 4.",
+  {
+   "type": "list",
+   "items": [
+    "Một vòng: 1000 × 4 = 4000 số đếm.",
+    "Một số đếm: 10 : 4000 = **0,0025 mm**.",
+    "Bộ đếm tăng 20 000: 20 000 × 0,0025 = **50 mm**."
+   ]
+  },
+  "Máy dừng lệch lúc nhiều lúc ít, trong khi cơ khí chắc chắn: nghi cáp encoder lỏng, nhiễu hoặc khớp nối encoder bị trượt."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình này. Không mở nắp biến tần, driver hay tủ điện. Không thử trên máy đang sản xuất.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đọc A, B và đếm nhân 4",
+   "diagram": "assets/diagrams/hp10-04-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Bắt đầu",
+     "text": "A tắt, B tắt. Bộ đếm bằng 0.",
+     "show": [
+      "show-n0"
+     ]
+    },
+    {
+     "title": "A bật trước",
+     "text": "A lên trong khi B còn tắt: đang quay chiều thứ nhất. Đếm lên 1.",
+     "show": [
+      "show-a",
+      "show-n1"
+     ],
+     "move": {
+      "mv-kim": [
+       36,
+       0
+      ]
+     }
+    },
+    {
+     "title": "B bật theo",
+     "text": "Cả hai cùng bật. Đếm 2.",
+     "show": [
+      "show-a",
+      "show-b",
+      "show-n2"
+     ],
+     "move": {
+      "mv-kim": [
+       72,
+       0
+      ]
+     }
+    },
+    {
+     "title": "A tắt",
+     "text": "Chỉ còn B. Đếm 3.",
+     "show": [
+      "show-b",
+      "show-n3"
+     ],
+     "move": {
+      "mv-kim": [
+       108,
+       0
+      ]
+     }
+    },
+    {
+     "title": "B tắt",
+     "text": "Hết một xung. Bộ đếm được 4.",
+     "show": [
+      "show-n4"
+     ],
+     "move": {
+      "mv-kim": [
+       144,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Quay ngược lại",
+     "text": "Kim lùi. Lần này **B bật trước** A. Bộ đếm giảm còn 3.",
+     "show": [
+      "show-b",
+      "show-n3"
+     ],
+     "move": {
+      "mv-kim": [
+       108,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đếm hết một xung",
+    "look": "Hai đèn A, B và ô BỘ ĐẾM.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** bốn lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Thứ tự đèn: A, cả hai, B, tắt hết. Bộ đếm hiện 4.",
+    "ifWrong": "Bộ đếm hiện 3 mà kim đang lùi thì bạn đã sang bước 6. Bấm **Lùi**."
+   },
+   {
+    "do": "Quay ngược",
+    "look": "Đèn nào sáng trước.",
+    "choose": "Dừng ở \"Bước 6/6\".",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đèn B sáng trước, bộ đếm giảm còn 3.",
+    "ifWrong": "Đèn A sáng thì bạn đang ở bước 2."
+   },
+   {
+    "do": "Tính quãng đường",
+    "look": "Phần ví dụ ở mục 9.",
+    "choose": "Encoder 1000 xung, vít me 10 mm, nhân 4.",
+    "press": "Tính ra giấy.",
+    "input": "Bộ đếm tăng 8000.",
+    "expect": "8000 × 0,0025 = 20 mm.",
+    "ifWrong": "Ra 80 mm thì bạn quên nhân 4."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn thứ tự A, B nói được chiều quay.",
+  "Tính được mm từ số đếm."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Máy dùng encoder tương đối, mất điện xong chạy tiếp luôn",
+   "why": "Nghĩ máy nhớ vị trí.",
+   "fix": "Bộ đếm đã mất mốc. Phải cho máy về gốc theo đúng hướng dẫn vận hành."
+  },
+  {
+   "wrong": "Rút pin của bộ tuyệt đối khi đã tắt điện",
+   "why": "Thấy báo pin yếu nên thay ngay.",
+   "fix": "Nhiều máy yêu cầu thay pin **khi còn nguồn điều khiển**, có máy thì không. Việc này do kỹ thuật viên làm theo đúng tài liệu của model."
+  },
+  {
+   "wrong": "Đi dây encoder chung bó với dây động lực",
+   "why": "Cho gọn.",
+   "fix": "Dây động lực gây nhiễu, xung bị đếm sai. Phải đi riêng và nối vỏ chống nhiễu đúng chỗ."
+  }
+ ],
+ "check": [
+  "Che chữ, nhìn sơ đồ xung và chỉ đâu là A, B, Z.",
+  "Tính: encoder 500 xung, nhân 4, một số đếm là bao nhiêu độ? Đáp án: 360 : 2000 = 0,18°."
+ ],
+ "mnemonic": "**A, B biết chiều. Z biết vòng.**",
+ "remember": "Hai kênh A, B lệch nhau một phần tư xung để biết chiều quay. Z mỗi vòng một xung.",
+ "quiz": [
+  {
+   "q": "Vì sao encoder cần cả kênh A và B?",
+   "options": [
+    "Để biết chiều quay",
+    "Để dự phòng khi mất điện",
+    "Để đèn sáng hơn",
+    "Để đo nhiệt độ"
+   ],
+   "answer": 0,
+   "explain": "Kênh nào lên trước cho biết trục đang quay chiều nào."
+  },
+  {
+   "q": "Kênh Z cho bao nhiêu xung mỗi vòng?",
+   "options": [
+    "1",
+    "4",
+    "1000",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "Z là mốc gốc, mỗi vòng một lần."
+  },
+  {
+   "q": "Encoder 1000 xung một vòng, đếm nhân 4. Một vòng đếm được?",
+   "options": [
+    "4000",
+    "1000",
+    "250",
+    "400"
+   ],
+   "answer": 0,
+   "explain": "Đếm mọi lần lên, xuống của cả A và B nên nhân 4."
+  },
+  {
+   "q": "Loại nào vừa bật điện đã biết mình ở đâu?",
+   "options": [
+    "Encoder tuyệt đối",
+    "Encoder tương đối",
+    "Cả hai loại đều không",
+    "Loại nào cũng phải về gốc"
+   ],
+   "answer": 0,
+   "explain": "Mỗi vị trí của encoder tuyệt đối có một mã riêng."
+  },
+  {
+   "q": "Sau khi nối lại dây, bộ đếm chạy ngược chiều. Có thể do đâu?",
+   "options": [
+    "Đổi chỗ dây A và B",
+    "Đứt dây Z",
+    "Đèn LED quá sáng",
+    "Trục quá dài"
+   ],
+   "answer": 0,
+   "explain": "Bộ đếm hiểu ngược thứ tự A, B. Người phụ trách ngắt điện, đối chiếu bản vẽ rồi mới sửa."
+  }
+ ],
+ "symbols": [
+  "led",
+  "lien-ket",
+  "noi-vo",
+  "dong-co-buoc"
+ ],
+ "sources": [
+  {
+   "title": "Omron, Rotary Encoders: nguyên lý và thuật ngữ",
+   "url": "https://www.ia.omron.com/data_pdf/guide/34/rotary_tg_e_7_1%28principles%29.pdf"
+  },
+  {
+   "title": "Các phép tính trong bài là kiến thức máy điện phổ thông, số đã được tính lại"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

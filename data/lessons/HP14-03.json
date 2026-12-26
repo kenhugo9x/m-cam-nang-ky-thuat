@@ -1,0 +1,448 @@
+{
+ "id": "HP14-03",
+ "title": "Bộ điều khiển, phần mềm và chất lượng ký tự",
+ "minutes": 22,
+ "summary": "Phần mềm lo nội dung, cảm biến lo thời điểm, công suất và tốc độ lo độ đậm.",
+ "keywords": [
+  "phần mềm laser",
+  "công suất",
+  "tốc độ",
+  "tần số",
+  "data matrix",
+  "cảm biến sản phẩm",
+  "encoder",
+  "chất lượng"
+ ],
+ "goals": [
+  "Nói được bộ điều khiển nhận gì và ra lệnh gì.",
+  "Hiểu công suất và tốc độ làm dấu đậm hay nhạt.",
+  "Tính được thời gian từ cảm biến tới đầu laser.",
+  "Chấm được dấu: mờ, rõ, cháy."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Ủi áo: bàn ủi quá nguội hoặc đẩy quá nhanh thì áo còn nhăn. Quá nóng hoặc để lâu thì cháy áo. Đánh dấu laser cũng phải cân hai thứ: **mạnh bao nhiêu** và **lướt nhanh bao nhiêu**."
+  },
+  {
+   "type": "warn",
+   "text": "**An toàn laser.** Tia laser công nghiệp có thể làm **mù mắt vĩnh viễn** trong nháy mắt, nhanh hơn lúc bạn kịp chớp mắt. Nhiều loại **không nhìn thấy được**. Tia **dội lại** từ kim loại cũng nguy hiểm. Tia còn làm bỏng da và gây cháy. Không nhìn vào đầu laser, kể cả khi thấy không sáng."
+  },
+  "Để có một dấu đúng cần trả lời ba câu:",
+  {
+   "type": "table",
+   "head": [
+    "Câu hỏi",
+    "Ai lo"
+   ],
+   "rows": [
+    [
+     "Khắc **cái gì**?",
+     "Phần mềm: chữ, số, ngày, mã vạch"
+    ],
+    [
+     "Khắc **lúc nào**?",
+     "Cảm biến sản phẩm và encoder"
+    ],
+    [
+     "Khắc **đậm nhạt** ra sao?",
+     "Công suất, tốc độ và các thông số khác"
+    ]
+   ]
+  },
+  "**Phần mềm của CAJO.** Theo trang của hãng, phần mềm trên máy tính tên là CajoSuite, có chế độ **thiết kế** và chế độ **sản xuất**. Hãng cũng có loại chạy ngay trong bộ điều khiển, không cần máy tính. Máy của bạn dùng loại nào phải xem trên máy, nên bài này không chỉ tên nút.",
+  {
+   "type": "note",
+   "text": "Quy tắc chung: chế độ thiết kế dành cho người được giao soạn mẫu. Người vận hành dùng chế độ sản xuất."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp14-03-cau-tao.svg",
+  "caption": "Đánh dấu trên băng tải (vỏ che vẽ trong suốt)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Máy tính, phần mềm",
+    "desc": "Chọn mẫu và nội dung cần khắc."
+   },
+   {
+    "n": 2,
+    "vi": "Bộ điều khiển",
+    "desc": "Nhận tín hiệu, ra lệnh cho nguồn laser và gương."
+   },
+   {
+    "n": 3,
+    "vi": "Cảm biến sản phẩm",
+    "desc": "Báo sản phẩm vừa tới. Đây là lúc bắt đầu đếm."
+   },
+   {
+    "n": 4,
+    "vi": "Đầu laser",
+    "desc": "Khắc khi sản phẩm tới bên dưới."
+   },
+   {
+    "n": 5,
+    "vi": "Encoder",
+    "desc": "Đo băng tải chạy nhanh chậm ra sao."
+   },
+   {
+    "n": 6,
+    "vi": "Băng tải",
+    "desc": "Đưa sản phẩm đi."
+   },
+   {
+    "n": 7,
+    "vi": "Vỏ che",
+    "desc": "Chặn tia. Máy thật phải kín, có khoá liên động."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Marking software",
+   "say": "mác-kinh xóp-que",
+   "vi": "Phần mềm đánh dấu"
+  },
+  {
+   "en": "Template",
+   "say": "tem-lịt",
+   "vi": "Mẫu có sẵn"
+  },
+  {
+   "en": "Trigger",
+   "say": "tríg-gờ",
+   "vi": "Tín hiệu bắt đầu"
+  },
+  {
+   "en": "Delay",
+   "say": "đi-lây",
+   "vi": "Thời gian chờ"
+  },
+  {
+   "en": "Marking speed",
+   "say": "mác-kinh x-pít",
+   "vi": "Tốc độ đánh dấu"
+  },
+  {
+   "en": "Pulse frequency",
+   "say": "păn-x phri-quần-xi",
+   "vi": "Tần số xung"
+  },
+  {
+   "en": "Marking on the fly",
+   "say": "mác-kinh on đờ phlai",
+   "vi": "Khắc khi hàng đang chạy"
+  },
+  {
+   "en": "Data Matrix",
+   "say": "đây-tờ mây-trích",
+   "vi": "Mã ô vuông hai chiều"
+  }
+ ],
+ "principle": [
+  "**Công suất và tốc độ.** Điều quan trọng là mỗi mi-li-mét nét nhận được bao nhiêu năng lượng:",
+  {
+   "type": "formula",
+   "formula": "Năng lượng mỗi mm = P : v",
+   "where": [
+    "**P** là công suất, tính bằng oát (W). 1 W là 1 jun mỗi giây.",
+    "**v** là tốc độ chấm laser chạy, mi-li-mét mỗi giây (mm/s).",
+    "Kết quả tính bằng jun trên mi-li-mét (J/mm)."
+   ],
+   "calc": "P = 20 W, v = 1000 mm/s: 20 : 1000 = 0,02 J/mm. Chạy nhanh gấp đôi, 2000 mm/s, thì còn 0,01 J/mm, dấu nhạt đi."
+  },
+  {
+   "type": "note",
+   "text": "Đây là số **để học phép tính**, không phải thông số cài cho máy nào. Thông số thật lấy từ tài liệu đúng model và mẫu đã được duyệt."
+  },
+  "Ngoài ra còn **tần số xung** (mỗi giây chớp bao nhiêu lần), **số lần lặp** và **khoảng cách giữa các nét**. Chúng ảnh hưởng lẫn nhau nên không chỉnh mò.",
+  {
+   "type": "diagram",
+   "src": "assets/diagrams/hp14-03-chat-luong.svg",
+   "caption": "Ba mức chất lượng dấu. Ô vuông chỉ là hình minh hoạ, không phải mã quét được"
+  },
+  "**Khắc đúng lúc.** Cảm biến đặt trước đầu laser một đoạn. Máy phải chờ:",
+  {
+   "type": "formula",
+   "formula": "t = s : v",
+   "where": [
+    "**t** là thời gian chờ, giây.",
+    "**s** là khoảng cách từ cảm biến tới đầu laser, mm.",
+    "**v** là tốc độ băng tải, mm/s."
+   ],
+   "calc": "s = 200 mm, v = 500 mm/s: t = 200 : 500 = 0,4 giây."
+  },
+  "Băng tải chậm lại mà máy vẫn chờ 0,4 giây thì dấu bị **lệch**. Vì vậy nhiều máy dùng **encoder** để đo đoạn đường băng tải đã chạy, thay vì đếm giây.",
+  "**Tương phản** là độ khác nhau giữa dấu và nền. Mã Data Matrix cần tương phản tốt và ô vuông rõ góc thì máy đọc mới đọc được.",
+  {
+   "type": "warn",
+   "text": "**Khoá liên động** ở cửa sẽ tắt laser khi cửa mở. Không cắm chìa giả, không dán nam châm, không nối tắt, không tháo tấm che. Khoá hỏng thì **ngừng dùng máy** và báo người phụ trách an toàn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp14-03-so-do.svg",
+  "caption": "Bộ điều khiển nhận gì và ra lệnh gì",
+  "blocks": [
+   "Mũi tên xanh là tín hiệu **đi vào**: có hàng chưa, băng tải chạy tới đâu.",
+   "Mũi tên cam là lệnh **đi ra**: laser bật hay tắt, mạnh hay nhẹ, gương xoay hướng nào.",
+   "Theo trang của CAJO, bộ điều khiển của hãng có ngõ vào ra 24 V DC, cổng mạng và cổng encoder. Cách đấu thật phải xem tài liệu máy."
+  ]
+ },
+ "example": [
+  "Chuyển ca, dấu trên hàng nhạt hẳn. Người vận hành so hai tờ phiếu:",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Ca trước",
+    "Ca này"
+   ],
+   "rows": [
+    [
+     "Mẫu đang chọn",
+     "Nắp nhựa đen",
+     "Nắp nhựa **trắng**"
+    ],
+    [
+     "Hàng đang chạy",
+     "Nắp nhựa đen",
+     "Nắp nhựa đen"
+    ]
+   ]
+  },
+  "Máy không hỏng. Chỉ là chọn **sai mẫu**, nên công suất và tốc độ không hợp vật liệu. Chọn lại đúng mẫu, khắc thử một cái, so với **mẫu chuẩn** rồi mới chạy tiếp.",
+  "Bài học: trước khi nghĩ tới hỏng, hãy so **tên mẫu** với **hàng thật**."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại, không có tia laser. Khi đứng trước máy thật: chỉ chạy khi cửa che đã đóng và máy hút khói đang bật. Không mở cửa, không nhìn vào đầu laser, không vô hiệu hoá khoá liên động.",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: khắc trên băng tải",
+   "diagram": "assets/diagrams/hp14-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chọn mẫu",
+     "text": "Phần mềm gửi nội dung A123 xuống bộ điều khiển.",
+     "on": [
+      "pm",
+      "bdk"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Hàng tới cảm biến",
+     "text": "Sản phẩm che tia cảm biến. Bộ điều khiển nhận tín hiệu bắt đầu.",
+     "on": [
+      "cb",
+      "bdk",
+      "bt"
+     ],
+     "show": [],
+     "move": {
+      "mv-sp": [
+       67,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Chờ đúng đoạn đường",
+     "text": "Encoder đo băng tải chạy. Chưa tới nơi nên laser chưa phát.",
+     "on": [
+      "enc",
+      "bdk",
+      "bt"
+     ],
+     "show": [],
+     "move": {
+      "mv-sp": [
+       130,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Khắc",
+     "text": "Sản phẩm nằm dưới đầu laser, trong vỏ che. Laser phát và dấu hiện ra.",
+     "on": [
+      "dau",
+      "bdk"
+     ],
+     "show": [
+      "show-tia",
+      "show-ma"
+     ],
+     "move": {
+      "mv-sp": [
+       191,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Đi ra",
+     "text": "Laser tắt trước khi hàng ra khỏi vỏ che. Người kiểm tra xem dấu.",
+     "on": [
+      "bt"
+     ],
+     "show": [
+      "show-ma"
+     ],
+     "move": {
+      "mv-sp": [
+       290,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem tín hiệu bắt đầu",
+    "look": "Ô vuông xanh, là cảm biến.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Sản phẩm tới ngay dưới cảm biến, cảm biến sáng vàng.",
+    "ifWrong": "Sản phẩm chưa chạy thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Xem lúc khắc",
+    "look": "Đường đỏ dưới đầu laser và chữ trên sản phẩm.",
+    "choose": "Bước 3 và 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 3 chưa có tia. Bước 4 có tia và hiện chữ A123.",
+    "ifWrong": "Thấy chữ sớm hơn thì bấm **Lùi** về bước 3."
+   },
+   {
+    "do": "Tính thời gian chờ",
+    "look": "Đề bài: khoảng cách 300 mm, băng tải 600 mm/s.",
+    "choose": "Dùng t = s : v.",
+    "press": "Bấm máy tính 300 ÷ 600 =",
+    "input": "s = 300, v = 600.",
+    "expect": "0,5 giây.",
+    "ifWrong": "Ra 2 là bạn đã chia ngược."
+   },
+   {
+    "do": "Chấm điểm dấu thật",
+    "look": "Một sản phẩm đã khắc xong và đã ra khỏi máy, đặt cạnh mẫu chuẩn.",
+    "choose": "So bốn điều: đủ chữ, đủ đậm, đúng chỗ, máy đọc mã được.",
+    "press": "Không nhấn nút trên máy laser. Dùng máy đọc mã nếu xưởng có.",
+    "input": "Ghi Đạt hoặc Không đạt cho từng điều.",
+    "expect": "Cả bốn điều đều Đạt.",
+    "ifWrong": "Có một điều không đạt thì giữ sản phẩm lại và báo, kèm tên mẫu đang chọn."
+   }
+  ]
+ },
+ "expected": [
+  "Tính đúng 0,5 giây.",
+  "Nhìn dấu và nói được: mờ, rõ hay cháy."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dấu nhạt thì tự tăng công suất",
+   "why": "Muốn nhanh.",
+   "fix": "Có thể làm cháy, sinh khói độc hoặc hỏng hàng. So mẫu đang chọn trước, rồi báo người được giao."
+  },
+  {
+   "wrong": "Quên đổi ngày, đổi số lô",
+   "why": "Mẫu cũ vẫn chạy được.",
+   "fix": "Đọc lại nội dung trên sản phẩm **đầu tiên** của mỗi ca và mỗi lần đổi hàng."
+  },
+  {
+   "wrong": "Chỉ nhìn bằng mắt, không quét mã",
+   "why": "Mắt thấy rõ là được.",
+   "fix": "Mã có thể rõ với mắt mà máy không đọc được. Quét thử nếu có máy đọc."
+  }
+ ],
+ "check": [
+  "Trả lời: tăng tốc độ gấp đôi, giữ công suất. Dấu thế nào? Đáp án: nhạt hơn, vì mỗi mi-li-mét chỉ nhận nửa năng lượng.",
+  "Trả lời: băng tải chậm lại, dấu lệch chỗ. Cần thứ gì để tránh? Đáp án: encoder."
+ ],
+ "mnemonic": "**Mạnh và chậm thì đậm. Yếu và nhanh thì nhạt.**",
+ "remember": "So tên mẫu với hàng thật trước khi nghĩ máy hỏng.",
+ "quiz": [
+  {
+   "q": "Giữ nguyên công suất, tăng tốc độ đánh dấu. Dấu thế nào?",
+   "options": [
+    "Nhạt hơn",
+    "Đậm hơn",
+    "Không đổi",
+    "To hơn gấp đôi"
+   ],
+   "answer": 0,
+   "explain": "Lướt nhanh thì mỗi chỗ nhận ít năng lượng hơn."
+  },
+  {
+   "q": "Cảm biến cách đầu laser 150 mm, băng tải 300 mm/s. Chờ bao lâu?",
+   "options": [
+    "0,5 giây",
+    "2 giây",
+    "0,2 giây",
+    "450 giây"
+   ],
+   "answer": 0,
+   "explain": "150 : 300 = 0,5."
+  },
+  {
+   "q": "Encoder ở băng tải giúp gì?",
+   "options": [
+    "Khắc đúng chỗ dù băng tải chạy nhanh hay chậm",
+    "Làm dấu đậm hơn",
+    "Hút khói",
+    "Đọc mã vạch"
+   ],
+   "answer": 0,
+   "explain": "Máy đo đoạn đường thật chứ không chỉ đếm giây."
+  },
+  {
+   "q": "Vừa đổi ca, dấu nhạt hẳn. Xem gì trước?",
+   "options": [
+    "Mẫu đang chọn có đúng loại hàng không",
+    "Tháo nguồn laser",
+    "Mở cửa nhìn vào đầu laser",
+    "Thay băng tải"
+   ],
+   "answer": 0,
+   "explain": "Chọn sai mẫu là việc dễ xảy ra và dễ kiểm tra nhất."
+  },
+  {
+   "q": "Dấu bị cháy sém, nét nhoè to. Thường do gì?",
+   "options": [
+    "Quá mạnh hoặc quá chậm",
+    "Quá nhanh",
+    "Hết giấy",
+    "Mất kết nối mạng"
+   ],
+   "answer": 0,
+   "explain": "Một chỗ nhận quá nhiều năng lượng."
+  }
+ ],
+ "symbols": [
+  "cb-quang-3day",
+  "w-laser"
+ ],
+ "sources": [
+  {
+   "title": "CAJO: bộ điều khiển Cajo Control Board",
+   "url": "https://cajotechnologies.com/technology/cajo-control-board/"
+  },
+  {
+   "title": "CAJO: phần mềm CajoSuite",
+   "url": "https://cajotechnologies.com/products/software/cajosuite/"
+  },
+  {
+   "title": "Keyence: vì sao dấu laser bị mờ",
+   "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

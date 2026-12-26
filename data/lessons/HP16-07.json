@@ -1,0 +1,672 @@
+{
+ "id": "HP16-07",
+ "title": "Phân tích chu trình máy ép",
+ "minutes": 28,
+ "summary": "Hai tay nhấn, đầu ép xuống, áp tăng tới mức đặt, giữ rồi về. Rèm quang và chống lặp canh cho người.",
+ "keywords": [
+  "máy ép",
+  "thủy lực",
+  "hai tay",
+  "rèm quang",
+  "áp suất",
+  "công tắc áp suất",
+  "chống lặp",
+  "anti-repeat"
+ ],
+ "goals": [
+  "Kể được 5 giai đoạn của một lần ép.",
+  "Đọc được biểu đồ áp suất theo thời gian.",
+  "Hiểu nút hai tay, rèm quang và chống lặp bảo vệ người như thế nào.",
+  "Phân biệt \"không xuống\" với \"xuống mà thiếu lực\"."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Ép nước mía: hạ trục, siết mạnh dần, giữ một chút cho ra hết nước, rồi nhả. Máy ép công nghiệp cũng có bốn việc đó, chỉ khác là lực lớn hơn hàng nghìn lần."
+  },
+  "**Lực ép** đến từ áp suất nhân với diện tích pít-tông. Xi lanh chưa chạm vật thì áp còn thấp. **Chạm vật rồi áp mới tăng.** Đây là điều quan trọng nhất của bài.",
+  {
+   "type": "table",
+   "head": [
+    "Tín hiệu",
+    "Nghĩa là"
+   ],
+   "rows": [
+    [
+     "**B1**",
+     "Đầu ép ở trên cùng, sẵn sàng"
+    ],
+    [
+     "**B2**",
+     "Đầu ép đã xuống tới vật"
+    ],
+    [
+     "**PS** (công tắc áp suất)",
+     "Áp đã đủ mức đặt, tức là đủ lực"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Máy ép nghiền nát tay trong chưa đầy một giây. **Không bao giờ** chèn, buộc một nút để ép bằng một tay, không che hay tắt rèm quang, không thò tay chỉnh sản phẩm khi máy có điện."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-07-cau-tao.svg",
+  "caption": "Máy ép nhìn từ phía trước",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Xi lanh ép",
+    "desc": "Dầu có áp suất đẩy pít-tông đi xuống."
+   },
+   {
+    "n": 2,
+    "vi": "Đầu trượt",
+    "desc": "Mang khuôn trên, chạy dọc theo hai trụ."
+   },
+   {
+    "n": 3,
+    "vi": "Khuôn trên",
+    "desc": "Phần chạm vào sản phẩm."
+   },
+   {
+    "n": 4,
+    "vi": "Rèm quang",
+    "desc": "Hai thanh vàng. Có vật cắt tia là lệnh xuống bị ngắt."
+   },
+   {
+    "n": 5,
+    "vi": "Nút S1, tay trái",
+    "desc": "Phải nhấn cùng nút kia."
+   },
+   {
+    "n": 6,
+    "vi": "Nút S2, tay phải",
+    "desc": "Đặt xa S1 để một tay không với được cả hai."
+   },
+   {
+    "n": 7,
+    "vi": "Đồng hồ áp suất",
+    "desc": "Cho biết đang đủ lực hay chưa."
+   },
+   {
+    "n": 8,
+    "vi": "Cảm biến B1 và B2",
+    "desc": "Báo vị trí trên và dưới của đầu trượt."
+   },
+   {
+    "n": 9,
+    "vi": "Sản phẩm",
+    "desc": "Đặt vào khi đầu ép ở trên và đã dừng."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Press",
+   "say": "prét",
+   "vi": "Máy ép"
+  },
+  {
+   "en": "Two-hand control",
+   "say": "tu-hen-đ cần-trâu",
+   "vi": "Điều khiển hai tay"
+  },
+  {
+   "en": "Light curtain",
+   "say": "lai-t cơ-tần",
+   "vi": "Rèm quang"
+  },
+  {
+   "en": "Anti-repeat",
+   "say": "an-ti ri-pít",
+   "vi": "Chống lặp"
+  },
+  {
+   "en": "Pressure switch",
+   "say": "pre-sờ xuých",
+   "vi": "Công tắc áp suất"
+  },
+  {
+   "en": "Holding pressure",
+   "say": "hâu-đinh pre-sờ",
+   "vi": "Giữ áp"
+  },
+  {
+   "en": "Ram",
+   "say": "ram",
+   "vi": "Đầu trượt"
+  }
+ ],
+ "principle": [
+  "Một lần ép có 5 giai đoạn: **chờ, xuống, tăng áp, giữ lực, về**.",
+  "**Ba lớp bảo vệ người** trong mô phỏng:",
+  {
+   "type": "list",
+   "items": [
+    "**Hai tay:** nhả một tay giữa chừng là lệnh xuống bị cắt. Tay đang ở nút thì không thể ở trong khuôn.",
+    "**Rèm quang:** tay cắt tia thì lệnh xuống bị cắt.",
+    "**Chống lặp (KL):** ép xong hoặc bị ngắt giữa chừng, phải **nhả cả hai nút** rồi mới ép tiếp được. Nhờ vậy buộc sẵn nút cũng không làm máy chạy liên tục."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hiện tượng",
+    "Nghĩ tới"
+   ],
+   "rows": [
+    [
+     "Nhấn hai tay, đầu ép không nhúc nhích",
+     "Rèm bị che, chưa nhả nút, còn lỗi cũ, cửa mở"
+    ],
+    [
+     "Xuống tới nơi, áp không lên",
+     "Rò dầu, van tràn mở sớm, thiếu dầu, bơm yếu"
+    ],
+    [
+     "Ép xong không về",
+     "Van chiều về, kẹt cơ khí, thiếu áp phía dưới"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Mạch hai tay và rèm quang trên máy thật dùng **bộ điều khiển an toàn riêng**, có kiểm tra hai nút được nhấn gần như cùng lúc. Mô phỏng này bỏ qua phần đó và chỉ dùng logic đơn giản để bạn hiểu ý tưởng. Không lấy nó làm mẫu để lắp máy."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-07-so-do.svg",
+  "caption": "Biểu đồ một lần ép theo thời gian",
+  "blocks": [
+   "Đọc từ trái sang phải. Vạch đứng chia 5 giai đoạn.",
+   "Nhìn dòng **Áp suất**: gần như bằng 0 lúc đang xuống, chỉ vọt lên **sau** khi B2 sáng.",
+   "Áp đủ mà vị trí chưa tới B2 thì có thể đã ép phải vật lạ. Vị trí tới mà áp không lên thì thiếu lực hoặc không có sản phẩm."
+  ]
+ },
+ "example": [
+  "Máy ép vòng bi vào vỏ báo \"Không đủ lực\". Nhìn: B2 sáng, PS không sáng, kim áp chỉ lên một nửa. Vậy hành trình tốt, **áp** có vấn đề.",
+  "Người phụ trách thủy lực kiểm tra theo thứ tự: mức dầu, lọc dầu, van tràn, rồi mới tới bơm. Kết quả: mức dầu thấp do rỉ ở một đầu nối. Người mới chỉ ghi lại số đọc và báo, **không sờ tìm chỗ rỉ**, vì tia dầu áp cao có thể xuyên qua da."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng** để hiểu trình tự. Không thử trên máy thật, không đưa tay vào vùng máy, không vô hiệu hoá cửa che, rèm quang hay nút dừng khẩn cấp.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: một lần ép có hai tay và rèm quang",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Tay trái giữ nút",
+     "kind": "toggle",
+     "color": "green"
+    },
+    {
+     "id": "S2",
+     "label": "Tay phải giữ nút",
+     "kind": "toggle",
+     "color": "green"
+    },
+    {
+     "id": "LC",
+     "label": "Tay cắt rèm quang",
+     "kind": "toggle",
+     "color": "red"
+    },
+    {
+     "id": "RO",
+     "label": "Rò dầu, thiếu áp",
+     "kind": "toggle"
+    },
+    {
+     "id": "RST",
+     "label": "Xoá lỗi",
+     "kind": "push"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "S1",
+      "S2",
+      "!LC",
+      "!KL",
+      "!P1"
+     ],
+     "out": {
+      "id": "Y1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "PS"
+     ],
+     "out": {
+      "id": "T1",
+      "type": "ton",
+      "ms": 2000
+     }
+    },
+    {
+     "in": [
+      "!Y1",
+      "!B1"
+     ],
+     "out": {
+      "id": "Y2",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Y1",
+      "!PS"
+     ],
+     "out": {
+      "id": "T2",
+      "type": "ton",
+      "ms": 4500
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "T1"
+     ],
+     "out": {
+      "id": "KL",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "LC"
+     ],
+     "out": {
+      "id": "KL",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "T2"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "RST"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Y2",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "S2"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "KL",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!S1",
+      "!S2",
+      "!LC"
+     ],
+     "out": {
+      "id": "KL",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!Y1"
+     ],
+     "out": {
+      "id": "B1",
+      "type": "ton",
+      "ms": 1200,
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Y1"
+     ],
+     "out": {
+      "id": "B2",
+      "type": "ton",
+      "ms": 1200
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "B2",
+      "!RO"
+     ],
+     "out": {
+      "id": "PS",
+      "type": "ton",
+      "ms": 700
+     }
+    }
+   ],
+   "show": [
+    "Y1",
+    "Y2",
+    "PS",
+    "KL",
+    "P1"
+   ],
+   "labels": {
+    "Y1": {
+     "text": "Lệnh xuống",
+     "on": "BẬT",
+     "off": "TẮT"
+    },
+    "Y2": {
+     "text": "Lệnh lên",
+     "on": "BẬT",
+     "off": "TẮT"
+    },
+    "PS": {
+     "text": "Áp suất",
+     "on": "ĐỦ",
+     "off": "CHƯA ĐỦ"
+    },
+    "KL": {
+     "text": "Chống lặp",
+     "on": "PHẢI NHẢ HAI TAY",
+     "off": "SẴN SÀNG"
+    },
+    "P1": {
+     "text": "Lỗi không đủ lực",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    }
+   },
+   "bind": {
+    "hot": {
+     "st": [
+      "S1"
+     ],
+     "sp": [
+      "S2"
+     ]
+    },
+    "show": {
+     "show-tay": [
+      "LC"
+     ],
+     "show-b1": [
+      "B1"
+     ],
+     "show-b2": [
+      "B2"
+     ],
+     "show-ps": [
+      "PS"
+     ],
+     "show-p1": [
+      "P1"
+     ],
+     "show-kim0": [
+      "!PS"
+     ],
+     "show-kim1": [
+      "PS"
+     ]
+    },
+    "move": {
+     "mv-dau": [
+      {
+       "when": [
+        "Y1"
+       ],
+       "to": [
+        0,
+        42
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Chỉ bật tay trái. Máy **không** chạy.",
+     "state": {
+      "S1": true,
+      "S2": false,
+      "Y1": false
+     }
+    },
+    {
+     "text": "Bật thêm tay phải. Đầu ép đi xuống.",
+     "state": {
+      "S1": true,
+      "S2": true,
+      "Y1": true
+     }
+    },
+    {
+     "text": "Giữ cả hai tới khi ép xong và đầu ép tự lên. Rồi nhả cả hai.",
+     "state": {
+      "S1": false,
+      "S2": false,
+      "KL": false,
+      "B1": true
+     }
+    },
+    {
+     "text": "Ép lại, khi đang xuống thì bật **Tay cắt rèm quang**. Lệnh xuống tắt ngay.",
+     "state": {
+      "LC": true,
+      "S1": true,
+      "S2": true,
+      "Y1": false
+     }
+    },
+    {
+     "text": "Rút tay khỏi rèm, vẫn giữ hai nút. Máy **không** tự ép tiếp.",
+     "state": {
+      "LC": false,
+      "S1": true,
+      "S2": true,
+      "Y1": false,
+      "KL": true
+     }
+    },
+    {
+     "text": "Nhả hai tay, bật **Rò dầu**, ép lại và chờ. Báo lỗi không đủ lực.",
+     "state": {
+      "RO": true,
+      "P1": true
+     }
+    },
+    {
+     "text": "Nhấn **Xoá lỗi**.",
+     "state": {
+      "RST": true,
+      "P1": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-07-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Thử một tay",
+    "look": "Ô \"Y1\".",
+    "choose": "Nút **S1**.",
+    "press": "Bấm S1 một lần. Trong mô phỏng nút tự giữ, coi như tay đang nhấn.",
+    "input": "Không cần nhập số.",
+    "expect": "Y1 TẮT, đầu ép đứng yên.",
+    "ifWrong": "Đầu ép xuống thì S2 đang bật."
+   },
+   {
+    "do": "Ép một lần đủ",
+    "look": "Đèn B2, sau đó đèn PS, rồi kim đồng hồ.",
+    "choose": "Nút **S2**.",
+    "press": "Bấm S2, chờ khoảng 5 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "Thứ tự: xuống, B2 sáng, PS sáng, giữ 2 giây, tự lên. KL báo PHẢI NHẢ HAI TAY.",
+    "ifWrong": "Không xuống thì KL đang bật. Tắt cả hai nút rồi làm lại."
+   },
+   {
+    "do": "Thử chống lặp",
+    "look": "Ô \"KL\".",
+    "choose": "Để nguyên hai nút đang bật.",
+    "press": "Không bấm gì trong 5 giây. Sau đó bấm tắt S1 và S2.",
+    "input": "Không cần nhập số.",
+    "expect": "Máy không ép lần hai. Tắt cả hai thì KL về SẴN SÀNG.",
+    "ifWrong": "KL chưa về thì còn một nút đang bật hoặc rèm bị cắt."
+   },
+   {
+    "do": "Thử rèm quang",
+    "look": "Đầu ép lúc đang xuống.",
+    "choose": "Nút **S1**, **S2**, rồi **LC**.",
+    "press": "Bật hai tay, bấm LC ngay khi đầu ép vừa nhích.",
+    "input": "Không cần nhập số.",
+    "expect": "Y1 TẮT, đầu ép đi lên. Tắt LC, máy vẫn không tự ép tiếp.",
+    "ifWrong": "Đầu ép đã xuống tới thì làm lại, bấm LC sớm hơn."
+   },
+   {
+    "do": "Phân tích thiếu lực",
+    "look": "Đèn B2 và đèn PS.",
+    "choose": "Nút **RO**.",
+    "press": "Tắt hai tay, bật RO, bật lại hai tay, chờ 5 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "B2 sáng, PS **không** sáng, rồi P1 báo lỗi và đầu ép đi lên.",
+    "ifWrong": "Không báo lỗi thì RO chưa bật. Xong thì nhấn RST và tắt RO."
+   }
+  ]
+ },
+ "expected": [
+  "Bảy việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Đọc được biểu đồ và chỉ ra lúc nào máy đang giữ lực."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Buộc hoặc chèn một nút để rảnh tay",
+   "why": "Muốn làm nhanh hơn.",
+   "fix": "Đây là nguyên nhân mất tay. Thấy nút bị buộc phải dừng máy và báo ngay."
+  },
+  {
+   "wrong": "Xuống tới nơi là coi như ép xong",
+   "why": "Chỉ nhìn vị trí.",
+   "fix": "Phải có thêm áp đủ và đủ thời gian giữ."
+  },
+  {
+   "wrong": "Thiếu lực thì vặn tăng áp",
+   "why": "Nghĩ áp thấp do chỉnh.",
+   "fix": "Tìm rò dầu, mức dầu, van tràn trước. Chỉnh áp là việc của người phụ trách, theo sổ tay."
+  }
+ ],
+ "check": [
+  "Nhìn biểu đồ, che tên giai đoạn, tự đọc lại 1 tới 5.",
+  "Trả lời: B2 sáng, PS không sáng. Lỗi hành trình hay lỗi lực? Đáp án: lỗi lực, áp chưa đủ."
+ ],
+ "mnemonic": "**Tới nơi chưa đủ, đủ áp mới tính.**",
+ "remember": "Áp suất chỉ tăng sau khi đầu ép chạm vật.",
+ "quiz": [
+  {
+   "q": "Khi đầu ép đang xuống mà chưa chạm vật, áp suất thế nào?",
+   "options": [
+    "Còn thấp",
+    "Cao nhất",
+    "Bằng mức đặt",
+    "Âm"
+   ],
+   "answer": 0,
+   "explain": "Chưa có gì cản lại nên áp chưa tăng."
+  },
+  {
+   "q": "B2 sáng nhưng PS không sáng nghĩa là gì?",
+   "options": [
+    "Đã xuống tới nhưng chưa đủ lực",
+    "Chưa xuống tới",
+    "Đủ lực rồi",
+    "Mất nguồn 24 V"
+   ],
+   "answer": 0,
+   "explain": "B2 là vị trí, PS là áp suất."
+  },
+  {
+   "q": "Vì sao phải nhả cả hai nút giữa hai lần ép?",
+   "options": [
+    "Để máy không tự lặp lại",
+    "Để nút nguội",
+    "Để tiết kiệm điện",
+    "Để dầu nóng lên"
+   ],
+   "answer": 0,
+   "explain": "Chống lặp buộc người vận hành ra lệnh mới cho mỗi lần ép."
+  },
+  {
+   "q": "Tay vừa rút khỏi rèm quang, hai nút vẫn giữ. Máy đúng phải làm gì?",
+   "options": [
+    "Không tự ép tiếp",
+    "Ép tiếp ngay",
+    "Ép nhanh gấp đôi",
+    "Tắt đèn"
+   ],
+   "answer": 0,
+   "explain": "Phải nhả tay và ra lệnh lại từ đầu."
+  },
+  {
+   "q": "Thấy một nút hai tay bị buộc dây. Bạn làm gì?",
+   "options": [
+    "Dừng máy và báo ngay",
+    "Tận dụng cho nhanh",
+    "Buộc luôn nút kia",
+    "Kệ nếu máy vẫn chạy"
+   ],
+   "answer": 0,
+   "explain": "Lớp bảo vệ đã mất, tay có thể vào khuôn khi máy ép."
+  }
+ ],
+ "symbols": [
+  "xl-dau",
+  "cb-ap-suat",
+  "dong-ho-ap",
+  "w-nghien",
+  "bom-dau"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "OSHA: điều khiển hai tay trên máy ép",
+   "url": "https://www.osha.gov/etools/machine-guarding/presses/two-hand-controls"
+  }
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "id": "HP11-05",
+ "title": "Cơ cấu truyền động, độ rơ và mài mòn",
+ "minutes": 24,
+ "summary": "Cơ cấu biến kiểu chuyển động này thành kiểu khác. Dùng lâu thì mòn, sinh ra độ rơ, làm máy dừng lệch.",
+ "keywords": [
+  "cơ cấu",
+  "truyền động",
+  "độ rơ",
+  "backlash",
+  "mài mòn",
+  "cam",
+  "tay quay",
+  "thanh răng",
+  "đồng hồ so"
+ ],
+ "goals": [
+  "Kể được 4 cách biến quay thành đi thẳng.",
+  "Hiểu độ rơ là gì và vì sao nó làm máy dừng lệch.",
+  "Nhận ra các dấu hiệu mòn.",
+  "Biết cách mô tả lỗi cơ khí cho kỹ thuật."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Vặn tay nắm cửa cũ: tay xoay một đoạn mà chốt chưa nhúc nhích, rồi mới bắt đầu ăn. Đoạn xoay \"không\" đó là **độ rơ**."
+  },
+  "**Cơ cấu truyền động** là nhóm chi tiết đưa chuyển động từ động cơ tới chỗ làm việc, và đổi kiểu chuyển động nếu cần.",
+  {
+   "type": "table",
+   "head": [
+    "Cơ cấu",
+    "Biến đổi",
+    "Hay gặp ở"
+   ],
+   "rows": [
+    [
+     "Bánh răng, thanh răng",
+     "Quay thành đi thẳng dài",
+     "Cửa cổng tự động, trục máy dài"
+    ],
+    [
+     "Tay quay, con trượt",
+     "Quay thành lên xuống lặp lại",
+     "Máy dập cơ, máy nén khí"
+    ],
+    [
+     "Cam, cần đẩy",
+     "Quay thành nâng hạ theo hình dạng cam",
+     "Máy đóng gói, xú páp động cơ xe"
+    ],
+    [
+     "Puli, đai răng",
+     "Quay thành đi thẳng nhanh",
+     "Máy in, tay gắp nhẹ"
+    ],
+    [
+     "[[bai:HP11-04|Vít me, đai ốc]]",
+     "Quay thành đi thẳng chính xác",
+     "Trục servo"
+    ]
+   ]
+  },
+  "**Độ rơ** (Backlash) là khe hở giữa hai chi tiết ăn khớp. **Mài mòn** (Wear) là bề mặt mất dần vật liệu do cọ xát. Mòn càng nhiều thì độ rơ càng lớn.",
+  {
+   "type": "warn",
+   "text": "Tay quay và cam tạo ra khe lúc rộng lúc hẹp, rất dễ **nghiền tay**. Phần đang treo cao có thể rơi khi tháo chi tiết. Chỉ làm khi đã khoá nguồn, xả khí và chèn đỡ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp11-05-cau-tao.svg",
+  "caption": "Bốn cơ cấu biến quay thành đi thẳng",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Bánh răng",
+    "desc": "Quay tại chỗ."
+   },
+   {
+    "n": 2,
+    "vi": "Thanh răng",
+    "desc": "Thanh thẳng có răng, chạy ngang."
+   },
+   {
+    "n": 3,
+    "vi": "Tay quay",
+    "desc": "Đĩa quay có chốt lệch tâm."
+   },
+   {
+    "n": 4,
+    "vi": "Thanh truyền",
+    "desc": "Nối chốt lệch tâm với con trượt."
+   },
+   {
+    "n": 5,
+    "vi": "Con trượt",
+    "desc": "Đi tới đi lui trong rãnh dẫn."
+   },
+   {
+    "n": 6,
+    "vi": "Cam",
+    "desc": "Đĩa không tròn đều. Chỗ nhô ra nâng cần đẩy."
+   },
+   {
+    "n": 7,
+    "vi": "Cần đẩy",
+    "desc": "Lên xuống theo hình cam."
+   },
+   {
+    "n": 8,
+    "vi": "Bàn kẹp trên đai răng",
+    "desc": "Đai chạy tới đâu, bàn theo tới đó."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Mechanism",
+   "say": "me-cờ-ni-dầm",
+   "vi": "Cơ cấu"
+  },
+  {
+   "en": "Backlash",
+   "say": "bách-lát",
+   "vi": "Độ rơ, khe hở"
+  },
+  {
+   "en": "Wear",
+   "say": "ue",
+   "vi": "Mài mòn"
+  },
+  {
+   "en": "Rack and pinion",
+   "say": "rách en pi-ni-ần",
+   "vi": "Thanh răng và bánh răng"
+  },
+  {
+   "en": "Crank",
+   "say": "crenh-k",
+   "vi": "Tay quay"
+  },
+  {
+   "en": "Cam",
+   "say": "kem",
+   "vi": "Cam"
+  },
+  {
+   "en": "Dial indicator",
+   "say": "đai-ồ in-đi-kây-tờ",
+   "vi": "Đồng hồ so"
+  }
+ ],
+ "principle": [
+  "Hai chi tiết ăn khớp phải có **một chút** khe hở để có chỗ cho dầu và để không kẹt khi nóng nở ra. Khe quá lớn mới là bệnh.",
+  "Khi trục đang đẩy một chiều, răng tựa vào một vách. **Đổi chiều**, răng phải đi hết khe rồi mới chạm vách kia. Trong lúc đó động cơ quay mà bàn đứng yên.",
+  {
+   "type": "formula",
+   "formula": "góc quay không = rơ : l × 360",
+   "where": [
+    "**rơ** là độ rơ đo được, mm.",
+    "**l** là bước dẫn của vít me, mm mỗi vòng.",
+    "**360** là số độ một vòng."
+   ],
+   "calc": "0,1 : 10 × 360 = 3,6°."
+  },
+  "Nếu encoder gắn ở đuôi động cơ thì nó **không thấy** độ rơ phía sau. Màn hình báo đúng vị trí mà sản phẩm vẫn lệch.",
+  "Các kiểu mòn thường thấy:",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn thấy",
+    "Thường do"
+   ],
+   "rows": [
+    [
+     "Mặt nhẵn bóng, mỏng dần",
+     "Cọ xát lâu ngày, thiếu dầu"
+    ],
+    [
+     "Rỗ lỗ nhỏ, tróc mảng",
+     "Mỏi vì chịu tải lặp lại, quá tải"
+    ],
+    [
+     "Xước thành vệt",
+     "Bụi, mạt sắt lẫn trong dầu mỡ"
+    ],
+    [
+     "Đỏ nâu, bột gỉ",
+     "Ẩm, thiếu bôi trơn"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Không phải cứ siết chặt là hết rơ. Ép quá chặt làm nóng, nặng và mòn nhanh hơn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp11-05-so-do.svg",
+  "caption": "Khe hở đổi bên khi đổi chiều",
+  "blocks": [
+   "Hình trên: ren tựa vách trái, khe nằm bên phải.",
+   "Hình dưới: đã đổi chiều, ren tựa vách phải, khe nằm bên trái.",
+   "Trên sơ đồ điện, các phần nối cơ khí vẽ bằng [[kh:lien-ket|nét đứt]]. Độ rơ không hiện trên sơ đồ, phải đo trên máy."
+  ]
+ },
+ "example": [
+  "Máy bắt vít luôn lệch 0,1 mm, nhưng chỉ khi đầu vít đi từ phải sang trái.",
+  {
+   "type": "list",
+   "items": [
+    "Đi từ trái sang luôn đúng: chương trình và cảm biến gốc không sai.",
+    "Chỉ lệch khi đổi chiều: nghĩ tới **độ rơ**.",
+    "Kỹ thuật viên gắn đồng hồ so, đo được 0,10 mm.",
+    "Xem lần lượt: khớp nối lỏng, đai ốc bi mòn, gối đỡ lỏng.",
+    "Thấy vít khớp nối bị nới. Siết lại đúng lực, đo còn 0,01 mm."
+   ],
+   "ordered": true
+  },
+  "Khi báo lỗi, câu \"**lệch 0,1 mm, chỉ khi đi từ phải sang**\" có ích hơn nhiều so với \"máy chạy không chuẩn\"."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình và giấy. Không mở nắp che, không chạm vào bộ truyền động của máy thật.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: độ rơ làm lệch vị trí",
+   "diagram": "assets/diagrams/hp11-05-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Đứng ở 20 mm",
+     "text": "Bắt đầu.",
+     "show": [
+      "show-p0"
+     ]
+    },
+    {
+     "title": "Tới 50 từ bên trái",
+     "text": "Đồng hồ so báo đúng 50,00.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-p1"
+     ],
+     "move": {
+      "mv-ban": [
+       150,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Đi quá tới 60 mm",
+     "text": "Vẫn cùng chiều nên vẫn đúng.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-p2"
+     ],
+     "move": {
+      "mv-ban": [
+       200,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Quay về 50 từ bên phải",
+     "text": "Đổi chiều. Trục mất một đoạn quay không để đi hết khe, nên bàn dừng thiếu, ở 50,10.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-p3"
+     ],
+     "move": {
+      "mv-ban": [
+       158,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Luôn tới đích từ một phía",
+     "text": "Lùi hẳn về 40 rồi tiến lên 50. Khe luôn nằm một bên nên lại đúng. Đây là mẹo tạm, không thay cho sửa chữa.",
+     "on": [
+      "mv-ban"
+     ],
+     "show": [
+      "show-p4"
+     ],
+     "move": {
+      "mv-ban": [
+       150,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem khi đi một chiều",
+    "look": "Dòng \"Đồng hồ so\" và vạch đích xanh.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đồng hồ so 50,00, mũi đỏ nằm đúng vạch đích.",
+    "ifWrong": "Bàn chưa chạy xong thì chờ một giây."
+   },
+   {
+    "do": "Xem khi đổi chiều",
+    "look": "Mũi đỏ so với vạch đích.",
+    "choose": "Dừng ở \"Bước 4/5\".",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đồng hồ so 50,10, mũi đỏ nằm bên phải vạch.",
+    "ifWrong": "Vẫn 60,00 thì bấm thêm một lần."
+   },
+   {
+    "do": "Tính góc quay không",
+    "look": "Công thức ở mục 7.",
+    "choose": "Rơ 0,05 mm, bước dẫn 5 mm.",
+    "press": "Tính ra giấy.",
+    "input": "0,05 : 5 × 360.",
+    "expect": "3,6°.",
+    "ifWrong": "Ra 36° là bạn đặt sai dấu phẩy."
+   }
+  ]
+ },
+ "expected": [
+  "Giải thích được vì sao lệch chỉ xảy ra khi đổi chiều.",
+  "Kể được 4 cơ cấu và ví dụ của từng loại."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Máy lệch là sửa số trong chương trình",
+   "why": "Thấy cộng thêm 0,1 là đúng.",
+   "fix": "Mòn tiếp thì lại lệch. Tìm chỗ rơ và sửa cơ khí trước."
+  },
+  {
+   "wrong": "Lắc bàn máy bằng tay khi servo đang bật để thử rơ",
+   "why": "Muốn kiểm tra nhanh.",
+   "fix": "Servo có thể giật mạnh. Phải khoá nguồn, trục đứng phải chèn đỡ."
+  },
+  {
+   "wrong": "Thấy rơ là siết hết cỡ",
+   "why": "Nghĩ chặt là tốt.",
+   "fix": "Siết đúng lực theo tài liệu. Quá chặt làm hỏng ren và vòng bi."
+  }
+ ],
+ "check": [
+  "Mở sơ đồ khe hở, chỉ khe nằm bên nào trước và sau khi đổi chiều.",
+  "Trả lời: máy lệch như nhau ở cả hai chiều thì có phải do rơ không? Đáp án: thường không, hãy nghi điểm gốc hoặc cài đặt."
+ ],
+ "mnemonic": "**Đổi chiều mới lệch là rơ. Chiều nào cũng lệch là gốc.**",
+ "remember": "Độ rơ chỉ lộ ra khi đổi chiều chuyển động.",
+ "quiz": [
+  {
+   "q": "Độ rơ là gì?",
+   "options": [
+    "Khe hở giữa hai chi tiết ăn khớp",
+    "Độ nhám của sơn",
+    "Tốc độ tối đa",
+    "Độ dài của trục"
+   ],
+   "answer": 0,
+   "explain": "Vì có khe nên khi đổi chiều, trục quay mà tải chưa đi."
+  },
+  {
+   "q": "Máy chỉ dừng lệch khi đi từ phải sang trái. Nghi gì trước?",
+   "options": [
+    "Độ rơ trong bộ truyền",
+    "Sai điện áp nguồn",
+    "Màn hình hỏng",
+    "Thiếu khí nén"
+   ],
+   "answer": 0,
+   "explain": "Lệch phụ thuộc chiều đi là dấu hiệu của độ rơ."
+  },
+  {
+   "q": "Cơ cấu nào biến quay thành lên xuống lặp lại?",
+   "options": [
+    "Tay quay, con trượt",
+    "Hai bánh răng tròn",
+    "Vòng bi",
+    "Khớp nối"
+   ],
+   "answer": 0,
+   "explain": "Mỗi vòng quay cho một lần đi và một lần về."
+  },
+  {
+   "q": "Bề mặt răng có nhiều lỗ rỗ, tróc mảng nhỏ. Thường do?",
+   "options": [
+    "Mỏi vì chịu tải lặp lại hoặc quá tải",
+    "Mới lau chùi",
+    "Dùng sai màu dầu",
+    "Quay quá ít"
+   ],
+   "answer": 0,
+   "explain": "Rỗ là dấu hiệu mỏi. Phải báo để kiểm tra tải và bôi trơn."
+  },
+  {
+   "q": "Encoder ở đuôi động cơ báo đúng vị trí nhưng sản phẩm vẫn lệch. Vì sao?",
+   "options": [
+    "Encoder không thấy độ rơ ở phía sau nó",
+    "Encoder luôn sai",
+    "Sản phẩm quá nhẹ",
+    "PLC quá nhanh"
+   ],
+   "answer": 0,
+   "explain": "Rơ nằm giữa động cơ và bàn máy, encoder chỉ đo trục động cơ."
+  }
+ ],
+ "symbols": [
+  "banh-rang",
+  "ly-hop",
+  "lien-ket",
+  "w-nghien",
+  "w-kep-tay"
+ ],
+ "sources": [
+  {
+   "title": "HIWIN, Ballscrew Catalog: bước dẫn, hiệu suất, dự ứng lực, bôi trơn",
+   "url": "https://hiwin.com/wp-content/uploads/Ballscrew-Catalog.pdf"
+  },
+  {
+   "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

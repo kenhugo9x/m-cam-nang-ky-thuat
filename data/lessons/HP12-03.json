@@ -1,0 +1,495 @@
+{
+ "id": "HP12-03",
+ "title": "Cảm biến, định vị và chu trình bắt vít",
+ "minutes": 20,
+ "summary": "Mỗi bước của máy phải có một cảm biến xác nhận. Đủ xác nhận thì máy mới sang bước sau.",
+ "keywords": [
+  "chu trình",
+  "cảm biến chân không",
+  "đồ gá",
+  "định vị",
+  "về gốc",
+  "xi lanh kẹp"
+ ],
+ "goals": [
+  "Kể được 8 bước của chu trình bắt vít.",
+  "Nói được mỗi cảm biến trả lời câu hỏi gì.",
+  "Biết ba cách giữ sản phẩm đúng vị trí."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Nấu mì gói: nước sôi rồi mới thả mì, mì mềm rồi mới tắt bếp. Bạn nhìn, sờ, nếm để biết xong bước này mới làm bước sau. Máy không có mắt, nên nó hỏi cảm biến."
+  },
+  "Trong máy bắt vít, mỗi cảm biến trả lời **một câu hỏi có hoặc không**:",
+  {
+   "type": "table",
+   "head": [
+    "Câu hỏi",
+    "Cảm biến hay dùng"
+   ],
+   "rows": [
+    [
+     "Ray còn vít không?",
+     "Cảm biến tiệm cận hoặc quang"
+    ],
+    [
+     "Đầu hút đã giữ vít chưa?",
+     "Cảm biến áp suất chân không"
+    ],
+    [
+     "Có sản phẩm trong đồ gá chưa?",
+     "Cảm biến quang hoặc tiệm cận"
+    ],
+    [
+     "Kẹp đã giữ chặt chưa?",
+     "Cảm biến từ trên xi lanh kẹp"
+    ],
+    [
+     "Trục đang ở gốc chưa?",
+     "Cảm biến gốc (home)"
+    ]
+   ]
+  },
+  "**Đầu hút biết có vít bằng cách nào?** Lấy tay bịt đầu ống hút rồi hút: má bạn hóp lại. Không bịt thì hút dễ dàng. Có vít bịt miệng ống thì áp suất bên trong tụt xuống sâu, cảm biến nhận ra.",
+  {
+   "type": "warn",
+   "text": "Không dùng băng keo, nam châm hay ngón tay để đánh lừa cảm biến. Máy sẽ tưởng đã an toàn và chạy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp12-03-cau-tao.svg",
+  "caption": "Vị trí các cảm biến trên máy bắt vít",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cảm biến có vít",
+    "desc": "Nhìn vào ray, báo còn vít để lấy."
+   },
+   {
+    "n": 2,
+    "vi": "Cảm biến chân không",
+    "desc": "Đo áp suất trong ống hút, báo đã giữ được vít."
+   },
+   {
+    "n": 3,
+    "vi": "Cảm biến sản phẩm",
+    "desc": "Báo đồ gá đã có sản phẩm."
+   },
+   {
+    "n": 4,
+    "vi": "Cảm biến từ của xi lanh kẹp",
+    "desc": "Báo kẹp đã tới vị trí giữ."
+   },
+   {
+    "n": 5,
+    "vi": "Cảm biến gốc",
+    "desc": "Báo trục di chuyển đang ở điểm số 0."
+   },
+   {
+    "n": 6,
+    "vi": "Đồ gá có chốt định vị",
+    "desc": "Hai chốt giữ sản phẩm luôn nằm một chỗ."
+   },
+   {
+    "n": 7,
+    "vi": "Trục di chuyển",
+    "desc": "Đưa đầu vít tới toạ độ đã lưu."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Cycle",
+   "say": "xai-cồ",
+   "vi": "Chu trình"
+  },
+  {
+   "en": "Home position",
+   "say": "hôm pờ-zi-sần",
+   "vi": "Vị trí gốc"
+  },
+  {
+   "en": "Vacuum sensor",
+   "say": "va-kiu-ầm xen-xờ",
+   "vi": "Cảm biến chân không"
+  },
+  {
+   "en": "Clamp",
+   "say": "clem-p",
+   "vi": "Kẹp giữ"
+  },
+  {
+   "en": "Locating pin",
+   "say": "lâu-kê-tinh pin",
+   "vi": "Chốt định vị"
+  },
+  {
+   "en": "Axis",
+   "say": "ắc-xít",
+   "vi": "Trục di chuyển"
+  },
+  {
+   "en": "Coordinate",
+   "say": "câu-o-đi-nần",
+   "vi": "Toạ độ"
+  },
+  {
+   "en": "Offset",
+   "say": "óp-xét",
+   "vi": "Độ lệch bù"
+  }
+ ],
+ "principle": [
+  "**Ba cách để vít rơi đúng lỗ:**",
+  {
+   "type": "list",
+   "items": [
+    "**Đồ gá và chốt**: sản phẩm luôn nằm đúng một chỗ.",
+    "**Trục servo và toạ độ**: máy nhớ lỗ số 1 ở X = 120, Y = 45 mi-li-mét chẳng hạn, rồi chạy tới.",
+    "**Camera** (có ở một số máy): chụp hình, tìm lỗ thật và tự bù phần lệch."
+   ]
+  },
+  "**Vì sao phải về gốc?** Nhiều máy vừa bật lên không biết đầu vít đang ở đâu. Nó chạy chậm về điểm gốc, chạm cảm biến gốc thì đặt lại số 0. Máy dùng bộ đếm góc loại nhớ được vị trí thì có thể bỏ qua việc này.",
+  "**Quy tắc bắt tay.** Mỗi bước đều gồm hai nửa: **ra lệnh** và **chờ xác nhận**. Ra lệnh kẹp, rồi chờ cảm biến từ báo đã kẹp. Chờ quá lâu mà không thấy thì PLC báo lỗi. Người trong nghề gọi là lỗi **quá thời gian** (time-out).",
+  {
+   "type": "note",
+   "text": "Tên lỗi trên màn hình thường chính là bước đang chờ. \"Kẹp không đóng\" nghĩa là: đã ra lệnh kẹp nhưng chưa thấy cảm biến từ báo về."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp12-03-so-do.svg",
+  "caption": "Chu trình 8 bước",
+  "blocks": [
+   "Đọc theo số từ 1 tới 8. Đường màu cam là vòng lặp: sản phẩm còn lỗ chưa bắt thì quay lại bước 3.",
+   "Máy dừng ở đâu, bạn chỉ cần tìm **số bước** đó trên hình là biết nó đang chờ điều gì."
+  ]
+ },
+ "example": [
+  "Máy dừng, màn hình ghi \"Hút vít thất bại\". Chỉ có hai khả năng lớn:",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn đầu hút",
+    "Màn hình chân không",
+    "Nghĩ tới"
+   ],
+   "rows": [
+    [
+     "Không có vít",
+     "Hút yếu",
+     "Bộ cấp chưa đưa vít ra, đúng là chưa có vít"
+    ],
+    [
+     "Có vít treo ở đầu ống",
+     "Hút yếu",
+     "Ống hút mòn, nứt, hở ống mềm, bơm hút yếu"
+    ],
+    [
+     "Có vít treo ở đầu ống",
+     "Hút mạnh, số bình thường",
+     "Mức cài của cảm biến hoặc dây tín hiệu"
+    ]
+   ]
+  },
+  "Cùng một câu báo lỗi mà ba nơi khác nhau. Vì vậy phải **nhìn** rồi mới kết luận."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy thật: chỉ quan sát từ ngoài cửa che. Không mở cửa, không thò tay lấy vít, không ấn hay che cảm biến để máy chạy tiếp.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một chu trình bắt vít",
+   "diagram": "assets/diagrams/hp12-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Về gốc",
+     "text": "Đầu bắt vít ở trên cùng bên trái. Cảm biến gốc sáng.",
+     "on": [
+      "cb5"
+     ],
+     "show": [],
+     "move": {}
+    },
+    {
+     "title": "Có sản phẩm, kẹp lại",
+     "text": "Cảm biến sản phẩm sáng. Kẹp chạy vào giữ, cảm biến từ báo **đã kẹp**.",
+     "on": [
+      "cb3",
+      "cb4",
+      "mv-kep",
+      "cb5"
+     ],
+     "show": [],
+     "move": {
+      "mv-kep": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Xuống lấy vít",
+     "text": "Đầu vít hạ xuống chỗ lấy vít. Cảm biến có vít đang sáng.",
+     "on": [
+      "cb1",
+      "cb3",
+      "cb4",
+      "tach"
+     ],
+     "show": [],
+     "move": {
+      "mv-kep": [
+       -8,
+       0
+      ],
+      "mv-z": [
+       0,
+       14
+      ]
+     }
+    },
+    {
+     "title": "Hút được vít",
+     "text": "Vít bịt miệng ống, áp suất tụt. Cảm biến chân không sáng, máy mới cho đi tiếp.",
+     "on": [
+      "cb2",
+      "cb3",
+      "cb4"
+     ],
+     "show": [
+      "show-vit"
+     ],
+     "move": {
+      "mv-kep": [
+       -8,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Chạy tới trên lỗ",
+     "text": "Trục đưa đầu vít tới toạ độ của lỗ.",
+     "on": [
+      "truc",
+      "cb2",
+      "cb3",
+      "cb4"
+     ],
+     "show": [
+      "show-vit"
+     ],
+     "move": {
+      "mv-kep": [
+       -8,
+       0
+      ],
+      "mv-x": [
+       108,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Hạ và siết",
+     "text": "Đầu vít hạ xuống, motor quay. Bộ điều khiển đo mô-men và góc.",
+     "on": [
+      "cb3",
+      "cb4"
+     ],
+     "show": [
+      "show-vit"
+     ],
+     "move": {
+      "mv-kep": [
+       -8,
+       0
+      ],
+      "mv-x": [
+       108,
+       0
+      ],
+      "mv-z": [
+       0,
+       42
+      ]
+     }
+    },
+    {
+     "title": "Lên và xét kết quả",
+     "text": "Siết đạt, ngừng hút, đầu vít đi lên. Vít ở lại trong sản phẩm.",
+     "on": [
+      "cb3",
+      "cb4"
+     ],
+     "show": [
+      "show-da"
+     ],
+     "move": {
+      "mv-kep": [
+       -8,
+       0
+      ],
+      "mv-x": [
+       108,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Nhả kẹp, về gốc",
+     "text": "Kẹp mở, lấy sản phẩm ra. Đầu vít về gốc chờ lượt sau.",
+     "on": [
+      "cb5"
+     ],
+     "show": [
+      "show-da"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem hai điều kiện đầu tiên",
+    "look": "Các ô vuông xanh, là cảm biến.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Ở bước 2, cảm biến sản phẩm và cảm biến từ của kẹp cùng sáng vàng.",
+    "ifWrong": "Chỉ có một cảm biến sáng thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Tìm cảm biến xác nhận đã có vít",
+    "look": "Ô vuông xanh gắn bên hông motor.",
+    "choose": "Bước 3 và 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 4: vít hiện ra ở đầu hút và ô này sáng.",
+    "ifWrong": "Chưa sáng thì bấm thêm một lần."
+   },
+   {
+    "do": "Xem siết và rút lên",
+    "look": "Đầu bắt vít di chuyển sang phải rồi hạ xuống.",
+    "choose": "Bước 5, 6, 7.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 7: đầu vít đi lên mà không còn vít.",
+    "ifWrong": "Muốn xem lại thì bấm **Lùi**."
+   },
+   {
+    "do": "Tự hỏi: nếu cảm biến chân không không sáng?",
+    "look": "Bước 4 trong hình.",
+    "choose": "Đọc lại phần \"Quy tắc bắt tay\" ở mục 7.",
+    "press": "Bấm **Lùi** về bước 4.",
+    "input": "Không cần nhập số.",
+    "expect": "Bạn trả lời được: máy không chạy sang lỗ, nó chờ rồi báo lỗi hút vít.",
+    "ifWrong": "Trả lời \"máy vẫn chạy\" là chưa đúng. Không có xác nhận thì không sang bước."
+   }
+  ]
+ },
+ "expected": [
+  "Kể đủ 8 bước theo đúng thứ tự.",
+  "Nghe tên lỗi là chỉ được cảm biến nào đang thiếu tín hiệu."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ cảm biến chân không nhìn thấy con vít",
+   "why": "Tên gọi dễ hiểu nhầm.",
+   "fix": "Nó chỉ đo áp suất. Miệng ống bị bịt bởi thứ khác, như mẩu băng keo, nó cũng báo là có."
+  },
+  {
+   "wrong": "Đặt sản phẩm vội, chưa sát chốt",
+   "why": "Muốn kịp nhịp máy.",
+   "fix": "Đặt sát hai chốt rồi mới rút tay. Sản phẩm kênh thì mọi lỗ đều lệch."
+  },
+  {
+   "wrong": "Thấy vít lệch là đòi sửa toạ độ",
+   "why": "Nghĩ máy nhớ sai.",
+   "fix": "Xem đồ gá có bụi, vít rơi, chốt mòn không đã. Chỉ người được giao mới sửa toạ độ."
+  }
+ ],
+ "check": [
+  "Che cột bên phải của bảng ở mục 2, tự đọc tên cảm biến cho từng câu hỏi.",
+  "Trả lời: màn hình ghi \"Kẹp không đóng\" nhưng mắt thấy kẹp đã đóng. Nghi gì? Đáp án: cảm biến từ của xi lanh kẹp bị xê dịch, hỏng hoặc đứt dây."
+ ],
+ "mnemonic": "**Gốc – Kẹp – Lấy – Tới – Siết – Xét – Lên – Nhả.**",
+ "remember": "Ra lệnh rồi phải chờ cảm biến xác nhận. Thiếu xác nhận thì máy dừng.",
+ "quiz": [
+  {
+   "q": "Cảm biến chân không cho biết điều gì?",
+   "options": [
+    "Miệng ống hút đã bị bịt, thường là đã giữ được vít",
+    "Vít đã siết đủ lực",
+    "Sản phẩm đúng màu",
+    "Phễu còn nhiều vít"
+   ],
+   "answer": 0,
+   "explain": "Có vít bịt miệng ống thì áp suất trong ống tụt xuống."
+  },
+  {
+   "q": "Vì sao máy phải về gốc khi mới bật?",
+   "options": [
+    "Để biết chắc vị trí số 0 trước khi chạy theo toạ độ",
+    "Để tiết kiệm điện",
+    "Để làm nóng motor",
+    "Để vít rơi ra"
+   ],
+   "answer": 0,
+   "explain": "Không biết điểm số 0 thì mọi toạ độ đều sai."
+  },
+  {
+   "q": "Mắt thấy kẹp đã đóng, máy vẫn báo chưa kẹp. Nghi gì trước?",
+   "options": [
+    "Cảm biến từ trên xi lanh kẹp",
+    "Mũi vít mòn",
+    "Phễu hết vít",
+    "Motor siết vít"
+   ],
+   "answer": 0,
+   "explain": "Việc đã xảy ra mà tín hiệu không về, vậy lỗi ở đường báo về."
+  },
+  {
+   "q": "Bước nào ngay sau khi hút được vít?",
+   "options": [
+    "Chạy tới phía trên lỗ",
+    "Nhả sản phẩm",
+    "Về gốc",
+    "Đổ thêm vít"
+   ],
+   "answer": 0,
+   "explain": "Có xác nhận chân không rồi máy mới mang vít đi."
+  },
+  {
+   "q": "Vít bắt lệch ở **mọi** lỗ của một sản phẩm. Kiểm tra gì trước?",
+   "options": [
+    "Sản phẩm có nằm sát chốt định vị không",
+    "Màu của vít",
+    "Độ sáng màn hình",
+    "Dây tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Lệch đều ở mọi lỗ thường do cả sản phẩm nằm lệch."
+  }
+ ],
+ "symbols": [
+  "cb-tu",
+  "cb-quang-3day",
+  "cb-tiem-can",
+  "xl-tac-dong-kep",
+  "cb-ap-suat"
+ ],
+ "sources": [
+  {
+   "title": "Assembly Magazine: các kiểu cấp vít",
+   "url": "https://www.assemblymag.com/articles/97453-options-for-screwfeeding"
+  },
+  {
+   "title": "Assembly Magazine: tìm lỗi quá trình bắt vít",
+   "url": "https://www.assemblymag.com/articles/98679-troubleshooting-the-screwdriving-process"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

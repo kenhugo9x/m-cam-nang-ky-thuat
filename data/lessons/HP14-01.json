@@ -1,0 +1,473 @@
+{
+ "id": "HP14-01",
+ "title": "Tổng quan CAJO và nguyên lý đánh dấu laser",
+ "minutes": 20,
+ "summary": "Laser dồn ánh sáng vào một chấm rất nhỏ, làm bề mặt đổi màu hoặc bốc bay. Muốn biết máy mình, phải đọc nhãn.",
+ "keywords": [
+  "CAJO",
+  "laser",
+  "khắc laser",
+  "đánh dấu",
+  "nhãn máy",
+  "model",
+  "class 4"
+ ],
+ "goals": [
+  "Giải thích được laser để lại dấu bằng cách nào.",
+  "Kể ba kiểu dấu: đổi màu, khắc lõm, bóc lớp phủ.",
+  "Biết tìm **model** và **cấp an toàn laser** trên nhãn máy.",
+  "Nhớ các điều cấm khi đứng gần máy laser."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Lấy kính lúp hứng nắng, gom thành một chấm nhỏ trên tờ giấy. Chấm đó nóng tới mức giấy cháy sém. Laser cũng gom ánh sáng vào một chấm nhỏ, nhưng mạnh hơn và điều khiển được."
+  },
+  {
+   "type": "warn",
+   "text": "**An toàn laser.** Tia laser công nghiệp có thể làm **mù mắt vĩnh viễn** trong nháy mắt, nhanh hơn lúc bạn kịp chớp mắt. Nhiều loại **không nhìn thấy được**. Tia **dội lại** từ kim loại cũng nguy hiểm. Tia còn làm bỏng da và gây cháy. Không nhìn vào đầu laser, kể cả khi thấy không sáng."
+  },
+  "**Máy đánh dấu laser** (Laser marking machine) dùng chấm sáng đó để viết chữ, số, ngày tháng hoặc mã vạch lên sản phẩm. Không dùng mực, không cần dán nhãn.",
+  "**CAJO là ai?** Cajo Technologies là công ty Phần Lan, trụ sở và nơi sản xuất ở Kempele. Theo trang của hãng, công ty bắt đầu từ năm 2010 và mang tên Cajo từ năm 2015. Tên lấy từ chữ Phần Lan \"kajo\", chỉ ánh sáng hắt lên đầu tiên.",
+  {
+   "type": "warn",
+   "text": "**Chưa thể biết máy của bạn là loại nào nếu chưa đọc nhãn.** CAJO bán nhiều loại nguồn laser: sợi quang, CO2, tia cực tím (UV), tia xanh lục và loại xung cực ngắn. Mỗi loại khác nhau về bước sóng, công suất, kính bảo vệ và cách chỉnh. Vì vậy bài này chỉ dạy nguyên lý chung. Mọi con số thao tác phải lấy từ tài liệu đúng model."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp14-01-cau-tao.svg",
+  "caption": "Một trạm đánh dấu laser có buồng che (hình nguyên lý, máy của bạn có thể khác)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đầu laser",
+    "desc": "Hướng tia tới đúng chỗ. Học kỹ ở bài 2."
+   },
+   {
+    "n": 2,
+    "vi": "Tia laser",
+    "desc": "Vẽ màu đỏ cho dễ thấy. Tia thật thường **không nhìn thấy**."
+   },
+   {
+    "n": 3,
+    "vi": "Sản phẩm",
+    "desc": "Nơi nhận dấu."
+   },
+   {
+    "n": 4,
+    "vi": "Buồng che",
+    "desc": "Chặn tia thoát ra ngoài."
+   },
+   {
+    "n": 5,
+    "vi": "Khoá liên động ở cửa",
+    "desc": "Cửa mở thì laser phải tắt."
+   },
+   {
+    "n": 6,
+    "vi": "Máy hút khói",
+    "desc": "Hút khói và bụi sinh ra khi khắc."
+   },
+   {
+    "n": 7,
+    "vi": "Máy tính hoặc màn hình",
+    "desc": "Chọn nội dung cần khắc."
+   },
+   {
+    "n": 8,
+    "vi": "Bộ điều khiển",
+    "desc": "Bật tắt laser và điều khiển gương."
+   },
+   {
+    "n": 9,
+    "vi": "Nhãn máy",
+    "desc": "Ghi hãng, model, số máy."
+   },
+   {
+    "n": 10,
+    "vi": "Biển cảnh báo laser",
+    "desc": "Tam giác vàng. Gần đó thường có nhãn ghi cấp laser."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Laser marking",
+   "say": "lây-dờ mác-kinh",
+   "vi": "Đánh dấu bằng laser"
+  },
+  {
+   "en": "Laser class",
+   "say": "lây-dờ cờ-lát",
+   "vi": "Cấp an toàn laser"
+  },
+  {
+   "en": "Wavelength",
+   "say": "uây-leng",
+   "vi": "Bước sóng"
+  },
+  {
+   "en": "Annealing",
+   "say": "ờ-ni-linh",
+   "vi": "Nung đổi màu"
+  },
+  {
+   "en": "Engraving",
+   "say": "in-grây-vinh",
+   "vi": "Khắc lõm"
+  },
+  {
+   "en": "Coating removal",
+   "say": "câu-tinh ri-mu-vồ",
+   "vi": "Bóc lớp phủ"
+  },
+  {
+   "en": "Enclosure",
+   "say": "in-clâu-dờ",
+   "vi": "Buồng che"
+  },
+  {
+   "en": "Fume extractor",
+   "say": "phiu-m ích-trắc-tờ",
+   "vi": "Máy hút khói"
+  }
+ ],
+ "principle": [
+  "**Laser khác đèn pin ở đâu?** Ánh sáng đèn pin toả rộng. Tia laser đi thành chùm hẹp, thấu kính gom được vào một chấm nhỏ hơn đầu bút chì. Năng lượng dồn vào chấm đó nên rất nóng.",
+  "Laser không vẽ một nét liền mà bắn rất nhiều **xung**, tức là chớp rất nhanh. Nhiều chấm sát nhau thành nét chữ.",
+  "**Ba kiểu dấu hay gặp:**",
+  {
+   "type": "table",
+   "head": [
+    "Kiểu",
+    "Chuyện gì xảy ra",
+    "Hay gặp trên"
+   ],
+   "rows": [
+    [
+     "Đổi màu",
+     "Bề mặt nóng lên và đổi màu",
+     "Thép không gỉ, một số loại nhựa"
+    ],
+    [
+     "Khắc lõm",
+     "Vật liệu nóng chảy, bốc bay, để lại rãnh",
+     "Kim loại"
+    ],
+    [
+     "Bóc lớp phủ",
+     "Lớp sơn bên trên bay đi, lộ màu bên dưới",
+     "Nhựa sơn, kim loại sơn, nhãn"
+    ]
+   ]
+  },
+  "**Cấp an toàn laser** (Laser class) ghi trên nhãn:",
+  {
+   "type": "table",
+   "head": [
+    "Cấp",
+    "Hiểu đơn giản"
+   ],
+   "rows": [
+    [
+     "Class 1",
+     "An toàn khi dùng bình thường, **miễn là** buồng che và khoá còn nguyên"
+    ],
+    [
+     "Class 2, 2M, 3R",
+     "Phải cẩn thận, không nhìn vào tia"
+    ],
+    [
+     "Class 3B",
+     "Tia trực tiếp làm hại mắt"
+    ],
+    [
+     "Class 4",
+     "Nguy hiểm nhất: hại mắt và da, kể cả ánh sáng tán xạ, có thể gây cháy"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Máy ghi Class 1 vẫn có thể chứa **nguồn laser Class 4** bên trong. Nó chỉ an toàn vì được che kín. Mở che hoặc phá khoá thì nó trở lại là Class 4."
+  },
+  {
+   "type": "warn",
+   "text": "**Khoá liên động** ở cửa sẽ tắt laser khi cửa mở. Không cắm chìa giả, không dán nam châm, không nối tắt, không tháo tấm che. Khoá hỏng thì **ngừng dùng máy** và báo người phụ trách an toàn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp14-01-so-do.svg",
+  "caption": "Ba kiểu dấu, nhìn cắt ngang bề mặt",
+  "blocks": [
+   "Hình trái: bề mặt còn phẳng, chỉ đổi màu. Hình giữa: có rãnh, sờ sản phẩm thấy gợn. Hình phải: lớp xanh bị lấy đi, lộ lớp trắng.",
+   "Nhìn dấu trên sản phẩm ở xưởng, bạn có thể đoán nó thuộc kiểu nào."
+  ]
+ },
+ "example": [
+  "Bạn gọi hỗ trợ: \"Máy laser CAJO bị mờ\". Người ta hỏi lại ngay: **\"Model nào? Số máy bao nhiêu?\"** Vì cùng một chữ \"mờ\", mỗi loại nguồn có cách xử lý khác nhau.",
+  {
+   "type": "table",
+   "head": [
+    "Tìm trên nhãn",
+    "Chữ thường gặp",
+    "Để làm gì"
+   ],
+   "rows": [
+    [
+     "Hãng",
+     "Cajo Technologies",
+     "Gọi đúng nơi"
+    ],
+    [
+     "Model",
+     "Model, Type",
+     "Tìm đúng tài liệu"
+    ],
+    [
+     "Số máy",
+     "Serial No., S/N",
+     "Hãng tra được lịch sử máy"
+    ],
+    [
+     "Cấp laser",
+     "Laser Class",
+     "Biết mức nguy hiểm"
+    ],
+    [
+     "Bước sóng",
+     "nm hoặc µm",
+     "Chọn kính bảo vệ đúng loại"
+    ],
+    [
+     "Công suất",
+     "W",
+     "Phải đọc nhãn, không đoán"
+    ]
+   ]
+  },
+  "Trang của CAJO có cổng hỗ trợ khách hàng. Nhà máy thường có người liên hệ riêng, hãy hỏi tổ trưởng trước."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại, không có tia laser. Khi đứng trước máy thật: chỉ chạy khi cửa che đã đóng và máy hút khói đang bật. Không mở cửa, không nhìn vào đầu laser, không vô hiệu hoá khoá liên động.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: laser viết chữ L bằng các chấm",
+   "diagram": "assets/diagrams/hp14-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Cửa đóng, bắn chấm đầu tiên",
+     "text": "Tia dồn vào một chấm nhỏ. Bề mặt nóng lên và đổi màu.",
+     "on": [],
+     "show": [
+      "show-d0",
+      "show-tia0",
+      "show-cua-dong"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Dời sang chấm kế",
+     "text": "Gương nghiêng một chút, tia dời xuống. Chấm sau nằm chồng lên mép chấm trước.",
+     "on": [],
+     "show": [
+      "show-d0",
+      "show-d1",
+      "show-tia1",
+      "show-cua-dong"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Nối thành chữ",
+     "text": "Hàng loạt chấm nối nhau thành chữ L. Mắt thường thấy như một nét liền.",
+     "on": [],
+     "show": [
+      "show-d0",
+      "show-d1",
+      "show-d2",
+      "show-d3",
+      "show-d4",
+      "show-d5",
+      "show-d6",
+      "show-tia6",
+      "show-cua-dong"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Tắt laser",
+     "text": "Xong chữ, laser tắt. Chờ máy báo xong và khói được hút hết rồi mới mở cửa.",
+     "on": [],
+     "show": [
+      "show-d0",
+      "show-d1",
+      "show-d2",
+      "show-d3",
+      "show-d4",
+      "show-d5",
+      "show-d6",
+      "show-cua-mo"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem chấm đầu tiên",
+    "look": "Vòng tròn đỏ trên tấm xám.",
+    "choose": "Bước 1.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Có một chấm nâu nằm trong vòng đỏ. Ô bên dưới ghi \"Cửa đóng, laser phát\".",
+    "ifWrong": "Không thấy hình thì cuộn lên một chút và chờ hình tải."
+   },
+   {
+    "do": "Xem chấm nối thành chữ",
+    "look": "Các chấm nâu.",
+    "choose": "Bước 2 và 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bảy chấm tạo thành chữ L.",
+    "ifWrong": "Mới có hai chấm thì bấm thêm một lần."
+   },
+   {
+    "do": "Xem lúc kết thúc",
+    "look": "Ô chữ bên dưới.",
+    "choose": "Bước 4.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Vòng đỏ biến mất, ô ghi \"Laser đã tắt\".",
+    "ifWrong": "Còn vòng đỏ thì bạn đang ở bước 3."
+   },
+   {
+    "do": "Tìm nhãn máy ở xưởng",
+    "look": "Mặt sau hoặc bên hông tủ máy. **Không** mở cửa, không tháo tấm che để tìm.",
+    "choose": "Chọn nhãn có chữ Model và nhãn vàng có chữ Laser Class.",
+    "press": "Không nhấn nút nào. Xin phép tổ trưởng rồi chụp ảnh hoặc chép lại.",
+    "input": "Ghi: hãng, model, số máy, cấp laser, bước sóng, công suất.",
+    "expect": "Có đủ 6 dòng trên giấy.",
+    "ifWrong": "Nhãn mờ hoặc không có: ghi \"không đọc được\" và hỏi kỹ thuật. Đừng đoán."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được ba kiểu dấu.",
+  "Có tờ giấy ghi model và cấp laser của máy trong xưởng, hoặc biết phải hỏi ai."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Không thấy tia nên nghĩ laser chưa bật",
+   "why": "Quen với bút laser màu đỏ.",
+   "fix": "Nhiều laser công nghiệp phát tia mắt không thấy. Chỉ tin vào đèn trạng thái và cửa đã khoá."
+  },
+  {
+   "wrong": "Lấy kính râm hoặc kính của máy khác",
+   "why": "Kính nào cũng tối như nhau.",
+   "fix": "Kính bảo vệ phải đúng **bước sóng** và mức cản ghi trên kính. Sai loại là không có tác dụng. Kính cũng không thay thế buồng che."
+  },
+  {
+   "wrong": "Tìm thông số trên mạng rồi nhập vào máy",
+   "why": "Thấy cùng chữ CAJO.",
+   "fix": "Khác model là khác thông số. Chỉ dùng tài liệu đúng model."
+  }
+ ],
+ "check": [
+  "Trả lời: máy ghi Class 1, cửa bị tháo để chạy thử. Còn là Class 1 không? Đáp án: không. Nguồn bên trong có thể là Class 4.",
+  "Nhìn một sản phẩm có dấu laser, nghiêng ra ánh sáng xem có rãnh không để đoán kiểu dấu."
+ ],
+ "mnemonic": "**Gom sáng – Nóng chấm – Nối nét.** Và: **Che kín mới an toàn.**",
+ "remember": "Laser mạnh vì gom vào một chấm. Muốn biết máy mình, đọc nhãn, đừng đoán.",
+ "quiz": [
+  {
+   "q": "Vì sao laser để lại dấu được?",
+   "options": [
+    "Năng lượng dồn vào một chấm rất nhỏ nên rất nóng",
+    "Vì laser có mực",
+    "Vì đầu laser cào lên bề mặt",
+    "Vì sản phẩm phát sáng"
+   ],
+   "answer": 0,
+   "explain": "Laser không chạm vào sản phẩm, nó làm nóng một chấm nhỏ."
+  },
+  {
+   "q": "Máy Class 1 có nguồn Class 4 bên trong. Khi nào nó an toàn?",
+   "options": [
+    "Khi buồng che và khoá liên động còn nguyên",
+    "Luôn luôn",
+    "Khi mở cửa để nhìn",
+    "Khi tắt đèn trong xưởng"
+   ],
+   "answer": 0,
+   "explain": "Buồng che kín tia lại. Phá đi là mất an toàn."
+  },
+  {
+   "q": "Không nhìn thấy tia sáng nào. Kết luận nào đúng?",
+   "options": [
+    "Laser vẫn có thể đang phát",
+    "Laser chắc chắn tắt",
+    "Máy hỏng",
+    "Có thể đưa tay vào"
+   ],
+   "answer": 0,
+   "explain": "Nhiều tia laser công nghiệp mắt không thấy được."
+  },
+  {
+   "q": "Muốn biết loại nguồn laser của máy, làm gì?",
+   "options": [
+    "Đọc nhãn máy và tài liệu đúng model",
+    "Đoán theo màu vỏ",
+    "Nhìn vào đầu laser",
+    "Lấy thông số của máy khác"
+   ],
+   "answer": 0,
+   "explain": "Cùng một hãng có nhiều loại nguồn khác nhau."
+  },
+  {
+   "q": "Khoá liên động ở cửa bị hỏng. Làm gì?",
+   "options": [
+    "Ngừng dùng máy và báo người phụ trách",
+    "Dán nam châm cho máy chạy tạm",
+    "Nối tắt hai dây",
+    "Đeo kính râm rồi chạy tiếp"
+   ],
+   "answer": 0,
+   "explain": "Không bao giờ chạy laser khi mất lớp bảo vệ."
+  }
+ ],
+ "symbols": [
+  "w-laser",
+  "m-doc",
+  "khoa-lien-dong"
+ ],
+ "sources": [
+  {
+   "title": "CAJO: lịch sử công ty",
+   "url": "https://cajotechnologies.com/blog_news/finnish-laser-technology-cajos-15-year-journey-from-a-van-to-an-international-growth-company/"
+  },
+  {
+   "title": "CAJO: các hệ thống gắn vào dây chuyền (loại nguồn laser)",
+   "url": "https://cajotechnologies.com/products/laser-marking-system/integrable-marking-systems/"
+  },
+  {
+   "title": "CAJO: các hệ thống đặt riêng, có buồng che",
+   "url": "https://cajotechnologies.com/products/laser-marking-system/stand-alone-marking-systems/"
+  },
+  {
+   "title": "OSHA: sổ tay kỹ thuật, chương Nguy hiểm từ laser",
+   "url": "https://www.osha.gov/otm/section-3-health-hazards/chapter-6"
+  },
+  {
+   "title": "Keyence: cấp an toàn laser và buồng che",
+   "url": "https://www.keyence.com/products/marker/laser-marker/resources/laser-marking-resources/comprehensive-guide-to-laser-enclosures-laser-safety-classes-and-laser-safety.jsp"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

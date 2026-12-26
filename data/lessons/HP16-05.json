@@ -1,0 +1,609 @@
+{
+ "id": "HP16-05",
+ "title": "PLC điều khiển xi lanh",
+ "minutes": 25,
+ "summary": "Bốn ngõ vào, hai ngõ ra và một chương trình ngắn cho xi lanh đi ra, dừng một giây rồi về.",
+ "keywords": [
+  "PLC",
+  "xi lanh",
+  "I0.0",
+  "Q0.0",
+  "ladder",
+  "van 5/2",
+  "quá thời gian",
+  "timeout"
+ ],
+ "goals": [
+  "Ghép được địa chỉ PLC với thiết bị thật.",
+  "Đọc được chương trình Ladder 5 dòng.",
+  "Hiểu vì sao nút dừng NC lại vẽ như thường mở trong chương trình.",
+  "Thấy PLC báo lỗi khi cảm biến không tới."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bảo em bé: \"Chạy ra chạm tường, đếm một, rồi chạy về.\" Em phải **biết** lúc nào chạm tường. Xi lanh cũng vậy, cảm biến B2 là bức tường."
+  },
+  "Việc đầu tiên khi đọc chương trình PLC là có **bảng địa chỉ**:",
+  {
+   "type": "table",
+   "head": [
+    "Địa chỉ",
+    "Thiết bị",
+    "BẬT khi"
+   ],
+   "rows": [
+    [
+     "I0.0",
+     "S1, nút chạy (NO)",
+     "Đang nhấn"
+    ],
+    [
+     "I0.1",
+     "S0, nút dừng (NC)",
+     "**Không** nhấn"
+    ],
+    [
+     "I0.2",
+     "B1, cảm biến trong",
+     "Cần đã về hết"
+    ],
+    [
+     "I0.3",
+     "B2, cảm biến ngoài",
+     "Cần đã ra hết"
+    ],
+    [
+     "Q0.0",
+     "Y1, van 5/2",
+     "PLC cho cần đi ra"
+    ],
+    [
+     "Q0.1",
+     "P1, đèn lỗi",
+     "Cần đi quá lâu"
+    ]
+   ]
+  },
+  "**M0.0** là ô nhớ trong PLC, không nối dây ra ngoài. Nó nhớ \"đang trong chu trình\". T1 và T2 là bộ đếm giờ.",
+  "Cách ghi I0.0, Q0.0, M0.0 theo kiểu Siemens. Hãng khác ghi khác, cách nghĩ vẫn vậy.",
+  {
+   "type": "warn",
+   "text": "Ngõ dừng qua PLC là dừng **thông thường**. Dừng khẩn cấp phải đi qua mạch an toàn riêng, cắt năng lượng trực tiếp, không chỉ dựa vào chương trình PLC thường."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-05-cau-tao.svg",
+  "caption": "PLC, van và xi lanh nối với nhau",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "PLC",
+    "desc": "Đọc ngõ vào, tính theo chương trình, bật ngõ ra."
+   },
+   {
+    "n": 2,
+    "vi": "Đèn ngõ vào",
+    "desc": "I0.1 sáng sẵn vì nút dừng là NC."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn ngõ ra",
+    "desc": "Q0.0 điều khiển van, Q0.1 điều khiển đèn lỗi."
+   },
+   {
+    "n": 4,
+    "vi": "Cuộn điện Y1",
+    "desc": "Nhận 24 V từ Q0.0."
+   },
+   {
+    "n": 5,
+    "vi": "Van 5/2 lò xo trả về",
+    "desc": "Có điện: cần đi ra. Mất điện: cần tự về."
+   },
+   {
+    "n": 6,
+    "vi": "Xi lanh hai tác động",
+    "desc": "Khí đẩy cả chiều ra lẫn chiều về."
+   },
+   {
+    "n": 7,
+    "vi": "Cảm biến B1",
+    "desc": "Báo cần ở trong."
+   },
+   {
+    "n": 8,
+    "vi": "Cảm biến B2",
+    "desc": "Báo cần ở ngoài."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Address",
+   "say": "ơ-đrét",
+   "vi": "Địa chỉ"
+  },
+  {
+   "en": "Memory bit",
+   "say": "me-mơ-ri bít",
+   "vi": "Ô nhớ một bit"
+  },
+  {
+   "en": "Timer",
+   "say": "tai-mờ",
+   "vi": "Bộ đếm thời gian"
+  },
+  {
+   "en": "Timeout",
+   "say": "tham-ao",
+   "vi": "Quá thời gian cho phép"
+  },
+  {
+   "en": "Extend",
+   "say": "ích-xten-đ",
+   "vi": "Đi ra"
+  },
+  {
+   "en": "Retract",
+   "say": "ri-trắc-t",
+   "vi": "Rút về"
+  },
+  {
+   "en": "Watchdog",
+   "say": "uất-đóc",
+   "vi": "Bộ canh thời gian"
+  }
+ ],
+ "principle": [
+  "Đọc từng dòng chương trình:",
+  {
+   "type": "list",
+   "items": [
+    "**M0.0**: nút dừng bình thường, chưa đủ giờ T2, và (nhấn S1 khi cần đang ở trong, **hoặc** M0.0 đang giữ).",
+    "**T2**: cần chạm B2 thì đếm 1 giây. Đủ giờ thì xoá M0.0.",
+    "**T1**: đang trong chu trình mà 3 giây chưa thấy B2 thì báo lỗi.",
+    "**Q0.0**: bật khi M0.0 bật và chưa có lỗi. Van có điện, cần đi ra.",
+    "**Q0.1**: đèn lỗi sáng theo T1."
+   ],
+   "ordered": true
+  },
+  "**Bẫy hay gặp:** nút dừng ngoài thực tế là **NC**, nên khi không nhấn, I0.1 đã có tín hiệu 24 V, tức là BẬT. Vì vậy trong chương trình ta dùng tiếp điểm **thường mở** I0.1: BẬT thì cho qua. Nhấn dừng hoặc đứt dây thì I0.1 TẮT, chu trình ngừng.",
+  {
+   "type": "note",
+   "text": "Đứt dây nút dừng, đèn I0.1 tắt và máy không chạy được. Đó là lý do nhìn đèn I0.1 khi máy \"không chịu chạy\" là một mẹo nhanh."
+  },
+  "Van 5/2 một cuộn điện: dừng là mất điện, cần **tự rút về**. Máy dùng van khác thì cần có thể đứng tại chỗ. Phải biết trước khi đến gần."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-05-so-do.svg",
+  "caption": "Dây ngõ vào và ngõ ra của PLC",
+  "blocks": [
+   "Hàng trên: từ 24 V qua nút hoặc cảm biến vào chân I. B1 và B2 vẽ gọn thành tiếp điểm, cảm biến 3 dây thật còn dây 0 V.",
+   "Hàng dưới: từ chân Q qua cuộn van hoặc đèn về 0 V.",
+   "Kiểu nối này dùng cho cảm biến PNP và ngõ ra kiểu cấp dương. Xem lại [[bai:HP06-05|bài 06-05]]."
+  ]
+ },
+ "example": [
+  "Máy dập nhãn báo lỗi \"Xi lanh ra quá lâu\". Kỹ thuật viên nhìn: cần **đã ra hết**, nhưng đèn I0.3 không sáng. Vậy xi lanh tốt, khí tốt, van tốt. Lỗi nằm ở B2: cảm biến từ bị tuột đai, trượt khỏi vị trí.",
+  "Nếu cần **chưa ra** mà báo cùng lỗi đó thì đi hướng khác: nhìn Q0.0, van, áp suất khí."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng** để hiểu trình tự. Không thử trên máy thật, không đưa tay vào vùng máy, không vô hiệu hoá cửa che, rèm quang hay nút dừng khẩn cấp.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: PLC cho xi lanh ra, giữ 1 giây, về",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng (NC)",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "LECH",
+     "label": "B2 bị lệch",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "hidden": true,
+     "in": [
+      "S1"
+     ],
+     "out": {
+      "id": "I0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!S0"
+     ],
+     "out": {
+      "id": "I0.1",
+      "type": "coil",
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!Q0.0"
+     ],
+     "out": {
+      "id": "I0.2",
+      "type": "ton",
+      "ms": 1000,
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Q0.0"
+     ],
+     "out": {
+      "id": "ra",
+      "type": "ton",
+      "ms": 1000
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "ra",
+      "!LECH"
+     ],
+     "out": {
+      "id": "I0.3",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "I0.1",
+      "!T2",
+      {
+       "or": [
+        [
+         "I0.0",
+         "I0.2"
+        ],
+        [
+         "M0.0"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "M0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "I0.3"
+     ],
+     "out": {
+      "id": "T2",
+      "type": "ton",
+      "ms": 1000
+     }
+    },
+    {
+     "in": [
+      "M0.0",
+      "!I0.3"
+     ],
+     "out": {
+      "id": "T1",
+      "type": "ton",
+      "ms": 3000
+     }
+    },
+    {
+     "in": [
+      "M0.0",
+      "!T1"
+     ],
+     "out": {
+      "id": "Q0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "T1"
+     ],
+     "out": {
+      "id": "Q0.1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "I0.2",
+    "I0.3",
+    "M0.0",
+    "Q0.0",
+    "Q0.1"
+   ],
+   "labels": {
+    "I0.2": {
+     "text": "Cần ở trong",
+     "on": "ĐÚNG",
+     "off": "KHÔNG"
+    },
+    "I0.3": {
+     "text": "Cần ở ngoài",
+     "on": "ĐÚNG",
+     "off": "KHÔNG"
+    },
+    "M0.0": {
+     "text": "Chu trình",
+     "on": "ĐANG CHẠY",
+     "off": "NGHỈ"
+    },
+    "Q0.0": {
+     "text": "Van Y1",
+     "on": "CÓ ĐIỆN",
+     "off": "MẤT ĐIỆN"
+    },
+    "Q0.1": {
+     "text": "Đèn lỗi",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "bind": {
+    "hot": {
+     "b1": [
+      "I0.2"
+     ],
+     "b2": [
+      "I0.3"
+     ],
+     "y1": [
+      "Q0.0"
+     ]
+    },
+    "show": {
+     "show-i0": [
+      "I0.0"
+     ],
+     "show-i1": [
+      "I0.1"
+     ],
+     "show-i2": [
+      "I0.2"
+     ],
+     "show-i3": [
+      "I0.3"
+     ],
+     "show-q0": [
+      "Q0.0"
+     ],
+     "show-q1": [
+      "Q0.1"
+     ]
+    },
+    "move": {
+     "mv-pt": [
+      {
+       "when": [
+        "Q0.0"
+       ],
+       "to": [
+        58,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1. Van có điện, cần đi ra.",
+     "state": {
+      "S1": true,
+      "Q0.0": true
+     }
+    },
+    {
+     "text": "Thả S1 và chờ. Cần chạm B2, đứng 1 giây rồi tự về.",
+     "state": {
+      "S1": false,
+      "I0.3": true,
+      "Q0.0": true
+     }
+    },
+    {
+     "text": "Cho chạy lại, nhấn S0 khi cần đang ra. Cần rút về ngay.",
+     "state": {
+      "S0": true,
+      "Q0.0": false,
+      "M0.0": false
+     }
+    },
+    {
+     "text": "Bật **B2 bị lệch**, nhấn S1 rồi thả, chờ 3 giây. Đèn lỗi sáng.",
+     "state": {
+      "LECH": true,
+      "Q0.1": true
+     }
+    },
+    {
+     "text": "Tắt B2 bị lệch, nhấn S0 để xoá lỗi.",
+     "state": {
+      "LECH": false,
+      "S0": true,
+      "Q0.1": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-05-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Xem trạng thái chờ",
+    "look": "Bốn đèn ngõ vào bên trái hình.",
+    "choose": "Chưa chọn nút nào.",
+    "press": "Không bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "I0.1 và I0.2 sáng sẵn, I0.0 và I0.3 tắt.",
+    "ifWrong": "I0.2 tắt thì chờ một giây cho cần về hết."
+   },
+   {
+    "do": "Chạy một chu trình",
+    "look": "Cần xi lanh và đèn I0.3.",
+    "choose": "Nút **S1**.",
+    "press": "Nhấn rồi thả ngay.",
+    "input": "Không cần nhập số.",
+    "expect": "Cần đi ra, I0.3 sáng khoảng 1 giây, cần rút về, I0.2 sáng lại.",
+    "ifWrong": "Cần chạy lặp lại thì bạn đang giữ S1 quá lâu."
+   },
+   {
+    "do": "Dừng giữa chừng",
+    "look": "Đèn I0.1.",
+    "choose": "Nút **S1**, rồi **S0**.",
+    "press": "Nhấn S1, khi cần đang ra thì nhấn S0.",
+    "input": "Không cần nhập số.",
+    "expect": "I0.1 tắt trong lúc nhấn, cần rút về ngay.",
+    "ifWrong": "Cần đã ra tới nơi thì làm lại, nhấn S0 sớm hơn."
+   },
+   {
+    "do": "Tạo lỗi cảm biến",
+    "look": "Đèn I0.3 và đèn Q0.1.",
+    "choose": "Nút **LECH**.",
+    "press": "Bấm LECH, nhấn S1 rồi thả, chờ 3 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "Cần ra hết nhưng I0.3 không sáng. Sau 3 giây đèn Q0.1 sáng và cần rút về.",
+    "ifWrong": "Không báo lỗi thì LECH chưa bật."
+   },
+   {
+    "do": "Xoá lỗi",
+    "look": "Ô \"M0.0\" và \"Q0.1\".",
+    "choose": "Nút **LECH**, rồi **S0**.",
+    "press": "Bấm LECH để tắt, nhấn S0.",
+    "input": "Không cần nhập số.",
+    "expect": "Q0.1 TẮT, M0.0 NGHỈ. Nhấn S1 chạy lại bình thường.",
+    "ifWrong": "Lỗi còn thì bạn chưa nhấn S0."
+   }
+  ]
+ },
+ "expected": [
+  "Năm việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nói được mỗi địa chỉ I, Q ứng với thiết bị nào."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy S0 là NC nên viết tiếp điểm thường đóng trong chương trình",
+   "why": "Vẽ theo hình cái nút.",
+   "fix": "Nghĩ theo **tín hiệu**: NC không nhấn thì ngõ vào đã BẬT, nên dùng thường mở."
+  },
+  {
+   "wrong": "Cho cần về theo thời gian, bỏ cảm biến B2",
+   "why": "Ít dây hơn.",
+   "fix": "Thiếu khí thì cần ra chưa tới mà đã về. Phải dùng B2."
+  },
+  {
+   "wrong": "Đèn lỗi sáng là thay xi lanh",
+   "why": "Đọc tên lỗi rồi đoán.",
+   "fix": "Nhìn cần có ra thật không, rồi nhìn đèn I0.3."
+  }
+ ],
+ "check": [
+  "Che bảng địa chỉ, nhìn hình và đọc lại đủ 6 dòng.",
+  "Trả lời: rút giắc nút dừng ra thì nhấn S1 có chạy không? Đáp án: không, vì I0.1 tắt."
+ ],
+ "mnemonic": "**I nghe, M nhớ, T đếm, Q làm.**",
+ "remember": "Nút dừng NC làm ngõ vào sáng sẵn. Đứt dây thì máy dừng.",
+ "quiz": [
+  {
+   "q": "Nút dừng NC, chưa nhấn. Đèn ngõ vào I0.1 thế nào?",
+   "options": [
+    "Sáng",
+    "Tắt",
+    "Nhấp nháy",
+    "Tuỳ xi lanh"
+   ],
+   "answer": 0,
+   "explain": "NC đang thông nên 24 V tới được ngõ vào."
+  },
+  {
+   "q": "Cần đã ra hết nhưng PLC báo lỗi quá thời gian. Nghi gì?",
+   "options": [
+    "Cảm biến B2 lệch hoặc dây của nó",
+    "Van Y1 cháy",
+    "Thiếu khí nén",
+    "Nút S1 hỏng"
+   ],
+   "answer": 0,
+   "explain": "Cần ra được chứng tỏ van và khí đều tốt."
+  },
+  {
+   "q": "M0.0 là gì?",
+   "options": [
+    "Ô nhớ bên trong PLC",
+    "Van khí",
+    "Cảm biến",
+    "Nút nhấn"
+   ],
+   "answer": 0,
+   "explain": "Nó không nối dây ra ngoài, chỉ để chương trình nhớ."
+  },
+  {
+   "q": "Van 5/2 một cuộn điện, lò xo trả về. Mất điện thì cần thế nào?",
+   "options": [
+    "Rút về",
+    "Đi ra",
+    "Đứng giữa chừng",
+    "Quay tròn"
+   ],
+   "answer": 0,
+   "explain": "Trong bài này lò xo đưa van về vị trí cho cần đi vào."
+  },
+  {
+   "q": "Vì sao chương trình cần T1 đếm 3 giây?",
+   "options": [
+    "Để báo lỗi thay vì chờ mãi",
+    "Để xi lanh mạnh hơn",
+    "Để tiết kiệm khí",
+    "Để đèn đẹp"
+   ],
+   "answer": 0,
+   "explain": "Có giới hạn thời gian thì máy biết là có chuyện bất thường."
+  }
+ ],
+ "symbols": [
+  "ld-no",
+  "ld-nc",
+  "ld-out",
+  "van-5-2",
+  "xl-tac-dong-kep",
+  "cuon-on"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Control.com: đọc đèn trạng thái trên PLC",
+   "url": "https://control.com/technical-articles/troubleshooting-plcs-recognizing-visual-status-indicators-and-leds/"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

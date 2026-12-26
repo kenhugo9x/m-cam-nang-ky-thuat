@@ -1,0 +1,366 @@
+{
+ "id": "HP11-01",
+ "title": "Bánh răng và hộp số",
+ "minutes": 22,
+ "summary": "Bánh răng truyền chuyển động quay không trượt. Hộp số ghép nhiều bánh răng để giảm tốc và tăng mô-men.",
+ "keywords": [
+  "bánh răng",
+  "hộp số",
+  "gear",
+  "gearbox",
+  "tỉ số truyền",
+  "giảm tốc",
+  "trục vít",
+  "bánh vít"
+ ],
+ "goals": [
+  "Biết bánh răng dùng để làm gì.",
+  "Tính được tỉ số truyền từ số răng.",
+  "Kể được các phần trong hộp số.",
+  "Nhận ra 4 kiểu bánh răng thường gặp."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xe đạp có líp: đạp nặng mà lên dốc nhẹ, hay đạp nhẹ mà đi nhanh, là do đổi bánh răng to nhỏ. Hộp số của máy cũng làm đúng việc đó."
+  },
+  "**Bánh răng** (Gear) là bánh tròn có răng quanh mép. Hai bánh ăn khớp thì bánh này quay kéo bánh kia quay theo, **không trượt**. Hai bánh ăn khớp ngoài luôn quay **ngược chiều** nhau.",
+  "**Hộp số** (Gearbox) là hộp kín chứa các cặp bánh răng, vòng bi và dầu. Động cơ thường quay khoảng 1400 vòng/phút, nhanh hơn máy cần. Hộp số làm chậm lại và **khoẻ hơn**.",
+  {
+   "type": "table",
+   "head": [
+    "Kiểu bánh răng",
+    "Hình dạng",
+    "Hay gặp ở"
+   ],
+   "rows": [
+    [
+     "Răng thẳng (Spur)",
+     "Răng song song với trục",
+     "Máy nhỏ, đồ chơi, hộp số đơn giản"
+    ],
+    [
+     "Răng nghiêng (Helical)",
+     "Răng xiên, chạy êm hơn",
+     "Hộp số động cơ"
+    ],
+    [
+     "Bánh răng côn (Bevel)",
+     "Hình nón, đổi hướng trục 90°",
+     "Đầu nối góc"
+    ],
+    [
+     "Trục vít, bánh vít (Worm)",
+     "Một trục có ren kéo một bánh răng",
+     "Hộp số nhỏ, giảm tốc nhiều"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Chỗ hai răng ăn khớp là **điểm cuốn**. Nó kéo cả găng, tay áo, ngón tay vào và không nhả ra. Chỉ lại gần khi máy đã được khoá nguồn."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp11-01-cau-tao.svg",
+  "caption": "Bên trong hộp số một cấp",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Trục vào",
+    "desc": "Nối với động cơ, quay nhanh."
+   },
+   {
+    "n": 2,
+    "vi": "Bánh răng nhỏ (chủ động)",
+    "desc": "Ít răng, gắn trên trục vào."
+   },
+   {
+    "n": 3,
+    "vi": "Bánh răng lớn (bị động)",
+    "desc": "Nhiều răng, quay chậm."
+   },
+   {
+    "n": 4,
+    "vi": "Trục ra",
+    "desc": "Quay chậm, mô-men lớn, kéo tải."
+   },
+   {
+    "n": 5,
+    "vi": "Vòng bi",
+    "desc": "Đỡ trục, xem [[bai:HP11-03|bài 11-03]]."
+   },
+   {
+    "n": 6,
+    "vi": "Phớt chắn dầu",
+    "desc": "Vòng cao su ở chỗ trục đi qua vỏ. Rách thì rỉ dầu."
+   },
+   {
+    "n": 7,
+    "vi": "Dầu bôi trơn",
+    "desc": "Bánh lớn nhúng vào dầu rồi mang lên bôi cho cả bộ."
+   },
+   {
+    "n": 8,
+    "vi": "Vỏ hộp",
+    "desc": "Giữ trục đúng chỗ và chứa dầu."
+   },
+   {
+    "n": 9,
+    "vi": "Mắt thăm dầu",
+    "desc": "Nhìn mức dầu mà không cần mở hộp."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Gear",
+   "say": "ghia",
+   "vi": "Bánh răng"
+  },
+  {
+   "en": "Gearbox, reducer",
+   "say": "ghia-bóc, ri-điu-xờ",
+   "vi": "Hộp số, hộp giảm tốc"
+  },
+  {
+   "en": "Gear ratio",
+   "say": "ghia rây-si-âu",
+   "vi": "Tỉ số truyền"
+  },
+  {
+   "en": "Pinion",
+   "say": "pi-ni-ần",
+   "vi": "Bánh răng nhỏ chủ động"
+  },
+  {
+   "en": "Worm gear",
+   "say": "quơm ghia",
+   "vi": "Bộ trục vít, bánh vít"
+  },
+  {
+   "en": "Oil seal",
+   "say": "oi-l xiu",
+   "vi": "Phớt chắn dầu"
+  }
+ ],
+ "principle": [
+  "Mỗi lần một răng của bánh nhỏ đi qua, nó đẩy đúng một răng của bánh lớn. Bánh nhỏ 20 răng quay một vòng thì bánh lớn cũng nhích 20 răng. Nếu bánh lớn có 60 răng, 20 răng mới là một phần ba vòng.",
+  {
+   "type": "formula",
+   "formula": "i = z₂ : z₁",
+   "where": [
+    "**i** là tỉ số truyền.",
+    "**z₁** là số răng bánh chủ động (bánh kéo).",
+    "**z₂** là số răng bánh bị động (bánh bị kéo)."
+   ],
+   "calc": "60 : 20 = 3. Đọc là \"giảm 3 lần\", ghi 1:3 hoặc 3:1 tuỳ hãng."
+  },
+  {
+   "type": "list",
+   "items": [
+    "Tốc độ ra = tốc độ vào **chia** cho i.",
+    "Mô-men ra = mô-men vào **nhân** với i, rồi trừ hao hụt do ma sát."
+   ]
+  },
+  "Hộp có hai cặp bánh răng thì nhân hai tỉ số: 3 × 5 = 15.",
+  {
+   "type": "note",
+   "text": "Hộp trục vít có thể giảm 10 đến 60 lần chỉ trong một cặp, nhưng nóng và hao hơn. Nhiều hộp loại này khó quay ngược từ trục ra. **Không** dùng điều đó thay cho phanh, vì rung hoặc mòn vẫn có thể làm nó trôi."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp11-01-so-do.svg",
+  "caption": "Bánh 20 răng kéo bánh 60 răng",
+  "blocks": [
+   "Mũi tên xanh cho thấy hai bánh quay ngược chiều. Đọc hai ô dưới để so tốc độ và mô-men.",
+   "Trên sơ đồ điện, xem [[kh:banh-rang|ký hiệu bộ bánh răng]]: hai vòng tròn chạm nhau, nối với trục nét đứt."
+  ]
+ },
+ "example": [
+  "Động cơ 1450 vòng/phút, mô-men 10 N·m, gắn hộp số ghi i = 29, hiệu suất 0,9.",
+  {
+   "type": "list",
+   "items": [
+    "Tốc độ trục ra: 1450 : 29 = **50 vòng/phút**.",
+    "Mô-men nếu không hao: 10 × 29 = 290 N·m.",
+    "Trừ hao: 290 × 0,9 = **261 N·m**."
+   ]
+  },
+  "Dưới sàn thấy vệt dầu ngay cổ trục ra: nghi phớt chắn dầu mòn. Báo kỹ thuật trước khi hộp cạn dầu, đừng chỉ lau rồi chạy tiếp."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình và giấy. Không mở nắp che, không chạm vào bộ truyền động của máy thật.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đếm vòng quay",
+   "diagram": "assets/diagrams/hp11-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Bắt đầu",
+     "text": "Hai dấu sơn đỏ đều ở trên cùng.",
+     "show": [
+      "show-r0",
+      "show-t0"
+     ]
+    },
+    {
+     "title": "Bánh nhỏ quay 1 vòng",
+     "text": "Dấu bánh nhỏ về lại trên cùng. Bánh lớn mới đi một phần ba vòng, ngược chiều.",
+     "show": [
+      "show-r1",
+      "show-t1"
+     ]
+    },
+    {
+     "title": "Bánh nhỏ quay 2 vòng",
+     "text": "Bánh lớn đi được hai phần ba vòng.",
+     "show": [
+      "show-r2",
+      "show-t2"
+     ]
+    },
+    {
+     "title": "Bánh nhỏ quay 3 vòng",
+     "text": "Bánh lớn vừa đủ 1 vòng. Hai dấu gặp lại ở trên cùng.",
+     "show": [
+      "show-r0",
+      "show-t3"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đếm vòng",
+    "look": "Dấu đỏ trên bánh lớn và hai ô chữ dưới.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Ở \"Bước 4/4\": bánh nhỏ 3 vòng, bánh lớn 1 vòng.",
+    "ifWrong": "Dấu đỏ chưa về trên cùng thì bạn chưa tới bước 4."
+   },
+   {
+    "do": "Tính lại bằng công thức",
+    "look": "Số răng ghi ở sơ đồ mục 8.",
+    "choose": "z₁ = 20, z₂ = 60.",
+    "press": "Tính ra giấy.",
+    "input": "60 : 20.",
+    "expect": "i = 3, khớp với mô phỏng.",
+    "ifWrong": "Ra 0,33 thì bạn chia ngược."
+   },
+   {
+    "do": "Thử cặp khác",
+    "look": "Công thức ở mục 7.",
+    "choose": "z₁ = 15, z₂ = 45, động cơ 1500 vòng/phút.",
+    "press": "Tính ra giấy.",
+    "input": "45 : 15 rồi 1500 : 3.",
+    "expect": "i = 3, trục ra 500 vòng/phút.",
+    "ifWrong": "Ra 4500 thì bạn nhân thay vì chia."
+   }
+  ]
+ },
+ "expected": [
+  "Tính được tỉ số truyền và tốc độ trục ra.",
+  "Chỉ được phớt, vòng bi, mắt thăm dầu trên hình."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ hộp số tạo thêm công suất",
+   "why": "Thấy trục ra khoẻ hơn.",
+   "fix": "Được mô-men thì mất tốc độ. Công suất ra còn nhỏ hơn vào vì ma sát."
+  },
+  {
+   "wrong": "Châm dầu loại nào cũng được",
+   "why": "Thấy đều là dầu.",
+   "fix": "Dùng đúng loại, đúng mức ghi trên nhãn hộp số. Đầy quá cũng làm nóng và tràn phớt."
+  },
+  {
+   "wrong": "Đưa giẻ vào lau răng khi máy đang quay chậm",
+   "why": "Nghĩ chậm là an toàn.",
+   "fix": "Quay chậm có mô-men rất lớn, càng không rút ra được. Phải khoá nguồn trước."
+  }
+ ],
+ "check": [
+  "Che công thức, tính cặp 18 và 72 răng. Đáp án: i = 4.",
+  "Nhìn hình cấu tạo, chỉ đường đi của lực từ trục vào tới trục ra."
+ ],
+ "mnemonic": "**Nhỏ kéo lớn: chậm mà khoẻ.** Lớn kéo nhỏ: nhanh mà yếu.",
+ "remember": "Tỉ số truyền = số răng bánh bị động : số răng bánh chủ động.",
+ "quiz": [
+  {
+   "q": "Bánh chủ động 20 răng, bánh bị động 80 răng. Tỉ số truyền là?",
+   "options": [
+    "4",
+    "0,25",
+    "60",
+    "100"
+   ],
+   "answer": 0,
+   "explain": "80 : 20 = 4."
+  },
+  {
+   "q": "Động cơ 1500 vòng/phút qua hộp số giảm 30 lần. Trục ra quay bao nhiêu?",
+   "options": [
+    "50 vòng/phút",
+    "45 000 vòng/phút",
+    "1470 vòng/phút",
+    "500 vòng/phút"
+   ],
+   "answer": 0,
+   "explain": "1500 : 30 = 50."
+  },
+  {
+   "q": "Hai bánh răng ăn khớp ngoài quay thế nào?",
+   "options": [
+    "Ngược chiều nhau",
+    "Cùng chiều nhau",
+    "Bánh lớn đứng yên",
+    "Lúc cùng lúc ngược"
+   ],
+   "answer": 0,
+   "explain": "Răng này đẩy răng kia nên hai bánh quay ngược nhau."
+  },
+  {
+   "q": "Thấy dầu rỉ ra ở cổ trục hộp số. Nghi bộ phận nào?",
+   "options": [
+    "Phớt chắn dầu",
+    "Mắt thăm dầu",
+    "Răng của bánh nhỏ",
+    "Dây điện động cơ"
+   ],
+   "answer": 0,
+   "explain": "Phớt là vòng cao su giữ dầu ở chỗ trục đi qua vỏ."
+  },
+  {
+   "q": "Vì sao điểm ăn khớp của bánh răng rất nguy hiểm?",
+   "options": [
+    "Nó cuốn vật vào và không nhả ra",
+    "Nó phát ra ánh sáng mạnh",
+    "Nó có điện áp cao",
+    "Nó luôn rất lạnh"
+   ],
+   "answer": 0,
+   "explain": "Đó là điểm cuốn. Phải có che chắn và khoá nguồn trước khi lại gần."
+  }
+ ],
+ "symbols": [
+  "banh-rang",
+  "lien-ket",
+  "dong-co-3pha",
+  "w-cuon"
+ ],
+ "sources": [
+  {
+   "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

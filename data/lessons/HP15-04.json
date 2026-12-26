@@ -1,0 +1,414 @@
+{
+ "id": "HP15-04",
+ "title": "Phân tích nguyên nhân gốc và báo cáo sự cố",
+ "minutes": 20,
+ "summary": "Hỏi \"vì sao\" tới khi tìm được gốc, rồi viết lại để lỗi không quay lại.",
+ "keywords": [
+  "nguyên nhân gốc",
+  "5 why",
+  "root cause",
+  "xương cá",
+  "báo cáo sự cố",
+  "fishbone"
+ ],
+ "goals": [
+  "Phân biệt sửa tạm và sửa gốc.",
+  "Dùng được cách hỏi 5 lần \"vì sao\".",
+  "Viết được một báo cáo sự cố ngắn, đủ ý."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Sàn nhà ướt. Lau khô là sửa tạm. Hỏi vì sao ướt: ống nước rỉ. Vì sao rỉ: gioăng cũ. Thay gioăng thì sàn mới hết ướt. Lau sàn mỗi ngày không bao giờ hết việc."
+  },
+  "**Nguyên nhân gốc** (Root cause) là điều mà khi sửa nó, lỗi **không quay lại**.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Sửa tạm",
+    "Sửa gốc"
+   ],
+   "rows": [
+    [
+     "Mục đích",
+     "Cho máy chạy lại ngay",
+     "Không để lỗi lặp lại"
+    ],
+    [
+     "Ví dụ",
+     "Thay cầu chì đứt",
+     "Tìm vì sao dòng tăng cao và sửa chỗ đó"
+    ],
+    [
+     "Có cần không?",
+     "Có, để sản xuất tiếp",
+     "Có, nếu không sẽ hỏng mãi"
+    ]
+   ]
+  },
+  "**Cách hỏi 5 lần \"vì sao\"** (5 Why): lấy câu trả lời trước làm câu hỏi sau. Số 5 chỉ là gợi ý. Có khi 3 lần đã tới gốc, có khi phải 7 lần.",
+  {
+   "type": "note",
+   "text": "Tìm gốc là tìm **chỗ hở trong cách làm**, không phải tìm người để phạt. Dừng ở câu \"do anh A bất cẩn\" thì ngày mai anh B sẽ gặp đúng lỗi đó."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp15-04-cau-tao.svg",
+  "caption": "Sơ đồ xương cá: năm hướng để tìm nguyên nhân",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Con người",
+    "desc": "Đã được hướng dẫn chưa? Thao tác có quá khó không?"
+   },
+   {
+    "n": 2,
+    "vi": "Máy",
+    "desc": "Có gì mòn, lỏng, bẩn, hết tuổi thọ?"
+   },
+   {
+    "n": 3,
+    "vi": "Vật liệu",
+    "desc": "Lô hàng mới? Vít, phôi có đổi nhà cung cấp?"
+   },
+   {
+    "n": 4,
+    "vi": "Cách làm",
+    "desc": "Có hướng dẫn bằng văn bản không? Có đúng thực tế không?"
+   },
+   {
+    "n": 5,
+    "vi": "Môi trường",
+    "desc": "Nóng, ẩm, bụi, rung, điện chập chờn?"
+   },
+   {
+    "n": 6,
+    "vi": "Hậu quả",
+    "desc": "Đầu con cá: hiện tượng đang cần giải thích."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Root cause",
+   "say": "rút co-z",
+   "vi": "Nguyên nhân gốc"
+  },
+  {
+   "en": "Five whys",
+   "say": "phai-v oai-z",
+   "vi": "Năm lần hỏi vì sao"
+  },
+  {
+   "en": "Fishbone diagram",
+   "say": "phít-bâun đai-ơ-gram",
+   "vi": "Sơ đồ xương cá"
+  },
+  {
+   "en": "Incident report",
+   "say": "in-xi-đần ri-po-t",
+   "vi": "Báo cáo sự cố"
+  },
+  {
+   "en": "Downtime",
+   "say": "đao-tham",
+   "vi": "Thời gian máy dừng"
+  },
+  {
+   "en": "Corrective action",
+   "say": "cơ-réc-tiv ác-sần",
+   "vi": "Hành động khắc phục"
+  },
+  {
+   "en": "Prevent",
+   "say": "pri-ven-t",
+   "vi": "Ngăn ngừa"
+  }
+ ],
+ "principle": [
+  "Ba quy tắc để chuỗi \"vì sao\" không đi lạc:",
+  {
+   "type": "list",
+   "items": [
+    "Mỗi câu trả lời phải có **bằng chứng**: nhìn thấy, đo được, có trong sổ.",
+    "Đọc ngược lại bằng chữ \"**nên**\". Ví dụ: không có trong lịch **nên** 14 tháng không thay, **nên** lõi lọc nghẹt. Đọc xuôi tai là đúng.",
+    "Dừng khi tới điều **mình sửa được** và sửa nó thì lỗi không lặp lại."
+   ],
+   "ordered": true
+  },
+  "**Sơ đồ xương cá** dùng khi chưa biết hỏi từ đâu. Nó nhắc bạn nhìn đủ năm hướng. Tìm được hướng đáng nghi rồi thì dùng 5 lần \"vì sao\" để đi sâu.",
+  "**Báo cáo sự cố** trả lời 7 câu:",
+  {
+   "type": "table",
+   "head": [
+    "Câu hỏi",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Máy nào, ở đâu?",
+     "Máy ép số 2, chuyền A"
+    ],
+    [
+     "Lúc nào, dừng bao lâu?",
+     "26/12, 10:42 tới 11:15, 33 phút"
+    ],
+    [
+     "Hiện tượng gì?",
+     "Báo \"Xi lanh không xuống tới\""
+    ],
+    [
+     "Có ai bị thương, có hàng hỏng?",
+     "Không ai. 2 sản phẩm phải kiểm lại"
+    ],
+    [
+     "Nguyên nhân gốc?",
+     "Lõi lọc khí không có trong lịch thay"
+    ],
+    [
+     "Đã làm gì?",
+     "Thay lõi lọc, áp về 6 bar"
+    ],
+    [
+     "Ngăn lặp lại thế nào, ai làm, hạn nào?",
+     "Đưa vào lịch 6 tháng, anh Bình, trước 30/12"
+    ]
+   ]
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp15-04-so-do.svg",
+  "caption": "Năm lần \"vì sao\" cho máy ép dừng",
+  "blocks": [
+   "Đi xuống: hỏi **vì sao**. Đi lên: đọc bằng chữ **nên** để kiểm tra lại.",
+   "Nếu chỉ dừng ở ô 2 và vặn tăng áp, vài ngày sau áp lại tụt vì lọc vẫn nghẹt.",
+   "Các con số trong hình là ví dụ để tập suy luận."
+  ]
+ },
+ "example": [
+  "Ví dụ nổi tiếng của ông Taiichi Ohno ở hãng Toyota:",
+  {
+   "type": "list",
+   "items": [
+    "Máy dừng vì quá tải nên cầu chì đứt.",
+    "Quá tải vì vòng bi thiếu dầu.",
+    "Thiếu dầu vì bơm dầu bơm yếu.",
+    "Bơm yếu vì trục bơm bị mòn.",
+    "Trục mòn vì **không có lưới lọc** nên mạt kim loại lọt vào."
+   ],
+   "ordered": true
+  },
+  "Thay cầu chì thì máy chạy được một lúc. Gắn lưới lọc thì lỗi mới hết hẳn."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "giấy và bút"
+  ],
+  "safety": "Bài này làm trên màn hình và giấy, không cần chạm vào máy.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: hỏi tới gốc",
+   "steps": [
+    {
+     "title": "Hiện tượng",
+     "text": "Máy ép dừng, màn hình báo \"Xi lanh không xuống tới\". Vì sao?",
+     "on": [
+      "w0"
+     ],
+     "show": [
+      "show-w0"
+     ]
+    },
+    {
+     "title": "Vì sao lần 2",
+     "text": "Đồng hồ áp chỉ 3 bar, bình thường là 6 bar. Tăng áp ngay thì máy có thể chạy, nhưng đó chỉ là **sửa tạm**.",
+     "on": [
+      "w1"
+     ],
+     "show": [
+      "show-w0",
+      "show-w1",
+      "show-tam"
+     ]
+    },
+    {
+     "title": "Vì sao lần 3",
+     "text": "Áp trước lọc là 6 bar, sau lọc chỉ 3 bar. Lọc đang cản khí. Bằng chứng là hai con số này.",
+     "on": [
+      "w2"
+     ],
+     "show": [
+      "show-w0",
+      "show-w1",
+      "show-w2"
+     ]
+    },
+    {
+     "title": "Vì sao lần 4",
+     "text": "Xem sổ bảo trì: lần thay lõi lọc gần nhất cách đây 14 tháng.",
+     "on": [
+      "w3"
+     ],
+     "show": [
+      "show-w0",
+      "show-w1",
+      "show-w2",
+      "show-w3"
+     ]
+    },
+    {
+     "title": "Vì sao lần 5: tới gốc",
+     "text": "Lịch bảo trì không có dòng \"thay lõi lọc\". Thêm dòng này vào lịch là việc sửa được và ngăn được lỗi.",
+     "on": [
+      "w4"
+     ],
+     "show": [
+      "show-w0",
+      "show-w1",
+      "show-w2",
+      "show-w3",
+      "show-w4",
+      "show-goc"
+     ]
+    }
+   ],
+   "diagram": "assets/diagrams/hp15-04-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Đi hết năm câu hỏi",
+    "look": "Ô có màu vàng.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp**. Trước mỗi lần bấm, tự đoán câu trả lời.",
+    "input": "Không cần nhập số.",
+    "expect": "Tới bước 5/5, ô cuối hiện chữ \"gốc rễ\".",
+    "ifWrong": "Đi nhanh quá thì bấm **Lùi**."
+   },
+   {
+    "do": "Đọc ngược bằng chữ \"nên\"",
+    "look": "Năm ô vừa hiện.",
+    "choose": "Bắt đầu từ ô dưới cùng.",
+    "press": "Đọc to từng ô, chen chữ \"nên\" ở giữa.",
+    "input": "Không cần nhập số.",
+    "expect": "Câu nghe hợp lý từ đầu tới cuối.",
+    "ifWrong": "Chỗ nào nghe vô lý thì chuỗi thiếu một câu hỏi ở đó."
+   },
+   {
+    "do": "Tự làm một chuỗi",
+    "look": "Một chuyện nhỏ ở nhà, ví dụ xe đạp hay tuột xích.",
+    "choose": "Tờ giấy.",
+    "press": "Viết hiện tượng lên đầu, viết \"Vì sao?\" năm lần.",
+    "input": "Ghi bằng chứng bên cạnh mỗi câu.",
+    "expect": "Câu cuối là việc bạn làm được, ví dụ \"chưa có lịch căng xích\".",
+    "ifWrong": "Câu cuối là tên một người thì hỏi tiếp: vì sao người đó làm vậy?"
+   },
+   {
+    "do": "Viết báo cáo",
+    "look": "Bảng 7 câu ở mục 7.",
+    "choose": "Chuyện vừa phân tích.",
+    "press": "Trả lời đủ 7 câu, mỗi câu một dòng.",
+    "input": "Giờ xảy ra và thời gian dừng.",
+    "expect": "Người không có mặt đọc cũng hiểu chuyện gì đã xảy ra.",
+    "ifWrong": "Người đọc phải hỏi lại câu nào thì bổ sung câu đó."
+   }
+  ]
+ },
+ "expected": [
+  "Có một chuỗi \"vì sao\" đọc xuôi được bằng chữ \"nên\".",
+  "Có một báo cáo đủ 7 dòng."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dừng ở \"do công nhân bất cẩn\"",
+   "why": "Dễ viết và nhanh xong.",
+   "fix": "Hỏi tiếp: vì sao dễ nhầm? Có hướng dẫn, có đồ gá chống nhầm chưa?"
+  },
+  {
+   "wrong": "Trả lời bằng phỏng đoán",
+   "why": "Không đi xem tận nơi.",
+   "fix": "Mỗi câu cần một bằng chứng. Chưa có thì ghi \"chưa rõ\" và đi kiểm tra."
+  },
+  {
+   "wrong": "Báo cáo ghi \"Máy hỏng, đã sửa\"",
+   "why": "Sợ mất thời gian.",
+   "fix": "Câu đó không giúp được ai. Viết đủ 7 dòng, chỉ mất 5 phút."
+  }
+ ],
+ "check": [
+  "Đưa báo cáo cho người khác đọc. Người đó kể lại đúng là đạt.",
+  "Trả lời: thay vòng bi 3 lần trong một tháng, đó là sửa tạm hay sửa gốc? Đáp án: sửa tạm, phải tìm vì sao vòng bi mau hỏng."
+ ],
+ "mnemonic": "**Đi xuống hỏi \"vì sao\", đi lên đọc \"nên\".**",
+ "remember": "Sửa gốc là sửa điều khiến lỗi không quay lại.",
+ "quiz": [
+  {
+   "q": "Nguyên nhân gốc là gì?",
+   "options": [
+    "Điều mà khi sửa nó thì lỗi không quay lại",
+    "Người làm sai",
+    "Linh kiện hỏng cuối cùng",
+    "Lỗi đầu tiên trên màn hình"
+   ],
+   "answer": 0,
+   "explain": "Thay món hỏng chưa chắc đã chặn được lỗi lặp lại."
+  },
+  {
+   "q": "Cầu chì đứt, thay cái mới, hôm sau lại đứt. Cần làm gì?",
+   "options": [
+    "Nhờ người có chuyên môn tìm vì sao dòng tăng cao",
+    "Lắp cầu chì lớn hơn",
+    "Quấn dây đồng thay cầu chì",
+    "Thay cầu chì mỗi ngày"
+   ],
+   "answer": 0,
+   "explain": "Lắp lớn hơn hoặc quấn dây đồng là bỏ mất bảo vệ, có thể gây cháy."
+  },
+  {
+   "q": "Vì sao phải đọc ngược chuỗi bằng chữ \"nên\"?",
+   "options": [
+    "Để kiểm tra các câu có thật sự nối nhau không",
+    "Để báo cáo dài hơn",
+    "Để tìm người có lỗi",
+    "Vì PLC đọc ngược"
+   ],
+   "answer": 0,
+   "explain": "Đọc không xuôi nghĩa là thiếu hoặc sai một mắt xích."
+  },
+  {
+   "q": "Sơ đồ xương cá dùng để làm gì?",
+   "options": [
+    "Nhắc nhìn đủ các hướng nguyên nhân",
+    "Vẽ mạch điện",
+    "Tính thời gian máy dừng",
+    "Đo áp suất"
+   ],
+   "answer": 0,
+   "explain": "Năm nhánh giúp không bỏ sót hướng nào."
+  },
+  {
+   "q": "Câu nào nên có trong báo cáo sự cố?",
+   "options": [
+    "Ai làm gì để ngăn lặp lại, hạn khi nào",
+    "Máy cũ quá",
+    "Chắc do điện",
+    "Đã sửa xong"
+   ],
+   "answer": 0,
+   "explain": "Không có người và hạn thì việc ngăn ngừa thường bị quên."
+  }
+ ],
+ "symbols": [
+  "loc-khi",
+  "dong-ho-ap"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Lean Enterprise Institute: 5 lần hỏi vì sao",
+   "url": "https://www.lean.org/lexicon-terms/5-whys/"
+  }
+ ]
+}

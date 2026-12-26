@@ -1,0 +1,530 @@
+{
+ "id": "HP10-05",
+ "title": "HMI, màn hình vận hành và cảnh báo",
+ "minutes": 24,
+ "summary": "HMI là màn hình để người nói chuyện với máy. Đọc đúng dòng cảnh báo là đã tìm được nửa nguyên nhân.",
+ "keywords": [
+  "HMI",
+  "màn hình",
+  "cảnh báo",
+  "alarm",
+  "mã lỗi",
+  "reset",
+  "E.OC1",
+  "E.THM",
+  "F1",
+  "F2",
+  "AL.50",
+  "xác nhận"
+ ],
+ "goals": [
+  "Kể được các vùng thường có trên màn hình máy.",
+  "Hiểu quan hệ giữa HMI và PLC.",
+  "Xử lý cảnh báo theo đúng thứ tự 7 bước.",
+  "Biết vì sao cùng một lỗi mà mỗi hãng một mã."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bảng đồng hồ xe máy cho biết còn xăng không, đang số mấy, đèn nào báo hỏng. HMI là bảng đồng hồ của máy, thêm nút để ra lệnh."
+  },
+  "**HMI** (Human Machine Interface) là màn hình giao tiếp giữa người và máy. HMI **chỉ hiển thị và gửi lệnh**. Người quyết định cho chạy hay không là [[bai:HP09-01|PLC]].",
+  "Các trang thường gặp:",
+  {
+   "type": "table",
+   "head": [
+    "Trang",
+    "Dùng để"
+   ],
+   "rows": [
+    [
+     "Chính (Main)",
+     "Xem trạng thái, sản lượng"
+    ],
+    [
+     "Bằng tay (Manual)",
+     "Cho từng bộ phận chạy riêng, chỉ người được giao"
+    ],
+    [
+     "Cài đặt (Setting)",
+     "Đổi giá trị, thường có mật khẩu"
+    ],
+    [
+     "Báo lỗi (Alarm)",
+     "Lỗi đang có và lịch sử lỗi"
+    ],
+    [
+     "Theo dõi tín hiệu (I/O monitor)",
+     "Xem cảm biến nào đang sáng"
+    ]
+   ]
+  },
+  "**Màu đèn báo** theo quy ước thường gặp:",
+  {
+   "type": "table",
+   "head": [
+    "Màu",
+    "Ý nghĩa"
+   ],
+   "rows": [
+    [
+     "Đỏ",
+     "Nguy hiểm, phải hành động ngay"
+    ],
+    [
+     "Vàng",
+     "Bất thường, cần để ý"
+    ],
+    [
+     "Xanh lá",
+     "Bình thường"
+    ],
+    [
+     "Xanh dương",
+     "Bắt buộc người vận hành làm một việc"
+    ],
+    [
+     "Trắng",
+     "Thông tin chung"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Nút dừng vẽ trên màn hình **không thay được** nút dừng khẩn cấp thật. Màn hình có thể treo. Có nguy hiểm thì nhấn nút đỏ hình nấm."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp10-05-cau-tao.svg",
+  "caption": "Các vùng trên một màn hình vận hành",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Thanh tiêu đề",
+    "desc": "Tên máy và giờ. Giờ đúng thì lịch sử lỗi mới có ích."
+   },
+   {
+    "n": 2,
+    "vi": "Nút chọn chế độ",
+    "desc": "Tự động hoặc bằng tay. Nút đang chọn có màu."
+   },
+   {
+    "n": 3,
+    "vi": "Vùng số liệu",
+    "desc": "Sản lượng, lực, nhiệt độ."
+   },
+   {
+    "n": 4,
+    "vi": "Đèn trạng thái",
+    "desc": "Tín hiệu đang có hay không."
+   },
+   {
+    "n": 5,
+    "vi": "Hàng nút chuyển trang",
+    "desc": "Sang trang khác."
+   },
+   {
+    "n": 6,
+    "vi": "Dải cảnh báo",
+    "desc": "Giờ, mã và nội dung lỗi."
+   },
+   {
+    "n": 7,
+    "vi": "Cổng nối phía dưới",
+    "desc": "Cáp nguồn 24 V và cáp mạng tới PLC."
+   },
+   {
+    "n": 8,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Nút thật, nằm **ngoài** màn hình."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "HMI",
+   "say": "ết-em-ai",
+   "vi": "Giao diện người - máy"
+  },
+  {
+   "en": "Alarm",
+   "say": "ờ-lam",
+   "vi": "Cảnh báo"
+  },
+  {
+   "en": "Fault",
+   "say": "phon-t",
+   "vi": "Lỗi làm máy dừng"
+  },
+  {
+   "en": "Warning",
+   "say": "o-ninh",
+   "vi": "Nhắc trước khi thành lỗi"
+  },
+  {
+   "en": "Acknowledge (ACK)",
+   "say": "ợc-no-lịt",
+   "vi": "Xác nhận đã biết"
+  },
+  {
+   "en": "Reset",
+   "say": "ri-xét",
+   "vi": "Xoá lỗi"
+  },
+  {
+   "en": "Alarm history",
+   "say": "ờ-lam hít-tơ-ri",
+   "vi": "Lịch sử cảnh báo"
+  }
+ ],
+ "principle": [
+  "PLC phát hiện điều bất thường, bật một bit lỗi. HMI thấy bit đó thì hiện dòng chữ đã soạn sẵn. Vì vậy dòng chữ chỉ cho biết **PLC thấy gì**, chưa chắc là nguyên nhân gốc.",
+  "Hai nút hay bị nhầm:",
+  {
+   "type": "list",
+   "items": [
+    "**Xác nhận** (Acknowledge): \"tôi đã biết\", thường để tắt còi. Lỗi vẫn còn.",
+    "**Reset**: xin xoá lỗi. Chỉ xoá được khi nguyên nhân đã hết."
+   ]
+  },
+  "Mã trên biến tần và driver mỗi hãng một kiểu. So thử ba thiết bị:",
+  {
+   "type": "table",
+   "head": [
+    "Ý nghĩa",
+    "Biến tần Mitsubishi FR-D700",
+    "Biến tần Siemens V20",
+    "Driver servo Mitsubishi MR-J5"
+   ],
+   "rows": [
+    [
+     "Quá dòng",
+     "E.OC1 (khi tăng tốc)",
+     "F1",
+     "AL. 032"
+    ],
+    [
+     "Quá áp",
+     "E.OV3 (khi giảm tốc)",
+     "F2",
+     "AL. 033"
+    ],
+    [
+     "Động cơ quá tải, quá nóng",
+     "E.THM",
+     "F11",
+     "AL. 050 (quá tải), AL. 046 (quá nóng)"
+    ],
+    [
+     "Bộ điều khiển quá tải, quá nóng",
+     "E.THT",
+     "F4, F5",
+     "AL. 045"
+    ],
+    [
+     "Lệch vị trí quá nhiều",
+     "không có",
+     "không có",
+     "AL. 052"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Bảng này chỉ đúng cho ba dòng máy đã ghi. Cùng chữ F1 ở hãng khác có thể là lỗi khác hẳn. Tra theo **đúng hãng, đúng model**."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp10-05-so-do.svg",
+  "caption": "Bảy bước xử lý một cảnh báo",
+  "blocks": [
+   "Đi từ trên xuống. Xanh dương là thu thập, đỏ là an toàn, vàng là tìm và sửa, xanh lá là chạy lại.",
+   "Người vận hành làm bước 1, 2, dừng máy và báo kỹ thuật. Các bước còn lại do người được giao làm."
+  ]
+ },
+ "example": [
+  "Màn hình hiện: \"08:14  A012  Cửa che chưa đóng\". Người vận hành nhìn cửa thấy đã khép.",
+  {
+   "type": "list",
+   "items": [
+    "Vào trang theo dõi tín hiệu, đèn \"Cửa đóng\" không sáng.",
+    "Vậy PLC nói đúng: nó **không nhận được** tín hiệu cửa.",
+    "Nhìn kỹ thấy có con vít kẹt ở mép cửa, cửa hở vài mm.",
+    "Dừng máy, lấy vít ra theo quy định, đóng lại. Đèn sáng, Reset được."
+   ],
+   "ordered": true
+  },
+  "Không được nối tắt công tắc cửa hay dán nam châm để qua mặt cảm biến. Cửa che là để giữ tay bạn."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình này. Không mở nắp biến tần, driver hay tủ điện. Không thử trên máy đang sản xuất. Trên máy thật, cửa che đi qua mạch an toàn riêng, không chỉ qua chương trình như mô phỏng này.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: lỗi được nhớ cho tới khi hết nguyên nhân",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "F1",
+     "label": "Cửa bị mở",
+     "kind": "toggle"
+    },
+    {
+     "id": "S2",
+     "label": "Reset",
+     "kind": "push"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "F1"
+     ],
+     "out": {
+      "id": "A1",
+      "type": "set"
+     }
+    },
+    {
+     "in": [
+      "S2",
+      "!F1"
+     ],
+     "out": {
+      "id": "A1",
+      "type": "reset"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "KM1"
+        ]
+       ]
+      },
+      "!A1"
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "A1",
+    "KM1"
+   ],
+   "labels": {
+    "A1": {
+     "text": "Cảnh báo cửa",
+     "on": "ĐANG BÁO",
+     "off": "KHÔNG"
+    },
+    "KM1": {
+     "text": "Động cơ",
+     "on": "CHẠY",
+     "off": "DỪNG"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1. Động cơ chạy.",
+     "state": {
+      "S1": true,
+      "KM1": true,
+      "A1": false
+     }
+    },
+    {
+     "text": "Thả S1, bấm F1 để giả lập cửa mở. Máy dừng và báo lỗi.",
+     "state": {
+      "S1": false,
+      "F1": true,
+      "A1": true,
+      "KM1": false
+     }
+    },
+    {
+     "text": "Cửa vẫn mở, giữ S2. Lỗi **không** xoá được.",
+     "state": {
+      "F1": true,
+      "S2": true,
+      "A1": true
+     }
+    },
+    {
+     "text": "Thả S2, bấm F1 để đóng cửa. Lỗi vẫn còn được nhớ.",
+     "state": {
+      "F1": false,
+      "S2": false,
+      "A1": true
+     }
+    },
+    {
+     "text": "Giữ S2. Lỗi mất nhưng động cơ **không** tự chạy lại.",
+     "state": {
+      "F1": false,
+      "S2": true,
+      "A1": false,
+      "KM1": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Cho máy chạy",
+    "look": "Hai dòng trạng thái A1 và KM1.",
+    "choose": "Nút S1.",
+    "press": "Nhấn S1 rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "KM1 báo CHẠY và giữ nguyên khi thả tay.",
+    "ifWrong": "Không chạy thì F1 đang bật. Bấm F1 để tắt, giữ S2 một chút rồi làm lại."
+   },
+   {
+    "do": "Tạo lỗi và thử Reset sớm",
+    "look": "Dòng A1.",
+    "choose": "Nút F1, sau đó S2.",
+    "press": "Bấm F1 một lần, rồi giữ S2.",
+    "input": "Không cần nhập số.",
+    "expect": "A1 vẫn ĐANG BÁO dù đang giữ S2.",
+    "ifWrong": "A1 mất thì cửa đã đóng. Bấm F1 lại."
+   },
+   {
+    "do": "Hết nguyên nhân rồi mới Reset",
+    "look": "Dòng A1 và KM1.",
+    "choose": "Nút F1, sau đó S2.",
+    "press": "Bấm F1 để đóng cửa, rồi giữ S2.",
+    "input": "Không cần nhập số.",
+    "expect": "A1 báo KHÔNG, KM1 vẫn DỪNG. Muốn chạy phải nhấn S1.",
+    "ifWrong": "A1 còn báo thì kiểm tra F1 đã tắt chưa."
+   }
+  ]
+ },
+ "expected": [
+  "Năm việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nói được khác nhau giữa Xác nhận và Reset."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nhấn Reset liên tục cho hết báo",
+   "why": "Muốn chạy lại nhanh.",
+   "fix": "Reset nhiều lần khi còn quá tải có thể làm cháy thiết bị. Đọc và ghi mã trước."
+  },
+  {
+   "wrong": "Báo kỹ thuật \"máy bị lỗi\" rồi thôi",
+   "why": "Không ghi lại nội dung.",
+   "fix": "Báo đủ: tên máy, giờ, mã, dòng chữ, lúc đó máy đang làm gì."
+  },
+  {
+   "wrong": "Tra mã trên mạng mà không xem model",
+   "why": "Thấy mã giống nhau.",
+   "fix": "Phải đúng hãng và model trên nhãn."
+  }
+ ],
+ "check": [
+  "Che sơ đồ, đọc lại 7 bước.",
+  "Mở lại mô phỏng, trả lời: vì sao sau Reset động cơ không tự chạy? Đáp án: để không ai bị bất ngờ, phải có người chủ động nhấn chạy."
+ ],
+ "mnemonic": "**Đọc – Ghi – Dừng – Tra – Sửa – Xoá – Thử.**",
+ "remember": "Đọc và ghi mã trước khi Reset. Còn nguyên nhân thì Reset cũng vô ích.",
+ "quiz": [
+  {
+   "q": "Bộ phận nào quyết định cho máy chạy hay dừng?",
+   "options": [
+    "PLC",
+    "Màn hình HMI",
+    "Cáp mạng",
+    "Đèn báo"
+   ],
+   "answer": 0,
+   "explain": "HMI chỉ hiển thị và gửi lệnh. PLC xét điều kiện rồi mới ra lệnh."
+  },
+  {
+   "q": "Máy báo lỗi. Làm gì trước khi Reset?",
+   "options": [
+    "Đọc và ghi lại mã, giờ, nội dung",
+    "Tắt áp tô mát ngay",
+    "Nhấn Start liên tục",
+    "Đổi mật khẩu"
+   ],
+   "answer": 0,
+   "explain": "Xoá rồi mới tìm thì mất manh mối."
+  },
+  {
+   "q": "Nhấn \"Xác nhận\" (ACK) nghĩa là gì?",
+   "options": [
+    "Đã biết có lỗi, lỗi vẫn còn",
+    "Lỗi đã được sửa",
+    "Máy chạy lại ngay",
+    "Xoá lịch sử lỗi"
+   ],
+   "answer": 0,
+   "explain": "Xác nhận thường chỉ tắt còi. Muốn xoá lỗi phải hết nguyên nhân và Reset."
+  },
+  {
+   "q": "Biến tần của bạn hiện F1. Tra ở đâu?",
+   "options": [
+    "Tài liệu đúng hãng và model của biến tần đó",
+    "Bảng lỗi của hãng bất kỳ",
+    "Hỏi xem máy khác có hiện không",
+    "Đoán là quá dòng"
+   ],
+   "answer": 0,
+   "explain": "F1 là quá dòng ở Siemens V20, hãng khác có thể mang nghĩa khác."
+  },
+  {
+   "q": "Màn hình bị treo và có người gặp nguy hiểm. Làm gì?",
+   "options": [
+    "Nhấn nút dừng khẩn cấp thật",
+    "Chờ màn hình khởi động lại",
+    "Bấm nút dừng trên màn hình nhiều lần",
+    "Rút cáp mạng"
+   ],
+   "answer": 0,
+   "explain": "Nút dừng khẩn cấp thật không phụ thuộc vào màn hình."
+  }
+ ],
+ "symbols": [
+  "dung-khan",
+  "den-bao",
+  "coi",
+  "nut-nhan",
+  "w-chung"
+ ],
+ "sources": [
+  {
+   "title": "Mitsubishi Electric, Beginner's Guide for Frequency Inverters, Art. 203603, bản C 04/2011 (FR-D700, FR-E700, FR-F700, FR-A700)",
+   "url": "https://eu-assets.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt08b460f7390937b0/6171833c99d38b0f5a49511f/203603.pdf"
+  },
+  {
+   "title": "Siemens, SINAMICS V20 Compact Operating Instructions, 12/2024: thông số và mã lỗi",
+   "url": "https://cache.industry.siemens.com/dl/files/915/109977915/att_1309695/v1/V20_cmpct_op_instr_1224_en-US.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric, MR-J5 User's Manual (Troubleshooting), SH-030312ENG: mã cảnh báo servo",
+   "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030312eng/sh030312engp.pdf"
+  },
+  {
+   "title": "Viox, bảng màu đèn báo và nút nhấn theo IEC 60073, IEC 60204-1 (nguồn thứ cấp, chưa so bản tiêu chuẩn gốc)",
+   "url": "https://viox.com/iec-60073-color-code-push-button-indicator/"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

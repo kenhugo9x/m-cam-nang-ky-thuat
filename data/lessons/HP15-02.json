@@ -1,0 +1,422 @@
+{
+ "id": "HP15-02",
+ "title": "Đọc mã lỗi và dùng đồng hồ đo an toàn",
+ "minutes": 22,
+ "summary": "Mã lỗi chỉ chỗ máy đang chờ. Đồng hồ đo xác nhận, nhưng người mới chỉ đo mạch điện áp thấp và đồ đã tháo rời.",
+ "keywords": [
+  "mã lỗi",
+  "alarm",
+  "đồng hồ vạn năng",
+  "đo thông mạch",
+  "CAT III",
+  "OL",
+  "VOM"
+ ],
+ "goals": [
+  "Đọc được 5 thông tin trong một dòng báo lỗi.",
+  "Biết chọn thang đo và lỗ cắm trên đồng hồ vạn năng.",
+  "Đo được pin và cầu chì rời một cách an toàn.",
+  "Biết rõ việc đo nào mình **chưa được** làm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Mã lỗi giống bệnh nhân nói \"tôi đau bụng\". Nó cho biết đau ở đâu, chưa cho biết vì ăn gì. Đồng hồ đo giống cái nhiệt kế: cho một con số để khỏi phải đoán."
+  },
+  "**Mã lỗi** (Alarm code) là một số hoặc chữ ngắn mà máy hiện ra khi dừng. Mỗi hãng, mỗi máy có bảng mã riêng. Cùng số 23 nhưng ở hai máy là hai chuyện khác nhau.",
+  "Khi thấy báo lỗi, làm theo thứ tự:",
+  {
+   "type": "list",
+   "items": [
+    "**Chụp hoặc chép lại** nguyên văn, kể cả giờ.",
+    "Tìm **lỗi đầu tiên**. Một lỗi có thể kéo theo nhiều lỗi sau.",
+    "Tra **sổ tay đúng máy đó**.",
+    "Tìm xem máy đang chờ tín hiệu nào.",
+    "Chỉ xoá lỗi khi đã biết nguyên nhân và an toàn."
+   ],
+   "ordered": true
+  },
+  "**Đồng hồ vạn năng** (Multimeter) đo được điện áp, điện trở, dòng điện. Trong bài này ta chỉ dùng hai thang:",
+  {
+   "type": "table",
+   "head": [
+    "Thang",
+    "Dùng để",
+    "Mạch phải thế nào"
+   ],
+   "rows": [
+    [
+     "**V⎓** (vôn một chiều)",
+     "Xem pin, nguồn thấp còn bao nhiêu vôn",
+     "Đang có điện áp thấp"
+    ],
+    [
+     "**Ω** (ôm) và thông mạch",
+     "Xem dây, cầu chì có liền không",
+     "Phải **tắt điện**, đồ đã tháo rời"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Người mới **không** đo trong tủ điện, ổ cắm, động cơ hay bất cứ chỗ nào nối điện lưới 220 V, 380 V. Chỉ tập với pin và đồ đã tháo rời. Đo điện lưới là việc của người có chứng chỉ, có đồ bảo hộ và đồng hồ đúng cấp CAT."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp15-02-cau-tao.svg",
+  "caption": "Đồng hồ vạn năng, đang ở thang vôn một chiều",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Màn hình",
+    "desc": "Hiện số đo và đơn vị. Luôn đọc cả hai."
+   },
+   {
+    "n": 2,
+    "vi": "Núm xoay",
+    "desc": "Chọn thang đo. Xoay **trước khi** chạm que đo."
+   },
+   {
+    "n": 3,
+    "vi": "Lỗ COM",
+    "desc": "Luôn cắm que đen."
+   },
+   {
+    "n": 4,
+    "vi": "Lỗ VΩ",
+    "desc": "Cắm que đỏ khi đo điện áp hoặc điện trở."
+   },
+   {
+    "n": 5,
+    "vi": "Lỗ 10A",
+    "desc": "Chỉ dùng để đo dòng điện. Cắm nhầm vào đây rồi đo điện áp là gây **ngắn mạch**."
+   },
+   {
+    "n": 6,
+    "vi": "Que đen",
+    "desc": "Đầu nhọn chạm vào cực âm hoặc 0 V."
+   },
+   {
+    "n": 7,
+    "vi": "Que đỏ",
+    "desc": "Đầu nhọn chạm vào cực dương hoặc điểm cần đo."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Alarm code",
+   "say": "ơ-lam câu-đ",
+   "vi": "Mã lỗi"
+  },
+  {
+   "en": "Multimeter",
+   "say": "mâu-ti-mi-tờ",
+   "vi": "Đồng hồ vạn năng"
+  },
+  {
+   "en": "Test lead",
+   "say": "tét-xt lít",
+   "vi": "Que đo"
+  },
+  {
+   "en": "Continuity",
+   "say": "con-ti-niu-ơ-ti",
+   "vi": "Thông mạch"
+  },
+  {
+   "en": "Overload, OL",
+   "say": "âu-vờ-lâu-đ",
+   "vi": "Quá thang đo, hoặc hở mạch khi đo ôm"
+  },
+  {
+   "en": "Range",
+   "say": "rên-ch",
+   "vi": "Thang đo"
+  },
+  {
+   "en": "Reset",
+   "say": "ri-xét",
+   "vi": "Đặt lại, xoá lỗi"
+  }
+ ],
+ "principle": [
+  "**Đo điện áp** là đo sức đẩy giữa **hai điểm**, nên que đỏ và que đen chạm vào hai đầu. Đồng hồ có điện trở rất lớn nên gần như không có dòng chạy qua.",
+  "**Đo điện trở** thì đồng hồ tự đẩy một dòng rất nhỏ ra que. Nếu mạch đang có điện, số đo sẽ sai và đồng hồ có thể hỏng. Vì vậy phải tắt điện và tháo rời.",
+  {
+   "type": "table",
+   "head": [
+    "Đo cầu chì rời, thang Ω",
+    "Nghĩa là"
+   ],
+   "rows": [
+    [
+     "Gần 0 Ω, có tiếng bíp",
+     "Dây chì còn liền: **tốt**"
+    ],
+    [
+     "OL, không bíp",
+     "Dây chì đã đứt: **hỏng**"
+    ]
+   ]
+  },
+  "**Lỗ 10A nguy hiểm vì sao?** Bên trong lỗ này gần như là một sợi dây thẳng. Cắm que vào đây rồi chạm hai cực nguồn là chập điện.",
+  {
+   "type": "note",
+   "text": "Chữ **CAT II, CAT III, CAT IV** kèm số vôn in trên đồng hồ cho biết nó chịu được xung điện ở loại vị trí nào. Đồng hồ không ghi CAT rõ ràng thì không dùng cho điện lưới. Que nứt vỏ thì bỏ, không quấn băng keo dùng tiếp."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp15-02-so-do.svg",
+  "caption": "Đọc một dòng cảnh báo trên màn hình",
+  "blocks": [
+   "Dòng báo lỗi tốt cho bạn: **mã, giờ, chuyện gì, bước mấy, chờ tín hiệu nào**. Có tên tín hiệu là tìm được đèn ngõ vào tương ứng trên PLC.",
+   "Mã A023 ở đây là ví dụ tự đặt để tập đọc, không phải mã của máy nào.",
+   "Máy cũ chỉ hiện mã. Khi đó phải mở sổ tay của đúng máy để tra."
+  ]
+ },
+ "example": [
+  "Máy ép báo ba lỗi: 10:42:15 \"Xi lanh kẹp không ra tới\", 10:42:18 \"Quá thời gian chu trình\", 10:42:18 \"Máy chưa sẵn sàng\".",
+  "Lỗi **đầu tiên** là kẹp. Hai lỗi sau chỉ là hậu quả. Tìm ở kẹp trước: thấy một con vít rơi chặn đường kẹp. Người phụ trách khoá nguồn rồi lấy vít ra, cả ba lỗi đều hết."
+ ],
+ "practice": {
+  "mode": "lowvolt",
+  "tools": [
+   "đồng hồ vạn năng",
+   "một cục pin 9 V hoặc pin tiểu 1,5 V",
+   "một cầu chì rời đã tháo khỏi thiết bị"
+  ],
+  "safety": "Chỉ đo pin và cầu chì rời đặt trên bàn. Không đo ổ cắm, không đo trong tủ điện. Không cắm que vào lỗ 10A. Không có đồng hồ thì làm phần mô phỏng là đủ.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đo pin và đo cầu chì",
+   "steps": [
+    {
+     "title": "Kiểm tra đồng hồ",
+     "text": "Que đen ở lỗ COM, que đỏ ở lỗ VΩ. Vỏ que không nứt. Núm đang ở OFF.",
+     "on": [
+      "lo"
+     ],
+     "show": [
+      "show-off"
+     ]
+    },
+    {
+     "title": "Xoay sang V⎓",
+     "text": "Chọn thang vôn một chiều **trước** rồi mới chạm que. Màn hình hiện 0,00 V.",
+     "on": [],
+     "show": [
+      "show-v",
+      "show-m0"
+     ]
+    },
+    {
+     "title": "Đo pin 9 V",
+     "text": "Que đỏ vào cực +, que đen vào cực −. Màn hình hiện 9,42 V: pin còn mới.",
+     "on": [],
+     "show": [
+      "show-v",
+      "show-m1",
+      "show-qp"
+     ]
+    },
+    {
+     "title": "Rút que, xoay sang Ω",
+     "text": "Rời que khỏi pin rồi mới xoay núm. Hai que không chạm gì nên màn hình hiện OL, nghĩa là mạch hở.",
+     "on": [],
+     "show": [
+      "show-r",
+      "show-m2"
+     ]
+    },
+    {
+     "title": "Đo cầu chì tốt",
+     "text": "Hai que chạm hai đầu cầu chì rời. 0,3 Ω, gần bằng 0: dây chì còn liền.",
+     "on": [
+      "chi"
+     ],
+     "show": [
+      "show-r",
+      "show-m3",
+      "show-qc",
+      "show-tot"
+     ]
+    },
+    {
+     "title": "Đo cầu chì đứt",
+     "text": "Màn hình vẫn hiện OL. Điện không đi qua được: cầu chì đã đứt.",
+     "on": [
+      "chi"
+     ],
+     "show": [
+      "show-r",
+      "show-m2",
+      "show-qc",
+      "show-dut"
+     ]
+    },
+    {
+     "title": "Điều không được làm",
+     "text": "Đang ở thang Ω mà chạm vào pin hay mạch có điện là **sai**. Số đo vô nghĩa và có thể hỏng đồng hồ.",
+     "on": [],
+     "show": [
+      "show-r",
+      "show-cam",
+      "show-tot"
+     ]
+    }
+   ],
+   "diagram": "assets/diagrams/hp15-02-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Làm hết mô phỏng trước",
+    "look": "Vị trí núm xoay và hai lỗ cắm.",
+    "choose": "Khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** tới bước 7/7.",
+    "input": "Không cần nhập số.",
+    "expect": "Bạn kể lại được: xoay núm trước, chạm que sau.",
+    "ifWrong": "Quên thứ tự thì bấm **Chạy lại từ đầu**."
+   },
+   {
+    "do": "Chuẩn bị đồng hồ thật",
+    "look": "Ba lỗ cắm ở dưới đồng hồ.",
+    "choose": "Lỗ **COM** cho que đen, lỗ có chữ **V** và **Ω** cho que đỏ.",
+    "press": "Cắm chặt hai que. Xoay núm tới **V⎓**, chữ V có gạch thẳng.",
+    "input": "Đồng hồ chỉnh tay thì chọn mức 20 V, lớn hơn pin 9 V.",
+    "expect": "Màn hình sáng, hiện số gần 0.",
+    "ifWrong": "Màn hình tối thì thay pin của đồng hồ. Que đỏ nằm ở lỗ 10A thì rút ra ngay."
+   },
+   {
+    "do": "Đo pin",
+    "look": "Dấu + và − in trên thân pin.",
+    "choose": "Que đỏ vào +, que đen vào −.",
+    "press": "Chạm giữ hai que khoảng 2 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "Pin 9 V mới hiện hơn 9 V một chút. Pin tiểu mới hiện khoảng 1,5 V.",
+    "ifWrong": "Có dấu trừ phía trước thì hai que đang ngược, không sao cả. Hiện 0 thì que chưa chạm kim loại."
+   },
+   {
+    "do": "Đo cầu chì rời",
+    "look": "Hai đầu kim loại của cầu chì đang nằm trên bàn.",
+    "choose": "Xoay núm sang **Ω** hoặc biểu tượng loa.",
+    "press": "Chạm hai que vào nhau trước để thử, rồi chạm hai đầu cầu chì.",
+    "input": "Không cần nhập số.",
+    "expect": "Chạm hai que: gần 0 và có tiếng bíp. Cầu chì tốt cũng cho kết quả như vậy.",
+    "ifWrong": "Hiện OL khi hai que chạm nhau thì que đứt hoặc cắm lỏng."
+   },
+   {
+    "do": "Cất đồng hồ",
+    "look": "Núm xoay.",
+    "choose": "Vị trí **OFF**.",
+    "press": "Xoay về OFF, rút que.",
+    "input": "Không cần nhập số.",
+    "expect": "Màn hình tắt.",
+    "ifWrong": "Không có OFF thì xoay về thang vôn cao nhất."
+   }
+  ]
+ },
+ "expected": [
+  "Đọc đúng điện áp của pin kèm đơn vị V.",
+  "Phân biệt được cầu chì tốt và đứt.",
+  "Nói được ba chỗ mình không được đo."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Xoá lỗi rồi chạy lại ngay",
+   "why": "Muốn máy chạy cho kịp sản lượng.",
+   "fix": "Chép lỗi trước. Xoá mà không hiểu là mất dấu vết, lỗi sẽ quay lại."
+  },
+  {
+   "wrong": "Đo điện trở khi mạch còn điện",
+   "why": "Quên tắt nguồn.",
+   "fix": "Đo Ω thì phải ngắt điện và tháo rời một đầu."
+  },
+  {
+   "wrong": "Để que đỏ ở lỗ 10A sau khi đo dòng",
+   "why": "Người trước đo xong không trả lại.",
+   "fix": "Luôn nhìn lỗ cắm trước mỗi lần đo."
+  }
+ ],
+ "check": [
+  "Nhìn hình ở mục 4, chỉ ra que đỏ phải cắm lỗ nào khi đo pin.",
+  "Trả lời: đo cầu chì rời thấy OL. Thay hay dùng tiếp? Đáp án: thay, và phải tìm vì sao nó đứt."
+ ],
+ "mnemonic": "**Lỗ, núm, rồi mới que.** Nhìn lỗ cắm, xoay núm đúng thang, sau cùng mới chạm que.",
+ "remember": "Mã lỗi đầu tiên quan trọng nhất. Đo ôm thì mạch phải tắt điện.",
+ "quiz": [
+  {
+   "q": "Màn hình có 4 lỗi. Nên xem lỗi nào trước?",
+   "options": [
+    "Lỗi xảy ra sớm nhất",
+    "Lỗi xảy ra sau cùng",
+    "Lỗi có số lớn nhất",
+    "Lỗi viết ngắn nhất"
+   ],
+   "answer": 0,
+   "explain": "Các lỗi sau thường chỉ là hậu quả của lỗi đầu tiên."
+  },
+  {
+   "q": "Đo pin 9 V thì xoay núm về đâu?",
+   "options": [
+    "V⎓",
+    "Ω",
+    "A⎓",
+    "OFF"
+   ],
+   "answer": 0,
+   "explain": "Pin là điện một chiều, đo điện áp nên chọn V có gạch thẳng."
+  },
+  {
+   "q": "Đo cầu chì rời, màn hình hiện OL. Nghĩa là gì?",
+   "options": [
+    "Dây chì đã đứt",
+    "Cầu chì còn tốt",
+    "Pin đồng hồ hết",
+    "Điện áp quá cao"
+   ],
+   "answer": 0,
+   "explain": "OL ở thang ôm là mạch hở, điện không đi qua được."
+  },
+  {
+   "q": "Vì sao không được cắm que đỏ vào lỗ 10A để đo điện áp?",
+   "options": [
+    "Sẽ gây ngắn mạch",
+    "Số đo hơi nhỏ",
+    "Màn hình bị tối",
+    "Que đỏ bị nóng nhẹ"
+   ],
+   "answer": 0,
+   "explain": "Lỗ 10A gần như một dây thẳng nối hai que lại với nhau."
+  },
+  {
+   "q": "Người mới được đo cái nào sau đây?",
+   "options": [
+    "Pin 9 V đặt trên bàn",
+    "Ổ cắm 220 V",
+    "Cầu đấu trong tủ điện đang có điện",
+    "Đầu dây động cơ 3 pha"
+   ],
+   "answer": 0,
+   "explain": "Chỉ tập với điện áp thấp và đồ tháo rời."
+  }
+ ],
+ "symbols": [
+  "von-ke",
+  "cau-chi",
+  "w-dien",
+  "m-doc"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Fluke: an toàn khi dùng đồng hồ vạn năng",
+   "url": "https://www.fluke.com/en-gb/learn/blog/safety/multimeter-guide"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

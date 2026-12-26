@@ -1,0 +1,528 @@
+{
+ "id": "HP12-04",
+ "title": "Tìm lỗi máy bắt vít",
+ "minutes": 22,
+ "summary": "Chia lỗi thành bốn nhóm: liên động, cấp vít, siết vít, cảm biến. Nhìn theo thứ tự, không đoán.",
+ "keywords": [
+  "lỗi máy bắt vít",
+  "kẹt vít",
+  "NG",
+  "liên động",
+  "tuôn ren",
+  "toét đầu vít",
+  "tìm lỗi"
+ ],
+ "goals": [
+  "Xếp được lỗi vào đúng một trong bốn nhóm.",
+  "Kiểm tra bằng mắt theo đúng thứ tự, đứng ngoài cửa che.",
+  "Biết lúc nào phải **dừng** và gọi kỹ thuật viên.",
+  "Viết được câu báo lỗi rõ ràng."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xe máy không nổ, người thợ giỏi không tháo máy ngay. Họ xem chìa khoá đã bật chưa, còn xăng không, rồi mới tới bu-gi. Từ dễ tới khó, từ ngoài vào trong."
+  },
+  "Lỗi máy bắt vít thường rơi vào **bốn nhóm**:",
+  {
+   "type": "table",
+   "head": [
+    "Nhóm",
+    "Dấu hiệu",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Liên động",
+     "Máy không chịu chạy",
+     "Cửa mở, dừng khẩn đang nhấn"
+    ],
+    [
+     "Cấp vít",
+     "Đầu hút không có vít",
+     "Kẹt ray, hết vít, ống hút hở"
+    ],
+    [
+     "Siết vít",
+     "Có vít nhưng báo NG",
+     "Chéo ren, tuôn ren, mũi vít mòn"
+    ],
+    [
+     "Cảm biến",
+     "Mắt thấy đúng, máy nói sai",
+     "Cảm biến bẩn, xê dịch, đứt dây"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "**Khoá liên động** ở cửa: cửa mở thì máy phải dừng. Không cắm chìa giả, không dán nam châm, không nối tắt để máy chạy khi cửa mở. Nút dừng khẩn cấp cũng không bao giờ được tháo hay chèn."
+  },
+  "**Người mới được làm:** nhìn, nghe, đọc màn hình, ghi lại, châm vít nếu được giao.",
+  "**Phải gọi kỹ thuật viên:** mọi việc cần tháo, cần chạm vào dây, ống khí, mũi vít, chỉnh lực siết hoặc chỉnh cảm biến."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp12-04-cau-tao.svg",
+  "caption": "Tám chỗ cần nhìn khi máy báo lỗi (cửa che màu xanh nhạt)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đèn tháp",
+    "desc": "Đỏ thường là lỗi, vàng là chờ, xanh là chạy. Ý nghĩa chính xác xem bảng ở máy."
+   },
+   {
+    "n": 2,
+    "vi": "Phễu rung",
+    "desc": "Còn vít không? Có đang rung không?"
+   },
+   {
+    "n": 3,
+    "vi": "Ray và bộ tách",
+    "desc": "Có con nào nằm nghiêng, chồng nhau không?"
+   },
+   {
+    "n": 4,
+    "vi": "Mũi vít và ống hút",
+    "desc": "Đang có vít không? Ống có nứt, có dính vụn không?"
+   },
+   {
+    "n": 5,
+    "vi": "Đồ gá",
+    "desc": "Sản phẩm nằm sát chốt chưa? Có vít rơi bên dưới không?"
+   },
+   {
+    "n": 6,
+    "vi": "Cửa che có công tắc",
+    "desc": "Đóng khít chưa?"
+   },
+   {
+    "n": 7,
+    "vi": "Đồng hồ áp suất khí",
+    "desc": "Kim có nằm trong vùng quy định không?"
+   },
+   {
+    "n": 8,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Có đang bị nhấn không?"
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Jam",
+   "say": "chem",
+   "vi": "Kẹt"
+  },
+  {
+   "en": "Interlock",
+   "say": "in-tờ-lóc",
+   "vi": "Khoá liên động"
+  },
+  {
+   "en": "No good (NG)",
+   "say": "nâu gút",
+   "vi": "Không đạt"
+  },
+  {
+   "en": "Time-out",
+   "say": "tham-ao",
+   "vi": "Quá thời gian chờ"
+  },
+  {
+   "en": "Bit wear",
+   "say": "bít que",
+   "vi": "Mòn mũi vít"
+  },
+  {
+   "en": "Cam-out",
+   "say": "cem-ao",
+   "vi": "Mũi vít trượt khỏi rãnh"
+  },
+  {
+   "en": "Floating screw",
+   "say": "phlâu-tinh x-cờ-ru",
+   "vi": "Vít nhô cao, chưa sát"
+  },
+  {
+   "en": "Reset",
+   "say": "ri-xét",
+   "vi": "Xoá lỗi, đặt lại"
+  }
+ ],
+ "principle": [
+  "**Nhóm 1. Liên động.** Máy cần đủ mọi điều kiện mới chạy. Thiếu một điều là đứng im. Xem: nút dừng khẩn, cửa, áp suất khí, chế độ Tay hay Tự động.",
+  "**Nhóm 2. Cấp vít.**",
+  {
+   "type": "table",
+   "head": [
+    "Thấy gì",
+    "Nguyên nhân hay gặp",
+    "Ai làm"
+   ],
+   "rows": [
+    [
+     "Phễu hết vít",
+     "Chưa châm",
+     "Người vận hành, đúng loại vít"
+    ],
+    [
+     "Phễu còn, ray trống",
+     "Vít cong, bụi, độ rung sai",
+     "Kỹ thuật"
+    ],
+    [
+     "Ray có, bộ tách trống",
+     "Vít nằm nghiêng ở đầu ray",
+     "Kỹ thuật"
+    ],
+    [
+     "Tới chỗ lấy vít nhưng không hút được",
+     "Ống hút mòn, nghẹt, hở ống mềm",
+     "Kỹ thuật"
+    ]
+   ]
+  },
+  "**Nhóm 3. Siết vít.**",
+  {
+   "type": "table",
+   "head": [
+    "Kết quả",
+    "Nguyên nhân hay gặp",
+    "Kiểm tra bằng mắt"
+   ],
+   "rows": [
+    [
+     "Mô-men đủ, góc thiếu",
+     "Chéo ren, sản phẩm lệch, vật lạ trong lỗ",
+     "Đầu vít nhô cao, nghiêng"
+    ],
+    [
+     "Góc quá lớn, mô-men thiếu",
+     "Tuôn ren, sai loại vít",
+     "Vít sát mặt nhưng xoay lỏng"
+    ],
+    [
+     "Đầu vít toét rãnh",
+     "Mũi vít mòn, sai cỡ, tì không đủ",
+     "Rãnh vít tròn ra"
+    ],
+    [
+     "NG rải rác ở một lỗ cố định",
+     "Lỗ đó lệch toạ độ hoặc phôi lỗi",
+     "Luôn đúng một số thứ tự lỗ"
+    ]
+   ]
+  },
+  "**Nhóm 4. Cảm biến.** So **mắt thấy** với **đèn trên cảm biến** và **đèn ngõ vào trên màn hình**. Sai khác nằm giữa chỗ nào thì nghi chỗ đó.",
+  {
+   "type": "note",
+   "text": "Câu hỏi vàng: **\"Trước khi lỗi thì có gì vừa thay đổi?\"** Lô vít mới, sản phẩm mới, vừa thay mũi vít, vừa bảo trì."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp12-04-so-do.svg",
+  "caption": "Cây câu hỏi khi máy báo lỗi",
+  "blocks": [
+   "Bắt đầu từ ô trên cùng. Trả lời **có** thì rẽ phải, **không** thì đi xuống.",
+   "Hỏi liên động trước vì nó dễ nhìn nhất và không cần chạm vào máy."
+  ]
+ },
+ "example": [
+  "Từ 8 giờ sáng, máy báo NG khoảng 1 trên 20 con. Hôm qua không bị. Kết quả đều là **mô-men đủ, góc thiếu**.",
+  {
+   "type": "list",
+   "items": [
+    "Nhóm nào? Có vít, siết báo NG: nhóm siết vít.",
+    "Góc thiếu: vít kẹt sớm.",
+    "NG ở lỗ nào? Rải đều mọi lỗ, vậy không phải do một lỗ lệch.",
+    "Có gì thay đổi? 8 giờ vừa mở **bao vít mới**.",
+    "So một con vít cũ và một con mới dưới kính lúp: ren vít mới có **gờ sắc** nên dễ kẹt."
+   ],
+   "ordered": true
+  },
+  "Câu báo tốt: \"Từ 8 giờ, sau khi đổi bao vít mã mới, NG 1/20, mô-men đủ góc thiếu, rải đều mọi lỗ. Em giữ lại 5 con vít mới.\" Câu báo kém: \"Máy lỗi hoài.\""
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy thật: chỉ quan sát từ ngoài cửa che. Không mở cửa, không thò tay lấy vít, không ấn hay che cảm biến để máy chạy tiếp. Đây là mô phỏng để hiểu ý. Trên máy thật, cửa và dừng khẩn cấp đi qua mạch an toàn riêng, không chỉ là chương trình PLC.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: thiếu một điều kiện là máy đứng im",
+   "inputs": [
+    {
+     "id": "S0",
+     "label": "Dừng khẩn đang bị nhấn",
+     "kind": "toggle",
+     "color": "red",
+     "init": true
+    },
+    {
+     "id": "B1",
+     "label": "Cửa đã đóng",
+     "kind": "toggle"
+    },
+    {
+     "id": "B2",
+     "label": "Đã kẹp sản phẩm",
+     "kind": "toggle"
+    },
+    {
+     "id": "B3",
+     "label": "Đầu hút có vít",
+     "kind": "toggle"
+    },
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!S0",
+      "B1",
+      "B2",
+      "B3",
+      "S1"
+     ],
+     "out": {
+      "id": "M1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "S0"
+        ],
+        [
+         "!B1"
+        ],
+        [
+         "!B2"
+        ],
+        [
+         "!B3"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "H1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "M1",
+    "H1"
+   ],
+   "labels": {
+    "M1": {
+     "text": "Motor siết vít",
+     "on": "CHẠY",
+     "off": "DỪNG"
+    },
+    "H1": {
+     "text": "Đèn thiếu điều kiện",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Để nguyên như lúc đầu, giữ **S1**. Motor phải đứng im.",
+     "state": {
+      "S0": true,
+      "S1": true,
+      "M1": false
+     }
+    },
+    {
+     "text": "Nhả dừng khẩn S0, bật B1, B2, B3. Đèn H1 phải **tắt**.",
+     "state": {
+      "S0": false,
+      "B1": true,
+      "B2": true,
+      "B3": true,
+      "H1": false
+     }
+    },
+    {
+     "text": "Giữ **S1**. Motor chạy.",
+     "state": {
+      "S1": true,
+      "M1": true
+     }
+    },
+    {
+     "text": "Tắt B3 (mất vít) rồi giữ S1. Motor phải đứng im.",
+     "state": {
+      "B1": true,
+      "B2": true,
+      "B3": false,
+      "S1": true,
+      "M1": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm chỗ đang hở",
+    "look": "Đường ngang trên cùng. Màu cam là đoạn đang thông.",
+    "choose": "Để nguyên mọi nút.",
+    "press": "Giữ nút **S1**.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường cam dừng ngay trước S0. Motor DỪNG, đèn H1 SÁNG.",
+    "ifWrong": "Motor chạy nghĩa là bạn đã đổi các nút. Tải lại trang để về ban đầu."
+   },
+   {
+    "do": "Cho đủ điều kiện",
+    "look": "Đèn H1 dưới sơ đồ.",
+    "choose": "Chọn lần lượt S0, B1, B2, B3.",
+    "press": "Bấm mỗi nút **một lần**.",
+    "input": "Không cần nhập số.",
+    "expect": "Bấm xong nút cuối cùng thì H1 TẮT.",
+    "ifWrong": "H1 còn sáng thì xem đường cam dừng trước tiếp điểm nào, nút đó chưa đúng."
+   },
+   {
+    "do": "Chạy motor",
+    "look": "Vòng tròn M1 bên phải.",
+    "choose": "Giữ nguyên bốn nút vừa bật.",
+    "press": "Giữ nút **S1**.",
+    "input": "Không cần nhập số.",
+    "expect": "M1 chuyển vàng, dòng chữ báo CHẠY.",
+    "ifWrong": "M1 không vàng thì kiểm tra H1 đã tắt chưa."
+   },
+   {
+    "do": "Thử mất vít",
+    "look": "Vòng tròn M1.",
+    "choose": "Chọn B3.",
+    "press": "Bấm **B3** một lần để tắt, rồi giữ **S1**.",
+    "input": "Không cần nhập số.",
+    "expect": "Motor DỪNG, H1 SÁNG lại.",
+    "ifWrong": "Motor còn chạy thì B3 vẫn đang bật."
+   },
+   {
+    "do": "Viết một câu báo lỗi",
+    "look": "Ví dụ ở mục 9.",
+    "choose": "Chọn một lỗi bạn từng gặp ở xưởng.",
+    "press": "Không nhấn nút. Viết ra giấy.",
+    "input": "Đủ 5 ý: lúc nào, máy nào, màn hình ghi gì, mắt thấy gì, vừa thay đổi gì.",
+    "expect": "Người khác đọc là biết đi tới đúng chỗ.",
+    "ifWrong": "Thiếu ý nào thì ghi \"chưa rõ\", đừng đoán."
+   }
+  ]
+ },
+ "expected": [
+  "Bốn việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Có một câu báo lỗi đủ 5 ý."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nhấn Reset nhiều lần cho máy chạy tiếp",
+   "why": "Reset làm mất dòng chữ lỗi.",
+   "fix": "Ghi hoặc chụp lại dòng lỗi **trước** khi Reset. Lỗi quay lại lần hai thì dừng và báo."
+  },
+  {
+   "wrong": "Lấy vít NG ra, bắt lại vào lỗ cũ",
+   "why": "Muốn cứu sản phẩm.",
+   "fix": "Ren có thể đã hỏng. Để riêng sản phẩm và làm theo quy định hàng lỗi của nhà máy."
+  },
+  {
+   "wrong": "Thay thử mũi vít, rồi thay cảm biến, rồi chỉnh lực",
+   "why": "Đoán thay vì nhìn.",
+   "fix": "Đi theo cây câu hỏi. Mỗi lần chỉ đổi **một** thứ thì mới biết cái gì là nguyên nhân."
+  }
+ ],
+ "check": [
+  "Xếp nhóm: \"Phễu đầy vít, ray có vít, đầu hút trống\". Đáp án: cấp vít, nghi bộ tách hoặc ống hút.",
+  "Xếp nhóm: \"Đèn đỏ, mọi thứ đứng im, nút đỏ đang lún xuống\". Đáp án: liên động."
+ ],
+ "mnemonic": "**Cửa – Cấp – Siết – Cảm.** Hỏi đúng thứ tự đó.",
+ "remember": "Ghi lỗi trước, Reset sau. Nhìn trước, đoán sau.",
+ "quiz": [
+  {
+   "q": "Máy đứng im, không có lệnh nào chạy. Xem gì trước?",
+   "options": [
+    "Dừng khẩn cấp, cửa che và áp suất khí",
+    "Tháo motor ra xem",
+    "Thay cảm biến",
+    "Tăng lực siết"
+   ],
+   "answer": 0,
+   "explain": "Các điều kiện liên động dễ nhìn và hay gặp nhất."
+  },
+  {
+   "q": "Mô-men đủ, góc thiếu, đầu vít nhô cao. Nhóm lỗi nào?",
+   "options": [
+    "Siết vít, nghi chéo ren hoặc vật lạ",
+    "Liên động",
+    "Hết vít",
+    "Mất điện"
+   ],
+   "answer": 0,
+   "explain": "Vít kẹt sớm nên quay chưa đủ vòng."
+  },
+  {
+   "q": "NG luôn xảy ra ở lỗ số 3. Nghĩ tới điều gì?",
+   "options": [
+    "Toạ độ lỗ số 3 hoặc lỗ đó trên phôi bị lỗi",
+    "Lô vít xấu",
+    "Bơm hút yếu",
+    "Phễu rung mạnh"
+   ],
+   "answer": 0,
+   "explain": "Vít xấu hay hút yếu thì lỗi rải ở mọi lỗ."
+  },
+  {
+   "q": "Cửa hay báo hở làm máy dừng. Cách nào đúng?",
+   "options": [
+    "Báo kỹ thuật kiểm tra công tắc cửa và bản lề",
+    "Dán nam châm vào công tắc cửa",
+    "Nối tắt hai dây công tắc",
+    "Tháo luôn cánh cửa"
+   ],
+   "answer": 0,
+   "explain": "Khoá liên động bảo vệ người. Không bao giờ vô hiệu hoá."
+  },
+  {
+   "q": "Trước khi nhấn Reset nên làm gì?",
+   "options": [
+    "Ghi hoặc chụp lại dòng báo lỗi",
+    "Tắt đèn",
+    "Đổ thêm vít",
+    "Mở cửa máy"
+   ],
+   "answer": 0,
+   "explain": "Reset xong dòng lỗi có thể mất, người sửa không còn manh mối."
+  }
+ ],
+ "symbols": [
+  "dung-khan",
+  "khoa-lien-dong",
+  "cb-tu",
+  "w-kep-tay"
+ ],
+ "sources": [
+  {
+   "title": "Assembly Magazine: tìm lỗi quá trình bắt vít",
+   "url": "https://www.assemblymag.com/articles/98679-troubleshooting-the-screwdriving-process"
+  },
+  {
+   "title": "Atlas Copco: giới hạn góc quay khi vặn vít xuống",
+   "url": "https://picontent.atlascopco.com/cont/external/short/html/Power_Focus_8/en-US/60880523.html"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

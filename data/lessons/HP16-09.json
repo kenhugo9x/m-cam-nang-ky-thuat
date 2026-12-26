@@ -1,0 +1,640 @@
+{
+ "id": "HP16-09",
+ "title": "Phân tích hệ thống laser",
+ "minutes": 25,
+ "summary": "Máy laser chỉ được phát tia khi đủ mọi điều kiện an toàn. Mất một điều kiện là tắt ngay.",
+ "keywords": [
+  "laser",
+  "khắc laser",
+  "khoá liên động",
+  "cửa che",
+  "CAJO",
+  "đánh dấu",
+  "sẵn sàng",
+  "class 4"
+ ],
+ "goals": [
+  "Kể được các khối của một hệ thống đánh dấu laser.",
+  "Hiểu chuỗi điều kiện SẴN SÀNG và ĐÁNH DẤU.",
+  "Phân tích được lỗi không đánh dấu mà không mở cửa che."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Lò vi sóng chỉ chạy khi cửa đóng. Mở cửa là tắt ngay, đóng lại cũng không tự chạy, phải nhấn nút. Máy laser dùng đúng cách nghĩ đó, nhưng hậu quả nếu sai nặng hơn nhiều."
+  },
+  "Hệ thống đánh dấu laser gồm: **nguồn laser** tạo tia, **đầu laser** lái tia vẽ thành chữ, **bộ điều khiển và phần mềm** cho biết vẽ gì, **cảm biến** báo có hàng, **hút khói** và **cửa che có khoá liên động**.",
+  {
+   "type": "note",
+   "text": "Bài này nói về hệ thống laser **nói chung**. Máy CAJO ở xưởng bạn có thể có thêm hoặc bớt bộ phận. Trước khi thao tác thật, hãy xem **nhãn model** trên máy và hỏi sổ tay đúng model đó. Bài không đưa ra công suất, tốc độ hay thông số nào vì chúng phụ thuộc model."
+  },
+  {
+   "type": "warn",
+   "text": "Tia laser công nghiệp có thể **làm mù mắt vĩnh viễn**, kể cả tia phản xạ, và nhiều loại **mắt không nhìn thấy**. Không nhìn vào vùng đánh dấu qua khe hở. Không che, chèn, nối tắt công tắc cửa. Không mở vỏ nguồn laser. Khói khi khắc cũng độc."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-09-cau-tao.svg",
+  "caption": "Các khối của hệ thống đánh dấu laser",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Bộ điều khiển và phần mềm",
+    "desc": "Chứa nội dung cần in, ra lệnh phát tia đúng lúc."
+   },
+   {
+    "n": 2,
+    "vi": "Nguồn laser",
+    "desc": "Tạo ra tia. Chỉ người được hãng đào tạo mới được mở."
+   },
+   {
+    "n": 3,
+    "vi": "Đầu laser",
+    "desc": "Gương quét lái tia đi vẽ từng nét."
+   },
+   {
+    "n": 4,
+    "vi": "Kính bảo vệ và thấu kính",
+    "desc": "Gom tia vào đúng mặt sản phẩm. Bẩn thì nét mờ."
+   },
+   {
+    "n": 5,
+    "vi": "Cảm biến B1",
+    "desc": "Báo sản phẩm đã tới đúng chỗ."
+   },
+   {
+    "n": 6,
+    "vi": "Công tắc khoá liên động",
+    "desc": "Cửa hở là cắt phép phát tia."
+   },
+   {
+    "n": 7,
+    "vi": "Cửa che",
+    "desc": "Giữ tia và khói ở bên trong."
+   },
+   {
+    "n": 8,
+    "vi": "Bộ hút khói",
+    "desc": "Hút khói và bụi sinh ra khi khắc."
+   },
+   {
+    "n": 9,
+    "vi": "Sản phẩm",
+    "desc": "Vật liệu và khoảng cách phải đúng cài đặt."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Laser marking",
+   "say": "lây-zờ ma-kinh",
+   "vi": "Đánh dấu bằng laser"
+  },
+  {
+   "en": "Interlock",
+   "say": "in-tờ-lóc",
+   "vi": "Khoá liên động"
+  },
+  {
+   "en": "Ready",
+   "say": "re-đi",
+   "vi": "Sẵn sàng"
+  },
+  {
+   "en": "Enclosure",
+   "say": "in-clâu-dờ",
+   "vi": "Buồng che"
+  },
+  {
+   "en": "Fume extraction",
+   "say": "phiu-m ích-xtrác-sần",
+   "vi": "Hút khói"
+  },
+  {
+   "en": "Trigger",
+   "say": "tri-gờ",
+   "vi": "Tín hiệu kích, ra lệnh bắt đầu"
+  },
+  {
+   "en": "Job",
+   "say": "giốp",
+   "vi": "Nội dung, bài in"
+  }
+ ],
+ "principle": [
+  "Có **hai cửa ải** nối tiếp nhau:",
+  {
+   "type": "list",
+   "items": [
+    "**SẴN SÀNG (SS):** cửa đóng, hút khói chạy, đã nhận nội dung, và người vận hành nhấn S1. Trạng thái này tự giữ.",
+    "**ĐÁNH DẤU (L1):** đang SẴN SÀNG, B1 thấy sản phẩm, và sản phẩm này chưa được in."
+   ],
+   "ordered": true
+  },
+  "**Mở cửa giữa chừng:** SS mất, tia tắt ngay. Đóng cửa lại máy **không** tự in tiếp. Phải nhấn S1. Sản phẩm in dở bị khoá lại, phải lấy ra và loại riêng.",
+  "**Chống in hai lần:** in xong, ô nhớ XONG giữ cho tới khi sản phẩm rời đi, nên tia không phát lại lên cùng một sản phẩm.",
+  {
+   "type": "note",
+   "text": "Máy thật cắt tia bằng **mạch an toàn riêng**, không chỉ bằng chương trình. Mô phỏng chỉ cho thấy thứ tự suy nghĩ."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-09-so-do.svg",
+  "caption": "Chuỗi điều kiện trước khi phát tia",
+  "blocks": [
+   "Bốn ô trên cùng nối bằng chữ **VÀ**: thiếu một ô là không SẴN SÀNG.",
+   "Đường đứt màu đỏ: mở cửa ở bất cứ lúc nào cũng tắt tia và quay về đầu."
+  ]
+ },
+ "example": [
+  "Hàng chạy qua mà không có chữ. Đứng **ngoài** cửa che, đọc màn hình và đèn:",
+  {
+   "type": "table",
+   "head": [
+    "Thấy gì",
+    "Nghĩ tới"
+   ],
+   "rows": [
+    [
+     "Màn hình báo cửa mở",
+     "Cửa chưa kín, công tắc cửa lệch"
+    ],
+    [
+     "Báo không có nội dung hoặc mất kết nối",
+     "Dây mạng, máy tính, chưa chọn bài in"
+    ],
+    [
+     "Sẵn sàng, đèn B1 không sáng",
+     "Cảm biến lệch, bẩn, hàng đi sai vị trí"
+    ],
+    [
+     "Báo đang in nhưng chữ mờ hoặc không có",
+     "Kính bẩn, sai khoảng cách, nguồn yếu: gọi người có thẩm quyền"
+    ]
+   ]
+  },
+  "Ba dòng đầu người vận hành có thể kiểm tra từ bên ngoài. Dòng cuối thì **dừng lại và gọi kỹ thuật**."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng** để hiểu trình tự. Không thử trên máy thật, không đưa tay vào vùng máy, không vô hiệu hoá cửa che, rèm quang hay nút dừng khẩn cấp. Riêng laser: không mở cửa máy thật để thử khoá liên động.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: hai cửa ải trước khi phát tia",
+   "inputs": [
+    {
+     "id": "CUA",
+     "label": "Cửa che đã đóng",
+     "kind": "toggle"
+    },
+    {
+     "id": "HUT",
+     "label": "Hút khói đang chạy",
+     "kind": "toggle"
+    },
+    {
+     "id": "ND",
+     "label": "Đã nhận nội dung",
+     "kind": "toggle"
+    },
+    {
+     "id": "S1",
+     "label": "Sẵn sàng",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "DAT",
+     "label": "Đưa hàng vào",
+     "kind": "push"
+    },
+    {
+     "id": "LAY",
+     "label": "Đưa hàng ra",
+     "kind": "push"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "CUA",
+      "HUT",
+      "ND",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "SS"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "SS",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "SS",
+      "B1",
+      "!XONG",
+      "!DO"
+     ],
+     "out": {
+      "id": "L1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "L1"
+     ],
+     "out": {
+      "id": "T1",
+      "type": "ton",
+      "ms": 2000
+     }
+    },
+    {
+     "in": [
+      "B1",
+      {
+       "or": [
+        [
+         "T1"
+        ],
+        [
+         "XONG"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "XONG",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "L1"
+     ],
+     "out": {
+      "id": "dang",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!B1"
+     ],
+     "out": {
+      "id": "dang",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "dang",
+      "!L1",
+      "!XONG"
+     ],
+     "out": {
+      "id": "DO",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!B1"
+     ],
+     "out": {
+      "id": "DO",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "DAT"
+     ],
+     "out": {
+      "id": "HANG",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "LAY"
+     ],
+     "out": {
+      "id": "HANG",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "HANG"
+     ],
+     "out": {
+      "id": "B1",
+      "type": "ton",
+      "ms": 700
+     }
+    }
+   ],
+   "show": [
+    "SS",
+    "B1",
+    "L1",
+    "XONG",
+    "DO"
+   ],
+   "labels": {
+    "SS": {
+     "text": "Máy",
+     "on": "SẴN SÀNG",
+     "off": "CHƯA"
+    },
+    "B1": {
+     "text": "Cảm biến",
+     "on": "CÓ HÀNG",
+     "off": "TRỐNG"
+    },
+    "L1": {
+     "text": "Tia laser",
+     "on": "ĐANG PHÁT",
+     "off": "TẮT"
+    },
+    "XONG": {
+     "text": "Đã in xong",
+     "on": "ĐÚNG",
+     "off": "-"
+    },
+    "DO": {
+     "text": "Hàng in dở",
+     "on": "PHẢI LOẠI",
+     "off": "-"
+    }
+   },
+   "bind": {
+    "hot": {
+     "cua": [
+      "CUA"
+     ],
+     "hk": [
+      "HUT"
+     ],
+     "dk": [
+      "ND"
+     ],
+     "ng": [
+      "SS"
+     ],
+     "dau": [
+      "L1"
+     ],
+     "b1": [
+      "B1"
+     ]
+    },
+    "show": {
+     "show-tia": [
+      "L1"
+     ],
+     "show-hang": [
+      "HANG"
+     ],
+     "show-chu": [
+      "XONG"
+     ]
+    },
+    "move": {
+     "mv-hang": [
+      {
+       "when": [
+        "!HANG"
+       ],
+       "to": [
+        -56,
+        0
+       ]
+      }
+     ],
+     "mv-cua": [
+      {
+       "when": [
+        "!CUA"
+       ],
+       "to": [
+        0,
+        44
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Bật hút khói và nội dung, **để cửa mở**, nhấn S1. Máy không sẵn sàng.",
+     "state": {
+      "CUA": false,
+      "HUT": true,
+      "ND": true,
+      "S1": true,
+      "SS": false
+     }
+    },
+    {
+     "text": "Đóng cửa, nhấn S1. Máy SẴN SÀNG.",
+     "state": {
+      "CUA": true,
+      "S1": true,
+      "SS": true
+     }
+    },
+    {
+     "text": "Đưa hàng vào rồi chờ. Tia phát 2 giây, hiện chữ A12.",
+     "state": {
+      "XONG": true,
+      "L1": false,
+      "SS": true
+     }
+    },
+    {
+     "text": "Đưa hàng ra, đưa hàng mới vào, **mở cửa khi tia đang phát**. Tia tắt ngay.",
+     "state": {
+      "CUA": false,
+      "L1": false,
+      "DO": true
+     }
+    },
+    {
+     "text": "Đóng cửa lại. Máy **không** tự phát tia.",
+     "state": {
+      "CUA": true,
+      "SS": false,
+      "L1": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-09-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Thử khi cửa còn mở",
+    "look": "Ô \"SS\" và khối cam bên phải hình.",
+    "choose": "Nút **HUT**, **ND**, rồi **S1**.",
+    "press": "Bấm HUT, bấm ND, nhấn S1.",
+    "input": "Không cần nhập số.",
+    "expect": "SS CHƯA. Trên sơ đồ bậc thang, đường cam dừng ngay ở tiếp điểm CUA.",
+    "ifWrong": "SS SẴN SÀNG thì cửa đang đóng. Bấm CUA để mở."
+   },
+   {
+    "do": "Vào trạng thái sẵn sàng",
+    "look": "Ô \"SS\".",
+    "choose": "Nút **CUA**, rồi **S1**.",
+    "press": "Bấm CUA một lần, nhấn S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Cửa trong hình chạy lên khít công tắc, SS SẴN SÀNG. Tia vẫn TẮT vì chưa có hàng.",
+    "ifWrong": "CHƯA thì tìm xem HUT, ND, CUA cái nào còn tắt."
+   },
+   {
+    "do": "In một sản phẩm",
+    "look": "Vạch đỏ dưới đầu laser.",
+    "choose": "Nút **DAT**.",
+    "press": "Nhấn một lần, chờ khoảng 3 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "Tia phát, rồi tắt, chữ A12 hiện trên hàng. Hàng còn đó nhưng tia không phát lại.",
+    "ifWrong": "Không có tia thì xem SS còn không."
+   },
+   {
+    "do": "Mở cửa giữa chừng",
+    "look": "Vạch đỏ và ô \"DO\".",
+    "choose": "Nút **LAY**, **DAT**, rồi **CUA**.",
+    "press": "Nhấn LAY, nhấn DAT, khi tia vừa hiện thì bấm CUA.",
+    "input": "Không cần nhập số.",
+    "expect": "Tia tắt **ngay**. DO báo PHẢI LOẠI.",
+    "ifWrong": "Chữ đã hiện thì bạn bấm CUA chậm. Làm lại."
+   },
+   {
+    "do": "Chạy lại đúng cách",
+    "look": "Ô \"SS\" và \"DO\".",
+    "choose": "Nút **CUA**, **LAY**, rồi **S1**.",
+    "press": "Đóng cửa, đưa hàng dở ra, nhấn S1.",
+    "input": "Không cần nhập số.",
+    "expect": "DO về \"-\", SS SẴN SÀNG, chờ sản phẩm mới.",
+    "ifWrong": "Nhấn S1 mà không LAY thì tia vẫn không phát, vì hàng dở chưa được lấy ra."
+   }
+  ]
+ },
+ "expected": [
+  "Năm việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Kể được hai cửa ải và từng điều kiện.",
+  "Biết tìm nhãn model trên máy ở xưởng và hỏi sổ tay đúng model."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dán hoặc chèn công tắc cửa để xem tia cho rõ",
+   "why": "Tò mò hoặc muốn chỉnh nhanh.",
+   "fix": "Tuyệt đối không. Mắt hỏng không chữa lại được. Báo ngay nếu thấy ai làm."
+  },
+  {
+   "wrong": "Chữ mờ thì tăng công suất",
+   "why": "Nghĩ tia yếu.",
+   "fix": "Kính bẩn và sai khoảng cách hay gặp hơn. Gọi người phụ trách."
+  },
+  {
+   "wrong": "Lấy thông số của máy khác áp vào",
+   "why": "Cùng hãng nên tưởng giống nhau.",
+   "fix": "Mỗi model, mỗi vật liệu một cài đặt. Dùng sổ tay đúng model."
+  }
+ ],
+ "check": [
+  "Che chữ trên sơ đồ, đọc lại bốn điều kiện của SẴN SÀNG.",
+  "Trả lời: hút khói tự nhiên tắt khi đang in, máy phải làm gì? Đáp án: tắt tia ngay, vì mất một điều kiện SẴN SÀNG."
+ ],
+ "mnemonic": "**Cửa, khói, chữ, nút, rồi mới tới hàng.**",
+ "remember": "Cửa che mở thì tia phải tắt, và đóng lại không được tự phát.",
+ "quiz": [
+  {
+   "q": "Mở cửa che khi tia đang phát, máy đúng phải làm gì?",
+   "options": [
+    "Tắt tia ngay",
+    "In nốt rồi mới tắt",
+    "Phát mạnh hơn",
+    "Chỉ kêu bíp"
+   ],
+   "answer": 0,
+   "explain": "Khoá liên động cắt phép phát tia tức thì."
+  },
+  {
+   "q": "Vì sao không được nhìn tia laser phản xạ?",
+   "options": [
+    "Tia phản xạ vẫn có thể làm hỏng mắt",
+    "Vì chói một chút",
+    "Vì làm mờ chữ",
+    "Vì tia phản xạ luôn màu đỏ"
+   ],
+   "answer": 0,
+   "explain": "Với laser mạnh, cả tia tán xạ cũng nguy hiểm, và có loại mắt không nhìn thấy."
+  },
+  {
+   "q": "Máy SẴN SÀNG, hàng tới mà không in, đèn B1 không sáng. Nghi gì?",
+   "options": [
+    "Cảm biến B1 lệch hoặc bẩn",
+    "Nguồn laser cháy",
+    "Hút khói hỏng",
+    "Cửa mở"
+   ],
+   "answer": 0,
+   "explain": "Thiếu tín hiệu có hàng nên máy không ra lệnh in."
+  },
+  {
+   "q": "Đóng cửa lại sau khi mở giữa chừng, điều gì đúng?",
+   "options": [
+    "Phải nhấn Sẵn sàng lại, hàng dở phải loại",
+    "Máy tự in tiếp",
+    "Hàng dở vẫn dùng được",
+    "Phải tăng công suất"
+   ],
+   "answer": 0,
+   "explain": "Tự phát tia khi vừa đóng cửa là nguy hiểm."
+  },
+  {
+   "q": "Muốn biết công suất và tốc độ khắc cho máy CAJO ở xưởng, bạn làm gì?",
+   "options": [
+    "Xem nhãn model và sổ tay đúng model",
+    "Đoán theo máy khác",
+    "Chỉnh tới mức cao nhất",
+    "Lấy số trên mạng"
+   ],
+   "answer": 0,
+   "explain": "Thông số phụ thuộc model và vật liệu."
+  }
+ ],
+ "symbols": [
+  "w-laser",
+  "khoa-lien-dong",
+  "cb-quang-3day",
+  "m-kinh",
+  "m-doc"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "OSHA Technical Manual: nguy hiểm của laser",
+   "url": "https://www.osha.gov/otm/section-3-health-hazards/chapter-6"
+  }
+ ]
+}

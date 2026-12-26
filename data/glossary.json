@@ -1334,6 +1334,600 @@
    "say": "in-xiu-lây-sần cla-x",
    "vi": "Cấp cách điện",
    "desc": "Mức nhiệt mà cách điện dây quấn chịu được."
+  },
+  {
+   "en": "Inverter",
+   "say": "in-vơ-tờ",
+   "vi": "Bộ nghịch lưu, biến tần",
+   "desc": "Mạch biến điện một chiều thành xoay chiều. Trong xưởng cũng là tên gọi của cả bộ biến tần."
+  },
+  {
+   "en": "DC bus",
+   "say": "đi-xi bớt",
+   "vi": "Mạch một chiều trung gian",
+   "desc": "Phần giữa chỉnh lưu và nghịch lưu trong biến tần, có tụ giữ điện áp cao."
+  },
+  {
+   "en": "Acceleration time",
+   "say": "ắc-xe-lờ-rây-sần tham",
+   "vi": "Thời gian tăng tốc",
+   "desc": "Số giây để biến tần tăng từ 0 tới tần số chuẩn."
+  },
+  {
+   "en": "Deceleration time",
+   "say": "đi-xe-lờ-rây-sần tham",
+   "vi": "Thời gian giảm tốc",
+   "desc": "Số giây để biến tần giảm từ tần số chuẩn về 0."
+  },
+  {
+   "en": "Servo amplifier",
+   "say": "xơ-vô am-pli-phai-ờ",
+   "vi": "Driver servo",
+   "desc": "Bộ cấp dòng cho động cơ servo và so vị trí thật với lệnh."
+  },
+  {
+   "en": "Pulse",
+   "say": "pân-x",
+   "vi": "Xung",
+   "desc": "Tín hiệu lên rồi xuống, dùng để đếm hoặc ra lệnh đi từng bước."
+  },
+  {
+   "en": "Step angle",
+   "say": "xtép eng-gồ",
+   "vi": "Góc bước",
+   "desc": "Góc quay của động cơ bước sau mỗi bước, hay gặp 1,8°."
+  },
+  {
+   "en": "Closed loop",
+   "say": "clâu-z lúp",
+   "vi": "Vòng kín",
+   "desc": "Điều khiển có tín hiệu báo về để tự sửa sai."
+  },
+  {
+   "en": "Open loop",
+   "say": "âu-pần lúp",
+   "vi": "Vòng hở",
+   "desc": "Điều khiển không có tín hiệu báo về."
+  },
+  {
+   "en": "Holding torque",
+   "say": "hâu-đinh toóc",
+   "vi": "Mô-men giữ",
+   "desc": "Sức giữ của động cơ khi đứng yên có điện."
+  },
+  {
+   "en": "Resolution",
+   "say": "re-dô-lu-sần",
+   "vi": "Độ phân giải",
+   "desc": "Phần nhỏ nhất mà thiết bị đo phân biệt được."
+  },
+  {
+   "en": "Incremental encoder",
+   "say": "in-cri-men-tồ en-câu-đờ",
+   "vi": "Encoder tương đối",
+   "desc": "Cho ra xung để đếm, mất điện thì phải về gốc."
+  },
+  {
+   "en": "Absolute encoder",
+   "say": "áp-xô-lút en-câu-đờ",
+   "vi": "Encoder tuyệt đối",
+   "desc": "Mỗi vị trí có một mã riêng, bật điện là biết."
+  },
+  {
+   "en": "Homing",
+   "say": "hâu-minh",
+   "vi": "Về gốc",
+   "desc": "Đưa trục máy về điểm mốc trước khi chạy."
+  },
+  {
+   "en": "Acknowledge",
+   "say": "ợc-no-lịt",
+   "vi": "Xác nhận",
+   "desc": "Báo rằng đã biết có cảnh báo, chưa phải là xoá lỗi."
+  },
+  {
+   "en": "Gear ratio",
+   "say": "ghia rây-si-âu",
+   "vi": "Tỉ số truyền",
+   "desc": "Số răng bánh bị động chia cho số răng bánh chủ động."
+  },
+  {
+   "en": "Pinion",
+   "say": "pi-ni-ần",
+   "vi": "Bánh răng nhỏ",
+   "desc": "Bánh răng nhỏ, thường là bánh kéo."
+  },
+  {
+   "en": "Worm gear",
+   "say": "quơm ghia",
+   "vi": "Trục vít, bánh vít",
+   "desc": "Trục có ren kéo bánh răng, giảm tốc nhiều trong một cặp."
+  },
+  {
+   "en": "Pulley",
+   "say": "pu-li",
+   "vi": "Puli",
+   "desc": "Bánh cho dây đai chạy."
+  },
+  {
+   "en": "Timing belt",
+   "say": "tham-minh ben-t",
+   "vi": "Đai răng",
+   "desc": "Dây đai có răng, không trượt."
+  },
+  {
+   "en": "Sprocket",
+   "say": "xpróc-kịt",
+   "vi": "Đĩa xích, nhông",
+   "desc": "Bánh có răng cho xích chạy."
+  },
+  {
+   "en": "Belt tension",
+   "say": "ben-t ten-sần",
+   "vi": "Độ căng đai",
+   "desc": "Mức kéo căng của dây đai."
+  },
+  {
+   "en": "Plain bearing",
+   "say": "plê-in be-rinh",
+   "vi": "Ổ trượt, bạc lót",
+   "desc": "Ổ đỡ không có bi, trục trượt trên bạc hoặc dầu."
+  },
+  {
+   "en": "Roller bearing",
+   "say": "râu-lờ be-rinh",
+   "vi": "Vòng bi đũa",
+   "desc": "Vòng bi dùng con lăn thay cho bi cầu."
+  },
+  {
+   "en": "Lead",
+   "say": "lít",
+   "vi": "Bước dẫn",
+   "desc": "Quãng đường đai ốc đi được khi vít me quay một vòng."
+  },
+  {
+   "en": "Preload",
+   "say": "pri-lâu-đ",
+   "vi": "Dự ứng lực",
+   "desc": "Ép sẵn cho hết khe hở trong vít me, ray hoặc vòng bi."
+  },
+  {
+   "en": "Rack and pinion",
+   "say": "rách en pi-ni-ần",
+   "vi": "Thanh răng, bánh răng",
+   "desc": "Cơ cấu biến quay thành đi thẳng."
+  },
+  {
+   "en": "Cam",
+   "say": "kem",
+   "vi": "Cam",
+   "desc": "Đĩa không tròn đều, nâng hạ cần đẩy khi quay."
+  },
+  {
+   "en": "Crank",
+   "say": "crenh-k",
+   "vi": "Tay quay",
+   "desc": "Chi tiết có chốt lệch tâm, dùng để biến quay thành đi tới đi lui."
+  },
+  {
+   "en": "Misalignment",
+   "say": "mít-ờ-lai-mần",
+   "vi": "Lệch trục",
+   "desc": "Hai trục hoặc hai puli không thẳng hàng."
+  },
+  {
+   "en": "Dial indicator",
+   "say": "đai-ồ in-đi-kây-tờ",
+   "vi": "Đồng hồ so",
+   "desc": "Dụng cụ đo độ xê dịch rất nhỏ."
+  },
+  {
+   "en": "Vibratory bowl feeder",
+   "say": "vai-brờ-tơ-ri bâu phi-đờ",
+   "vi": "Phễu rung cấp vít",
+   "desc": "Phễu rung nhẹ để vít tự bò lên và xếp thẳng hàng."
+  },
+  {
+   "en": "Escapement",
+   "say": "ít-xờ-kếp-mần",
+   "vi": "Bộ tách từng con",
+   "desc": "Cơ cấu chỉ cho một con vít đi qua mỗi lần."
+  },
+  {
+   "en": "Screwdriver bit",
+   "say": "x-cờ-ru đrai-vờ bít",
+   "vi": "Mũi vít",
+   "desc": "Phần cắm vào rãnh đầu vít. Mòn dần nên phải thay định kỳ."
+  },
+  {
+   "en": "Clamp force",
+   "say": "clem pho-x",
+   "vi": "Lực kẹp",
+   "desc": "Lực giữ hai chi tiết ép vào nhau sau khi siết vít."
+  },
+  {
+   "en": "Cross-threading",
+   "say": "cờ-ro-x thờ-re-đinh",
+   "vi": "Chéo ren",
+   "desc": "Vít vào lệch, kẹt sớm khi quay chưa đủ vòng."
+  },
+  {
+   "en": "Stripped thread",
+   "say": "x-tríp thờ-re-đ",
+   "vi": "Tuôn ren, cháy ren",
+   "desc": "Ren đã hỏng, vít quay mãi không chặt."
+  },
+  {
+   "en": "Cam-out",
+   "say": "cem-ao",
+   "vi": "Trượt mũi vít",
+   "desc": "Mũi vít bật ra khỏi rãnh, làm toét đầu vít."
+  },
+  {
+   "en": "Vacuum sensor",
+   "say": "va-kiu-ầm xen-xờ",
+   "vi": "Cảm biến chân không",
+   "desc": "Đo áp suất hút để biết đầu hút đã giữ được vít chưa."
+  },
+  {
+   "en": "Home position",
+   "say": "hôm pờ-zi-sần",
+   "vi": "Vị trí gốc",
+   "desc": "Điểm số 0 của trục, máy chạy về đây để biết mình ở đâu."
+  },
+  {
+   "en": "No good (NG)",
+   "say": "nâu gút",
+   "vi": "Không đạt",
+   "desc": "Chữ hay hiện trên màn hình khi sản phẩm bị lỗi."
+  },
+  {
+   "en": "Jam",
+   "say": "chem",
+   "vi": "Kẹt",
+   "desc": "Vật liệu hoặc chi tiết bị mắc lại, không đi tiếp được."
+  },
+  {
+   "en": "Time-out",
+   "say": "tham-ao",
+   "vi": "Quá thời gian chờ",
+   "desc": "Máy ra lệnh nhưng chờ mãi không thấy cảm biến xác nhận."
+  },
+  {
+   "en": "Ram",
+   "say": "rem",
+   "vi": "Đầu ép, bàn trượt",
+   "desc": "Phần đi lên đi xuống của máy ép."
+  },
+  {
+   "en": "Die",
+   "say": "đai",
+   "vi": "Khuôn",
+   "desc": "Dụng cụ tạo hình cho sản phẩm, thường có nửa trên và nửa dưới."
+  },
+  {
+   "en": "Punch",
+   "say": "păn-ch",
+   "vi": "Chày",
+   "desc": "Nửa khuôn trên, ấn vào sản phẩm."
+  },
+  {
+   "en": "Press fit",
+   "say": "prét phít",
+   "vi": "Lắp ép chặt",
+   "desc": "Ép chi tiết vào lỗ hơi nhỏ hơn nó để giữ chặt, không cần vít."
+  },
+  {
+   "en": "Two-hand control",
+   "say": "tu hen-đ cần-trâu",
+   "vi": "Nút điều khiển hai tay",
+   "desc": "Phải dùng cả hai tay để ép, nhờ vậy tay không nằm trong khuôn."
+  },
+  {
+   "en": "Hydraulic power unit",
+   "say": "hai-đro-lích pao-ờ diu-nít",
+   "vi": "Bộ nguồn thủy lực",
+   "desc": "Cụm gồm thùng dầu, bơm, motor và van."
+  },
+  {
+   "en": "Force-displacement curve",
+   "say": "pho-x đít-pờ-lây-x-mần cơ-v",
+   "vi": "Đường cong lực theo vị trí",
+   "desc": "Hình cho biết lực ở từng vị trí của đầu ép."
+  },
+  {
+   "en": "Tolerance",
+   "say": "to-lơ-rần-x",
+   "vi": "Khoảng cho phép",
+   "desc": "Khoảng sai lệch mà sản phẩm vẫn đạt."
+  },
+  {
+   "en": "Decompression",
+   "say": "đi-cầm-pre-sần",
+   "vi": "Xả áp từ từ",
+   "desc": "Hạ áp suất dầu dần dần trước khi đầu ép đi lên."
+  },
+  {
+   "en": "Internal leakage",
+   "say": "in-tơ-nồ li-kích",
+   "vi": "Rò bên trong",
+   "desc": "Dầu hoặc khí lọt qua phớt bên trong, mắt không thấy."
+  },
+  {
+   "en": "Safety block",
+   "say": "xây-phờ-ti blóc",
+   "vi": "Khối chèn đỡ",
+   "desc": "Khối cứng chèn giữ đầu ép khi sửa khuôn, tránh sập xuống."
+  },
+  {
+   "en": "Laser class",
+   "say": "lây-dờ cờ-lát",
+   "vi": "Cấp an toàn laser",
+   "desc": "Số ghi trên nhãn. Class 1 an toàn khi còn che kín, Class 4 nguy hiểm nhất."
+  },
+  {
+   "en": "Wavelength",
+   "say": "uây-leng",
+   "vi": "Bước sóng",
+   "desc": "Con số cho biết loại ánh sáng. Dùng để chọn kính bảo vệ đúng loại."
+  },
+  {
+   "en": "Laser source",
+   "say": "lây-dờ xo-x",
+   "vi": "Nguồn laser",
+   "desc": "Bộ phận tạo ra tia laser."
+  },
+  {
+   "en": "Fiber laser",
+   "say": "phai-bờ lây-dờ",
+   "vi": "Laser sợi quang",
+   "desc": "Loại nguồn tạo tia bằng sợi quang, hay dùng cho kim loại."
+  },
+  {
+   "en": "Galvo scanner",
+   "say": "gan-vâu x-ke-nờ",
+   "vi": "Bộ gương quét",
+   "desc": "Hai gương nhỏ xoay rất nhanh để chỉ hướng tia."
+  },
+  {
+   "en": "F-theta lens",
+   "say": "ép-thê-tờ len-z",
+   "vi": "Thấu kính quét phẳng",
+   "desc": "Gom tia thành chấm nhỏ trên cả một mặt phẳng."
+  },
+  {
+   "en": "Working distance",
+   "say": "uốc-kinh đít-tần-x",
+   "vi": "Khoảng cách làm việc",
+   "desc": "Khoảng cách đúng từ đầu laser tới bề mặt."
+  },
+  {
+   "en": "Data Matrix",
+   "say": "đây-tờ mây-trích",
+   "vi": "Mã ô vuông hai chiều",
+   "desc": "Mã nhỏ chứa thông tin sản phẩm, máy đọc bằng camera."
+  },
+  {
+   "en": "Contrast",
+   "say": "con-trát",
+   "vi": "Độ tương phản",
+   "desc": "Độ khác nhau giữa dấu và nền."
+  },
+  {
+   "en": "Trigger",
+   "say": "tríg-gờ",
+   "vi": "Tín hiệu bắt đầu",
+   "desc": "Tín hiệu báo cho máy bắt đầu làm việc."
+  },
+  {
+   "en": "Annealing",
+   "say": "ờ-ni-linh",
+   "vi": "Nung đổi màu",
+   "desc": "Làm nóng bề mặt cho đổi màu mà không tạo rãnh sâu."
+  },
+  {
+   "en": "Engraving",
+   "say": "in-grây-vinh",
+   "vi": "Khắc lõm",
+   "desc": "Lấy bớt vật liệu để tạo rãnh."
+  },
+  {
+   "en": "Fume extractor",
+   "say": "phiu-m ích-trắc-tờ",
+   "vi": "Máy hút khói",
+   "desc": "Hút khói và bụi sinh ra khi khắc."
+  },
+  {
+   "en": "Enclosure",
+   "say": "in-clâu-dờ",
+   "vi": "Buồng che",
+   "desc": "Vỏ kín chặn tia laser hoặc bộ phận nguy hiểm."
+  },
+  {
+   "en": "Alarm code",
+   "say": "ơ-lam câu-đ",
+   "vi": "Mã lỗi",
+   "desc": "Số hoặc chữ ngắn máy hiện ra khi dừng. Mỗi máy có bảng mã riêng, phải tra đúng sổ tay."
+  },
+  {
+   "en": "Test lead",
+   "say": "tét-xt lít",
+   "vi": "Que đo",
+   "desc": "Dây có đầu nhọn cắm vào đồng hồ vạn năng để chạm vào điểm cần đo."
+  },
+  {
+   "en": "Range",
+   "say": "rên-ch",
+   "vi": "Thang đo",
+   "desc": "Khoảng giá trị mà đồng hồ hoặc cảm biến đo được."
+  },
+  {
+   "en": "Loose connection",
+   "say": "lu-xờ cờ-néc-sần",
+   "vi": "Tiếp xúc lỏng",
+   "desc": "Dây hoặc giắc không chặt, hay gây lỗi lúc có lúc không."
+  },
+  {
+   "en": "Five whys",
+   "say": "phai-v oai-z",
+   "vi": "Năm lần hỏi vì sao",
+   "desc": "Cách hỏi liên tiếp để đi từ hiện tượng tới nguyên nhân gốc."
+  },
+  {
+   "en": "Fishbone diagram",
+   "say": "phít-bâun đai-ơ-gram",
+   "vi": "Sơ đồ xương cá",
+   "desc": "Hình giúp nhìn đủ các hướng nguyên nhân: người, máy, vật liệu, cách làm, môi trường."
+  },
+  {
+   "en": "Incident report",
+   "say": "in-xi-đần ri-po-t",
+   "vi": "Báo cáo sự cố",
+   "desc": "Bản ghi máy nào, lúc nào, chuyện gì, vì sao và ngăn lặp lại ra sao."
+  },
+  {
+   "en": "Downtime",
+   "say": "đao-tham",
+   "vi": "Thời gian máy dừng",
+   "desc": "Khoảng thời gian máy không sản xuất được."
+  },
+  {
+   "en": "Checklist",
+   "say": "chéc-lít-xt",
+   "vi": "Phiếu kiểm tra",
+   "desc": "Danh sách các điểm phải xem kèm tiêu chuẩn đạt."
+  },
+  {
+   "en": "Lubrication",
+   "say": "lu-bri-kê-sần",
+   "vi": "Bôi trơn",
+   "desc": "Cho dầu hoặc mỡ vào chỗ cọ xát để bớt mòn, bớt nóng."
+  },
+  {
+   "en": "Stored energy",
+   "say": "xto-đ e-nơ-ji",
+   "vi": "Năng lượng còn tích lại",
+   "desc": "Khí nén, lò xo, tụ điện, vật treo cao vẫn nguy hiểm sau khi tắt điện."
+  },
+  {
+   "en": "Control circuit",
+   "say": "cần-trâu xơ-kịt",
+   "vi": "Mạch điều khiển",
+   "desc": "Mạch nhỏ quyết định khi nào máy chạy."
+  },
+  {
+   "en": "Jog",
+   "say": "giốc",
+   "vi": "Chạy nhấp",
+   "desc": "Giữ nút thì chạy, thả nút thì dừng."
+  },
+  {
+   "en": "Series",
+   "say": "xia-ri-z",
+   "vi": "Nối tiếp",
+   "desc": "Các phần tử nối đuôi nhau trên một đường. Hở một chỗ là mất cả mạch."
+  },
+  {
+   "en": "Parallel",
+   "say": "pa-rơ-leo",
+   "vi": "Song song",
+   "desc": "Các nhánh nằm cạnh nhau. Một nhánh thông là điện đi được."
+  },
+  {
+   "en": "Fail-safe",
+   "say": "phê-l xếp",
+   "vi": "Hỏng theo hướng an toàn",
+   "desc": "Khi có hỏng hóc như đứt dây thì máy dừng chứ không chạy."
+  },
+  {
+   "en": "Forward",
+   "say": "pho-quợt",
+   "vi": "Chiều thuận",
+   "desc": "Chiều quay hoặc chiều chạy được chọn làm chiều chính."
+  },
+  {
+   "en": "Reverse",
+   "say": "ri-vơ-s",
+   "vi": "Chiều nghịch",
+   "desc": "Chiều ngược với chiều thuận."
+  },
+  {
+   "en": "Phase sequence",
+   "say": "phê-z xi-quần-xờ",
+   "vi": "Thứ tự pha",
+   "desc": "Thứ tự ba pha tới động cơ. Đổi hai pha thì động cơ quay ngược."
+  },
+  {
+   "en": "Mechanical interlock",
+   "say": "mơ-ca-ni-cồ in-tờ-lóc",
+   "vi": "Khoá cơ khí",
+   "desc": "Thanh gạt chặn không cho hai khởi động từ cùng đóng."
+  },
+  {
+   "en": "Automatic restart",
+   "say": "o-tơ-ma-tíc ri-xta-t",
+   "vi": "Tự khởi động lại",
+   "desc": "Máy tự chạy tiếp khi đủ điều kiện, có thể gây bất ngờ."
+  },
+  {
+   "en": "Timeout",
+   "say": "tham-ao",
+   "vi": "Quá thời gian cho phép",
+   "desc": "Chờ lâu hơn mức đặt nên máy báo lỗi."
+  },
+  {
+   "en": "Extend",
+   "say": "ích-xten-đ",
+   "vi": "Đi ra",
+   "desc": "Cần xi lanh đi ra ngoài."
+  },
+  {
+   "en": "Retract",
+   "say": "ri-trắc-t",
+   "vi": "Rút về",
+   "desc": "Cần xi lanh đi vào trong."
+  },
+  {
+   "en": "Sequence control",
+   "say": "xi-quần-xờ cần-trâu",
+   "vi": "Điều khiển trình tự",
+   "desc": "Các bước chạy lần lượt, xong bước này mới sang bước sau."
+  },
+  {
+   "en": "Transition",
+   "say": "tran-zi-sần",
+   "vi": "Điều kiện chuyển bước",
+   "desc": "Tín hiệu phải có để máy sang bước kế tiếp."
+  },
+  {
+   "en": "Clamp",
+   "say": "clam",
+   "vi": "Kẹp",
+   "desc": "Cơ cấu giữ chặt sản phẩm."
+  },
+  {
+   "en": "Dwell time",
+   "say": "đuê-l tham",
+   "vi": "Thời gian giữ",
+   "desc": "Thời gian đứng yên tại chỗ, ví dụ để giữ lực ép."
+  },
+  {
+   "en": "Pressure switch",
+   "say": "pre-sờ xuých",
+   "vi": "Công tắc áp suất",
+   "desc": "Đóng hoặc mở tiếp điểm khi áp suất tới mức đặt."
+  },
+  {
+   "en": "Cross-thread",
+   "say": "crót-thrét",
+   "vi": "Lệch ren",
+   "desc": "Vít vào nghiêng, cứng sớm khi chưa vào hết."
+  },
+  {
+   "en": "Fume extraction",
+   "say": "phiu-m ích-xtrác-sần",
+   "vi": "Hút khói",
+   "desc": "Hệ thống hút khói và bụi sinh ra khi khắc laser hoặc hàn."
   }
  ]
 }

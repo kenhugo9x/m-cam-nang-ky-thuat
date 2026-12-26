@@ -1,0 +1,553 @@
+{
+ "id": "HP15-03",
+ "title": "Kiểm tra cảm biến và tín hiệu PLC",
+ "minutes": 22,
+ "summary": "So đèn trên cảm biến với đèn ngõ vào PLC là biết lỗi nằm ở cảm biến hay ở dây.",
+ "keywords": [
+  "kiểm tra cảm biến",
+  "đèn ngõ vào",
+  "đèn ngõ ra",
+  "input LED",
+  "PLC",
+  "đứt dây",
+  "lệch cảm biến"
+ ],
+ "goals": [
+  "Biết ba cặp đèn cần nhìn: cảm biến, ngõ vào, ngõ ra.",
+  "Dùng đèn để chỉ ra đoạn bị hỏng.",
+  "Biết thử cảm biến mà không đưa tay vào máy."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn nhờ em nhắn mẹ: \"Khách tới rồi\". Mẹ không ra. Có ba khả năng: em không thấy khách, em nhắn mà mẹ không nghe, hoặc mẹ nghe nhưng đang bận. Cảm biến, dây và PLC cũng vậy."
+  },
+  "Trên đường tín hiệu có nhiều **đèn báo nhỏ**. Chúng là người làm chứng, không cần đồng hồ đo.",
+  {
+   "type": "table",
+   "head": [
+    "Đèn",
+    "Nằm ở đâu",
+    "Sáng nghĩa là"
+   ],
+   "rows": [
+    [
+     "Đèn cảm biến",
+     "Đuôi hoặc thân cảm biến",
+     "Ngõ ra của cảm biến đang bật"
+    ],
+    [
+     "Đèn ngõ vào (I)",
+     "Trên PLC",
+     "PLC đã nhận được tín hiệu"
+    ],
+    [
+     "Đèn ngõ ra (Q)",
+     "Trên PLC",
+     "Chương trình đã ra lệnh"
+    ],
+    [
+     "Đèn van",
+     "Trên giắc cắm van",
+     "Điện đã tới giắc của van"
+    ]
+   ]
+  },
+  "Cảm biến **NC** thì ngược lại: không có vật đèn sáng, có vật đèn tắt. Xem lại ở [[bai:HP06-05|bài 06-05]]. Một số cảm biến có hai đèn, một đèn chỉ báo có nguồn. Phải xem sổ tay.",
+  {
+   "type": "warn",
+   "text": "Không đưa tay, tua vít hay miếng sắt vào trong máy đang ở chế độ tự động để \"thử cảm biến\". Cảm biến sáng là máy có thể **chạy bước tiếp theo ngay**. Việc thử trên máy thật phải do người được giao, ở chế độ an toàn theo quy trình của nhà máy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp15-03-cau-tao.svg",
+  "caption": "Đường tín hiệu từ vật tới van",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Vật",
+    "desc": "Phải đúng loại và đúng khoảng cách. Cảm biến từ cảm chỉ thấy kim loại."
+   },
+   {
+    "n": 2,
+    "vi": "Mặt cảm biến",
+    "desc": "Bẩn dầu, dính phoi, lệch chỗ đều làm mất tín hiệu."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn cảm biến",
+    "desc": "Sáng khi ngõ ra cảm biến bật."
+   },
+   {
+    "n": 4,
+    "vi": "Dây tín hiệu",
+    "desc": "Thường là dây đen. Hay đứt ngầm ở chỗ bị uốn liên tục."
+   },
+   {
+    "n": 5,
+    "vi": "Đèn ngõ vào I0.0",
+    "desc": "PLC đã nhận tín hiệu."
+   },
+   {
+    "n": 6,
+    "vi": "Đèn ngõ ra Q0.0",
+    "desc": "PLC đã ra lệnh."
+   },
+   {
+    "n": 7,
+    "vi": "Dây tới van",
+    "desc": "Đưa 24 V tới cuộn điện."
+   },
+   {
+    "n": 8,
+    "vi": "Van Y1",
+    "desc": "Có đèn riêng. Có điện thì kêu \"tạch\"."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Input LED",
+   "say": "in-pút eo-i-đi",
+   "vi": "Đèn báo ngõ vào"
+  },
+  {
+   "en": "Output LED",
+   "say": "ao-pút eo-i-đi",
+   "vi": "Đèn báo ngõ ra"
+  },
+  {
+   "en": "Misaligned",
+   "say": "mít-ờ-lai-nđ",
+   "vi": "Bị lệch"
+  },
+  {
+   "en": "Broken wire",
+   "say": "brâu-cần oai-ờ",
+   "vi": "Dây đứt"
+  },
+  {
+   "en": "Loose connection",
+   "say": "lu-xờ cờ-néc-sần",
+   "vi": "Tiếp xúc lỏng"
+  },
+  {
+   "en": "Force",
+   "say": "pho-xờ",
+   "vi": "Ép tín hiệu bằng phần mềm"
+  },
+  {
+   "en": "Sensing distance",
+   "say": "xen-xing đít-tần-xờ",
+   "vi": "Khoảng cách phát hiện"
+  }
+ ],
+ "principle": [
+  "Quy tắc rất gọn: **tìm chỗ đèn trước sáng mà đèn sau không sáng.** Lỗi nằm ở giữa hai đèn đó.",
+  {
+   "type": "table",
+   "head": [
+    "Đèn cảm biến",
+    "Đèn ngõ vào",
+    "Lỗi nằm ở"
+   ],
+   "rows": [
+    [
+     "Tắt",
+     "Tắt",
+     "Vật, khoảng cách, mặt bẩn, nguồn cảm biến, hoặc cảm biến hỏng"
+    ],
+    [
+     "Sáng",
+     "Tắt",
+     "Dây tín hiệu, giắc, cầu đấu; hoặc sai loại PNP/NPN nếu vừa thay"
+    ],
+    [
+     "Sáng",
+     "Sáng",
+     "Phần này tốt. Tìm tiếp ở chương trình và ngõ ra"
+    ],
+    [
+     "Tắt",
+     "Sáng",
+     "Dây chạm nguồn, hoặc bạn đang nhìn nhầm ngõ vào"
+    ]
+   ]
+  },
+  "**Ngõ vào sáng mà ngõ ra tắt** thì PLC đang thiếu một điều kiện khác: cửa chưa đóng, chưa ở chế độ tự động, bước trước chưa xong.",
+  "**Lỗi lúc có lúc không** thường là giắc lỏng, dây gãy ngầm hoặc cảm biến ở sát giới hạn khoảng cách. Ghi lại lỗi xảy ra **khi máy đang làm động tác nào**.",
+  {
+   "type": "note",
+   "text": "Phần mềm PLC có chức năng **Force**, tức là ép một tín hiệu thành BẬT dù thật ra nó TẮT. Dùng sai có thể làm máy chạy và gây tai nạn. Người mới không dùng."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp15-03-so-do.svg",
+  "caption": "Sáu mắt xích và chỗ cần xem khi đứt",
+  "blocks": [
+   "Đọc từ trên xuống. Mắt xích đầu tiên không đạt là chỗ cần tìm, xem ô viền đỏ bên phải.",
+   "Đèn trên van sáng nhưng không nghe \"tạch\" thì điện đã tới, cuộn điện hoặc ống trượt có vấn đề."
+  ]
+ },
+ "example": [
+  "Máy đóng hộp thỉnh thoảng dừng, báo \"Chờ hộp\" dù hộp đã nằm đúng chỗ. Nhìn đèn: cảm biến **sáng**, ngõ vào **tắt**.",
+  "Vậy cảm biến tốt. Lỗi nằm giữa cảm biến và PLC. Kỹ thuật viên khoá nguồn, kiểm tra và thấy dây bị gãy ngầm ở chỗ chui qua máng xích, nơi dây bị uốn cả ngày. Thay dây loại chịu uốn và đi lại đường dây."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Chỉ làm trên màn hình. Ở máy thật, người mới chỉ **nhìn đèn, nghe tiếng, đọc màn hình** từ bên ngoài. Không mở tủ điện, không thò tay vào vùng máy, không tháo ống khí.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: ba ca hỏng, tìm bằng đèn",
+   "inputs": [
+    {
+     "id": "VAT",
+     "label": "Đưa vật lại gần",
+     "kind": "toggle",
+     "color": "green"
+    },
+    {
+     "id": "CUA",
+     "label": "Cửa che đã đóng",
+     "kind": "toggle",
+     "init": true
+    },
+    {
+     "id": "CA1",
+     "label": "Ca hỏng 1",
+     "kind": "toggle",
+     "color": "red"
+    },
+    {
+     "id": "CA2",
+     "label": "Ca hỏng 2",
+     "kind": "toggle",
+     "color": "red"
+    },
+    {
+     "id": "CA3",
+     "label": "Ca hỏng 3",
+     "kind": "toggle",
+     "color": "red"
+    }
+   ],
+   "rungs": [
+    {
+     "hidden": true,
+     "in": [
+      "VAT",
+      "!CA1"
+     ],
+     "out": {
+      "id": "B1",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "B1",
+      "!CA2"
+     ],
+     "out": {
+      "id": "I0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "I0.0",
+      "CUA"
+     ],
+     "out": {
+      "id": "Q0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Q0.0",
+      "!CA3"
+     ],
+     "out": {
+      "id": "Y1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "B1",
+    "I0.0",
+    "Q0.0",
+    "Y1"
+   ],
+   "labels": {
+    "B1": {
+     "text": "Đèn cảm biến",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "I0.0": {
+     "text": "Đèn ngõ vào",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "Q0.0": {
+     "text": "Đèn ngõ ra",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "Y1": {
+     "text": "Van",
+     "on": "KÊU \"TẠCH\"",
+     "off": "IM"
+    }
+   },
+   "bind": {
+    "hot": {
+     "b1": [
+      "B1"
+     ],
+     "van": [
+      "Y1"
+     ]
+    },
+    "show": {
+     "show-b": [
+      "B1"
+     ],
+     "show-i": [
+      "I0.0"
+     ],
+     "show-q": [
+      "Q0.0"
+     ],
+     "show-y": [
+      "Q0.0"
+     ],
+     "show-tach": [
+      "Y1"
+     ]
+    },
+    "move": {
+     "mv-vat": [
+      {
+       "when": [
+        "VAT"
+       ],
+       "to": [
+        34,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Đưa vật lại gần. Cả bốn mắt xích đều làm việc.",
+     "state": {
+      "VAT": true,
+      "Y1": true
+     }
+    },
+    {
+     "text": "Mở cửa che (bấm CUA). Ngõ vào sáng, ngõ ra **tắt**.",
+     "state": {
+      "CUA": false,
+      "I0.0": true,
+      "Q0.0": false
+     }
+    },
+    {
+     "text": "Đóng cửa, bật **Ca hỏng 1**. Đèn nào tắt đầu tiên?",
+     "state": {
+      "CUA": true,
+      "CA1": true,
+      "CA2": false,
+      "CA3": false,
+      "VAT": true,
+      "B1": false
+     }
+    },
+    {
+     "text": "Tắt ca 1, bật **Ca hỏng 2**.",
+     "state": {
+      "CUA": true,
+      "CA1": false,
+      "CA2": true,
+      "CA3": false,
+      "VAT": true,
+      "B1": true,
+      "I0.0": false
+     }
+    },
+    {
+     "text": "Tắt ca 2, bật **Ca hỏng 3**.",
+     "state": {
+      "CUA": true,
+      "CA1": false,
+      "CA2": false,
+      "CA3": true,
+      "VAT": true,
+      "Q0.0": true,
+      "Y1": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp15-03-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Xem lúc bình thường",
+    "look": "Bốn ô đèn dưới sơ đồ: B1, I0.0, Q0.0, Y1.",
+    "choose": "Nút **VAT**.",
+    "press": "Bấm VAT một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Ba đèn sáng, van kêu \"tạch\".",
+    "ifWrong": "Không sáng thì xem CUA có đang bật không và các ca hỏng đã tắt chưa."
+   },
+   {
+    "do": "Thiếu điều kiện khác",
+    "look": "Đèn Q0.0.",
+    "choose": "Nút **CUA**.",
+    "press": "Bấm CUA để mở cửa. Xem xong bấm lại để đóng.",
+    "input": "Không cần nhập số.",
+    "expect": "I0.0 vẫn sáng, Q0.0 tắt. Cảm biến không hỏng, máy chỉ thiếu điều kiện cửa.",
+    "ifWrong": "I0.0 tắt thì vật chưa ở gần. Bấm VAT."
+   },
+   {
+    "do": "Ca hỏng 1",
+    "look": "Đèn tắt **đầu tiên** tính từ trái.",
+    "choose": "Nút **CA1**.",
+    "press": "Bấm CA1. Tự trả lời rồi mới đọc tiếp.",
+    "input": "Không cần nhập số.",
+    "expect": "B1 tắt dù vật đã ở gần. Lỗi ở **cảm biến**: lệch, bẩn, mất nguồn hoặc hỏng.",
+    "ifWrong": "B1 vẫn sáng thì bạn chưa bật CA1."
+   },
+   {
+    "do": "Ca hỏng 2",
+    "look": "So B1 với I0.0.",
+    "choose": "Nút **CA2**, nhớ tắt CA1.",
+    "press": "Bấm CA1 rồi bấm CA2.",
+    "input": "Không cần nhập số.",
+    "expect": "B1 sáng, I0.0 tắt. Lỗi ở **dây tín hiệu**, giắc hoặc cầu đấu.",
+    "ifWrong": "B1 tắt thì CA1 còn bật."
+   },
+   {
+    "do": "Ca hỏng 3",
+    "look": "So Q0.0 với van Y1.",
+    "choose": "Nút **CA3**, nhớ tắt CA2.",
+    "press": "Bấm CA2 rồi bấm CA3.",
+    "input": "Không cần nhập số.",
+    "expect": "Q0.0 sáng, đèn van sáng, nhưng không có \"tạch\". Lỗi ở **cuộn điện hoặc van**.",
+    "ifWrong": "Q0.0 tắt thì CA2 còn bật hoặc cửa đang mở."
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ đúng đoạn hỏng của cả ba ca.",
+  "Năm việc trong mô phỏng đều hiện \"đã làm được\"."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy báo \"Chờ cảm biến\" là thay cảm biến",
+   "why": "Tin vào tên lỗi, không nhìn đèn.",
+   "fix": "Nhìn đèn cảm biến trước. Nó sáng thì cảm biến không phải thủ phạm."
+  },
+  {
+   "wrong": "Nhìn nhầm ngõ vào",
+   "why": "Trên PLC có hàng chục đèn giống nhau.",
+   "fix": "Tra số địa chỉ trên bản vẽ, ví dụ B1 là I0.0, rồi mới nhìn đèn."
+  },
+  {
+   "wrong": "Chỉnh cảm biến cho sát hết cỡ",
+   "why": "Nghĩ càng gần càng nhạy.",
+   "fix": "Quá gần thì vật sẽ va vào. Để đúng khoảng trong sổ tay."
+  }
+ ],
+ "check": [
+  "Tắt hết ca hỏng, nhờ người khác bật một ca, bạn chỉ nhìn đèn và nói lỗi ở đâu.",
+  "Trả lời: đèn cảm biến tắt, đèn ngõ vào sáng, nghi gì? Đáp án: nhìn nhầm ngõ vào hoặc dây chạm nguồn."
+ ],
+ "mnemonic": "**Đèn trước sáng, đèn sau tắt: lỗi nằm ở giữa.**",
+ "remember": "So hai đèn liền nhau trên đường tín hiệu để khoanh đoạn hỏng.",
+ "quiz": [
+  {
+   "q": "Đèn cảm biến sáng, đèn ngõ vào PLC tắt. Lỗi ở đâu?",
+   "options": [
+    "Dây, giắc hoặc cầu đấu giữa hai bên",
+    "Mặt cảm biến bị bẩn",
+    "Xi lanh kẹt",
+    "Thiếu khí"
+   ],
+   "answer": 0,
+   "explain": "Cảm biến đã báo nhưng tin không tới PLC."
+  },
+  {
+   "q": "Đèn ngõ vào sáng nhưng ngõ ra không sáng. Trường hợp nào hợp lý nhất?",
+   "options": [
+    "PLC đang thiếu một điều kiện khác",
+    "Cảm biến hỏng",
+    "Dây cảm biến đứt",
+    "Van bị kẹt"
+   ],
+   "answer": 0,
+   "explain": "Tín hiệu này đã đủ, nhưng ngõ ra còn cần thêm điều kiện, ví dụ cửa đóng."
+  },
+  {
+   "q": "Vật đã ở đúng chỗ, đèn cảm biến NO không sáng. Xem gì trước?",
+   "options": [
+    "Mặt cảm biến bẩn, lệch, còn nguồn không",
+    "Chương trình PLC",
+    "Van khí",
+    "Động cơ"
+   ],
+   "answer": 0,
+   "explain": "Đây là mắt xích đầu tiên, chưa cần nhìn phía sau."
+  },
+  {
+   "q": "Đèn trên van sáng, không có tiếng \"tạch\". Nghi gì?",
+   "options": [
+    "Cuộn điện hoặc ống trượt của van",
+    "Cảm biến đầu vào",
+    "Bộ nguồn chết",
+    "Cửa che mở"
+   ],
+   "answer": 0,
+   "explain": "Điện đã tới van mà van không đổi vị trí."
+  },
+  {
+   "q": "Vì sao không đưa miếng sắt vào máy đang chạy tự động để thử cảm biến?",
+   "options": [
+    "Máy có thể chạy bước tiếp theo ngay",
+    "Miếng sắt bị xước",
+    "Cảm biến hết pin",
+    "PLC tự tắt"
+   ],
+   "answer": 0,
+   "explain": "Cảm biến bật là đủ điều kiện, cơ cấu có thể di chuyển bất ngờ."
+  }
+ ],
+ "symbols": [
+  "cb-tiem-can",
+  "cb-quang-3day",
+  "ld-no",
+  "ld-out",
+  "w-tu-chay"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Control.com: đọc đèn trạng thái trên PLC",
+   "url": "https://control.com/technical-articles/troubleshooting-plcs-recognizing-visual-status-indicators-and-leds/"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "HP13-02",
+ "title": "Cấu tạo và nguyên lý tạo lực",
+ "minutes": 22,
+ "summary": "Lực ép bằng áp suất nhân diện tích. Đầu ép xuống nhanh, chạm phôi thì áp suất mới tăng.",
+ "keywords": [
+  "cấu tạo máy ép",
+  "lực ép",
+  "F = p × S",
+  "áp suất",
+  "khuôn",
+  "rèm quang",
+  "nút hai tay"
+ ],
+ "goals": [
+  "Chỉ được 9 bộ phận chính của máy ép thủy lực.",
+  "Tính được lực ép từ áp suất và đường kính pít-tông.",
+  "Kể được các giai đoạn: xuống nhanh, ép, giữ, xả áp, lên."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đứng bằng giày đế bằng trên cát thì chân lún ít. Đứng bằng giày cao gót thì gót lún sâu. Sức nặng như nhau, chỉ khác diện tích. Trong xi lanh thì ngược lại: áp suất như nhau, pít-tông càng rộng thì lực càng lớn."
+  },
+  "Bài này lấy máy ép **thủy lực** làm ví dụ. Máy khí nén có cấu tạo tương tự, chỉ khác là dùng khí.",
+  "Một máy ép luôn có ba phần:",
+  {
+   "type": "list",
+   "items": [
+    "**Phần tạo lực**: xi lanh và bộ nguồn.",
+    "**Phần chịu lực**: khung, dẫn hướng, bàn máy, khuôn.",
+    "**Phần bảo vệ người**: nút hai tay, rèm quang, cửa che, dừng khẩn cấp."
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Máy ép có thể nghiền nát tay trong chưa tới một giây. **Không đưa tay vào vùng ép**, kể cả khi máy đang đứng yên. Tắt điện chưa chắc đầu ép đã đứng yên: hết khí hoặc hở dầu thì nó có thể **tự tụt xuống**."
+  },
+  "**Nút hai tay** (Two-hand control) bắt cả hai tay ở trên nút khi đầu ép đi xuống. Nhờ vậy hai tay không thể nằm trong khuôn. **Rèm quang** (Light curtain) là hàng tia sáng: có gì cắt ngang thì máy dừng."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp13-02-cau-tao.svg",
+  "caption": "Máy ép thủy lực (rèm quang vẽ ở bên cạnh cho dễ nhìn, trên máy thật thường ở phía trước)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Khung máy",
+    "desc": "Chịu toàn bộ lực ép. Khung nứt là rất nguy hiểm."
+   },
+   {
+    "n": 2,
+    "vi": "Xi lanh dầu",
+    "desc": "Tạo lực đẩy xuống."
+   },
+   {
+    "n": 3,
+    "vi": "Bàn trượt",
+    "desc": "Mang khuôn trên. Trượt theo hai dẫn hướng ở hai bên."
+   },
+   {
+    "n": 4,
+    "vi": "Khuôn trên",
+    "desc": "Còn gọi là chày. Ép vào sản phẩm."
+   },
+   {
+    "n": 5,
+    "vi": "Khuôn dưới",
+    "desc": "Còn gọi là cối. Đỡ và định hình sản phẩm."
+   },
+   {
+    "n": 6,
+    "vi": "Rèm quang",
+    "desc": "Tia sáng bị cắt thì máy dừng."
+   },
+   {
+    "n": 7,
+    "vi": "Nút hai tay",
+    "desc": "Hai nút đặt xa nhau, phải dùng cả hai tay."
+   },
+   {
+    "n": 8,
+    "vi": "Bộ nguồn thủy lực",
+    "desc": "Thùng dầu, bơm, motor, van."
+   },
+   {
+    "n": 9,
+    "vi": "Đồng hồ áp suất",
+    "desc": "Cho biết dầu đang ép mạnh bao nhiêu."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Frame",
+   "say": "phrêm",
+   "vi": "Khung máy"
+  },
+  {
+   "en": "Slide",
+   "say": "x-lai-đ",
+   "vi": "Bàn trượt"
+  },
+  {
+   "en": "Die",
+   "say": "đai",
+   "vi": "Khuôn"
+  },
+  {
+   "en": "Punch",
+   "say": "păn-ch",
+   "vi": "Chày, khuôn trên"
+  },
+  {
+   "en": "Two-hand control",
+   "say": "tu hen-đ cần-trâu",
+   "vi": "Nút điều khiển hai tay"
+  },
+  {
+   "en": "Light curtain",
+   "say": "lai-t cơ-tần",
+   "vi": "Rèm quang"
+  },
+  {
+   "en": "Holding pressure",
+   "say": "hâu-đinh pre-sờ",
+   "vi": "Áp suất giữ"
+  },
+  {
+   "en": "Decompression",
+   "say": "đi-cầm-pre-sần",
+   "vi": "Xả áp từ từ"
+  }
+ ],
+ "principle": [
+  "Công thức lực giống [[bai:HP07-03|bài Xi lanh khí nén]]:",
+  {
+   "type": "formula",
+   "formula": "F = p × S",
+   "where": [
+    "**F** là lực ép, tính bằng niu-tơn (N). 1000 N gọi là 1 kN.",
+    "**p** là áp suất. 1 bar = 10 N/cm².",
+    "**S** là diện tích pít-tông, cm². S = 3,14 × bán kính × bán kính."
+   ],
+   "calc": "Đường kính 10 cm, bán kính 5 cm: S = 3,14 × 5 × 5 = 78,5 cm². Áp suất 100 bar = 1000 N/cm². F = 1000 × 78,5 = 78 500 N = 78,5 kN, khoảng 8 tấn."
+  },
+  "**Đi ngược lại:** cần lực F thì phải có áp suất bao nhiêu? **p = F : S**. Ví dụ cần 39 250 N: 39 250 : 78,5 = 500 N/cm² = 50 bar.",
+  "**Áp suất chỉ tăng khi bị cản.** Đầu ép đang đi không thì đồng hồ chỉ rất thấp, dù bơm chạy tốt. Chạm phôi rồi kim mới vọt lên.",
+  "**Với máy servo**, lực sinh ra từ mô-men của motor:",
+  {
+   "type": "formula",
+   "formula": "F = 6,28 × M × e : b",
+   "where": [
+    "**F** là lực, N.",
+    "**6,28** là 2 × 3,14, từ một vòng tròn.",
+    "**M** là mô-men ở trục vít, N·m.",
+    "**e** là phần còn lại sau ma sát, ví dụ 0,9.",
+    "**b** là bước vít, tức đoạn đi được sau một vòng, tính bằng **mét**."
+   ],
+   "calc": "M = 10 N·m, bước vít 10 mm = 0,01 m: F = 6,28 × 10 × 0,9 : 0,01 = 5652 N."
+  },
+  {
+   "type": "note",
+   "text": "Đây là lực tính trên giấy. Lực thật nhỏ hơn một chút vì ma sát. Không tự chỉnh áp suất theo số tính được."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp13-02-so-do.svg",
+  "caption": "Lực sinh ra trong xi lanh",
+  "blocks": [
+   "Dầu vào phía trên pít-tông, ép đều lên cả mặt pít-tông. Mỗi mũi tên đỏ là một phần nhỏ của lực.",
+   "Có hai cách để F lớn hơn: tăng **p** hoặc dùng pít-tông có **S** lớn hơn. Đường kính tăng gấp đôi thì diện tích tăng **gấp bốn**."
+  ]
+ },
+ "example": [
+  "Máy ép ghi lực 100 kN. Đồng hồ đang chỉ 60 bar khi ép, pít-tông đường kính 10 cm. Máy đang ép bao nhiêu?",
+  {
+   "type": "list",
+   "items": [
+    "p = 60 × 10 = 600 N/cm².",
+    "S = 78,5 cm².",
+    "F = 600 × 78,5 = 47 100 N = 47,1 kN."
+   ],
+   "ordered": true
+  },
+  "Vậy máy đang ép chưa tới một nửa mức tối đa. Điều đó **không phải là lỗi** nếu phiếu công nghệ chỉ cần 47 kN. Luôn so với phiếu, không so với nhãn máy."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Mô phỏng này làm trên điện thoại. Khi đứng trước máy ép thật: đứng ngoài vùng ép, chỉ nhìn. Không đưa tay vào khuôn, không che hay nối tắt rèm quang, không chèn nút hai tay.",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một lần ép, nhìn đồng hồ áp suất",
+   "diagram": "assets/diagrams/hp13-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chờ ở trên",
+     "text": "Đầu ép ở vị trí cao nhất. Áp suất thấp. Phôi đã nằm trong khuôn.",
+     "on": [
+      "phoi"
+     ],
+     "show": [
+      "show-p0"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Nhấn hai nút, xuống nhanh",
+     "text": "Hai tay giữ hai nút. Đầu ép đi không nên áp suất vẫn thấp.",
+     "on": [
+      "nut",
+      "bom",
+      "xl"
+     ],
+     "show": [
+      "show-p0"
+     ],
+     "move": {
+      "mv-dau": [
+       0,
+       40
+      ]
+     }
+    },
+    {
+     "title": "Chạm phôi, chậm lại",
+     "text": "Gặp phôi cản, áp suất bắt đầu tăng.",
+     "on": [
+      "nut",
+      "bom",
+      "xl",
+      "phoi"
+     ],
+     "show": [
+      "show-p1"
+     ],
+     "move": {
+      "mv-dau": [
+       0,
+       56
+      ]
+     }
+    },
+    {
+     "title": "Ép và giữ",
+     "text": "Áp suất tới mức đặt. Máy giữ vài giây cho sản phẩm định hình.",
+     "on": [
+      "nut",
+      "bom",
+      "xl",
+      "phoi"
+     ],
+     "show": [
+      "show-p2"
+     ],
+     "move": {
+      "mv-dau": [
+       0,
+       58
+      ]
+     }
+    },
+    {
+     "title": "Xả áp từ từ",
+     "text": "Van cho áp suất hạ dần rồi mới đi lên. Xả đột ngột sẽ gây tiếng dội và rung máy.",
+     "on": [
+      "xl"
+     ],
+     "show": [
+      "show-p1"
+     ],
+     "move": {
+      "mv-dau": [
+       0,
+       58
+      ]
+     }
+    },
+    {
+     "title": "Đi lên",
+     "text": "Dầu vào phía dưới pít-tông, đầu ép về trên. Đứng yên hẳn rồi mới lấy sản phẩm bằng dụng cụ.",
+     "on": [
+      "bom"
+     ],
+     "show": [
+      "show-p0"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem áp suất lúc đi không",
+    "look": "Kim đỏ của đồng hồ bên phải.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đầu ép đã đi xuống mà kim **vẫn nằm bên trái**.",
+    "ifWrong": "Kim đã đứng giữa thì bạn ở bước 3, bấm **Lùi**."
+   },
+   {
+    "do": "Xem áp suất khi ép",
+    "look": "Kim đỏ.",
+    "choose": "Bước 3 và 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Kim lên giữa, rồi sang phải.",
+    "ifWrong": "Kim không đổi thì xem đầu ép đã chạm miếng cam chưa."
+   },
+   {
+    "do": "Xem xả áp",
+    "look": "Kim đỏ và đầu ép.",
+    "choose": "Bước 5 và 6.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Kim hạ **trước**, đầu ép lên **sau**.",
+    "ifWrong": "Thấy hai việc cùng lúc thì bấm **Lùi** xem lại bước 5."
+   },
+   {
+    "do": "Tự tính lực",
+    "look": "Đề bài: đường kính 8 cm, áp suất 150 bar.",
+    "choose": "Dùng F = p × S. Nhớ chia đôi đường kính.",
+    "press": "Bấm 3,14 × 4 × 4 = , rồi nhân 1500.",
+    "input": "Bán kính 4, p = 1500 N/cm².",
+    "expect": "S = 50,24 cm², F = 75 360 N, khoảng 75 kN.",
+    "ifWrong": "Ra khoảng 301 000 là bạn đã dùng đường kính thay cho bán kính."
+   }
+  ]
+ },
+ "expected": [
+  "Tính được khoảng 75 kN cho bài tập.",
+  "Nói được vì sao đi không thì áp suất thấp."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy áp suất thấp lúc đi xuống là báo máy hỏng",
+   "why": "Chưa biết áp chỉ tăng khi bị cản.",
+   "fix": "Đọc đồng hồ vào lúc đang **ép và giữ**."
+  },
+  {
+   "wrong": "Chèn một nút để rảnh một tay",
+   "why": "Muốn làm nhanh.",
+   "fix": "Tuyệt đối không. Bàn tay rảnh chính là bàn tay sẽ nằm trong khuôn."
+  },
+  {
+   "wrong": "Lấy sản phẩm khi đầu ép còn đang lên",
+   "why": "Quen tay.",
+   "fix": "Chờ đứng yên hẳn, dùng kẹp hoặc nam châm có cán, theo hướng dẫn của xưởng."
+  }
+ ],
+ "check": [
+  "Tính: S = 78,5 cm², áp suất 200 bar. Đáp án: 2000 × 78,5 = 157 000 N = 157 kN.",
+  "Chỉ trên hình mục 4 ba thứ bảo vệ người. Đáp án: rèm quang (6), nút hai tay (7), và nút dừng khẩn cấp chưa vẽ trong hình này."
+ ],
+ "mnemonic": "**Lực bằng Áp nhân Diện.** Không bị cản thì không có áp.",
+ "remember": "F = p × S. Áp suất chỉ tăng khi đầu ép bị cản.",
+ "quiz": [
+  {
+   "q": "Đầu ép đang đi không, áp suất thấp. Nghĩa là gì?",
+   "options": [
+    "Bình thường, vì chưa có gì cản",
+    "Bơm hỏng",
+    "Hết dầu",
+    "Đồng hồ hỏng"
+   ],
+   "answer": 0,
+   "explain": "Áp suất tăng khi dầu bị cản, tức là khi chạm phôi."
+  },
+  {
+   "q": "S = 50 cm², p = 100 bar. F bằng bao nhiêu?",
+   "options": [
+    "50 000 N",
+    "5000 N",
+    "500 N",
+    "150 N"
+   ],
+   "answer": 0,
+   "explain": "100 bar = 1000 N/cm². 1000 × 50 = 50 000 N."
+  },
+  {
+   "q": "Đường kính pít-tông tăng gấp đôi, áp suất giữ nguyên. Lực thế nào?",
+   "options": [
+    "Tăng gấp bốn",
+    "Tăng gấp đôi",
+    "Không đổi",
+    "Còn một nửa"
+   ],
+   "answer": 0,
+   "explain": "Diện tích tính bằng bán kính nhân bán kính, nên tăng 2 × 2 = 4 lần."
+  },
+  {
+   "q": "Nút hai tay dùng để làm gì?",
+   "options": [
+    "Giữ cả hai tay ở ngoài vùng ép khi đầu ép đi xuống",
+    "Tăng lực ép gấp đôi",
+    "Cho hai người cùng làm",
+    "Tiết kiệm điện"
+   ],
+   "answer": 0,
+   "explain": "Tay đang giữ nút thì không thể nằm trong khuôn."
+  },
+  {
+   "q": "Vì sao phải xả áp từ từ trước khi đi lên?",
+   "options": [
+    "Tránh dội mạnh và rung máy",
+    "Để dầu nóng lên",
+    "Để ép thêm lần nữa",
+    "Để đèn sáng"
+   ],
+   "answer": 0,
+   "explain": "Dầu đang bị nén rất mạnh, mở ra đột ngột sẽ gây cú dội."
+  }
+ ],
+ "symbols": [
+  "xl-dau",
+  "bom-dau",
+  "thung-dau",
+  "dong-ho-ap",
+  "w-nghien"
+ ],
+ "sources": [
+  {
+   "title": "OSHA: điều khiển hai tay trên máy ép (tiếng Anh)",
+   "url": "https://www.osha.gov/etools/machine-guarding/presses/two-hand-controls"
+  },
+  {
+   "title": "OSHA 1910.217: máy ép cơ khí, chèn đỡ và dụng cụ gắp phôi kẹt",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.217"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

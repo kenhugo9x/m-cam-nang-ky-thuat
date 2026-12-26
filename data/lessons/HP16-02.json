@@ -1,0 +1,502 @@
+{
+ "id": "HP16-02",
+ "title": "Mạch tự giữ",
+ "minutes": 20,
+ "summary": "Một tiếp điểm nhỏ thay ngón tay giữ nút. Bấm thử cả lúc cúp điện và lúc tiếp điểm hỏng.",
+ "keywords": [
+  "tự giữ",
+  "latching",
+  "seal-in",
+  "13-14",
+  "nút dừng NC",
+  "cúp điện"
+ ],
+ "goals": [
+  "Lần được hai đường điện: qua nút S1 và qua tiếp điểm 13-14.",
+  "Giải thích vì sao cúp điện xong máy không tự chạy lại.",
+  "Từ hiện tượng \"thả tay là dừng\" chỉ ra chỗ hỏng."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn nhấn chuông, buông tay là chuông im. Muốn đèn cầu thang sáng luôn thì cần thứ gì đó giữ hộ. Trong mạch này, chính khởi động từ tự chìa một ngón tay ra giữ cho mình."
+  },
+  "Bài [[bai:HP04-04|04-04]] đã giới thiệu tự giữ. Bài này bạn **soi từng đoạn dây** và thử ba chuyện hay gặp: nhấn dừng, cúp điện, hỏng tiếp điểm.",
+  "**Tiếp điểm phụ 13-14** của KM1 mắc **song song** với nút chạy S1. Song song nghĩa là có hai cửa cạnh nhau, mở cửa nào cũng đi qua được.",
+  "Nút dừng S0 mắc **nối tiếp**, nằm trước cả hai cửa. Vì vậy S0 luôn thắng.",
+  {
+   "type": "warn",
+   "text": "Nút dừng phải là tiếp điểm **NC**. Dây nút dừng bị đứt thì máy **dừng**, đó là hỏng theo hướng an toàn. Nếu dùng NO, dây đứt rồi thì nhấn dừng máy vẫn chạy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-02-cau-tao.svg",
+  "caption": "Mạch tự giữ vẽ theo đường đi của điện",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nút dừng S0",
+    "desc": "Nằm trước hai nhánh nên cắt được cả hai."
+   },
+   {
+    "n": 2,
+    "vi": "Nút chạy S1",
+    "desc": "Đường thứ nhất, chỉ thông khi đang nhấn."
+   },
+   {
+    "n": 3,
+    "vi": "Tiếp điểm phụ 13-14",
+    "desc": "Đường thứ hai, thông khi KM1 đã hút."
+   },
+   {
+    "n": 4,
+    "vi": "Cuộn dây KM1",
+    "desc": "Có điện thì hút, kéo tiếp điểm 13-14 đóng theo."
+   },
+   {
+    "n": 5,
+    "vi": "Chân 21-22",
+    "desc": "Số tận cùng 1-2 cho biết đây là tiếp điểm NC. Tận cùng 3-4 là NO."
+   },
+   {
+    "n": 6,
+    "vi": "Động cơ M1",
+    "desc": "Chạy suốt lúc KM1 hút."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Latching circuit",
+   "say": "lát-chinh xơ-kịt",
+   "vi": "Mạch tự giữ"
+  },
+  {
+   "en": "Seal-in contact",
+   "say": "xi-l in con-tắc",
+   "vi": "Tiếp điểm tự giữ"
+  },
+  {
+   "en": "Parallel",
+   "say": "pa-rơ-leo",
+   "vi": "Song song"
+  },
+  {
+   "en": "Series",
+   "say": "xia-ri-z",
+   "vi": "Nối tiếp"
+  },
+  {
+   "en": "Power failure",
+   "say": "pao-ờ phê-lờ",
+   "vi": "Mất điện"
+  },
+  {
+   "en": "Fail-safe",
+   "say": "phê-l xếp",
+   "vi": "Hỏng theo hướng an toàn"
+  }
+ ],
+ "principle": [
+  {
+   "type": "table",
+   "head": [
+    "Lúc",
+    "Đường qua S1",
+    "Đường qua 13-14",
+    "KM1"
+   ],
+   "rows": [
+    [
+     "Chưa nhấn",
+     "Hở",
+     "Hở",
+     "Nhả"
+    ],
+    [
+     "Đang nhấn S1",
+     "**Thông**",
+     "**Thông**",
+     "Hút"
+    ],
+    [
+     "Đã thả S1",
+     "Hở",
+     "**Thông**",
+     "Hút, tự giữ"
+    ],
+    [
+     "Nhấn S0",
+     "Bị cắt",
+     "Bị cắt",
+     "Nhả, 13-14 hở ra"
+    ],
+    [
+     "Thả S0",
+     "Hở",
+     "Hở",
+     "Vẫn nhả"
+    ]
+   ]
+  },
+  "**Cúp điện:** cuộn dây mất điện, KM1 nhả, 13-14 hở. Có điện lại thì cả hai cửa đều đóng kín nên máy **đứng yên** chờ người nhấn S1. Nếu dùng công tắc gạt, máy sẽ tự chạy khi có điện lại và có thể làm người đang dọn máy bị thương.",
+  {
+   "type": "note",
+   "text": "Trong PLC cũng có tự giữ. Người ta viết tiếp điểm của chính ngõ ra, ví dụ Q0.0, song song với nút chạy. Cách nghĩ giống hệt."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-02-so-do.svg",
+  "caption": "Sơ đồ nguyên lý có tiếp điểm tự giữ",
+  "blocks": [
+   "Tìm hai **chấm đen**: đó là nơi mạch rẽ làm hai nhánh rồi nhập lại. Nhánh trái là S1, nhánh phải là KM1 13-14.",
+   "Tiếp điểm và cuộn dây cùng tên KM1 nên chúng chuyển động cùng lúc."
+  ]
+ },
+ "example": [
+  "Công nhân báo: \"Phải giữ nút xanh thì băng tải mới chạy, thả ra là dừng.\"",
+  {
+   "type": "list",
+   "items": [
+    "Giữ nút thì chạy: S0, S1, cuộn dây, động lực đều tốt.",
+    "Thả nút thì dừng: đường thứ hai không thông.",
+    "Vậy nghi tiếp điểm phụ 13-14 bẩn, gãy, hoặc dây tới nó bị lỏng."
+   ]
+  },
+  "Bật \"Hỏng tiếp điểm\" trong mô phỏng, bạn sẽ thấy đúng hiện tượng này."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng**. Không tự đấu mạch này với điện lưới. Mạch thật do thợ điện có chứng chỉ làm, khi đã khoá nguồn.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: tự giữ, cúp điện và hỏng tiếp điểm",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "MAT",
+     "label": "Cúp điện",
+     "kind": "toggle"
+    },
+    {
+     "id": "DUT",
+     "label": "Hỏng tiếp điểm 13-14",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "hidden": true,
+     "in": [
+      "!MAT"
+     ],
+     "out": {
+      "id": "24V",
+      "type": "coil",
+      "init": true
+     }
+    },
+    {
+     "in": [
+      "24V",
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "13-14"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "KM1",
+      "!DUT"
+     ],
+     "out": {
+      "id": "13-14",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "24V",
+    "KM1",
+    "13-14"
+   ],
+   "labels": {
+    "24V": {
+     "text": "Nguồn",
+     "on": "CÓ",
+     "off": "MẤT"
+    },
+    "KM1": {
+     "text": "Động cơ",
+     "on": "CHẠY",
+     "off": "DỪNG"
+    },
+    "13-14": {
+     "text": "Tiếp điểm phụ",
+     "on": "ĐÓNG",
+     "off": "HỞ"
+    }
+   },
+   "bind": {
+    "hot": {
+     "s1": [
+      "S1"
+     ],
+     "s0": [
+      "S0"
+     ],
+     "phu": [
+      "13-14"
+     ],
+     "cuon": [
+      "KM1"
+     ]
+    },
+    "show": {
+     "show-quay": [
+      "KM1"
+     ],
+     "show-dung": [
+      "!KM1"
+     ],
+     "show-d0": [
+      "24V",
+      "!S0"
+     ],
+     "show-d1": [
+      "KM1",
+      "S1"
+     ],
+     "show-d2": [
+      "KM1",
+      "13-14"
+     ],
+     "show-d3": [
+      "KM1"
+     ],
+     "show-dut": [
+      "DUT"
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Giữ S1. Động cơ chạy, cả hai đường đều sáng cam.",
+     "state": {
+      "S1": true,
+      "KM1": true,
+      "13-14": true
+     }
+    },
+    {
+     "text": "Thả S1. Động cơ **vẫn chạy** nhờ đường 13-14.",
+     "state": {
+      "S1": false,
+      "KM1": true
+     }
+    },
+    {
+     "text": "Bật **Cúp điện**. Động cơ dừng.",
+     "state": {
+      "MAT": true,
+      "KM1": false
+     }
+    },
+    {
+     "text": "Có điện lại (tắt Cúp điện). Động cơ **không** tự chạy.",
+     "state": {
+      "MAT": false,
+      "S1": false,
+      "KM1": false
+     }
+    },
+    {
+     "text": "Nhấn S1 cho chạy, rồi nhấn S0. Động cơ dừng.",
+     "state": {
+      "S0": true,
+      "KM1": false
+     }
+    },
+    {
+     "text": "Bật **Hỏng tiếp điểm**, giữ S1. Động cơ chạy.",
+     "state": {
+      "DUT": true,
+      "S1": true,
+      "KM1": true
+     }
+    },
+    {
+     "text": "Thả S1. Lần này động cơ **dừng**.",
+     "state": {
+      "DUT": true,
+      "S1": false,
+      "KM1": false
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-02-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Chạy và thả tay",
+    "look": "Hai nhánh dây trong hình, bên trái qua S1, bên phải qua 13-14.",
+    "choose": "Nút **S1**.",
+    "press": "Giữ 1 giây rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Khi giữ: hai nhánh sáng cam. Khi thả: chỉ còn nhánh phải sáng, động cơ vẫn chạy.",
+    "ifWrong": "Dừng khi thả thì \"Hỏng tiếp điểm\" đang bật."
+   },
+   {
+    "do": "Cúp điện khi đang chạy",
+    "look": "Ô \"24V\" và ô \"KM1\".",
+    "choose": "Nút **MAT**.",
+    "press": "Bấm một lần để cúp, bấm lần nữa để có điện lại.",
+    "input": "Không cần nhập số.",
+    "expect": "Cúp: động cơ dừng. Có điện lại: động cơ **vẫn dừng**.",
+    "ifWrong": "Tự chạy lại thì tay bạn đang chạm S1."
+   },
+   {
+    "do": "Dừng bằng S0",
+    "look": "Đoạn dây ngay dưới S0.",
+    "choose": "Nút **S0**.",
+    "press": "Nhấn S1 cho chạy, thả ra, rồi nhấn S0.",
+    "input": "Không cần nhập số.",
+    "expect": "Đoạn dưới S0 mất màu cam, KM1 DỪNG.",
+    "ifWrong": "Vẫn chạy thì bạn chưa nhấn trúng S0."
+   },
+   {
+    "do": "Tìm bệnh",
+    "look": "Dấu X đỏ trên 13-14.",
+    "choose": "Nút **DUT**.",
+    "press": "Bấm DUT, giữ S1 rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Giữ thì chạy, thả là dừng. Đúng hiện tượng công nhân kể ở mục 9.",
+    "ifWrong": "Vẫn tự giữ thì DUT chưa bật."
+   }
+  ]
+ },
+ "expected": [
+  "Bảy việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Vẽ lại được mạch tự giữ bằng tay từ trí nhớ."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Vẽ tiếp điểm tự giữ nối tiếp với S1",
+   "why": "Nhầm nối tiếp với song song.",
+   "fix": "Phải song song. Nếu nối tiếp, KM1 không bao giờ hút được lần đầu."
+  },
+  {
+   "wrong": "Vẽ nhánh tự giữ vòng qua cả nút dừng",
+   "why": "Nối dây lên quá cao.",
+   "fix": "Nhánh 13-14 chỉ ôm S1. Ôm cả S0 thì nhấn dừng không ăn."
+  },
+  {
+   "wrong": "Dùng nút dừng thường mở",
+   "why": "Thấy nút nào cũng giống nhau.",
+   "fix": "Nút dừng dùng NC để đứt dây thì máy dừng."
+  }
+ ],
+ "check": [
+  "Trên mô phỏng, giữ S1 và S0 cùng lúc bằng hai ngón tay. Động cơ phải dừng.",
+  "Trả lời: nhánh 13-14 ôm cả S0 và S1 thì sao? Đáp án: nhấn S0 máy vẫn chạy, rất nguy hiểm."
+ ],
+ "mnemonic": "**Song song để giữ, nối tiếp để cắt.**",
+ "remember": "Mạch tự giữ quên lệnh khi mất điện, và đó là điều tốt.",
+ "quiz": [
+  {
+   "q": "Tiếp điểm tự giữ mắc thế nào với nút chạy?",
+   "options": [
+    "Song song",
+    "Nối tiếp",
+    "Không nối",
+    "Qua động cơ"
+   ],
+   "answer": 0,
+   "explain": "Có hai đường cạnh nhau, thả nút thì điện đi đường kia."
+  },
+  {
+   "q": "Giữ nút thì chạy, thả nút là dừng. Nghi cái gì nhất?",
+   "options": [
+    "Tiếp điểm phụ 13-14 hoặc dây của nó",
+    "Cuộn dây KM1",
+    "Nút dừng",
+    "Máy cắt Q1"
+   ],
+   "answer": 0,
+   "explain": "Mọi thứ khác đã chứng minh là tốt vì giữ nút máy chạy được."
+  },
+  {
+   "q": "Vừa có điện lại sau khi cúp, máy dùng mạch tự giữ sẽ thế nào?",
+   "options": [
+    "Đứng yên chờ nhấn S1",
+    "Tự chạy ngay",
+    "Chạy ngược",
+    "Cháy cầu chì"
+   ],
+   "answer": 0,
+   "explain": "Tiếp điểm 13-14 đã hở khi mất điện."
+  },
+  {
+   "q": "Vì sao nút dừng dùng tiếp điểm NC?",
+   "options": [
+    "Đứt dây thì máy dừng",
+    "NC rẻ hơn",
+    "NC màu đỏ",
+    "Để máy chạy nhanh"
+   ],
+   "answer": 0,
+   "explain": "Hỏng theo hướng an toàn."
+  },
+  {
+   "q": "Số chân 13-14 cho biết điều gì?",
+   "options": [
+    "Tiếp điểm thường mở",
+    "Tiếp điểm thường đóng",
+    "Điện áp 14 V",
+    "Dây pha"
+   ],
+   "answer": 0,
+   "explain": "Tận cùng 3-4 là NO, tận cùng 1-2 là NC."
+  }
+ ],
+ "symbols": [
+  "no",
+  "nc",
+  "cuon-day",
+  "nut-nhan",
+  "contactor"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ]
+}

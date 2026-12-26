@@ -1,0 +1,834 @@
+{
+ "id": "HP16-08",
+ "title": "Phân tích máy bắt vít",
+ "minutes": 28,
+ "summary": "Cấp vít, hạ đầu, siết, chấm OK hay NG bằng lực và góc, rồi nâng lên.",
+ "keywords": [
+  "máy bắt vít",
+  "lực siết",
+  "góc xoay",
+  "OK",
+  "NG",
+  "trờn ren",
+  "lệch ren",
+  "thiếu vít",
+  "torque"
+ ],
+ "goals": [
+  "Kể được 4 bước của một lần bắt vít.",
+  "Hiểu vì sao cần xem cả lực siết và góc xoay.",
+  "Phân biệt trờn ren, lệch ren và thiếu vít qua tín hiệu."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Vặn nắp chai: xoay vài vòng rồi chặt tay là đúng. Mới xoay nửa vòng đã cứng thì nắp bị lệch. Xoay mãi không chặt thì nắp đã trờn. Tay bạn đang đo cả **lực** lẫn **góc**."
+  },
+  "**Lực siết** (Torque) cho biết chặt tới đâu. **Góc xoay** (Angle) cho biết vít đã đi được bao xa. Máy xem cả hai rồi mới chấm điểm:",
+  {
+   "type": "table",
+   "head": [
+    "Lực",
+    "Góc",
+    "Kết quả"
+   ],
+   "rows": [
+    [
+     "Đạt",
+     "Nằm trong khoảng cho phép",
+     "**OK**"
+    ],
+    [
+     "Đạt quá sớm",
+     "Quá ít",
+     "**NG**, nghi lệch ren, vít dài quá, có vật cản"
+    ],
+    [
+     "Không bao giờ đạt",
+     "Quá nhiều",
+     "**NG**, nghi trờn ren, vít sai loại, thiếu chi tiết"
+    ]
+   ]
+  },
+  "**OK** là đạt, **NG** (Not Good) là không đạt.",
+  {
+   "type": "warn",
+   "text": "Đầu vít đang quay có thể cuốn tóc, găng tay, tay áo. Không đeo găng tay vải gần đầu quay, không thò tay gỡ vít khi máy đang chờ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp16-08-cau-tao.svg",
+  "caption": "Trạm bắt vít một trục",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Xi lanh hạ",
+    "desc": "Đưa cả cụm đầu vít đi xuống."
+   },
+   {
+    "n": 2,
+    "vi": "Bộ cấp vít",
+    "desc": "Xếp và đưa từng con vít tới đầu vít."
+   },
+   {
+    "n": 3,
+    "vi": "Motor siết",
+    "desc": "Quay mũi vít và đo lực siết."
+   },
+   {
+    "n": 4,
+    "vi": "Trục và mũi vít",
+    "desc": "Truyền lực xoay. Mũi mòn thì trượt khỏi đầu vít."
+   },
+   {
+    "n": 5,
+    "vi": "Con vít",
+    "desc": "Được giữ ở đầu mũi vít."
+   },
+   {
+    "n": 6,
+    "vi": "Sản phẩm có lỗ ren",
+    "desc": "Phải đặt đúng chỗ, lỗ thẳng với mũi vít."
+   },
+   {
+    "n": 7,
+    "vi": "Đèn BV",
+    "desc": "Báo đã có vít ở đầu."
+   },
+   {
+    "n": 8,
+    "vi": "Đèn B1",
+    "desc": "Báo đầu vít ở trên."
+   },
+   {
+    "n": 9,
+    "vi": "Đèn B2",
+    "desc": "Báo đầu vít đã xuống."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Screw",
+   "say": "xcru",
+   "vi": "Con vít"
+  },
+  {
+   "en": "Torque",
+   "say": "to-k",
+   "vi": "Lực siết, mô-men xoắn"
+  },
+  {
+   "en": "Angle",
+   "say": "eng-gồ",
+   "vi": "Góc"
+  },
+  {
+   "en": "Cross-thread",
+   "say": "crót-thrét",
+   "vi": "Lệch ren"
+  },
+  {
+   "en": "Stripped thread",
+   "say": "xtríp-t thrét",
+   "vi": "Trờn ren, tuôn ren"
+  },
+  {
+   "en": "Screw feeder",
+   "say": "xcru phi-đờ",
+   "vi": "Bộ cấp vít"
+  },
+  {
+   "en": "Not good (NG)",
+   "say": "nót gút",
+   "vi": "Không đạt"
+  }
+ ],
+ "principle": [
+  "Trình tự trong mô phỏng:",
+  {
+   "type": "list",
+   "items": [
+    "**Cấp vít:** chờ BV báo có vít. Quá 3 giây thì báo thiếu vít.",
+    "**Hạ đầu:** xi lanh đưa đầu vít xuống tới B2.",
+    "**Siết:** motor quay, bộ điều khiển theo dõi lực và góc.",
+    "**Chấm:** đủ lực và góc đã qua mức tối thiểu là OK. Còn lại là NG.",
+    "**Nâng đầu:** lên tới B1, xong một chu trình."
+   ],
+   "ordered": true
+  },
+  "Gặp **NG**, máy khoá lại chờ người **xác nhận**. Mục đích là để sản phẩm lỗi được lấy riêng ra, không lẫn vào hàng tốt.",
+  {
+   "type": "note",
+   "text": "Thời gian và mức lực, góc trong mô phỏng là con số tự đặt để nhìn cho rõ. Máy thật phải lấy từ bản vẽ sản phẩm và sổ tay bộ điều khiển. Người mới không tự đổi thông số siết."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp16-08-so-do.svg",
+  "caption": "Ba đường cong lực siết theo góc xoay",
+  "blocks": [
+   "Trục đứng là lực, trục ngang là góc.",
+   "**Đạt:** đi ngang một đoạn dài rồi dốc lên, dừng trong ô xanh.",
+   "**Trờn ren:** lên một chút rồi tụt, đi mãi về bên phải.",
+   "**Lệch ren:** dốc lên ngay từ đầu, chưa tới ô xanh đã hết lực."
+  ]
+ },
+ "example": [
+  "Cả buổi sáng máy chỉ có 2 lỗi NG, sau giờ nghỉ có 30 lỗi, tất cả đều là \"góc quá ít\". Điều gì đã đổi? Sổ ghi: 13:05 thay hộp vít mới. So hai hộp: vít mới **dài hơn** 2 mm nên chạm đáy lỗ sớm.",
+  "Chỉ cần nhìn **kiểu NG** và hỏi \"vừa thay gì\" là tìm ra, không cần đụng tới motor."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Đây là **mô phỏng** để hiểu trình tự. Không thử trên máy thật, không đưa tay vào vùng máy, không vô hiệu hoá cửa che, rèm quang hay nút dừng khẩn cấp.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: bắt một con vít và chấm kết quả",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Bắt vít",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "RST",
+     "label": "Xác nhận NG",
+     "kind": "push"
+    },
+    {
+     "id": "HET",
+     "label": "Hết vít",
+     "kind": "toggle"
+    },
+    {
+     "id": "TRON",
+     "label": "Lỗ bị trờn ren",
+     "kind": "toggle",
+     "color": "red"
+    },
+    {
+     "id": "LECH",
+     "label": "Vít bị lệch ren",
+     "kind": "toggle",
+     "color": "red"
+    }
+   ],
+   "rungs": [
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "S1",
+         "B1",
+         "!NG"
+        ],
+        [
+         "M1"
+        ]
+       ]
+      },
+      "!M2"
+     ],
+     "out": {
+      "id": "M1",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M1",
+         "BV"
+        ],
+        [
+         "M2"
+        ]
+       ]
+      },
+      "!M3"
+     ],
+     "out": {
+      "id": "M2",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M2",
+         "B2"
+        ],
+        [
+         "M3"
+        ]
+       ]
+      },
+      "!M4"
+     ],
+     "out": {
+      "id": "M3",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M3",
+         "KQ"
+        ],
+        [
+         "M4"
+        ]
+       ]
+      },
+      "!B1"
+     ],
+     "out": {
+      "id": "M4",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!M1",
+      "!M2",
+      "!M3",
+      "!M4"
+     ],
+     "out": {
+      "id": "M0",
+      "type": "coil",
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M3",
+      "!TRON",
+      "!LECH"
+     ],
+     "out": {
+      "id": "ta",
+      "type": "ton",
+      "ms": 1500
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M3",
+      "LECH",
+      "!TRON"
+     ],
+     "out": {
+      "id": "tb",
+      "type": "ton",
+      "ms": 500
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "ta"
+        ],
+        [
+         "tb"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "LUC",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M3"
+     ],
+     "out": {
+      "id": "GOC",
+      "type": "ton",
+      "ms": 1000
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M3"
+     ],
+     "out": {
+      "id": "QUA",
+      "type": "ton",
+      "ms": 2600
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M1"
+     ],
+     "out": {
+      "id": "OK",
+      "type": "reset"
+     }
+    },
+    {
+     "in": [
+      "LUC",
+      "GOC"
+     ],
+     "out": {
+      "id": "OK",
+      "type": "set"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "LUC",
+         "!GOC"
+        ],
+        [
+         "QUA",
+         "!LUC"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "NG",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "RST"
+     ],
+     "out": {
+      "id": "NG",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "OK"
+        ],
+        [
+         "NG"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "KQ",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      {
+       "or": [
+        [
+         "M2"
+        ],
+        [
+         "M3"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "Y2",
+      "type": "coil"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "!Y2"
+     ],
+     "out": {
+      "id": "B1",
+      "type": "ton",
+      "ms": 800,
+      "init": true
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "Y2"
+     ],
+     "out": {
+      "id": "B2",
+      "type": "ton",
+      "ms": 800
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M1",
+      "!HET"
+     ],
+     "out": {
+      "id": "cap",
+      "type": "ton",
+      "ms": 900
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "cap"
+     ],
+     "out": {
+      "id": "BV",
+      "type": "set"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M4"
+     ],
+     "out": {
+      "id": "BV",
+      "type": "reset"
+     }
+    },
+    {
+     "hidden": true,
+     "in": [
+      "M1",
+      "!BV"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "ton",
+      "ms": 3000
+     }
+    }
+   ],
+   "show": [
+    "BV",
+    "LUC",
+    "GOC",
+    "OK",
+    "NG",
+    "P1"
+   ],
+   "labels": {
+    "BV": {
+     "text": "Vít ở đầu",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    },
+    "LUC": {
+     "text": "Lực siết",
+     "on": "ĐẠT",
+     "off": "CHƯA"
+    },
+    "GOC": {
+     "text": "Góc tối thiểu",
+     "on": "ĐÃ QUA",
+     "off": "CHƯA"
+    },
+    "OK": {
+     "text": "Kết quả",
+     "on": "ĐẠT",
+     "off": "-"
+    },
+    "NG": {
+     "text": "Kết quả",
+     "on": "KHÔNG ĐẠT",
+     "off": "-"
+    },
+    "P1": {
+     "text": "Báo thiếu vít",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    }
+   },
+   "bind": {
+    "hot": {
+     "m0": [
+      "M0"
+     ],
+     "m1": [
+      "M1"
+     ],
+     "m2": [
+      "M2"
+     ],
+     "m3": [
+      "M3"
+     ],
+     "m4": [
+      "M4"
+     ],
+     "feed": [
+      "M1"
+     ]
+    },
+    "show": {
+     "show-vit": [
+      "BV"
+     ],
+     "show-quay": [
+      "M3"
+     ],
+     "show-bv": [
+      "BV"
+     ],
+     "show-b1": [
+      "B1"
+     ],
+     "show-b2": [
+      "B2"
+     ],
+     "show-ok": [
+      "OK"
+     ],
+     "show-ng": [
+      "NG"
+     ]
+    },
+    "move": {
+     "mv-dau": [
+      {
+       "when": [
+        "Y2"
+       ],
+       "to": [
+        0,
+        44
+       ]
+      }
+     ]
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1. Bước 1 \"Cấp vít\" sáng.",
+     "state": {
+      "S1": true,
+      "M1": true
+     }
+    },
+    {
+     "text": "Thả S1 và chờ. Kết quả **OK**.",
+     "state": {
+      "S1": false,
+      "OK": true,
+      "NG": false
+     }
+    },
+    {
+     "text": "Bật **Trờn ren**, nhấn S1 rồi thả. Quay lâu mà không đủ lực: NG.",
+     "state": {
+      "TRON": true,
+      "NG": true
+     }
+    },
+    {
+     "text": "Nhấn **Xác nhận NG**.",
+     "state": {
+      "RST": true,
+      "NG": false
+     }
+    },
+    {
+     "text": "Tắt trờn ren, bật **Lệch ren**, nhấn S1 rồi thả. Đủ lực quá sớm: NG.",
+     "state": {
+      "TRON": false,
+      "LECH": true,
+      "NG": true
+     }
+    },
+    {
+     "text": "Xác nhận NG, tắt lệch ren, bật **Hết vít**, nhấn S1 rồi thả. Báo thiếu vít.",
+     "state": {
+      "HET": true,
+      "LECH": false,
+      "P1": true
+     }
+    }
+   ],
+   "diagram": "assets/diagrams/hp16-08-mo-phong.svg"
+  },
+  "steps": [
+   {
+    "do": "Bắt một con vít tốt",
+    "look": "Ô vàng bên trái và hộp \"Kết quả\".",
+    "choose": "Nút **S1**.",
+    "press": "Nhấn rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước đi 1, 2, 3, 4. GOC qua trước, LUC đạt sau, đèn xanh OK.",
+    "ifWrong": "Không chạy thì NG đang bật. Nhấn RST."
+   },
+   {
+    "do": "Trờn ren",
+    "look": "Hai ô LUC và GOC.",
+    "choose": "Nút **TRON**.",
+    "press": "Bấm TRON, nhấn S1 rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "GOC đã qua, LUC mãi CHƯA, cuối cùng NG.",
+    "ifWrong": "Ra OK thì TRON chưa bật."
+   },
+   {
+    "do": "Xác nhận",
+    "look": "Ô \"NG\".",
+    "choose": "Nút **RST**.",
+    "press": "Thử nhấn S1 trước, máy không chạy. Rồi nhấn RST.",
+    "input": "Không cần nhập số.",
+    "expect": "NG về \"-\", máy nhận lệnh lại.",
+    "ifWrong": "NG còn thì nhấn RST lần nữa khi đầu vít đã lên."
+   },
+   {
+    "do": "Lệch ren",
+    "look": "Thời điểm báo NG so với lần trước.",
+    "choose": "Nút **LECH**, nhớ tắt TRON.",
+    "press": "Bấm TRON, bấm LECH, nhấn S1 rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "NG tới **rất nhanh** vì đủ lực khi góc chưa qua mức tối thiểu.",
+    "ifWrong": "NG tới chậm thì TRON vẫn bật."
+   },
+   {
+    "do": "Hết vít",
+    "look": "Bước đang sáng vàng.",
+    "choose": "Nút **HET**.",
+    "press": "Nhấn RST, tắt LECH, bấm HET, nhấn S1 rồi thả, chờ 3 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "Đứng ở bước 1, P1 báo thiếu vít. Tắt HET thì máy cấp vít và **chạy tiếp ngay**.",
+    "ifWrong": "Có vít thì HET chưa bật."
+   }
+  ]
+ },
+ "expected": [
+  "Sáu việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nhìn lực và góc, nói được đó là loại NG nào."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Gặp NG thì cho siết lại cho tới khi OK",
+   "why": "Muốn hết báo lỗi.",
+   "fix": "Lấy sản phẩm ra kiểm tra. Siết lại vít trờn vẫn là vít trờn."
+  },
+  {
+   "wrong": "Tăng lực siết khi có nhiều NG",
+   "why": "Nghĩ thiếu lực.",
+   "fix": "Xem kiểu NG trước. Tăng lực có thể làm trờn thêm nhiều lỗ."
+  },
+  {
+   "wrong": "Chỉ nhìn lực, bỏ qua góc",
+   "why": "Lực dễ hiểu hơn.",
+   "fix": "Vít lệch cũng đạt lực. Góc mới lộ ra vít chưa vào hết."
+  }
+ ],
+ "check": [
+  "Vẽ lại ba đường cong và ghi tên từng loại.",
+  "Trả lời: lực đạt, góc quá ít, đầu vít còn nhô cao. Loại nào? Đáp án: lệch ren, vít quá dài hoặc có vật cản."
+ ],
+ "mnemonic": "**Cứng sớm là lệch, xoay mãi là trờn.**",
+ "remember": "Bắt vít đạt phải đúng cả lực lẫn góc.",
+ "quiz": [
+  {
+   "q": "Lực đạt rất sớm, góc quá ít. Nghi gì?",
+   "options": [
+    "Lệch ren hoặc có vật cản",
+    "Trờn ren",
+    "Hết vít",
+    "Mất khí"
+   ],
+   "answer": 0,
+   "explain": "Vít bị cản nên cứng khi chưa vào hết."
+  },
+  {
+   "q": "Motor quay mãi mà lực không lên. Nghi gì?",
+   "options": [
+    "Trờn ren",
+    "Vít quá dài",
+    "Sản phẩm quá cứng",
+    "Đầu vít chưa hạ"
+   ],
+   "answer": 0,
+   "explain": "Ren không còn bám nên không có lực cản."
+  },
+  {
+   "q": "Vì sao NG phải có người xác nhận?",
+   "options": [
+    "Để sản phẩm lỗi không lẫn vào hàng tốt",
+    "Để máy nghỉ",
+    "Để tăng lực",
+    "Để đếm giờ công"
+   ],
+   "answer": 0,
+   "explain": "Máy dừng lại buộc người ta xử lý sản phẩm đó."
+  },
+  {
+   "q": "Máy đứng ở bước 1 \"Cấp vít\". Đang chờ gì?",
+   "options": [
+    "BV báo có vít",
+    "B2 đã xuống",
+    "Kết quả siết",
+    "B1 đã lên"
+   ],
+   "answer": 0,
+   "explain": "Có vít rồi mới được hạ đầu."
+  },
+  {
+   "q": "NG tăng vọt ngay sau khi thay hộp vít. Nên xem gì đầu tiên?",
+   "options": [
+    "Vít mới có đúng loại không",
+    "Motor",
+    "PLC",
+    "Bộ nguồn"
+   ],
+   "answer": 0,
+   "explain": "Thứ vừa thay đổi là manh mối tốt nhất."
+  }
+ ],
+ "symbols": [
+  "cb-tiem-can",
+  "xl-tac-dong-kep",
+  "ld-s",
+  "ld-r",
+  "w-cuon"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "sources": [
+  {
+   "title": "Atlas Copco: theo dõi góc khi siết vít",
+   "url": "https://atlascopco.com/en-us/itba/expert-hub/articles/back-to-the-basics-angle-monitoring-and-control"
+  }
+ ]
+}
