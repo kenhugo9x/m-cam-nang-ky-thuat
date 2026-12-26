@@ -1,0 +1,472 @@
+{
+ "id": "HP07-05",
+ "title": "Thủy lực, bơm và van áp suất",
+ "minutes": 20,
+ "summary": "Thủy lực dùng dầu để tạo lực rất lớn. Bơm đẩy dầu đi, van tràn giữ cho áp suất không vượt mức.",
+ "keywords": [
+  "thủy lực",
+  "dầu",
+  "bơm",
+  "van tràn",
+  "relief valve",
+  "áp suất cao",
+  "máy ép thủy lực"
+ ],
+ "goals": [
+  "Giải thích được vì sao dầu tạo ra lực lớn.",
+  "Biết việc của bơm, thùng dầu, van tràn và bộ lọc.",
+  "Nhớ các điều cấm khi có dầu áp suất cao."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Kích thủy lực nâng cả chiếc xe hơi chỉ bằng một tay bạn ấn cần. Bên trong nó có dầu. Dầu nhận lực nhỏ ở pít-tông bé rồi đẩy ra lực lớn ở pít-tông to."
+  },
+  "**Thủy lực** là dùng **chất lỏng**, thường là dầu, để truyền lực. Khác với khí, dầu gần như **không nén lại được**. Vì vậy nó đẩy rất chắc và chịu được áp suất rất cao.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Khí nén",
+    "Thủy lực"
+   ],
+   "rows": [
+    [
+     "Chất dùng",
+     "Không khí",
+     "Dầu"
+    ],
+    [
+     "Áp suất hay gặp",
+     "Khoảng 5 đến 8 bar",
+     "Vài chục tới vài trăm bar"
+    ],
+    [
+     "Lực",
+     "Nhỏ và vừa",
+     "Rất lớn"
+    ],
+    [
+     "Chuyển động",
+     "Nhanh, có độ nhún",
+     "Chậm hơn, rất chắc"
+    ],
+    [
+     "Dùng xong",
+     "Xả ra ngoài",
+     "Dầu phải chảy về thùng"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Dầu thủy lực có thể còn áp suất rất cao **sau khi máy đã tắt**. Tia dầu bắn ra từ lỗ nhỏ có thể **xuyên qua da**. Vết thương nhìn bé nhưng phải đi cấp cứu ngay, dù chưa thấy đau. Không dùng tay tìm chỗ rò, không siết hay tháo ống khi còn áp."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp07-05-cau-tao.svg",
+  "caption": "Bộ nguồn thủy lực",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Thùng dầu",
+    "desc": "Chứa dầu, giúp dầu nguội bớt và cho cặn lắng xuống."
+   },
+   {
+    "n": 2,
+    "vi": "Động cơ điện",
+    "desc": "Quay bơm."
+   },
+   {
+    "n": 3,
+    "vi": "Bơm thủy lực",
+    "desc": "Hút dầu từ thùng và đẩy vào đường ống."
+   },
+   {
+    "n": 4,
+    "vi": "Van tràn",
+    "desc": "Mở cho dầu về thùng khi áp suất tới mức đặt. Đây là lớp bảo vệ, **không tự ý chỉnh**."
+   },
+   {
+    "n": 5,
+    "vi": "Đồng hồ áp suất",
+    "desc": "Cho biết áp suất trên đường P."
+   },
+   {
+    "n": 6,
+    "vi": "Bộ lọc dầu về",
+    "desc": "Giữ cặn bẩn trước khi dầu về thùng."
+   },
+   {
+    "n": 7,
+    "vi": "Đường P",
+    "desc": "P là Pressure, đường dầu có áp. T là Tank, đường dầu về thùng."
+   },
+   {
+    "n": 8,
+    "vi": "Mắt báo mức dầu",
+    "desc": "Nhìn xem dầu còn đủ không."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Hydraulic",
+   "say": "hai-đro-lích",
+   "vi": "Thủy lực"
+  },
+  {
+   "en": "Hydraulic pump",
+   "say": "hai-đro-lích pămp",
+   "vi": "Bơm thủy lực"
+  },
+  {
+   "en": "Reservoir, tank",
+   "say": "re-dơ-voa, tenk",
+   "vi": "Thùng dầu"
+  },
+  {
+   "en": "Relief valve",
+   "say": "ri-líp vanv",
+   "vi": "Van tràn, van an toàn"
+  },
+  {
+   "en": "Pressure reducing valve",
+   "say": "pre-sờ ri-điu-xinh vanv",
+   "vi": "Van giảm áp"
+  },
+  {
+   "en": "Hose",
+   "say": "hâu-z",
+   "vi": "Ống mềm"
+  },
+  {
+   "en": "Leak",
+   "say": "lích",
+   "vi": "Rò rỉ"
+  }
+ ],
+ "principle": [
+  "**Vì sao lực lớn lên?** Áp suất trong dầu ở mọi chỗ như nhau. Pít-tông to hơn thì hứng được nhiều lực hơn.",
+  "Bơm **không** tự tạo ra áp suất. Bơm chỉ đẩy dầu đi. Áp suất tăng lên khi dầu **bị cản**, ví dụ khi pít-tông chạm vào vật cần ép.",
+  "**Van tràn** (Relief valve): bình thường **đóng**. Lò xo giữ nó lại. Áp suất lên tới mức đặt thì dầu thắng lò xo, van mở, dầu chảy về thùng. Áp suất không lên thêm nữa.",
+  "**Van giảm áp** (Pressure reducing valve): bình thường **mở**. Nó khép bớt lại để giữ một nhánh ở áp suất **thấp hơn** đường chính.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Van tràn",
+    "Van giảm áp"
+   ],
+   "rows": [
+    [
+     "Lúc bình thường",
+     "Đóng",
+     "Mở"
+    ],
+    [
+     "Nhìn áp suất ở",
+     "Phía trước van (cửa vào)",
+     "Phía sau van (cửa ra)"
+    ],
+    [
+     "Để làm gì",
+     "Giữ cho cả hệ không quá áp",
+     "Cho một nhánh áp thấp hơn"
+    ]
+   ]
+  },
+  "Tính lực của xi lanh dầu giống bài xi lanh khí:",
+  {
+   "type": "formula",
+   "formula": "F = p × S",
+   "where": [
+    "**F** là lực, tính bằng N.",
+    "**p** là áp suất. 1 bar = 10 N/cm².",
+    "**S** là diện tích pít-tông, tính bằng cm²."
+   ],
+   "calc": "Ví dụ: đường kính 50 mm, bán kính 2,5 cm. S = 3,14 × 2,5 × 2,5 = 19,6 cm². Áp suất 100 bar = 1000 N/cm². F = 1000 × 19,6 = 19 600 N, gần bằng sức nặng 2 tấn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp07-05-so-do.svg",
+  "caption": "Lực nhỏ thành lực lớn",
+  "blocks": [
+   "Bên trái ấn 100 N lên 1 cm². Áp suất là 100 N/cm², tức 10 bar.",
+   "Bên phải có 20 cm², nên lực đẩy lên là 100 × 20 = 2000 N.",
+   "Đổi lại, muốn bên phải lên 1 cm thì bên trái phải đi xuống 20 cm. Lợi về lực thì thiệt về đường đi."
+  ]
+ },
+ "example": [
+  "Máy ép thủy lực ép không đủ lực. Đồng hồ chỉ 60 bar thay vì 100 bar.",
+  {
+   "type": "table",
+   "head": [
+    "Có thể là",
+    "Dấu hiệu"
+   ],
+   "rows": [
+    [
+     "Thiếu dầu",
+     "Mức dầu thấp, bơm kêu rít"
+    ],
+    [
+     "Lọc nghẹt",
+     "Đèn báo nghẹt lọc sáng, bơm kêu to"
+    ],
+    [
+     "Van tràn kẹt mở hoặc đặt thấp",
+     "Dầu chảy về thùng liên tục, dầu nóng lên"
+    ],
+    [
+     "Bơm mòn",
+     "Áp lên chậm, không tới mức"
+    ]
+   ]
+  },
+  "Người vận hành ghi lại số trên đồng hồ, tiếng kêu, mức dầu rồi báo kỹ thuật. **Không tự vặn van tràn để tăng lực.**"
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Dầu thủy lực có thể còn áp suất rất cao **sau khi máy đã tắt**. Tia dầu bắn ra từ lỗ nhỏ có thể **xuyên qua da**. Vết thương nhìn bé nhưng phải đi cấp cứu ngay, dù chưa thấy đau. Không dùng tay tìm chỗ rò, không siết hay tháo ống khi còn áp.",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: áp suất tăng lên khi nào",
+   "diagram": "assets/diagrams/hp07-05-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Bơm đang nghỉ",
+     "text": "Chưa có dầu chảy. Đồng hồ 0 bar.",
+     "on": [],
+     "show": [
+      "show-d1",
+      "show-p0"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Bơm chạy, pít-tông đi lên",
+     "text": "Dầu chảy vào xi lanh. Chưa gặp vật cản nên áp suất chỉ khoảng 10 bar.",
+     "on": [
+      "bom"
+     ],
+     "show": [
+      "show-dau",
+      "show-d2",
+      "show-p10"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       -8
+      ]
+     }
+    },
+    {
+     "title": "Chạm vật cản",
+     "text": "Pít-tông bị chặn lại. Dầu bị cản nên áp suất tăng nhanh, tới 60 bar.",
+     "on": [
+      "bom"
+     ],
+     "show": [
+      "show-dau",
+      "show-d2",
+      "show-p60"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       -18
+      ]
+     }
+    },
+    {
+     "title": "Tới mức đặt, van tràn mở",
+     "text": "Áp suất tới 100 bar. Van tràn mở, dầu chảy về thùng. Áp suất không lên thêm.",
+     "on": [
+      "bom",
+      "vt"
+     ],
+     "show": [
+      "show-dau",
+      "show-d2",
+      "show-tran",
+      "show-p100"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       -18
+      ]
+     }
+    },
+    {
+     "title": "Tắt bơm nhưng vẫn còn áp",
+     "text": "Bơm đã nghỉ, nhưng dầu còn bị nhốt trong ống nên đồng hồ vẫn 60 bar. **Tắt máy không phải là hết áp.**",
+     "on": [],
+     "show": [
+      "show-dau",
+      "show-d2",
+      "show-p60"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       -18
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem áp suất khi chưa bị cản",
+    "look": "Ô đồng hồ áp suất góc trái.",
+    "choose": "Bước 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bơm vàng, đồng hồ chỉ 10 bar.",
+    "ifWrong": "Đồng hồ 0 bar là bạn còn ở bước 1."
+   },
+   {
+    "do": "Tìm lúc van tràn mở",
+    "look": "Ô VAN TRÀN và đường dầu chảy về thùng.",
+    "choose": "Bước 3 và bước 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 4: van tràn vàng, có dầu chảy về thùng, đồng hồ dừng ở 100 bar.",
+    "ifWrong": "Chưa thấy dầu về thùng thì bạn mới ở bước 3."
+   },
+   {
+    "do": "Nhận ra áp còn dư",
+    "look": "Đồng hồ sau khi bơm tắt.",
+    "choose": "Bước 5.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Bơm không còn màu vàng nhưng đồng hồ vẫn 60 bar.",
+    "ifWrong": "Bạn nghĩ an toàn vì bơm đã tắt? Hãy đọc lại cảnh báo ở đầu mục này."
+   },
+   {
+    "do": "Tính lực",
+    "look": "Đề bài: diện tích pít-tông 50 cm², áp suất 80 bar.",
+    "choose": "Công thức F = p × S.",
+    "press": "Bấm máy tính 80 × 10 × 50 =",
+    "input": "p = 800 N/cm², S = 50 cm².",
+    "expect": "Ra 40 000 N, gần bằng sức nặng 4 tấn.",
+    "ifWrong": "Ra 4000 là bạn quên đổi bar sang N/cm² (nhân 10)."
+   }
+  ]
+ },
+ "expected": [
+  "Giải thích được vì sao áp suất chỉ tăng khi dầu bị cản.",
+  "Nói được ba điều cấm: không sờ tìm chỗ rò, không tháo khi còn áp, không tự chỉnh van tràn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dùng tay sờ dọc ống để tìm chỗ rò",
+   "why": "Tia dầu nhỏ quá, mắt khó thấy.",
+   "fix": "Không bao giờ dùng tay. Người có chuyên môn dò bằng miếng bìa cứng, từ xa. Bạn chỉ cần báo và rào khu vực lại."
+  },
+  {
+   "wrong": "Bị dầu bắn vào da, thấy không đau nên bỏ qua",
+   "why": "Vết chỉ như vết kim châm.",
+   "fix": "Đi cấp cứu ngay và nói rõ là bị **dầu áp suất cao bắn vào da**. Đau dữ dội có thể đến sau vài giờ, để muộn có thể phải cắt bỏ phần bị thương."
+  },
+  {
+   "wrong": "Vặn van tràn để máy ép mạnh hơn",
+   "why": "Thấy lực ép yếu.",
+   "fix": "Mức đặt do nhà sản xuất tính. Tăng lên có thể nổ ống. Hãy tìm nguyên nhân làm tụt áp."
+  }
+ ],
+ "check": [
+  "Che cột bên phải của bảng van tràn và van giảm áp, tự nói điểm khác nhau.",
+  "Trả lời: đồng hồ đã về 0 thì chắc chắn hết áp chưa? Đáp án: chưa chắc, đồng hồ có thể hỏng hoặc dầu bị nhốt ở nhánh khác. Phải làm theo quy trình khoá nguồn và xả áp."
+ ],
+ "mnemonic": "**Bơm đẩy dầu, vật cản sinh áp, van tràn chặn trên.**",
+ "remember": "Tắt bơm chưa phải là hết áp. Không bao giờ dùng tay tìm chỗ rò dầu.",
+ "quiz": [
+  {
+   "q": "Áp suất dầu tăng lên khi nào?",
+   "options": [
+    "Khi dầu bị cản, ví dụ pít-tông chạm vật",
+    "Ngay khi bật đèn",
+    "Khi dầu chảy tự do về thùng",
+    "Khi thùng dầu đầy"
+   ],
+   "answer": 0,
+   "explain": "Bơm chỉ đẩy dầu đi. Có cản thì mới có áp."
+  },
+  {
+   "q": "Van tràn làm việc gì?",
+   "options": [
+    "Mở cho dầu về thùng khi áp tới mức đặt",
+    "Làm dầu sạch hơn",
+    "Bật động cơ",
+    "Làm nóng dầu"
+   ],
+   "answer": 0,
+   "explain": "Nhờ vậy áp suất không vượt mức an toàn."
+  },
+  {
+   "q": "Tia dầu nhỏ bắn vào ngón tay, chỉ thấy một chấm nhỏ. Phải làm gì?",
+   "options": [
+    "Đi cấp cứu ngay",
+    "Dán băng cá nhân rồi làm tiếp",
+    "Rửa xà phòng là đủ",
+    "Chờ xem có đau không"
+   ],
+   "answer": 0,
+   "explain": "Dầu đã vào sâu dưới da. Chậm trễ có thể phải cắt bỏ phần bị thương."
+  },
+  {
+   "q": "Diện tích 20 cm², áp suất 50 bar. Lực là bao nhiêu?",
+   "options": [
+    "10 000 N",
+    "1000 N",
+    "70 N",
+    "100 000 N"
+   ],
+   "answer": 0,
+   "explain": "50 bar = 500 N/cm². F = 500 × 20 = 10 000 N."
+  },
+  {
+   "q": "Máy thủy lực vừa tắt. Có được tháo ống ngay không?",
+   "options": [
+    "Không, dầu có thể còn áp suất cao",
+    "Được, vì bơm đã dừng",
+    "Được nếu đeo găng tay",
+    "Được nếu làm thật nhanh"
+   ],
+   "answer": 0,
+   "explain": "Phải khoá nguồn, xả áp và kiểm tra theo quy trình, do người có thẩm quyền làm."
+  }
+ ],
+ "symbols": [
+  "bom-dau",
+  "thung-dau",
+  "bo-loc-dau",
+  "xl-dau",
+  "dong-ho-ap",
+  "mo-to-dau",
+  "van-tran"
+ ],
+ "sources": [
+  {
+   "title": "HSE (Anh): cảnh báo tổn thương do tia dầu áp suất cao",
+   "url": "https://www.hse.gov.uk/safetybulletins/hydraulic-injection-injury.htm"
+  },
+  {
+   "title": "HSE (Anh): nguy hiểm từ chất lỏng áp suất cao",
+   "url": "https://hse.gov.uk/agriculture/topics/machinery/fluid.htm"
+  },
+  {
+   "title": "LibreTexts: van tràn và ký hiệu",
+   "url": "https://eng.libretexts.org/Courses/Northeast_Wisconsin_Technical_College/Fluids_2%3A_Basic_Hydraulics_(NWTC)/13%3A_Relief_Valves/13.02%3A_Operation_of_a_Direct-Acting_Relief_Valve_and_Its_Schematic_Symbol"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

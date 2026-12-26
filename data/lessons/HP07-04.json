@@ -1,0 +1,451 @@
+{
+ "id": "HP07-04",
+ "title": "Van điện từ và van tiết lưu",
+ "minutes": 20,
+ "summary": "Van điện từ đổi hướng khí bằng tín hiệu điện. Van tiết lưu chỉnh xi lanh chạy nhanh hay chậm.",
+ "keywords": [
+  "van điện từ",
+  "solenoid",
+  "5/2",
+  "tiết lưu",
+  "cuộn điện",
+  "giảm thanh",
+  "cửa 1 2 3 4 5"
+ ],
+ "goals": [
+  "Đọc được tên van 5/2, 3/2, 5/3.",
+  "Nói được khí đi đường nào khi van có điện và khi mất điện.",
+  "Biết van tiết lưu chỉnh tốc độ xi lanh bằng cách bóp khí xả."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đường ray xe lửa có chỗ bẻ ghi. Gạt sang trái thì tàu vào nhánh trái, gạt sang phải thì vào nhánh phải. Van điện từ là chỗ bẻ ghi của khí nén, và điện là bàn tay gạt."
+  },
+  "**Van điện từ** (Solenoid valve) nhận tín hiệu điện, thường là 24 V DC, rồi đổi đường cho khí.",
+  "**Đọc tên van 5/2:** số đầu là **số cửa**, số sau là **số vị trí**. Van 5/2 có 5 cửa và 2 vị trí.",
+  {
+   "type": "table",
+   "head": [
+    "Số trên van",
+    "Tên cửa",
+    "Nối với"
+   ],
+   "rows": [
+    [
+     "1",
+     "Cửa cấp",
+     "Nguồn khí nén"
+    ],
+    [
+     "2 và 4",
+     "Cửa làm việc",
+     "Hai cửa của xi lanh"
+    ],
+    [
+     "3 và 5",
+     "Cửa xả",
+     "Không khí bên ngoài, qua bộ giảm thanh"
+    ]
+   ]
+  },
+  "**Van tiết lưu** (Flow control valve) là cái vòi có khe hẹp chỉnh được. Khe càng nhỏ, xi lanh chạy càng chậm.",
+  {
+   "type": "warn",
+   "text": "Trên van có nút nhấn tay để thử van. Nhấn nút này thì xi lanh **chạy ngay**, dù máy không ra lệnh. Người mới không được nhấn. Tắt điện **không** làm mất khí nén. Khí vẫn còn trong bình, trong ống và trong xi lanh. Không tháo ống, không tháo xi lanh khi còn áp suất. Việc khoá nguồn khí, xả khí và kiểm tra phải do người có thẩm quyền làm."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp07-04-cau-tao.svg",
+  "caption": "Van 5/2 một cuộn điện, và một van tiết lưu trên đường khí",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cuộn điện",
+    "desc": "Có điện thì thành nam châm, tạo lực đẩy ống trượt."
+   },
+   {
+    "n": 2,
+    "vi": "Ống trượt",
+    "desc": "Thanh có các vòng bịt. Nó trượt qua lại để nối cửa này với cửa kia."
+   },
+   {
+    "n": 3,
+    "vi": "Lò xo",
+    "desc": "Đẩy ống trượt về chỗ cũ khi mất điện."
+   },
+   {
+    "n": 4,
+    "vi": "Cửa 1",
+    "desc": "Khí nén từ nguồn vào đây."
+   },
+   {
+    "n": 5,
+    "vi": "Cửa 2 và cửa 4",
+    "desc": "Ống dẫn tới xi lanh."
+   },
+   {
+    "n": 6,
+    "vi": "Cửa 5 và cửa 3",
+    "desc": "Khí xả ra. Gắn bộ giảm thanh cho đỡ ồn."
+   },
+   {
+    "n": 7,
+    "vi": "Nút nhấn tay",
+    "desc": "Dùng khi kỹ thuật viên thử van."
+   },
+   {
+    "n": 8,
+    "vi": "Van tiết lưu",
+    "desc": "Núm trên đỉnh dùng để chỉnh khe hẹp."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Solenoid valve",
+   "say": "xô-lơ-noi-đ vanv",
+   "vi": "Van điện từ"
+  },
+  {
+   "en": "Coil",
+   "say": "coi-l",
+   "vi": "Cuộn điện"
+  },
+  {
+   "en": "Spool",
+   "say": "xpu-l",
+   "vi": "Ống trượt"
+  },
+  {
+   "en": "Port",
+   "say": "po-t",
+   "vi": "Cửa van"
+  },
+  {
+   "en": "Exhaust",
+   "say": "ích-zo-xt",
+   "vi": "Xả khí"
+  },
+  {
+   "en": "Silencer",
+   "say": "xai-lần-xờ",
+   "vi": "Bộ giảm thanh"
+  },
+  {
+   "en": "Flow control valve",
+   "say": "phlâu cần-trâu vanv",
+   "vi": "Van tiết lưu"
+  },
+  {
+   "en": "Manual override",
+   "say": "ma-niu-ồ âu-vờ-rai-đ",
+   "vi": "Nút nhấn tay trên van"
+  }
+ ],
+ "principle": [
+  "**Van 5/2 một cuộn điện, lò xo trả về:**",
+  {
+   "type": "table",
+   "head": [
+    "Trạng thái",
+    "Đường khí vào",
+    "Đường khí xả"
+   ],
+   "rows": [
+    [
+     "Mất điện",
+     "1 → 2",
+     "4 → 5"
+    ],
+    [
+     "Có điện",
+     "1 → 4",
+     "2 → 3"
+    ]
+   ]
+  },
+  "Trong bài này, cửa 4 nối phía sau xi lanh, cửa 2 nối phía trước. Vậy có điện thì cần **đi ra**, mất điện thì cần **đi về**. Máy khác có thể nối ngược lại, phải xem sơ đồ.",
+  "**Van hai cuộn điện** không có lò xo. Cấp điện một lần rồi ngắt, van vẫn **giữ nguyên** vị trí. Muốn đổi phải cấp điện cho cuộn kia.",
+  "**Van tiết lưu một chiều** gồm khe hẹp và van một chiều. Khí đi chiều này thì phải chui khe hẹp nên chậm, chiều kia đi thẳng qua van một chiều nên nhanh.",
+  {
+   "type": "note",
+   "text": "Với xi lanh hai tác động, thường bóp **khí xả ra** chứ không bóp khí vào. Khí xả thoát chậm tạo thành lớp đệm phía trước, pít-tông đi êm, không giật."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp07-04-so-do.svg",
+  "caption": "Ký hiệu van 5/2 và van tiết lưu một chiều",
+  "blocks": [
+   "Mỗi **ô vuông** là một vị trí của van. Ô nằm cạnh lò xo là lúc mất điện, ô nằm cạnh cuộn điện là lúc có điện.",
+   "Mũi tên trong ô cho biết khí đi từ cửa nào sang cửa nào. Dấu chữ **T** là cửa bị bịt.",
+   "Xem thêm: [[kh:van-5-2|van 5/2 một cuộn]], [[kh:van-5-2-kep|van 5/2 hai cuộn]], [[kh:tiet-luu-1c|van tiết lưu một chiều]]. Hình lấy từ thư viện QElectroTech, theo quy ước ISO 1219-1, chưa so với bản gốc."
+  ]
+ },
+ "example": [
+  "Xi lanh hạ đầu vít xuống quá nhanh, đập mạnh vào sản phẩm. Áp suất vẫn đúng. Kỹ thuật viên chỉnh **van tiết lưu** ở phía khí xả khi xi lanh đi xuống, vặn khép lại từng chút, chạy thử, tới khi êm.",
+  {
+   "type": "table",
+   "head": [
+    "Hiện tượng",
+    "Nghi chỗ nào"
+   ],
+   "rows": [
+    [
+     "PLC ra lệnh, đèn trên đầu van không sáng",
+     "Dây, giắc cắm hoặc ngõ ra PLC"
+    ],
+    [
+     "Đèn van sáng nhưng không nghe tiếng \"tạch\"",
+     "Cuộn điện hỏng hoặc ống trượt kẹt"
+    ],
+    [
+     "Van có kêu, xi lanh không chạy",
+     "Thiếu khí, ống gập, tiết lưu khép kín hoặc xi lanh kẹt"
+    ],
+    [
+     "Khí xì liên tục ở cửa xả dù xi lanh đứng yên",
+     "Phớt trong van hoặc trong xi lanh bị hở"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: van 5/2 điều khiển xi lanh",
+   "diagram": "assets/diagrams/hp07-04-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Mất điện, cần ở phía trong",
+     "text": "Lò xo đẩy ống trượt sang trái. Khí từ cửa 1 sang cửa 2, giữ cần ở phía trong.",
+     "on": [],
+     "show": [
+      "show-b1",
+      "show-o2",
+      "show-tat"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Cấp điện cho Y1",
+     "text": "Cuộn điện đẩy ống trượt sang phải. Khí từ cửa 1 bắt đầu sang cửa 4.",
+     "on": [
+      "cuon"
+     ],
+     "show": [
+      "show-a1",
+      "show-o4",
+      "show-bat"
+     ],
+     "move": {
+      "mv-truot": [
+       30,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Cần đi ra",
+     "text": "Khí đẩy vào phía sau. Khí phía trước đi qua TL2, về cửa 2 rồi xả ra cửa 3. TL2 khép bớt thì cần ra chậm hơn.",
+     "on": [
+      "cuon",
+      "pt"
+     ],
+     "show": [
+      "show-a2",
+      "show-o4",
+      "show-bat",
+      "show-x3"
+     ],
+     "move": {
+      "mv-truot": [
+       30,
+       0
+      ],
+      "mv-pt": [
+       108,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Giữ vị trí",
+     "text": "Cuộn điện vẫn có điện nên cần vẫn ở ngoài.",
+     "on": [
+      "cuon"
+     ],
+     "show": [
+      "show-a2",
+      "show-o4",
+      "show-bat"
+     ],
+     "move": {
+      "mv-truot": [
+       30,
+       0
+      ],
+      "mv-pt": [
+       108,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Ngắt điện, cần đi về",
+     "text": "Lò xo đẩy ống trượt về. Khí sang cửa 2, khí phía sau đi qua TL1 rồi xả ra cửa 5.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-b1",
+      "show-o2",
+      "show-tat",
+      "show-x5"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lúc mất điện",
+    "look": "Ống trượt trong thân van và phần màu xanh.",
+    "choose": "Bước 1.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Màu xanh nối cửa 1 với cửa 2. Cần ở phía trong.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Cấp điện",
+    "look": "Khối \"cuộn Y1\" bên trái và ống trượt.",
+    "choose": "Bước 2 và 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Khối Y1 chuyển vàng, ống trượt sang phải, màu xanh nối cửa 1 với cửa 4, cần đi ra.",
+    "ifWrong": "Cần chưa đi ra thì bạn mới ở bước 2."
+   },
+   {
+    "do": "Tìm van chỉnh tốc độ đi ra",
+    "look": "Hai ô TL1 và TL2, mũi tên xám ở cửa 3.",
+    "choose": "Bước 3.",
+    "press": "Bấm **Lùi** hoặc **Bước tiếp** để đứng ở bước 3.",
+    "input": "Không cần nhập số.",
+    "expect": "Khí xả đi qua TL2. Vậy TL2 chỉnh tốc độ **đi ra**.",
+    "ifWrong": "Bạn nghĩ là TL1 thì hãy nhớ: bóp phía khí **xả**, không phải phía khí vào."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được đường khí ở cả hai trạng thái của van 5/2.",
+  "Chỉ đúng TL2 chỉnh tốc độ đi ra, TL1 chỉnh tốc độ đi về."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đọc 5/2 thành \"5 vị trí, 2 cửa\"",
+   "why": "Nhớ ngược thứ tự.",
+   "fix": "Số đầu là cửa, số sau là vị trí. Đếm ô vuông trên ký hiệu là biết số vị trí."
+  },
+  {
+   "wrong": "Vặn van tiết lưu hết cỡ cho máy chạy nhanh",
+   "why": "Muốn tăng sản lượng.",
+   "fix": "Xi lanh sẽ đập mạnh, hỏng máy và nguy hiểm. Chỉ người được giao mới chỉnh, và chỉnh từng chút."
+  },
+  {
+   "wrong": "Tắt điện thì nghĩ mọi xi lanh sẽ đứng yên",
+   "why": "Quên lò xo trong van.",
+   "fix": "Van một cuộn khi mất điện sẽ đổi về vị trí lò xo, nên xi lanh có thể **chạy đi** ngay lúc tắt điện."
+  }
+ ],
+ "check": [
+  "Che cột bên phải của bảng trạng thái, tự nói đường khí.",
+  "Trả lời: van hai cuộn điện đang giữ cần ở ngoài, mất điện thì cần đi đâu? Đáp án: vẫn ở ngoài, vì không có lò xo trả van về."
+ ],
+ "mnemonic": "**1 là vào, 2 với 4 đi làm, 3 với 5 đi về.**",
+ "remember": "Van điện từ đổi hướng khí. Van tiết lưu chỉnh nhanh chậm.",
+ "quiz": [
+  {
+   "q": "Van 5/2 nghĩa là gì?",
+   "options": [
+    "5 cửa, 2 vị trí",
+    "5 vị trí, 2 cửa",
+    "5 V, 2 A",
+    "5 bar, 2 xi lanh"
+   ],
+   "answer": 0,
+   "explain": "Số đầu là số cửa, số sau là số vị trí."
+  },
+  {
+   "q": "Cửa số 1 trên van thường nối với gì?",
+   "options": [
+    "Nguồn khí nén",
+    "Bộ giảm thanh",
+    "Phía trước xi lanh",
+    "Dây điện"
+   ],
+   "answer": 0,
+   "explain": "1 là cửa cấp. 2 và 4 là cửa làm việc, 3 và 5 là cửa xả."
+  },
+  {
+   "q": "Van một cuộn điện, lò xo trả về. Mất điện thì sao?",
+   "options": [
+    "Lò xo đẩy van về vị trí ban đầu",
+    "Van giữ nguyên vị trí",
+    "Van khoá mọi cửa",
+    "Van bị cháy"
+   ],
+   "answer": 0,
+   "explain": "Vì vậy xi lanh có thể chuyển động khi mất điện."
+  },
+  {
+   "q": "Muốn xi lanh hai tác động đi ra chậm và êm, thường chỉnh thế nào?",
+   "options": [
+    "Bóp bớt khí xả ở phía trước",
+    "Bóp bớt nguồn điện",
+    "Tháo bộ giảm thanh",
+    "Tăng áp suất"
+   ],
+   "answer": 0,
+   "explain": "Bóp khí xả tạo lớp đệm nên pít-tông chạy êm."
+  },
+  {
+   "q": "PLC ra lệnh, đèn trên đầu van sáng, nghe tiếng \"tạch\" nhưng xi lanh không chạy. Nghi chỗ nào?",
+   "options": [
+    "Khí nén, ống, tiết lưu hoặc xi lanh",
+    "Dây từ PLC tới van",
+    "Nút Start",
+    "Màn hình"
+   ],
+   "answer": 0,
+   "explain": "Phần điện đã tới van và van đã đổi. Còn lại là phần khí và cơ khí."
+  }
+ ],
+ "symbols": [
+  "van-5-2",
+  "van-5-2-kep",
+  "van-3-2",
+  "van-5-3",
+  "tiet-luu-1c",
+  "van-mot-chieu",
+  "giam-thanh"
+ ],
+ "sources": [
+  {
+   "title": "Tameson: van 5/2 và 4/2",
+   "url": "https://tameson.com/pages/52-way-and-42-way-pneumatic-valve"
+  },
+  {
+   "title": "Motion: tiết lưu khí xả giúp xi lanh chạy êm",
+   "url": "https://ai.motion.com/how-flow-control-will-fix-your-stuttering-pneumatic-cylinder/"
+  },
+  {
+   "title": "Tài liệu tóm tắt ký hiệu khí nén theo ISO 1219-1",
+   "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -1,0 +1,382 @@
+{
+ "id": "HP06-01",
+ "title": "Cảm biến tiệm cận",
+ "minutes": 15,
+ "summary": "Cảm biến tiệm cận báo có vật ở gần mà không cần chạm. Loại điện cảm chỉ nhận kim loại, loại điện dung nhận được cả vật khác.",
+ "keywords": [
+  "tiệm cận",
+  "proximity",
+  "điện cảm",
+  "điện dung",
+  "inductive",
+  "capacitive",
+  "khoảng cách phát hiện"
+ ],
+ "goals": [
+  "Nói được cảm biến tiệm cận dùng để làm gì.",
+  "Phân biệt loại **điện cảm** và loại **điện dung**.",
+  "Biết vì sao cùng một cảm biến mà nhận sắt xa hơn nhận nhôm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đưa tay lại gần bếp, chưa chạm bạn đã thấy nóng. Cảm biến tiệm cận cũng vậy: vật tới gần là nó biết, không cần chạm."
+  },
+  "**Cảm biến tiệm cận** là thiết bị báo cho máy biết: có vật ở ngay trước mặt nó hay không. Nó chỉ trả lời **có** hoặc **không**.",
+  "Hai loại hay gặp nhất:",
+  {
+   "type": "list",
+   "items": [
+    "**Điện cảm** (Inductive): chỉ nhận **kim loại**. Đây là loại gặp nhiều nhất trong máy.",
+    "**Điện dung** (Capacitive): nhận cả nhựa, gỗ, giấy, nước và kim loại."
+   ]
+  },
+  "**Khoảng cách phát hiện** là khoảng xa nhất mà cảm biến còn thấy vật. Với loại điện cảm, khoảng này rất ngắn, thường chỉ vài mi-li-mét.",
+  {
+   "type": "note",
+   "text": "Không chạm nên không mòn. Vì vậy máy chạy hàng triệu lần vẫn dùng được cảm biến này."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp06-01-cau-tao.svg",
+  "caption": "Cảm biến tiệm cận điện cảm hình trụ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Mặt cảm biến",
+    "desc": "Phía hướng về vật. Đây là \"con mắt\". Không để va đập và không để dính mạt sắt."
+   },
+   {
+    "n": 2,
+    "vi": "Cuộn dây",
+    "desc": "Tạo ra vùng từ trường nhỏ trước mặt cảm biến."
+   },
+   {
+    "n": 3,
+    "vi": "Vỏ có ren",
+    "desc": "Ống kim loại có ren ngoài để bắt vào giá đỡ."
+   },
+   {
+    "n": 4,
+    "vi": "Hai đai ốc",
+    "desc": "Kẹp giá đỡ ở giữa. Vặn chúng để chỉnh cảm biến tiến hoặc lùi."
+   },
+   {
+    "n": 5,
+    "vi": "Mạch điện tử",
+    "desc": "Nhận ra từ trường thay đổi rồi đóng hoặc mở tín hiệu."
+   },
+   {
+    "n": 6,
+    "vi": "Đèn báo",
+    "desc": "Đổi trạng thái khi cảm biến thấy vật. Rất có ích khi tìm lỗi."
+   },
+   {
+    "n": 7,
+    "vi": "Dây cáp",
+    "desc": "Mang nguồn 24 V vào và mang tín hiệu ra."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Proximity sensor",
+   "say": "prốc-xi-mi-ti xen-sờ",
+   "vi": "Cảm biến tiệm cận"
+  },
+  {
+   "en": "Inductive",
+   "say": "in-đấc-tiv",
+   "vi": "Điện cảm, chỉ nhận kim loại"
+  },
+  {
+   "en": "Capacitive",
+   "say": "cờ-pa-xi-tiv",
+   "vi": "Điện dung, nhận nhiều loại vật"
+  },
+  {
+   "en": "Sensing distance",
+   "say": "xen-xinh đít-tần",
+   "vi": "Khoảng cách phát hiện"
+  },
+  {
+   "en": "Target",
+   "say": "ta-gịt",
+   "vi": "Vật cần phát hiện"
+  },
+  {
+   "en": "Hysteresis",
+   "say": "hít-tơ-ri-xít",
+   "vi": "Độ trễ giữa điểm bật và điểm tắt"
+  }
+ ],
+ "principle": [
+  "**Loại điện cảm.** Cuộn dây tạo ra một vùng từ trường nhỏ trước mặt cảm biến. Kim loại đi vào vùng này sẽ \"ăn bớt\" năng lượng của cuộn dây. Mạch điện tử thấy năng lượng giảm thì báo: có vật.",
+  "Kim loại khác nhau ăn bớt năng lượng khác nhau. Vì thế khoảng cách phát hiện cũng khác. Lấy sắt thép làm mốc 100%:",
+  {
+   "type": "table",
+   "head": [
+    "Kim loại",
+    "Khoảng cách còn lại"
+   ],
+   "rows": [
+    [
+     "Sắt, thép",
+     "100%"
+    ],
+    [
+     "Thép không gỉ (inox)",
+     "60 đến 100%"
+    ],
+    [
+     "Đồng thau",
+     "35 đến 50%"
+    ],
+    [
+     "Nhôm",
+     "30 đến 45%"
+    ],
+    [
+     "Đồng đỏ",
+     "25 đến 45%"
+    ]
+   ]
+  },
+  "Ví dụ cảm biến ghi 4 mm. Với nhôm chỉ còn khoảng 4 × 0,3 = 1,2 mm đến 4 × 0,45 = 1,8 mm. Đây là mức chung, số chính xác nằm trong tài liệu của từng cảm biến.",
+  "**Độ trễ.** Điểm tắt luôn xa hơn điểm bật một chút. Nhờ vậy khi vật rung nhẹ, tín hiệu không nhấp nháy.",
+  "**Loại điện dung** tạo ra một vùng điện trường. Bất cứ vật gì đủ dày đi vào cũng làm vùng này thay đổi, nên nó nhận được cả nhựa và nước."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp06-01-so-do.svg",
+  "caption": "Loại nào nhận được vật gì",
+  "blocks": [
+   "Dấu xanh là nhận được, dấu đỏ là không nhận. Trên bản vẽ điện, cảm biến tiệm cận có ký hiệu riêng: [[kh:cb-tiem-can|xem ký hiệu]]."
+  ]
+ },
+ "example": [
+  "Trong máy bắt vít, một cảm biến điện cảm đặt cạnh ống dẫn. Con vít thép đi qua thì cảm biến báo **có vít**. Không có tín hiệu, máy biết là ống đang trống và không cho đầu vít hạ xuống.",
+  "Trong máy ép, cảm biến điện cảm nhìn vào một miếng thép gắn trên bàn ép để biết bàn ép đã về tới vị trí gốc."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đưa vật lại gần cảm biến",
+   "diagram": "assets/diagrams/hp06-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Vật còn xa",
+     "text": "Miếng sắt ở xa. Đèn tắt, chưa có tín hiệu.",
+     "on": [],
+     "show": [
+      "show-kl",
+      "show-song",
+      "show-off"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Tới điểm bật",
+     "text": "Miếng sắt chạm vạch xanh. Cảm biến báo có vật, đèn sáng.",
+     "on": [
+      "den",
+      "mv-kl"
+     ],
+     "show": [
+      "show-kl",
+      "show-song",
+      "show-on"
+     ],
+     "move": {
+      "mv-kl": [
+       176,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Lùi ra một chút",
+     "text": "Vật đã lùi qua vạch xanh nhưng chưa tới vạch đỏ. Đèn **vẫn sáng**. Đó là độ trễ.",
+     "on": [
+      "den",
+      "mv-kl"
+     ],
+     "show": [
+      "show-kl",
+      "show-song",
+      "show-on"
+     ],
+     "move": {
+      "mv-kl": [
+       162,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Qua điểm tắt",
+     "text": "Vật lùi qua vạch đỏ. Đèn tắt.",
+     "on": [],
+     "show": [
+      "show-kl",
+      "show-song",
+      "show-off"
+     ],
+     "move": {
+      "mv-kl": [
+       120,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Thay bằng miếng nhựa",
+     "text": "Nhựa đã ở rất gần nhưng đèn vẫn tắt. Loại điện cảm không nhận nhựa.",
+     "on": [],
+     "show": [
+      "show-nhua",
+      "show-song",
+      "show-off"
+     ],
+     "move": {
+      "mv-nh": [
+       200,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm điểm bật",
+    "look": "Đèn báo hình tròn dưới cảm biến.",
+    "choose": "Khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Miếng sắt chạy tới vạch xanh, đèn chuyển vàng, ô chữ ghi \"CÓ TÍN HIỆU\".",
+    "ifWrong": "Chưa thấy đổi thì xem dòng chữ có ghi \"Bước 2/5\" không."
+   },
+   {
+    "do": "Thấy độ trễ",
+    "look": "Hai vạch đứng: xanh là điểm bật, đỏ là điểm tắt.",
+    "choose": "Vẫn trong khung mô phỏng.",
+    "press": "Bấm **Bước tiếp** tới bước 3, rồi bước 4.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 3 đèn vẫn sáng. Bước 4 đèn mới tắt.",
+    "ifWrong": "Bấm quá thì dùng nút **Lùi**."
+   },
+   {
+    "do": "Thử với nhựa",
+    "look": "Miếng màu cam và đèn báo.",
+    "choose": "Bước 5.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Nhựa ở sát cảm biến mà đèn không sáng.",
+    "ifWrong": "Nếu bạn nghĩ cảm biến hỏng, hãy đọc lại mục 8: loại điện cảm chỉ nhận kim loại."
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ được đâu là điểm bật, đâu là điểm tắt.",
+  "Giải thích được vì sao nhựa không làm đèn sáng."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dùng loại điện cảm để phát hiện chai nhựa",
+   "why": "Nhìn ngoài hai loại rất giống nhau.",
+   "fix": "Đọc nhãn: Inductive là điện cảm, Capacitive là điện dung. Chai nhựa cần loại điện dung hoặc cảm biến quang."
+  },
+  {
+   "wrong": "Lắp cảm biến đúng bằng khoảng cách ghi trên nhãn",
+   "why": "Con số trên nhãn đo trong điều kiện tốt nhất, với miếng thép chuẩn.",
+   "fix": "Kỹ thuật viên lắp gần hơn, thường trong khoảng 80% con số đó. Ví dụ 4 mm thì lắp trong khoảng 3,2 mm."
+  },
+  {
+   "wrong": "Để mạt sắt bám đầy mặt cảm biến",
+   "why": "Mạt sắt cũng là kim loại nên cảm biến tưởng có vật.",
+   "fix": "Khi máy đã dừng và được phép, người phụ trách lau sạch mặt cảm biến."
+  }
+ ],
+ "check": [
+  "Che cột bên phải của bảng kim loại, tự nói kim loại nào bị giảm nhiều nhất. Đáp án: đồng đỏ và nhôm.",
+  "Bài tập: cảm biến ghi 8 mm, vật bằng nhôm, hệ số 0,4. Khoảng cách còn bao nhiêu? Đáp án: 8 × 0,4 = 3,2 mm."
+ ],
+ "mnemonic": "**Cảm chỉ kim, Dung nhận hết.** Điện cảm chỉ nhận kim loại, điện dung nhận nhiều thứ.",
+ "remember": "Loại điện cảm chỉ nhận kim loại và chỉ thấy ở khoảng cách vài mi-li-mét.",
+ "quiz": [
+  {
+   "q": "Cảm biến tiệm cận điện cảm nhận được vật nào?",
+   "options": [
+    "Miếng thép",
+    "Chai nhựa",
+    "Tờ giấy",
+    "Ly nước"
+   ],
+   "answer": 0,
+   "explain": "Loại điện cảm chỉ nhận kim loại."
+  },
+  {
+   "q": "Cần phát hiện mực nước qua thành bình nhựa mỏng. Chọn loại nào?",
+   "options": [
+    "Điện dung",
+    "Điện cảm",
+    "Công tắc hành trình",
+    "Không loại nào làm được"
+   ],
+   "answer": 0,
+   "explain": "Loại điện dung nhận được nước và có thể nhận qua thành nhựa mỏng."
+  },
+  {
+   "q": "Cảm biến ghi 4 mm. Vật bằng nhôm thì khoảng cách thật sẽ thế nào?",
+   "options": [
+    "Ngắn hơn 4 mm nhiều",
+    "Vẫn đúng 4 mm",
+    "Dài hơn 4 mm",
+    "Bằng 40 mm"
+   ],
+   "answer": 0,
+   "explain": "Nhôm chỉ còn khoảng 30 đến 45% so với thép."
+  },
+  {
+   "q": "Vì sao điểm tắt xa hơn điểm bật?",
+   "options": [
+    "Để tín hiệu không nhấp nháy khi vật rung",
+    "Vì cảm biến bị hỏng",
+    "Vì dây quá dài",
+    "Để tiết kiệm điện"
+   ],
+   "answer": 0,
+   "explain": "Khoảng chênh này gọi là độ trễ (Hysteresis), nhà sản xuất cố ý tạo ra."
+  },
+  {
+   "q": "Cảm biến điện cảm sáng đèn dù không có vật. Nghi điều gì trước?",
+   "options": [
+    "Mặt cảm biến bám mạt sắt hoặc quá gần chi tiết kim loại",
+    "Có miếng nhựa ở xa",
+    "Trời tối",
+    "Thiếu khí nén"
+   ],
+   "answer": 0,
+   "explain": "Mạt sắt và giá đỡ kim loại quá gần đều có thể làm cảm biến báo nhầm."
+  }
+ ],
+ "symbols": [
+  "cb-tiem-can",
+  "no",
+  "nc"
+ ],
+ "sources": [
+  {
+   "title": "Baumer: cách làm việc của cảm biến điện cảm, hệ số theo kim loại",
+   "url": "https://www.baumer.com/dk/en/service-support/function-principle/working-principle-and-technology-of-inductive-sensors/a/Know-how_Function_Inductive-sensors"
+  },
+  {
+   "title": "Omron: hướng dẫn kỹ thuật cảm biến tiệm cận (tài liệu PDF)",
+   "url": "https://www.ia.omron.com/data_pdf/guide/41/proximity_tg_e_5_1_5(engineering).pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

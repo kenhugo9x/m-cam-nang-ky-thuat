@@ -137,16 +137,16 @@
   {
    "id": "van-4-3",
    "code": "Y, YV",
-   "en": "4/3-way valve, centre closed, lever",
-   "vi": "Van 4/3, giữa đóng, gạt tay",
+   "en": "4/3-way solenoid valve, centre closed",
+   "vi": "Van điện từ 4/3, giữa đóng",
    "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
    "verify": "web",
-   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "source": "Hình vẽ riêng cho cẩm nang theo quy ước ISO 1219-1. Chưa so với bản tiêu chuẩn gốc.",
    "svg": "assets/symbols/van-4-3.svg",
    "function": "Đổi chiều xi lanh và dừng giữ vị trí.",
-   "principle": "**4 cửa (P, T, A, B), 3 vị trí.** Vị trí giữa chặn hết các cửa.",
-   "example": "Bộ gạt tay trên máy thủy lực.",
-   "recognize": "**Ba ô vuông**, mỗi ô 4 cửa, một đầu có cần gạt.",
+   "principle": "**4 cửa (P, T, A, B), 3 vị trí.** Cấp điện cuộn bên nào thì ô bên đó có tác dụng. Cả hai cuộn mất điện thì lò xo đưa van về ô giữa, chặn hết các cửa.",
+   "example": "Đổi chiều xi lanh máy ép thủy lực: một cuộn cho đi xuống, một cuộn cho đi lên.",
+   "recognize": "**Ba ô vuông**, mỗi ô 4 cửa. Ô giữa có bốn chữ T nhỏ. Hai đầu đều có cuộn điện và lò xo.",
    "distinguish": "Van khí nén 5/3 có 5 cửa vì có hai cửa xả riêng.",
    "similar": [
     "van-5-3"
@@ -175,6 +175,29 @@
    ],
    "keywords": [
     "accumulator"
+   ]
+  },
+  {
+   "id": "van-tran",
+   "code": "không có chữ",
+   "en": "Pressure relief valve",
+   "vi": "Van tràn, van an toàn",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "Hình vẽ riêng cho cẩm nang theo mô tả trong LibreTexts (Relief Valves) và tài liệu tóm tắt ISO 1219-1. Chưa so với bản tiêu chuẩn gốc.",
+   "svg": "assets/symbols/van-tran.svg",
+   "function": "Giữ cho áp suất không vượt mức đặt.",
+   "principle": "Lò xo giữ van **đóng**. Áp suất phía vào lên tới mức đặt thì thắng lò xo, van mở và dầu chảy về thùng.",
+   "example": "Nối giữa đường P của bơm và thùng dầu trong bộ nguồn thủy lực.",
+   "recognize": "**Một ô vuông**, mũi tên **lệch** khỏi đường ống, một bên có lò xo với mũi tên xiên, nét đứt nối về phía **cửa vào**.",
+   "distinguish": "Bộ điều áp và van giảm áp có mũi tên **thẳng hàng** với đường ống và nét đứt nối về phía **cửa ra**.",
+   "similar": [
+    "dieu-ap"
+   ],
+   "keywords": [
+    "relief",
+    "van tran",
+    "van an toan"
    ]
   }
  ]

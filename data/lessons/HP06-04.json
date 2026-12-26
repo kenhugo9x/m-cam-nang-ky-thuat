@@ -1,0 +1,353 @@
+{
+ "id": "HP06-04",
+ "title": "Cảm biến nhiệt độ, áp suất và lực",
+ "minutes": 18,
+ "summary": "Ba cảm biến này không chỉ báo có hay không, mà đo ra con số. Con số thường được gửi về bằng dòng điện 4 đến 20 mA.",
+ "keywords": [
+  "nhiệt độ",
+  "áp suất",
+  "lực",
+  "loadcell",
+  "Pt100",
+  "cặp nhiệt điện",
+  "4-20mA",
+  "analog"
+ ],
+ "goals": [
+  "Phân biệt tín hiệu **có/không** và tín hiệu **đo ra con số**.",
+  "Biết cảm biến nhiệt độ, áp suất và lực làm việc nhờ đâu.",
+  "Đổi được dòng 4 đến 20 mA thành áp suất."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Công tắc đèn chỉ có bật và tắt. Còn cái cân thì cho biết 52 kg hay 53 kg. Các cảm biến ở bài trước giống công tắc. Cảm biến bài này giống cái cân."
+  },
+  "Tín hiệu có hai loại:",
+  {
+   "type": "list",
+   "items": [
+    "**Digital** (dạng số): chỉ có hoặc không. Ví dụ cảm biến tiệm cận.",
+    "**Analog** (dạng tương tự): thay đổi từ từ, mang theo một con số. Ví dụ nhiệt độ 25, 26, 27 độ."
+   ]
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Cảm biến nhiệt độ**: đo nóng lạnh. Dùng ở lò, khuôn nóng, động cơ.",
+    "**Cảm biến áp suất**: đo khí hoặc dầu ép mạnh cỡ nào. Dùng ở máy ép, đường khí.",
+    "**Cảm biến lực** (Load cell): đo lực ép, lực kéo hoặc cân nặng."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Áp suất là lực ép lên một diện tích nhỏ. Đơn vị hay gặp là **bar** và **MPa**. 1 MPa bằng 10 bar."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp06-04-cau-tao.svg",
+  "caption": "Ba cảm biến đo ra con số",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đầu dò nhiệt",
+    "desc": "Ống inox, phần nhạy nhiệt nằm ở đầu ống."
+   },
+   {
+    "n": 2,
+    "vi": "Hộp nối dây",
+    "desc": "Chỗ dây của đầu dò nối ra ngoài."
+   },
+   {
+    "n": 3,
+    "vi": "Cổng ren",
+    "desc": "Vặn vào đường khí hoặc đường dầu. **Không được tháo khi còn áp suất.**"
+   },
+   {
+    "n": 4,
+    "vi": "Giắc cắm",
+    "desc": "Nối dây nguồn và dây tín hiệu."
+   },
+   {
+    "n": 5,
+    "vi": "Thân load cell",
+    "desc": "Khối kim loại. Bị ép thì cong đi một chút xíu, mắt không thấy."
+   },
+   {
+    "n": 6,
+    "vi": "Điện trở dán",
+    "desc": "Miếng rất mỏng dán lên thân. Thân cong thì điện trở của nó đổi."
+   },
+   {
+    "n": 7,
+    "vi": "Dây tín hiệu",
+    "desc": "Tín hiệu rất nhỏ, phải qua bộ khuếch đại."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Temperature sensor",
+   "say": "tem-pơ-rơ-chờ xen-sờ",
+   "vi": "Cảm biến nhiệt độ"
+  },
+  {
+   "en": "Thermocouple",
+   "say": "thơ-mâu-cắp-pồ",
+   "vi": "Cặp nhiệt điện"
+  },
+  {
+   "en": "Pressure transmitter",
+   "say": "pre-sờ tren-mít-tờ",
+   "vi": "Bộ đo và truyền áp suất"
+  },
+  {
+   "en": "Load cell",
+   "say": "lâu-đ xeo",
+   "vi": "Cảm biến lực"
+  },
+  {
+   "en": "Strain gauge",
+   "say": "xtrên gây-dz",
+   "vi": "Điện trở dán, đo độ biến dạng"
+  },
+  {
+   "en": "Analog signal",
+   "say": "a-na-lóc xích-nồ",
+   "vi": "Tín hiệu tương tự"
+  },
+  {
+   "en": "Range",
+   "say": "rên-dz",
+   "vi": "Dải đo"
+  }
+ ],
+ "principle": [
+  "**Nhiệt độ** có hai loại phổ biến:",
+  {
+   "type": "list",
+   "items": [
+    "**Pt100**: điện trở tăng khi nóng lên. Ở 0 °C là 100 Ω, ở 100 °C là khoảng 138,5 Ω.",
+    "**Cặp nhiệt điện**: hai dây kim loại khác nhau hàn dính một đầu. Đầu đó nóng lên thì sinh ra một điện áp rất nhỏ. Loại K là loại hay gặp."
+   ]
+  },
+  "**Áp suất**: khí hoặc dầu ép vào một màng mỏng. Màng cong đi, mạch bên trong đổi độ cong thành tín hiệu.",
+  "**Lực**: thân kim loại bị ép cong rất nhẹ, miếng điện trở dán đổi trị số, bộ khuếch đại đổi thành con số.",
+  "**Tín hiệu 4 đến 20 mA.** Cảm biến đổi giá trị đo thành dòng điện. Giá trị nhỏ nhất ứng với 4 mA, lớn nhất ứng với 20 mA. Muốn đổi ngược lại:",
+  {
+   "type": "formula",
+   "formula": "Giá trị = (I − 4) : 16 × dải đo",
+   "where": [
+    "**I** là dòng điện đo được, tính bằng mi-li-ampe (mA).",
+    "**4** là dòng ở mức thấp nhất.",
+    "**16** là khoảng từ 4 tới 20, vì 20 − 4 = 16.",
+    "**Dải đo** là giá trị lớn nhất của cảm biến, khi mức thấp nhất là 0. Ví dụ 10 bar."
+   ],
+   "calc": "Ví dụ: I = 12 mA, dải đo 10 bar. Giá trị = (12 − 4) : 16 × 10 = 0,5 × 10 = 5 bar."
+  },
+  {
+   "type": "note",
+   "text": "Vì sao không bắt đầu từ 0 mA? Vì khi **đứt dây** dòng bằng 0 mA. Nhờ mức thấp nhất là 4 mA nên máy phân biệt được \"đo được số 0\" với \"đứt dây\"."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp06-04-so-do.svg",
+  "caption": "Từ áp suất thật tới con số trong PLC",
+  "blocks": [
+   "Đọc hàng ô từ trái sang phải. Dưới là thước đổi: 4 mA là 0 bar, 12 mA là 5 bar, 20 mA là 10 bar.",
+   "Ngoài 4 đến 20 mA còn có loại 0 đến 10 V. Phải đọc nhãn để biết cảm biến dùng loại nào."
+  ]
+ },
+ "example": [
+  "Máy ép thủy lực đặt lực ép theo áp suất dầu. Cảm biến 0 đến 100 bar đang báo 8 mA.",
+  "Áp suất = (8 − 4) : 16 × 100 = 0,25 × 100 = **25 bar**.",
+  "Nếu màn hình báo đúng 25 bar thì phần đọc tín hiệu đang tốt. Nếu màn hình báo lỗi cảm biến và dòng bằng 0 mA thì nghi đứt dây hoặc lỏng giắc."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: áp suất thành dòng điện",
+   "diagram": "assets/diagrams/hp06-04-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Bình trống",
+     "text": "Áp suất 0 bar. Dòng điện là 4 mA, **không phải 0**.",
+     "on": [],
+     "show": [
+      "show-a0",
+      "show-day",
+      "show-m4",
+      "show-p0"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Bơm tới một nửa",
+     "text": "Áp suất 5 bar. Dòng điện 12 mA, nằm đúng giữa 4 và 20.",
+     "on": [],
+     "show": [
+      "show-a5",
+      "show-day",
+      "show-m12",
+      "show-p5"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Bơm đầy",
+     "text": "Áp suất 10 bar. Dòng điện 20 mA, mức cao nhất.",
+     "on": [],
+     "show": [
+      "show-a10",
+      "show-day",
+      "show-m20",
+      "show-p10"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Đứt dây",
+     "text": "Trong bình vẫn còn 5 bar, nhưng PLC đo được 0 mA. Dòng thấp hơn 4 mA nên PLC biết là dây đứt.",
+     "on": [],
+     "show": [
+      "show-a5",
+      "show-dut",
+      "show-m0",
+      "show-px"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem mức thấp nhất",
+    "look": "Bảng màu đậm bên phải, dòng số mA.",
+    "choose": "Bước 1.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Bình ghi 0 bar, bảng ghi 4 mA.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Tự tính trước khi xem",
+    "look": "Bình ghi 5 bar ở bước 2.",
+    "choose": "Công thức ở mục 7.",
+    "press": "Bấm máy tính (12 − 4) ÷ 16 × 10 =",
+    "input": "I = 12, dải đo = 10.",
+    "expect": "Ra 5, đúng với số bar trên bình.",
+    "ifWrong": "Ra 7,5 là bạn quên trừ 4 trước khi chia: 12 ÷ 16 × 10 = 7,5."
+   },
+   {
+    "do": "Nhận ra đứt dây",
+    "look": "Dấu gạch đỏ trên dây và số mA.",
+    "choose": "Bước 4.",
+    "press": "Bấm **Bước tiếp** cho tới \"Bước 4/4\".",
+    "input": "Không cần nhập số.",
+    "expect": "0 mA và dòng chữ LỖI ĐỨT DÂY, dù bình vẫn còn áp.",
+    "ifWrong": "Nếu bạn nghĩ bình đã hết áp, hãy nhìn lại bình: vẫn 5 bar."
+   }
+  ]
+ },
+ "expected": [
+  "Tính ra 5 bar từ 12 mA.",
+  "Nói được 0 mA nghĩa là đứt dây, không phải áp suất bằng 0."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lấy I chia 20 rồi nhân dải đo",
+   "why": "Quên rằng thang bắt đầu từ 4.",
+   "fix": "Luôn trừ 4 trước, rồi mới chia 16."
+  },
+  {
+   "wrong": "Thấy màn hình ghi 0 bar là tháo ống",
+   "why": "Màn hình có thể sai do đứt dây hoặc hỏng cảm biến.",
+   "fix": "Không tháo ống dựa vào một con số trên màn hình. Việc xả áp phải do người có thẩm quyền làm và kiểm tra bằng đồng hồ tại chỗ."
+  },
+  {
+   "wrong": "Nối lẫn dây cặp nhiệt điện dương và âm",
+   "why": "Hai dây nhìn gần giống nhau.",
+   "fix": "Nóng lên mà số giảm là dấu hiệu ngược cực. Báo kỹ thuật kiểm tra lại dấu cộng, trừ."
+  }
+ ],
+ "check": [
+  "Thử lại: đặt 5 bar vào thước ở mục 8, phải ra 12 mA.",
+  "Bài tập: cảm biến 0 đến 100 bar, I = 16 mA. Áp suất? Đáp án: (16 − 4) : 16 × 100 = 75 bar."
+ ],
+ "mnemonic": "**Trừ 4, chia 16, nhân dải đo.**",
+ "remember": "4 mA là số 0, 20 mA là đầy thang, 0 mA là đứt dây.",
+ "quiz": [
+  {
+   "q": "Cảm biến nào cho tín hiệu dạng con số (Analog)?",
+   "options": [
+    "Cảm biến áp suất 4 đến 20 mA",
+    "Công tắc hành trình",
+    "Cảm biến tiệm cận NO",
+    "Nút nhấn"
+   ],
+   "answer": 0,
+   "explain": "Dòng điện thay đổi từ từ theo áp suất nên mang được con số."
+  },
+  {
+   "q": "Cảm biến 0 đến 10 bar đang ra 20 mA. Áp suất là bao nhiêu?",
+   "options": [
+    "10 bar",
+    "20 bar",
+    "0 bar",
+    "5 bar"
+   ],
+   "answer": 0,
+   "explain": "20 mA là mức cao nhất của dải đo."
+  },
+  {
+   "q": "PLC đọc được 0 mA từ cảm biến 4 đến 20 mA. Nghi gì?",
+   "options": [
+    "Đứt dây hoặc mất nguồn cảm biến",
+    "Áp suất đúng bằng 0",
+    "Áp suất rất cao",
+    "Cảm biến rất tốt"
+   ],
+   "answer": 0,
+   "explain": "Áp suất bằng 0 thì vẫn phải có 4 mA."
+  },
+  {
+   "q": "Load cell đo lực nhờ đâu?",
+   "options": [
+    "Thân kim loại cong rất nhẹ làm điện trở dán thay đổi",
+    "Tiếng động khi ép",
+    "Màu sắc của vật",
+    "Nhiệt độ của vật"
+   ],
+   "answer": 0,
+   "explain": "Độ cong mắt không thấy được, nhưng điện trở dán nhận ra."
+  },
+  {
+   "q": "Pt100 có điện trở bao nhiêu ở 0 °C?",
+   "options": [
+    "100 Ω",
+    "0 Ω",
+    "20 Ω",
+    "1000 Ω"
+   ],
+   "answer": 0,
+   "explain": "Số 100 trong tên chính là 100 ôm ở 0 °C."
+  }
+ ],
+ "symbols": [
+  "cap-nhiet",
+  "cb-ap-suat",
+  "dong-ho-ap"
+ ],
+ "sources": [
+  {
+   "title": "ABB: đo nhiệt độ công nghiệp (tài liệu PDF)",
+   "url": "https://library.e.abb.com/public/694c70d390bf18b2c1257490004d95b0/03_TEMP-EN-B-04_2011_secure.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

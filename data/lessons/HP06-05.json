@@ -1,0 +1,444 @@
+{
+ "id": "HP06-05",
+ "title": "NO, NC, PNP và NPN",
+ "minutes": 20,
+ "summary": "NO và NC nói về lúc nào có tín hiệu. PNP và NPN nói về dòng điện chạy hướng nào. Đây là hai chuyện khác nhau.",
+ "keywords": [
+  "NO",
+  "NC",
+  "PNP",
+  "NPN",
+  "thường mở",
+  "thường đóng",
+  "sourcing",
+  "sinking",
+  "dòng điện"
+ ],
+ "goals": [
+  "Tách được hai câu hỏi: NO/NC là **lúc nào**, PNP/NPN là **hướng nào**.",
+  "Vẽ được đường dòng điện của cảm biến PNP và NPN.",
+  "Biết vì sao lắp nhầm loại thì PLC không nhận tín hiệu."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Hãy nghĩ tới vòi nước. Câu hỏi thứ nhất: vòi **bình thường khoá hay bình thường mở**? Câu hỏi thứ hai: ống đó là **ống cấp nước tới** hay **ống thoát nước đi**? Hai câu không liên quan nhau. Cảm biến cũng có đúng hai câu hỏi như vậy."
+  },
+  "**Câu hỏi 1: LÚC NÀO có tín hiệu? Đó là NO hay NC.**",
+  {
+   "type": "list",
+   "items": [
+    "**NO** (Normally Open, thường mở): bình thường hở. **Có vật mới đóng** và có tín hiệu.",
+    "**NC** (Normally Closed, thường đóng): bình thường đóng sẵn, có tín hiệu. **Có vật thì hở** và mất tín hiệu."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "\"Bình thường\" ở đây nghĩa là **khi chưa có vật**, không phải lúc máy đang chạy bình thường."
+  },
+  "**Câu hỏi 2: Dòng điện chạy HƯỚNG NÀO? Đó là PNP hay NPN.**",
+  {
+   "type": "list",
+   "items": [
+    "**PNP**: khi đóng, cảm biến nối dây tín hiệu với **+24 V**. Dòng điện đi **ra** khỏi cảm biến, qua tải, về 0 V.",
+    "**NPN**: khi đóng, cảm biến nối dây tín hiệu với **0 V**. Dòng điện từ +24 V qua tải, rồi đi **vào** cảm biến, về 0 V."
+   ]
+  },
+  "**Tải** là thứ dùng tín hiệu đó, ví dụ ngõ vào PLC, đèn báo hoặc rơ-le nhỏ."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp06-05-cau-tao.svg",
+  "caption": "Cảm biến PNP 3 dây nối với một tải (lúc chưa có vật)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Dây nâu (BN)",
+    "desc": "Thường là dây nguồn +24 V. Phải đối chiếu nhãn trên cảm biến hoặc tài liệu của hãng."
+   },
+   {
+    "n": 2,
+    "vi": "Dây xanh dương (BU)",
+    "desc": "Thường là dây 0 V."
+   },
+   {
+    "n": 3,
+    "vi": "Dây đen (BK)",
+    "desc": "Thường là dây tín hiệu."
+   },
+   {
+    "n": 4,
+    "vi": "Công tắc điện tử",
+    "desc": "Thật ra là một linh kiện bán dẫn, làm việc như công tắc. Loại PNP đặt nó ở phía +24 V."
+   },
+   {
+    "n": 5,
+    "vi": "Tải",
+    "desc": "Ngõ vào PLC, đèn hoặc rơ-le. Với PNP, đầu kia của tải nối về 0 V."
+   },
+   {
+    "n": 6,
+    "vi": "Đường +24 V",
+    "desc": "Phía dương của bộ nguồn."
+   },
+   {
+    "n": 7,
+    "vi": "Đường 0 V",
+    "desc": "Phía âm của bộ nguồn, đường về của dòng điện."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Normally Open (NO)",
+   "say": "no-mơ-li âu-pần",
+   "vi": "Thường mở"
+  },
+  {
+   "en": "Normally Closed (NC)",
+   "say": "no-mơ-li clâu-zd",
+   "vi": "Thường đóng"
+  },
+  {
+   "en": "PNP output",
+   "say": "pi-en-pi ao-pút",
+   "vi": "Ngõ ra PNP, cấp dòng ra"
+  },
+  {
+   "en": "NPN output",
+   "say": "en-pi-en ao-pút",
+   "vi": "Ngõ ra NPN, hút dòng vào"
+  },
+  {
+   "en": "Sourcing",
+   "say": "xo-xinh",
+   "vi": "Cấp dòng ra"
+  },
+  {
+   "en": "Sinking",
+   "say": "xinh-king",
+   "vi": "Hút dòng vào"
+  },
+  {
+   "en": "Load",
+   "say": "lâu-đ",
+   "vi": "Tải"
+  }
+ ],
+ "principle": [
+  "**NO và NC** nhìn bằng bốn ô:",
+  {
+   "type": "diagram",
+   "src": "assets/diagrams/hp06-05-no-nc.svg",
+   "caption": "NO và NC khi chưa có vật và khi có vật"
+  },
+  "**Ghép hai câu hỏi lại** thì được bốn loại cảm biến:",
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Chưa có vật",
+    "Có vật"
+   ],
+   "rows": [
+    [
+     "PNP NO",
+     "Dây đen không có +24 V",
+     "Dây đen có +24 V"
+    ],
+    [
+     "PNP NC",
+     "Dây đen có +24 V",
+     "Dây đen không có +24 V"
+    ],
+    [
+     "NPN NO",
+     "Dây đen không nối 0 V",
+     "Dây đen nối về 0 V"
+    ],
+    [
+     "NPN NC",
+     "Dây đen nối về 0 V",
+     "Dây đen không nối 0 V"
+    ]
+   ]
+  },
+  "Vậy \"PNP\" không có nghĩa là thường mở, và \"NPN\" không có nghĩa là thường đóng. Mỗi chữ trả lời một câu hỏi riêng.",
+  "**Vì sao có chỗ chọn NC?** Dây NC đứt thì tín hiệu mất, máy thấy ngay điều bất thường và dừng. Dây NO đứt thì máy tưởng là \"chưa có vật\" và không biết dây đã hỏng.",
+  "**Nối với PLC.** Dòng điện phải có đường đi trọn vòng:",
+  {
+   "type": "list",
+   "items": [
+    "Cảm biến **PNP** đưa dòng ra, nên cần ngõ vào PLC loại **hút dòng** (Sinking).",
+    "Cảm biến **NPN** hút dòng vào, nên cần ngõ vào PLC loại **cấp dòng** (Sourcing)."
+   ]
+  },
+  "Lắp nhầm loại thì không có dòng chạy qua ngõ vào. Đèn trên cảm biến vẫn sáng nhưng PLC không nhận được gì.",
+  {
+   "type": "note",
+   "text": "Mỗi hãng PLC có thể dùng chữ Sink và Source theo cách riêng. Hãy nhìn **sơ đồ đấu dây** trong tài liệu, đừng chỉ dựa vào chữ."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp06-05-so-do.svg",
+  "caption": "Đường dòng điện khi cảm biến đang đóng. Mũi tên cam là hướng dòng điện",
+  "blocks": [
+   "**PNP, đọc theo mũi tên:** +24 V → dây nâu → công tắc trong cảm biến → dây đen → **tải** → 0 V.",
+   "**NPN, đọc theo mũi tên:** +24 V → **tải** → dây đen → công tắc trong cảm biến → dây xanh → 0 V.",
+   "Nhìn vị trí của tải: PNP thì tải nằm **sau** cảm biến, ở phía 0 V. NPN thì tải nằm **trước** cảm biến, ở phía +24 V."
+  ]
+ },
+ "example": [
+  "Cảm biến cũ là PNP NO bị hỏng. Người ta thay bằng cảm biến nhìn giống hệt nhưng là NPN NO. Có vật, đèn trên cảm biến sáng, nhưng PLC không nhận.",
+  "Cảm biến mới **không hỏng**. Ngõ vào PLC đang chờ dòng điện đi tới từ dây đen, còn cảm biến NPN lại muốn hút dòng vào. Không có vòng khép kín nên không có tín hiệu.",
+  "Cách đúng: đọc mã trên cảm biến cũ và lấy loại cùng chữ **PNP** và cùng chữ **NO**.",
+  {
+   "type": "warn",
+   "text": "Thay và đấu dây cảm biến là việc của kỹ thuật viên, làm khi máy đã khoá nguồn. Bài này để hiểu và đọc sơ đồ."
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "giấy",
+   "bút màu"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: dòng điện chạy đường nào",
+   "diagram": "assets/diagrams/hp06-05-mo-phong.svg",
+   "steps": [
+    {
+     "title": "PNP NO, chưa có vật",
+     "text": "Công tắc phía trên hở. Không có dòng điện, tải tắt.",
+     "on": [],
+     "show": [
+      "show-pnp",
+      "show-ho-tren",
+      "show-tai-duoi"
+     ],
+     "move": {}
+    },
+    {
+     "title": "PNP NO, có vật",
+     "text": "Công tắc phía trên đóng. Dòng từ +24 V qua cảm biến, đi RA dây đen, qua tải, về 0 V. Tải sáng.",
+     "on": [
+      "tai1"
+     ],
+     "show": [
+      "show-pnp",
+      "show-dong-tren",
+      "show-tai-duoi",
+      "show-dien-pnp"
+     ],
+     "move": {
+      "mv-vat": [
+       48,
+       0
+      ]
+     }
+    },
+    {
+     "title": "NPN NO, chưa có vật",
+     "text": "Bây giờ công tắc nằm phía dưới, tải nằm phía trên. Công tắc hở nên không có dòng.",
+     "on": [],
+     "show": [
+      "show-npn",
+      "show-ho-duoi",
+      "show-tai-tren"
+     ],
+     "move": {}
+    },
+    {
+     "title": "NPN NO, có vật",
+     "text": "Công tắc phía dưới đóng. Dòng từ +24 V qua tải trước, đi VÀO dây đen, qua cảm biến, về 0 V. Tải sáng.",
+     "on": [
+      "tai2"
+     ],
+     "show": [
+      "show-npn",
+      "show-dong-duoi",
+      "show-tai-tren",
+      "show-dien-npn"
+     ],
+     "move": {
+      "mv-vat": [
+       48,
+       0
+      ]
+     }
+    },
+    {
+     "title": "PNP NC, chưa có vật",
+     "text": "Vẫn là PNP nhưng là NC. Chưa có vật mà đã có dòng, tải sáng sẵn. Hướng dòng điện không đổi.",
+     "on": [
+      "tai1"
+     ],
+     "show": [
+      "show-pnp",
+      "show-dong-tren",
+      "show-tai-duoi",
+      "show-dien-pnp"
+     ],
+     "move": {}
+    },
+    {
+     "title": "PNP NC, có vật",
+     "text": "Có vật thì công tắc hở ra. Dòng ngắt, tải tắt.",
+     "on": [],
+     "show": [
+      "show-pnp",
+      "show-ho-tren",
+      "show-tai-duoi"
+     ],
+     "move": {
+      "mv-vat": [
+       48,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Theo dòng điện của PNP",
+    "look": "Đường màu cam và vị trí của ô TẢI.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Dòng cam đi từ trên xuống, ra dây đen, qua TẢI ở **phía dưới**.",
+    "ifWrong": "Không thấy đường cam thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Theo dòng điện của NPN",
+    "look": "Mũi tên trên dây đen.",
+    "choose": "Bước 3 và 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "TẢI nằm **phía trên**. Mũi tên trên dây đen chỉ vào cảm biến.",
+    "ifWrong": "Mũi tên chỉ ra ngoài thì bạn đang ở bước 2."
+   },
+   {
+    "do": "So sánh NO với NC",
+    "look": "Miếng vật bên trái và ô TẢI.",
+    "choose": "Bước 5 và 6.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Chưa có vật mà tải sáng, có vật thì tải tắt. Đường dòng điện vẫn giống bước 2.",
+    "ifWrong": "Nếu thấy lẫn, bấm **Lùi** về bước 2 và so từng bước."
+   },
+   {
+    "do": "Tự vẽ lại",
+    "look": "Hình ở mục 8.",
+    "choose": "Gấp nửa tờ giấy, một bên PNP, một bên NPN.",
+    "press": "Không nhấn nút. Dùng bút màu tô đường dòng điện.",
+    "input": "Ghi +24 V ở trên, 0 V ở dưới.",
+    "expect": "Bên PNP tải ở dưới, bên NPN tải ở trên. Dòng luôn đi từ +24 V về 0 V.",
+    "ifWrong": "Dòng của bạn chạy từ 0 V lên +24 V là vẽ ngược."
+   }
+  ]
+ },
+ "expected": [
+  "Vẽ được hai đường dòng điện mà không nhìn hình.",
+  "Đọc nhãn \"NPN NC\" và nói được: chưa có vật đã có tín hiệu, dòng đi vào cảm biến."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ PNP là thường mở, NPN là thường đóng",
+   "why": "Bốn chữ có N và P nhìn rất giống nhau.",
+   "fix": "Hỏi hai câu riêng: lúc nào (NO/NC), hướng nào (PNP/NPN)."
+  },
+  {
+   "wrong": "Nghĩ \"thường mở\" là có điện",
+   "why": "Chữ \"mở\" trong \"mở đèn\" nghĩa là bật.",
+   "fix": "Với tiếp điểm, mở là **hở mạch**, tức là **không** có điện đi qua. Giống chiếc cầu đang nhấc lên, xe không qua được."
+  },
+  {
+   "wrong": "Chỉ nhìn màu dây rồi đấu",
+   "why": "Màu dây chỉ là quy ước, có hãng dùng khác.",
+   "fix": "Luôn đối chiếu sơ đồ in trên thân cảm biến hoặc tài liệu của hãng."
+  }
+ ],
+ "check": [
+  "Che phần giải thích của bảng bốn loại, tự điền lại hai cột.",
+  "Trả lời: cảm biến PNP NC bị đứt dây đen. PLC thấy gì? Đáp án: mất tín hiệu, giống như đang có vật. Nhờ vậy máy phát hiện được bất thường."
+ ],
+ "mnemonic": "**O là hở, C là đóng.** **PNP đẩy ra, NPN hút vào.**",
+ "remember": "NO/NC là lúc nào có tín hiệu. PNP/NPN là dòng điện chạy hướng nào.",
+ "quiz": [
+  {
+   "q": "Chữ PNP trên cảm biến cho biết điều gì?",
+   "options": [
+    "Khi đóng, dòng điện đi ra từ dây tín hiệu",
+    "Cảm biến luôn thường mở",
+    "Cảm biến chỉ nhận kim loại",
+    "Cảm biến dùng điện 220 V"
+   ],
+   "answer": 0,
+   "explain": "PNP nói về hướng dòng điện, không nói về thường mở hay thường đóng."
+  },
+  {
+   "q": "Cảm biến NC, chưa có vật. Tín hiệu thế nào?",
+   "options": [
+    "Có tín hiệu",
+    "Không có tín hiệu",
+    "Nhấp nháy",
+    "Tuỳ màu dây"
+   ],
+   "answer": 0,
+   "explain": "NC là thường đóng: chưa có vật thì mạch đã đóng sẵn."
+  },
+  {
+   "q": "Với cảm biến NPN, tải nằm ở đâu?",
+   "options": [
+    "Giữa +24 V và dây tín hiệu",
+    "Giữa dây tín hiệu và 0 V",
+    "Giữa dây nâu và dây xanh của bộ nguồn khác",
+    "Không cần tải"
+   ],
+   "answer": 0,
+   "explain": "NPN nối dây tín hiệu về 0 V, nên tải phải nằm phía +24 V."
+  },
+  {
+   "q": "Thay cảm biến PNP bằng NPN. Đèn cảm biến sáng khi có vật nhưng PLC không nhận. Vì sao?",
+   "options": [
+    "Hướng dòng điện không hợp với ngõ vào PLC",
+    "Cảm biến chắc chắn cháy",
+    "PLC hết bộ nhớ",
+    "Vật quá nặng"
+   ],
+   "answer": 0,
+   "explain": "Cảm biến vẫn thấy vật, nhưng dòng điện không có vòng khép kín qua ngõ vào."
+  },
+  {
+   "q": "\"Thường mở\" nghĩa là gì?",
+   "options": [
+    "Khi chưa tác động, mạch hở, điện không qua",
+    "Khi chưa tác động, đèn sáng",
+    "Cửa máy đang mở",
+    "Cảm biến luôn có điện ra"
+   ],
+   "answer": 0,
+   "explain": "Mở nghĩa là hở mạch. Có vật thì mạch mới đóng."
+  }
+ ],
+ "symbols": [
+  "no",
+  "nc",
+  "pnp",
+  "npn",
+  "cb-quang-3day"
+ ],
+ "sources": [
+  {
+   "title": "Control.com: PNP và NPN",
+   "url": "https://control.com/technical-articles/understanding-pnp-vs-npn-for-sensors-and-devices/"
+  },
+  {
+   "title": "Pepperl+Fuchs: màu dây và chân giắc M12 theo EN 60947-5-2",
+   "url": "https://files.pepperl-fuchs.com/online-catalogs/911360/files/assets/basic-html/page114.html"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

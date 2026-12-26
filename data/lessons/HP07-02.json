@@ -1,0 +1,394 @@
+{
+ "id": "HP07-02",
+ "title": "Bộ lọc và điều áp",
+ "minutes": 15,
+ "summary": "Trước khi vào máy, khí nén phải được lọc sạch và giữ ở áp suất đúng. Đó là việc của cụm lọc, điều áp và tra dầu.",
+ "keywords": [
+  "FRL",
+  "lọc khí",
+  "điều áp",
+  "tra dầu",
+  "đồng hồ áp suất",
+  "núm chỉnh"
+ ],
+ "goals": [
+  "Kể được ba phần của cụm FRL và việc của từng phần.",
+  "Biết thứ tự chỉnh áp: kéo núm, vặn, ấn khoá.",
+  "Đọc được đồng hồ áp suất."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Nước máy về nhà đi qua bình lọc rồi mới uống. Vòi quá mạnh thì bạn vặn van cho vừa. Khí nén vào máy cũng vậy: lọc trước, rồi chỉnh cho vừa."
+  },
+  "Cụm này hay được gọi là **FRL**, viết tắt của ba chữ tiếng Anh:",
+  {
+   "type": "list",
+   "items": [
+    "**Filter** – **bộ lọc**: giữ lại bụi và nước.",
+    "**Regulator** – **bộ điều áp**: hạ áp suất xuống mức cần và giữ cho ổn định.",
+    "**Lubricator** – **bộ tra dầu**: thêm một chút dầu vào khí để bôi trơn."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Nhiều máy đời mới **không có bộ tra dầu**, vì van và xi lanh đã có mỡ sẵn. Chỉ dùng dầu khi tài liệu máy yêu cầu."
+  },
+  {
+   "type": "warn",
+   "text": "Tắt điện **không** làm mất khí nén. Khí vẫn còn trong bình, trong ống và trong xi lanh. Không tháo ống, không tháo xi lanh khi còn áp suất. Việc khoá nguồn khí, xả khí và kiểm tra phải do người có thẩm quyền làm."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp07-02-cau-tao.svg",
+  "caption": "Cụm xử lý khí, khí đi từ trái sang phải",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Van khoá tổng",
+    "desc": "Cắt khí vào máy. Loại dùng để khoá an toàn sẽ xả luôn khí phía sau và móc được ổ khoá."
+   },
+   {
+    "n": 2,
+    "vi": "Cốc lọc",
+    "desc": "Lõi lọc giữ bụi. Nước rơi xuống đáy cốc."
+   },
+   {
+    "n": 3,
+    "vi": "Vít xả nước",
+    "desc": "Xả nước đọng. Có loại tự xả."
+   },
+   {
+    "n": 4,
+    "vi": "Núm điều áp",
+    "desc": "Vặn để tăng hoặc giảm áp suất cấp cho máy."
+   },
+   {
+    "n": 5,
+    "vi": "Đồng hồ áp suất",
+    "desc": "Cho biết áp suất **sau** khi điều chỉnh."
+   },
+   {
+    "n": 6,
+    "vi": "Mắt nhỏ giọt",
+    "desc": "Nhìn được từng giọt dầu rơi."
+   },
+   {
+    "n": 7,
+    "vi": "Cốc dầu",
+    "desc": "Chứa dầu bôi trơn dành cho khí nén."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Filter",
+   "say": "phiu-tờ",
+   "vi": "Bộ lọc"
+  },
+  {
+   "en": "Regulator",
+   "say": "re-ghiu-lây-tờ",
+   "vi": "Bộ điều áp"
+  },
+  {
+   "en": "Lubricator",
+   "say": "lu-bri-cây-tờ",
+   "vi": "Bộ tra dầu"
+  },
+  {
+   "en": "Pressure gauge",
+   "say": "pre-sờ gây-dz",
+   "vi": "Đồng hồ áp suất"
+  },
+  {
+   "en": "Bowl",
+   "say": "bâu-l",
+   "vi": "Cốc lọc"
+  },
+  {
+   "en": "Shut-off valve",
+   "say": "sắt-óp vanv",
+   "vi": "Van khoá"
+  }
+ ],
+ "principle": [
+  "**Bộ lọc**: khí vào cốc và xoáy tròn. Giọt nước nặng văng ra thành cốc rồi chảy xuống đáy. Bụi bị lõi lọc giữ lại.",
+  "**Bộ điều áp**: bên trong có lò xo. Vặn núm theo dấu cộng thì lò xo ép mạnh hơn, van mở cho khí qua nhiều hơn, áp suất sau van tăng. Khi áp đủ, chính áp suất đó đẩy ngược lại lò xo và van khép bớt.",
+  {
+   "type": "note",
+   "text": "Bộ điều áp chỉ **hạ** được áp suất, không tăng cao hơn nguồn. Tài liệu một hãng lớn còn yêu cầu áp vào phải cao hơn áp ra ít nhất 1 bar."
+  },
+  "**Bộ tra dầu**: khí chạy nhanh qua chỗ hẹp, hút dầu lên và thổi thành sương mịn."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp07-02-so-do.svg",
+  "caption": "Ký hiệu cụm lọc, điều áp và đồng hồ",
+  "blocks": [
+   "Khung nét chấm gạch nghĩa là các phần bên trong lắp thành một cụm. Khí đi từ trái sang phải.",
+   {
+    "type": "list",
+    "items": [
+     "Hình thoi: [[kh:loc-khi|bộ lọc có tách nước]].",
+     "Ô vuông có mũi tên và lò xo: [[kh:dieu-ap|bộ điều áp]]. Mũi tên xiên qua lò xo nghĩa là **chỉnh được**.",
+     "Vòng tròn có mũi tên: [[kh:dong-ho-ap|đồng hồ áp suất]]."
+    ]
+   },
+   "Hình này lấy từ thư viện ký hiệu QElectroTech, vẽ theo quy ước ISO 1219-1. Chưa so từng nét với bản tiêu chuẩn gốc."
+  ]
+ },
+ "example": [
+  "Máy ghi trên nhãn \"Air 0.5 MPa\". Đồng hồ ở cụm FRL có thang bar. Người vận hành cần thấy kim ở số mấy?",
+  "0,5 MPa × 10 = **5 bar**. Kim lệch khỏi số 5 nhiều thì báo kỹ thuật, không tự vặn núm nếu không được giao việc.",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn thấy",
+    "Có thể là"
+   ],
+   "rows": [
+    [
+     "Cốc lọc đầy nước",
+     "Quá lâu chưa xả, hoặc máy sấy khí có vấn đề"
+    ],
+    [
+     "Kim tụt mạnh mỗi khi xi lanh chạy",
+     "Lõi lọc nghẹt hoặc đường khí quá nhỏ"
+    ],
+    [
+     "Kim về 0",
+     "Van khoá đang đóng hoặc mất khí nguồn"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: chỉnh áp suất từ 4 lên 6 bar",
+   "diagram": "assets/diagrams/hp07-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Xem mức đang có",
+     "text": "Kim chỉ 4 bar. Núm đang khoá, vặn cũng không quay.",
+     "on": [],
+     "show": [
+      "show-k4",
+      "show-khoa"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Kéo núm lên",
+     "text": "Núm nhô lên một nấc. Bây giờ mới vặn được.",
+     "on": [
+      "num",
+      "mv-num"
+     ],
+     "show": [
+      "show-k4",
+      "show-mokhoa"
+     ],
+     "move": {
+      "mv-num": [
+       0,
+       -10
+      ]
+     }
+    },
+    {
+     "title": "Vặn về phía dấu trừ trước",
+     "text": "Giảm xuống thấp hơn mức cần. Làm vậy để khi tăng lên, áp suất không vọt bất ngờ.",
+     "on": [
+      "num"
+     ],
+     "show": [
+      "show-k3",
+      "show-mokhoa",
+      "show-giam"
+     ],
+     "move": {
+      "mv-num": [
+       0,
+       -10
+      ]
+     }
+    },
+    {
+     "title": "Vặn từ từ về phía dấu cộng",
+     "text": "Vừa vặn vừa nhìn kim. Dừng khi kim tới 6 bar.",
+     "on": [
+      "num"
+     ],
+     "show": [
+      "show-k6",
+      "show-mokhoa",
+      "show-tang"
+     ],
+     "move": {
+      "mv-num": [
+       0,
+       -10
+      ]
+     }
+    },
+    {
+     "title": "Ấn núm xuống để khoá",
+     "text": "Núm sập xuống. Từ giờ va chạm nhẹ không làm lệch áp suất.",
+     "on": [
+      "num"
+     ],
+     "show": [
+      "show-k6",
+      "show-khoa"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Mất khí nguồn",
+     "text": "Kim về 0 dù núm vẫn đặt 6 bar. Lỗi ở nguồn khí, vặn núm thêm cũng vô ích.",
+     "on": [],
+     "show": [
+      "show-k0",
+      "show-khoa"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đọc đồng hồ",
+    "look": "Kim đỏ và các con số quanh mặt đồng hồ.",
+    "choose": "Bước 1.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Bạn đọc được 4 bar.",
+    "ifWrong": "Kim nằm giữa hai số chẵn thì đọc vạch ở giữa. Ví dụ giữa 2 và 4 là 3."
+   },
+   {
+    "do": "Mở khoá và hạ áp",
+    "look": "Núm màu đậm và dòng chữ bên dưới.",
+    "choose": "Bước 2 và bước 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Dòng chữ đổi thành \"núm đang MỞ\", kim xuống 3 bar.",
+    "ifWrong": "Kim chưa đổi thì bạn mới ở bước 2."
+   },
+   {
+    "do": "Tăng tới 6 bar rồi khoá",
+    "look": "Kim đồng hồ.",
+    "choose": "Bước 4 và bước 5.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Mức cần đặt: 6 bar.",
+    "expect": "Kim dừng ở 6 bar, dòng chữ trở lại \"núm đang KHOÁ\".",
+    "ifWrong": "Kim về 0 là bạn đã sang bước 6."
+   }
+  ]
+ },
+ "expected": [
+  "Nói lại được trình tự: kéo núm, giảm, tăng từ từ, ấn khoá.",
+  "Đọc đúng đồng hồ ở mọi bước."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Vặn núm mạnh khi chưa kéo lên",
+   "why": "Không biết núm có khoá.",
+   "fix": "Kéo núm lên một nấc rồi mới vặn. Kiểu núm mỗi hãng một khác, hãy xem tài liệu."
+  },
+  {
+   "wrong": "Tăng áp suất để máy chạy mạnh hơn",
+   "why": "Nghĩ áp càng cao càng tốt.",
+   "fix": "Mỗi máy có mức áp cho phép. Quá mức sẽ hỏng phớt, sai lực ép và nguy hiểm cho người."
+  },
+  {
+   "wrong": "Lau cốc nhựa bằng dung môi",
+   "why": "Muốn sạch nhanh.",
+   "fix": "Dung môi có thể làm cốc nhựa nứt, gặp áp suất thì vỡ. Chỉ lau theo hướng dẫn của hãng, khi đã xả hết khí."
+  }
+ ],
+ "check": [
+  "Đọc lại các vạch: kim chỉ giữa số 4 và số 6 là mấy bar? Đáp án: 5 bar.",
+  "Trả lời: nguồn khí 5 bar, có chỉnh ra 6 bar được không? Đáp án: không, bộ điều áp chỉ hạ áp."
+ ],
+ "mnemonic": "**Kéo – Vặn – Nhìn – Ấn.**",
+ "remember": "Lọc giữ bụi và nước, điều áp giữ áp suất ổn định. Điều áp không làm áp cao hơn nguồn.",
+ "quiz": [
+  {
+   "q": "Trong cụm FRL, phần nào giữ lại nước và bụi?",
+   "options": [
+    "Bộ lọc",
+    "Bộ điều áp",
+    "Bộ tra dầu",
+    "Đồng hồ"
+   ],
+   "answer": 0,
+   "explain": "Nước đọng ở đáy cốc lọc và được xả ra ngoài."
+  },
+  {
+   "q": "Trước khi vặn núm điều áp loại có khoá, phải làm gì?",
+   "options": [
+    "Kéo núm lên",
+    "Tháo đồng hồ",
+    "Đổ thêm dầu",
+    "Tháo ống khí"
+   ],
+   "answer": 0,
+   "explain": "Núm có nấc khoá để không bị xoay do va chạm."
+  },
+  {
+   "q": "Khí nguồn chỉ có 4 bar. Có chỉnh ra 6 bar được không?",
+   "options": [
+    "Không, bộ điều áp chỉ hạ được áp",
+    "Được, vặn hết cỡ là được",
+    "Được nếu thêm dầu",
+    "Được nếu thay đồng hồ"
+   ],
+   "answer": 0,
+   "explain": "Muốn áp cao hơn thì nguồn khí phải cao hơn trước."
+  },
+  {
+   "q": "Nhãn máy ghi 0.6 MPa. Đồng hồ thang bar phải chỉ số mấy?",
+   "options": [
+    "6",
+    "0,6",
+    "60",
+    "16"
+   ],
+   "answer": 0,
+   "explain": "1 MPa = 10 bar, nên 0,6 MPa = 6 bar."
+  },
+  {
+   "q": "Kim đồng hồ bằng 0 dù núm vẫn đặt 6 bar. Nghi điều gì trước?",
+   "options": [
+    "Van khoá đang đóng hoặc mất khí nguồn",
+    "Xi lanh quá to",
+    "PLC hỏng",
+    "Thiếu dầu"
+   ],
+   "answer": 0,
+   "explain": "Không có khí tới thì đặt bao nhiêu cũng bằng 0."
+  }
+ ],
+ "symbols": [
+  "cum-frl",
+  "loc-khi",
+  "dieu-ap",
+  "tra-dau",
+  "dong-ho-ap"
+ ],
+ "sources": [
+  {
+   "title": "Festo: hướng dẫn cụm lọc điều áp (tài liệu PDF)",
+   "url": "https://docs.rs-online.com/e7d0/A700000014065293.pdf"
+  },
+  {
+   "title": "Tài liệu tóm tắt ký hiệu khí nén theo ISO 1219-1",
+   "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -1,0 +1,362 @@
+{
+ "id": "HP06-06",
+ "title": "Cảm biến 2 dây, 3 dây, 4 dây và cách đọc thông số",
+ "minutes": 18,
+ "summary": "Đếm số dây để biết cảm biến nối thế nào, và đọc nhãn để chọn đúng cảm biến thay thế.",
+ "keywords": [
+  "2 dây",
+  "3 dây",
+  "4 dây",
+  "màu dây",
+  "M12",
+  "nhãn cảm biến",
+  "thông số",
+  "IP67"
+ ],
+ "goals": [
+  "Phân biệt cảm biến 2 dây, 3 dây và 4 dây.",
+  "Đọc được 7 thông số trên nhãn cảm biến.",
+  "Lập được phiếu so sánh cảm biến cũ và cảm biến thay thế."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Mua bóng đèn thay cho nhà, bạn phải xem ba thứ: đuôi đèn, điện áp, công suất. Chọn sai đuôi là không vặn vào được. Thay cảm biến cũng phải xem đúng từng dòng trên nhãn."
+  },
+  "**Số dây cho biết cách nối:**",
+  {
+   "type": "list",
+   "items": [
+    "**2 dây**: giống một công tắc, mắc nối tiếp với tải. Chỉ có hai dây nên dễ kéo.",
+    "**3 dây**: hai dây nuôi cảm biến, một dây mang tín hiệu. Đây là loại gặp nhiều nhất.",
+    "**4 dây**: hai dây nuôi, hai dây tín hiệu. Thường một dây là NO, một dây là NC."
+   ]
+  },
+  "**Màu dây hay gặp** của cảm biến một chiều, theo quy ước EN 60947-5-2:",
+  {
+   "type": "table",
+   "head": [
+    "Viết tắt",
+    "Màu",
+    "Thường dùng làm",
+    "Chân giắc M12"
+   ],
+   "rows": [
+    [
+     "BN",
+     "Nâu",
+     "+24 V",
+     "1"
+    ],
+    [
+     "WH",
+     "Trắng",
+     "Tín hiệu thứ hai, hay là NC",
+     "2"
+    ],
+    [
+     "BU",
+     "Xanh dương",
+     "0 V",
+     "3"
+    ],
+    [
+     "BK",
+     "Đen",
+     "Tín hiệu chính",
+     "4"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Bảng màu trên chỉ là quy ước hay gặp. Có hãng, có loại dùng khác, nhất là dây trắng. **Luôn đối chiếu sơ đồ in trên thân cảm biến hoặc tài liệu của hãng.**"
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp06-06-cau-tao.svg",
+  "caption": "Nhãn của một cảm biến tiệm cận (nhãn ví dụ)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Sn = 4 mm",
+    "desc": "Khoảng cách phát hiện, đo với thép. Lắp thật phải gần hơn."
+   },
+   {
+    "n": 2,
+    "vi": "Ub = 10–30 V DC",
+    "desc": "Điện áp nguồn cho phép. Nguồn 24 V nằm trong khoảng này nên dùng được."
+   },
+   {
+    "n": 3,
+    "vi": "Output: PNP NO",
+    "desc": "Dòng đi ra, có vật mới có tín hiệu. Xem lại bài 5."
+   },
+   {
+    "n": 4,
+    "vi": "Ie ≤ 200 mA",
+    "desc": "Dòng lớn nhất ngõ ra chịu được. Tải ăn nhiều hơn sẽ làm hỏng cảm biến."
+   },
+   {
+    "n": 5,
+    "vi": "f = 1 kHz",
+    "desc": "Số lần đóng cắt nhiều nhất trong một giây. 1 kHz là 1000 lần mỗi giây."
+   },
+   {
+    "n": 6,
+    "vi": "IP67",
+    "desc": "Độ kín. Số 6 là kín bụi, số 7 là chịu ngâm nước tạm thời."
+   },
+   {
+    "n": 7,
+    "vi": "Sơ đồ dây",
+    "desc": "BN là +, BU là –, BK là ngõ ra. **Đây là dòng phải tin nhất** khi đấu dây."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Rated voltage (Ub, Ue)",
+   "say": "rây-tịt vâu-tịt",
+   "vi": "Điện áp định mức"
+  },
+  {
+   "en": "Output current",
+   "say": "ao-pút câ-rần",
+   "vi": "Dòng điện ngõ ra"
+  },
+  {
+   "en": "Switching frequency",
+   "say": "xuých-chinh phri-quần-xi",
+   "vi": "Tần số đóng cắt"
+  },
+  {
+   "en": "Leakage current",
+   "say": "lích-kịt câ-rần",
+   "vi": "Dòng rò"
+  },
+  {
+   "en": "Voltage drop",
+   "say": "vâu-tịt đrốp",
+   "vi": "Sụt áp"
+  },
+  {
+   "en": "Ingress protection (IP)",
+   "say": "in-grét prâu-tếch-sần",
+   "vi": "Cấp bảo vệ chống bụi và nước"
+  },
+  {
+   "en": "Wiring diagram",
+   "say": "oai-rinh đai-ơ-gram",
+   "vi": "Sơ đồ đấu dây"
+  }
+ ],
+ "principle": [
+  "**Vì sao 3 dây dễ dùng hơn 2 dây?** Mạch điện tử trong cảm biến lúc nào cũng cần một ít điện để sống.",
+  {
+   "type": "list",
+   "items": [
+    "Loại **3 dây** có hai dây nuôi riêng, nên dây tín hiệu rất \"sạch\".",
+    "Loại **2 dây** phải lấy điện ngay trên đường tín hiệu. Vì vậy khi **tắt** vẫn còn một dòng nhỏ chạy qua, gọi là **dòng rò**. Khi **bật** thì mất bớt một ít điện áp, gọi là **sụt áp**."
+   ]
+  },
+  "Ví dụ một cảm biến 2 dây có dòng rò 0,8 mA và sụt áp 3 V. Nguồn 24 V thì tải chỉ còn nhận 24 − 3 = **21 V**. Với PLC quá nhạy, dòng rò 0,8 mA có thể làm PLC khó nhận ra lúc cảm biến đã tắt.",
+  "**Kiểm tra tải có quá sức cảm biến không.** Tải 24 V, điện trở 240 Ω. Dòng I = U : R = 24 : 240 = 0,1 A = 100 mA. Cảm biến chịu 200 mA nên dùng được. Xem lại [[bai:HP02-03|định luật Ohm]].",
+  "**Cấp IP** gồm hai số. Số đầu là chống bụi, số sau là chống nước. Số càng lớn càng kín."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp06-06-so-do.svg",
+  "caption": "Cách nối tải của loại 2 dây, 3 dây và 4 dây (loại PNP)",
+  "blocks": [
+   "Loại 2 dây: tải và cảm biến nằm trên cùng một đường. Hình vẽ tải ở phía 0 V, loại này thường cũng cho phép đặt tải ở phía +.",
+   "Loại 3 dây và 4 dây trong hình là PNP nên tải nối về 0 V. Loại NPN thì tải nối về +24 V."
+  ]
+ },
+ "example": [
+  "Cảm biến cũ ghi: M12, 3 dây, PNP NO, 10–30 V DC, Sn 4 mm. Trong kho có hai cái:",
+  {
+   "type": "table",
+   "head": [
+    "Thông số",
+    "Cái A",
+    "Cái B"
+   ],
+   "rows": [
+    [
+     "Ren",
+     "M12",
+     "M12"
+    ],
+    [
+     "Ngõ ra",
+     "NPN NO",
+     "PNP NO"
+    ],
+    [
+     "Nguồn",
+     "10–30 V DC",
+     "10–30 V DC"
+    ],
+    [
+     "Sn",
+     "4 mm",
+     "4 mm"
+    ]
+   ]
+  },
+  "Chọn **cái B**. Cái A nhìn giống hệt nhưng là NPN, PLC sẽ không nhận tín hiệu."
+ ],
+ "practice": {
+  "mode": "theory",
+  "safety": "Chỉ đọc nhãn bằng mắt khi máy cho phép quan sát an toàn. Không rút giắc, không tháo dây, không với tay vào máy đang có điện.",
+  "tools": [
+   "giấy",
+   "bút",
+   "máy tính trên điện thoại"
+  ],
+  "steps": [
+   {
+    "do": "Kẻ phiếu đọc nhãn",
+    "look": "Hình nhãn ở mục 4.",
+    "choose": "Kẻ bảng hai cột: **Thông số** và **Giá trị**.",
+    "press": "Bấm vào từng số trên hình để xem giải thích.",
+    "input": "Ghi đủ 7 dòng, từ số 1 đến số 7.",
+    "expect": "Có bảng 7 dòng: 4 mm, 10–30 V DC, PNP NO, 200 mA, 1 kHz, IP67, sơ đồ dây.",
+    "ifWrong": "Thiếu dòng nào thì nhìn lại số tương ứng trên hình."
+   },
+   {
+    "do": "Kiểm tra nguồn",
+    "look": "Dòng Ub trên nhãn.",
+    "choose": "So số 24 với khoảng 10 đến 30.",
+    "press": "Không nhấn nút nào.",
+    "input": "Ghi: 24 V nằm trong khoảng, dùng được.",
+    "expect": "Bạn kết luận được là nguồn hợp.",
+    "ifWrong": "Nếu nhãn ghi 5 V DC hoặc 220 V AC thì **không** dùng với nguồn 24 V DC."
+   },
+   {
+    "do": "Kiểm tra dòng tải",
+    "look": "Dòng Ie trên nhãn: 200 mA.",
+    "choose": "Đề bài: tải 24 V, điện trở 480 Ω.",
+    "press": "Bấm máy tính 24 ÷ 480 =",
+    "input": "U = 24, R = 480.",
+    "expect": "Ra 0,05 A, tức là 50 mA. Nhỏ hơn 200 mA nên an toàn cho cảm biến.",
+    "ifWrong": "Ra 20 là bạn đã lấy 480 chia 24."
+   },
+   {
+    "do": "Đọc một cảm biến thật",
+    "look": "Nhãn trên thân cảm biến, nhìn từ ngoài rào chắn, hoặc trang thông số trong tài liệu của hãng.",
+    "choose": "Chọn một cảm biến nhìn thấy rõ nhãn.",
+    "press": "Không nhấn, không chạm.",
+    "input": "Điền vào phiếu 7 dòng. Dòng nào không thấy thì để trống.",
+    "expect": "Có ít nhất số dây, loại ngõ ra và điện áp.",
+    "ifWrong": "Nhãn mờ thì ghi lại mã hàng rồi tra tài liệu, hoặc hỏi kỹ thuật viên."
+   }
+  ]
+ },
+ "expected": [
+  "Có một phiếu đọc nhãn đủ 7 dòng.",
+  "Chọn đúng cái B trong ví dụ và nói được lý do."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Chọn cảm biến thay thế chỉ vì nhìn giống",
+   "why": "Vỏ giống nhau nhưng bên trong khác.",
+   "fix": "So từng dòng: kiểu cảm biến, số dây, PNP hay NPN, NO hay NC, điện áp, khoảng cách."
+  },
+  {
+   "wrong": "Nối thẳng cảm biến 2 dây vào nguồn, không có tải",
+   "why": "Tưởng hai dây là hai dây nguồn.",
+   "fix": "Loại 2 dây luôn phải có tải nối tiếp. Không có tải thì dòng tăng vọt và có thể cháy cảm biến."
+  },
+  {
+   "wrong": "Tin rằng dây trắng luôn là NC",
+   "why": "Thấy nhiều cảm biến như vậy.",
+   "fix": "Dây trắng có thể là NC, dây cài đặt hoặc tín hiệu tương tự. Phải đọc sơ đồ."
+  }
+ ],
+ "check": [
+  "Che cột \"Thường dùng làm\" của bảng màu, tự đọc lại bốn màu.",
+  "Trả lời: cảm biến có 4 dây, trong đó hai dây tín hiệu. Hai dây còn lại làm gì? Đáp án: nuôi cảm biến, một dây + và một dây 0 V."
+ ],
+ "mnemonic": "**Nâu dương, Xanh âm, Đen tín hiệu.** Nhớ để đoán, đọc nhãn để chắc.",
+ "remember": "Đếm dây, đọc nhãn, so đủ các dòng rồi mới thay cảm biến.",
+ "quiz": [
+  {
+   "q": "Cảm biến 3 dây dùng ba dây để làm gì?",
+   "options": [
+    "Hai dây nguồn và một dây tín hiệu",
+    "Ba dây tín hiệu",
+    "Ba pha điện",
+    "Một dây nguồn và hai dây tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Nâu và xanh thường là nguồn, đen thường là tín hiệu."
+  },
+  {
+   "q": "Khi đấu dây, thông tin nào đáng tin nhất?",
+   "options": [
+    "Sơ đồ trên thân cảm biến hoặc tài liệu của hãng",
+    "Màu dây theo trí nhớ",
+    "Cảm biến bên cạnh",
+    "Đoán rồi thử"
+   ],
+   "answer": 0,
+   "explain": "Màu dây chỉ là quy ước hay gặp. Sơ đồ của hãng mới là câu trả lời đúng cho cảm biến đó."
+  },
+  {
+   "q": "Nhãn ghi 10–30 V DC. Dùng với nguồn 24 V DC được không?",
+   "options": [
+    "Được, vì 24 nằm giữa 10 và 30",
+    "Không, phải đúng 30 V",
+    "Không, phải đúng 10 V",
+    "Chỉ dùng với 220 V"
+   ],
+   "answer": 0,
+   "explain": "Con số cho biết khoảng điện áp cho phép."
+  },
+  {
+   "q": "Dòng rò ở cảm biến 2 dây là gì?",
+   "options": [
+    "Dòng nhỏ vẫn chạy khi cảm biến đang tắt",
+    "Dòng chập điện",
+    "Dòng nước lọt vào",
+    "Dòng khi khởi động động cơ"
+   ],
+   "answer": 0,
+   "explain": "Cảm biến 2 dây cần dòng nhỏ này để nuôi mạch bên trong."
+  },
+  {
+   "q": "Tải 24 V, 100 Ω nối vào cảm biến chịu 200 mA. Có ổn không?",
+   "options": [
+    "Không, vì dòng là 240 mA",
+    "Ổn, vì dòng là 24 mA",
+    "Ổn, vì dòng là 100 mA",
+    "Không cần quan tâm"
+   ],
+   "answer": 0,
+   "explain": "I = 24 : 100 = 0,24 A = 240 mA, lớn hơn 200 mA nên quá sức cảm biến."
+  }
+ ],
+ "symbols": [
+  "cb-quang-3day",
+  "cb-tiem-can",
+  "pnp",
+  "npn"
+ ],
+ "sources": [
+  {
+   "title": "Pepperl+Fuchs: màu dây và chân giắc M12 theo EN 60947-5-2",
+   "url": "https://files.pepperl-fuchs.com/online-catalogs/911360/files/assets/basic-html/page114.html"
+  },
+  {
+   "title": "DigiKey: nối cảm biến 2 dây vào PLC, những lỗi có thể gặp",
+   "url": "https://forum.digikey.com/t/connecting-a-2-wire-proximity-sensor-to-a-plc-what-can-go-wrong/71717"
+  },
+  {
+   "title": "Baumer: cách làm việc của cảm biến điện cảm, hệ số theo kim loại",
+   "url": "https://www.baumer.com/dk/en/service-support/function-principle/working-principle-and-technology-of-inductive-sensors/a/Know-how_Function_Inductive-sensors"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

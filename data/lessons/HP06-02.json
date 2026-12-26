@@ -1,0 +1,423 @@
+{
+ "id": "HP06-02",
+ "title": "Cảm biến quang",
+ "minutes": 16,
+ "summary": "Cảm biến quang dùng tia sáng để nhận vật. Có ba kiểu: thu phát riêng, phản xạ gương và khuếch tán.",
+ "keywords": [
+  "cảm biến quang",
+  "photoelectric",
+  "tia sáng",
+  "gương",
+  "khuếch tán",
+  "light on",
+  "dark on"
+ ],
+ "goals": [
+  "Kể tên ba kiểu cảm biến quang và chỉ ra điểm khác nhau.",
+  "Biết vì sao vật đen, vật bóng làm cảm biến nhận nhầm.",
+  "Hiểu hai chữ **Light ON** và **Dark ON**."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Buổi tối bạn rọi đèn pin. Thấy tường sáng lên là biết có tường. Ai đi ngang che mất ánh đèn, bạn cũng biết ngay. Cảm biến quang làm đúng hai cách đó."
+  },
+  "Mọi cảm biến quang đều có hai phần: **phần phát** chiếu tia sáng ra, **phần thu** xem tia sáng có tới hay không.",
+  {
+   "type": "list",
+   "items": [
+    "**Thu phát riêng** (Through-beam): phát một bên, thu một bên. Vật **che tia** thì báo.",
+    "**Phản xạ gương** (Retro-reflective): phát và thu chung một hộp, đối diện là tấm gương. Vật **che tia** thì báo.",
+    "**Khuếch tán** (Diffuse): phát và thu chung một hộp, không có gương. Vật **dội tia về** thì báo."
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Cảm biến quang thường **không phải** thiết bị an toàn cho người. Không dựa vào nó để đưa tay vào máy. Rèm quang an toàn là thiết bị khác, được làm riêng cho việc bảo vệ người."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp06-02-cau-tao.svg",
+  "caption": "Cảm biến quang loại khuếch tán",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Ống kính phát",
+    "desc": "Nơi tia sáng đi ra. Nhiều loại dùng tia hồng ngoại nên mắt không thấy."
+   },
+   {
+    "n": 2,
+    "vi": "Ống kính thu",
+    "desc": "Nơi đón tia sáng dội về."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn báo",
+    "desc": "Đèn OUT cho biết ngõ ra đang có tín hiệu. Đèn STAB cho biết tia sáng nhận được có ổn định không. Tên đèn mỗi hãng một khác."
+   },
+   {
+    "n": 4,
+    "vi": "Núm chỉnh độ nhạy",
+    "desc": "Vặn để cảm biến nhạy hơn hoặc kém nhạy đi."
+   },
+   {
+    "n": 5,
+    "vi": "Công tắc L và D",
+    "desc": "L là Light ON, D là Dark ON. Chọn lúc nào thì ra tín hiệu."
+   },
+   {
+    "n": 6,
+    "vi": "Lỗ bắt vít",
+    "desc": "Cố định cảm biến. Lỏng là tia sáng lệch ngay."
+   },
+   {
+    "n": 7,
+    "vi": "Dây cáp",
+    "desc": "Mang nguồn vào và tín hiệu ra."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Photoelectric sensor",
+   "say": "phâu-tâu-i-léc-trích xen-sờ",
+   "vi": "Cảm biến quang"
+  },
+  {
+   "en": "Emitter",
+   "say": "i-mít-tờ",
+   "vi": "Bộ phát tia"
+  },
+  {
+   "en": "Receiver",
+   "say": "ri-xi-vờ",
+   "vi": "Bộ thu tia"
+  },
+  {
+   "en": "Reflector",
+   "say": "ri-phléc-tờ",
+   "vi": "Gương phản xạ"
+  },
+  {
+   "en": "Sensitivity",
+   "say": "xen-xi-ti-vi-ti",
+   "vi": "Độ nhạy"
+  },
+  {
+   "en": "Light ON",
+   "say": "lai-t on",
+   "vi": "Có tín hiệu khi bộ thu nhận được sáng"
+  },
+  {
+   "en": "Dark ON",
+   "say": "đa-c on",
+   "vi": "Có tín hiệu khi bộ thu mất sáng"
+  }
+ ],
+ "principle": [
+  "Bộ phát là một đèn LED nhỏ. Bộ thu là linh kiện nhạy sáng. Sáng tới đủ mạnh thì mạch bên trong đổi trạng thái.",
+  "**Light ON và Dark ON.** Cùng một cảm biến có thể chọn:",
+  {
+   "type": "table",
+   "head": [
+    "Chế độ",
+    "Bộ thu nhận được sáng",
+    "Bộ thu mất sáng"
+   ],
+   "rows": [
+    [
+     "Light ON (L)",
+     "Có tín hiệu",
+     "Không tín hiệu"
+    ],
+    [
+     "Dark ON (D)",
+     "Không tín hiệu",
+     "Có tín hiệu"
+    ]
+   ]
+  },
+  "Chọn chế độ nào thì phải nhìn vào kiểu cảm biến:",
+  {
+   "type": "table",
+   "head": [
+    "Kiểu",
+    "Khi có vật thì bộ thu",
+    "Muốn báo lúc có vật, chọn"
+   ],
+   "rows": [
+    [
+     "Thu phát riêng",
+     "mất sáng",
+     "Dark ON"
+    ],
+    [
+     "Phản xạ gương",
+     "mất sáng",
+     "Dark ON"
+    ],
+    [
+     "Khuếch tán",
+     "nhận được sáng",
+     "Light ON"
+    ]
+   ]
+  },
+  "**Màu và độ bóng của vật.** Kiểu khuếch tán sống nhờ tia dội về. Vật trắng dội nhiều nên thấy xa. Vật đen nuốt gần hết tia nên phải tới rất gần. Vật bóng như gương thì hất tia đi hướng khác."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp06-02-so-do.svg",
+  "caption": "Đường đi của tia sáng trong ba kiểu",
+  "blocks": [
+   "Mũi tên đỏ là tia đi, mũi tên cam là tia về. Kiểu 1 và 2 báo khi tia **bị che**. Kiểu 3 báo khi tia **dội về**.",
+   {
+    "type": "table",
+    "head": [
+     "Kiểu",
+     "Ưu điểm",
+     "Điểm yếu"
+    ],
+    "rows": [
+     [
+      "Thu phát riêng",
+      "Thấy xa, ít phụ thuộc màu vật",
+      "Phải lắp và kéo dây hai bên"
+     ],
+     [
+      "Phản xạ gương",
+      "Chỉ kéo dây một bên",
+      "Vật bóng như gương có thể lọt qua"
+     ],
+     [
+      "Khuếch tán",
+      "Dễ lắp, không cần gương",
+      "Phụ thuộc màu và độ bóng của vật"
+     ]
+    ]
+   }
+  ]
+ },
+ "example": [
+  "Cửa cuốn, thang máy dùng kiểu thu phát riêng hoặc phản xạ gương: có người đứng giữa thì tia bị che, cửa không đóng.",
+  "Trên băng tải, cảm biến khuếch tán báo thùng hàng đã tới. Một hôm nhà máy đổi từ thùng trắng sang thùng đen, máy bỗng không nhận hàng. Cảm biến không hỏng, chỉ là tia dội về yếu đi."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: ba kiểu cảm biến gặp vật",
+   "diagram": "assets/diagrams/hp06-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chưa có vật nào",
+     "text": "Hai kiểu trên: tia đi trọn đường. Kiểu dưới: tia đi mà không dội về. Cả ba đèn OUT đều tắt.",
+     "on": [],
+     "show": [
+      "show-1du",
+      "show-2du",
+      "show-3xa",
+      "show-sang"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Vật che tia của kiểu thu phát riêng",
+     "text": "Bộ thu mất sáng. Cảm biến chọn Dark ON nên đèn OUT sáng.",
+     "on": [
+      "den1",
+      "mv-v1"
+     ],
+     "show": [
+      "show-1nua",
+      "show-2du",
+      "show-3xa",
+      "show-sang"
+     ],
+     "move": {
+      "mv-v1": [
+       0,
+       -36
+      ]
+     }
+    },
+    {
+     "title": "Vật che tia của kiểu gương",
+     "text": "Tia không tới được gương. Đèn OUT thứ hai sáng.",
+     "on": [
+      "den2",
+      "mv-v2"
+     ],
+     "show": [
+      "show-1du",
+      "show-2nua",
+      "show-3xa",
+      "show-sang"
+     ],
+     "move": {
+      "mv-v2": [
+       0,
+       -34
+      ]
+     }
+    },
+    {
+     "title": "Vật sáng màu tới gần kiểu khuếch tán",
+     "text": "Tia đập vào vật và dội về. Cảm biến chọn Light ON nên đèn OUT sáng.",
+     "on": [
+      "den3"
+     ],
+     "show": [
+      "show-1du",
+      "show-2du",
+      "show-3gan",
+      "show-sang"
+     ],
+     "move": {
+      "mv-v3": [
+       -104,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Thay bằng vật đen",
+     "text": "Vật đen nuốt gần hết tia. Đứng cùng chỗ mà đèn OUT không sáng.",
+     "on": [],
+     "show": [
+      "show-1du",
+      "show-2du",
+      "show-3den",
+      "show-toi"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lúc chưa có vật",
+    "look": "Ba vòng tròn bên phải, đó là đèn OUT.",
+    "choose": "Bước 1 của mô phỏng.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Cả ba đèn đều trắng, tức là tắt.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "So sánh kiểu che tia",
+    "look": "Đường tia đỏ ở hàng 1 và hàng 2.",
+    "choose": "Bước 2, rồi bước 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Tia bị cắt ngắn tại chỗ có vật, đèn OUT của hàng đó thành màu vàng.",
+    "ifWrong": "Đèn sai hàng thì xem lại số bước."
+   },
+   {
+    "do": "So sánh vật sáng và vật đen",
+    "look": "Hàng dưới cùng.",
+    "choose": "Bước 4 và bước 5.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Vật sáng thì có tia về và đèn sáng. Vật đen thì không có tia về, đèn tắt.",
+    "ifWrong": "Muốn xem lại thì bấm **Lùi**."
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ ra được kiểu nào báo khi tia bị che, kiểu nào báo khi tia dội về.",
+  "Giải thích được chuyện thùng đen ở phần ví dụ."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ cảm biến hỏng khi đèn báo sáng lúc không có vật",
+   "why": "Quên xem đang chọn Light ON hay Dark ON.",
+   "fix": "Nhìn công tắc L/D và kiểu cảm biến trước khi kết luận."
+  },
+  {
+   "wrong": "Để bụi, dầu bám đầy ống kính",
+   "why": "Tia sáng yếu đi từ từ nên không ai để ý.",
+   "fix": "Ống kính cần được lau bằng khăn mềm trong lịch bảo trì, lúc máy đã dừng."
+  },
+  {
+   "wrong": "Đổi màu sản phẩm mà không thử lại cảm biến",
+   "why": "Kiểu khuếch tán phụ thuộc màu vật.",
+   "fix": "Mỗi lần đổi loại sản phẩm, báo kỹ thuật kiểm tra lại độ nhạy."
+  }
+ ],
+ "check": [
+  "Tự vẽ ba kiểu bằng ba hình đơn giản rồi so với mục 8.",
+  "Trả lời: gương của kiểu phản xạ bị rơi mất thì sao? Đáp án: tia không về nữa, cảm biến tưởng luôn có vật."
+ ],
+ "mnemonic": "**Riêng thì che, Gương thì che, Khuếch tán thì dội.**",
+ "remember": "Thu phát riêng và gương báo khi tia bị che. Khuếch tán báo khi tia dội về.",
+ "quiz": [
+  {
+   "q": "Kiểu nào cần lắp thiết bị ở cả hai bên và kéo dây hai bên?",
+   "options": [
+    "Thu phát riêng",
+    "Khuếch tán",
+    "Phản xạ gương",
+    "Cả ba kiểu"
+   ],
+   "answer": 0,
+   "explain": "Kiểu thu phát riêng có bộ phát một bên và bộ thu một bên, cả hai đều cần dây."
+  },
+  {
+   "q": "Cảm biến khuếch tán nhận vật trắng tốt nhưng không nhận vật đen. Vì sao?",
+   "options": [
+    "Vật đen dội lại ít tia sáng",
+    "Vật đen nặng hơn",
+    "Vật đen nhiễm từ",
+    "Cảm biến chỉ chạy ban đêm"
+   ],
+   "answer": 0,
+   "explain": "Vật đen nuốt phần lớn tia sáng nên phần dội về quá yếu."
+  },
+  {
+   "q": "Dark ON nghĩa là gì?",
+   "options": [
+    "Có tín hiệu khi bộ thu mất sáng",
+    "Chỉ dùng được trong phòng tối",
+    "Cảm biến bị hỏng",
+    "Có tín hiệu khi bộ thu nhận được sáng"
+   ],
+   "answer": 0,
+   "explain": "Dark là tối. Bộ thu \"tối\" thì ngõ ra bật."
+  },
+  {
+   "q": "Gương của kiểu phản xạ gương bị bụi phủ kín. Cảm biến sẽ thế nào?",
+   "options": [
+    "Báo như thể đang có vật che",
+    "Thấy xa hơn",
+    "Tự lau sạch",
+    "Không có gì thay đổi"
+   ],
+   "answer": 0,
+   "explain": "Tia không quay về được, giống như có vật đứng giữa."
+  },
+  {
+   "q": "Có được dùng cảm biến quang thường thay rèm quang an toàn để bảo vệ tay không?",
+   "options": [
+    "Không, vì nó không được làm để bảo vệ người",
+    "Được, vì đều dùng tia sáng",
+    "Được nếu lắp hai cái",
+    "Được nếu chỉnh nhạy hết cỡ"
+   ],
+   "answer": 0,
+   "explain": "Rèm quang an toàn được thiết kế và kiểm định riêng. Cảm biến thường hỏng mà máy không biết."
+  }
+ ],
+ "symbols": [
+  "cb-quang-3day",
+  "no"
+ ],
+ "sources": [
+  {
+   "title": "Omron: phân loại cảm biến quang",
+   "url": "https://www.ia.omron.com/support/guide/43/classifications.html"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

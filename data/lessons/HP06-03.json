@@ -1,0 +1,386 @@
+{
+ "id": "HP06-03",
+ "title": "Cảm biến từ và công tắc hành trình",
+ "minutes": 15,
+ "summary": "Cảm biến từ nhận nam châm bên trong xi lanh. Công tắc hành trình là công tắc bị vật ấn vào.",
+ "keywords": [
+  "cảm biến từ",
+  "reed",
+  "xi lanh",
+  "công tắc hành trình",
+  "limit switch",
+  "con lăn"
+ ],
+ "goals": [
+  "Biết vì sao cảm biến gắn ngoài mà thấy được pít-tông ở trong xi lanh.",
+  "Mô tả được công tắc hành trình làm việc thế nào.",
+  "Nhìn đèn cảm biến và đoán xi lanh đang ở đâu."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Cửa tủ lạnh có công tắc nhỏ: đóng cửa thì cửa ấn vào, đèn tắt. Đó là công tắc hành trình. Còn chiếc kẹp giấy tự nhúc nhích khi có nam châm ở dưới bàn, đó là cách của cảm biến từ."
+  },
+  "**Cảm biến từ** gắn bên ngoài vỏ xi lanh. Trên pít-tông có sẵn một vòng nam châm. Pít-tông chạy tới dưới cảm biến thì cảm biến báo.",
+  "**Công tắc hành trình** là một công tắc có cần gạt. Bộ phận máy chạy tới, ấn vào cần, tiếp điểm bên trong đổi trạng thái.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Cảm biến từ",
+    "Công tắc hành trình"
+   ],
+   "rows": [
+    [
+     "Cách nhận",
+     "Nam châm tới gần",
+     "Vật chạm và ấn vào"
+    ],
+    [
+     "Hao mòn",
+     "Không chạm nên không mòn phần cơ khí",
+     "Cần gạt, con lăn mòn dần"
+    ],
+    [
+     "Hay lắp ở",
+     "Vỏ xi lanh khí nén",
+     "Cuối đường chạy, cửa che"
+    ]
+   ]
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp06-03-cau-tao.svg",
+  "caption": "Hai cảm biến từ trên xi lanh và một công tắc hành trình",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Vòng nam châm trên pít-tông",
+    "desc": "Nằm bên trong xi lanh, mắt không thấy. Không phải xi lanh nào cũng có."
+   },
+   {
+    "n": 2,
+    "vi": "Cảm biến từ đầu lùi",
+    "desc": "Báo pít-tông đã về hết."
+   },
+   {
+    "n": 3,
+    "vi": "Cảm biến từ đầu ra",
+    "desc": "Báo pít-tông đã ra hết."
+   },
+   {
+    "n": 4,
+    "vi": "Đèn báo trên cảm biến",
+    "desc": "Sáng khi nam châm ở ngay bên dưới."
+   },
+   {
+    "n": 5,
+    "vi": "Công tắc hành trình",
+    "desc": "Hộp có tiếp điểm bên trong."
+   },
+   {
+    "n": 6,
+    "vi": "Cần gạt có con lăn",
+    "desc": "Phần bị ấn. Con lăn giúp trượt êm."
+   },
+   {
+    "n": 7,
+    "vi": "Vấu tác động",
+    "desc": "Miếng kim loại gắn trên phần chuyển động, có nhiệm vụ ấn vào con lăn."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Magnetic sensor",
+   "say": "mác-nét-tích xen-sờ",
+   "vi": "Cảm biến từ"
+  },
+  {
+   "en": "Reed switch",
+   "say": "rít xuých",
+   "vi": "Công tắc lưỡi gà, công tắc từ"
+  },
+  {
+   "en": "Limit switch",
+   "say": "li-mịt xuých",
+   "vi": "Công tắc hành trình"
+  },
+  {
+   "en": "Roller",
+   "say": "râu-lờ",
+   "vi": "Con lăn"
+  },
+  {
+   "en": "Lever",
+   "say": "le-vờ",
+   "vi": "Cần gạt"
+  },
+  {
+   "en": "Common (COM)",
+   "say": "com-mần",
+   "vi": "Chân chung"
+  }
+ ],
+ "principle": [
+  "**Cảm biến từ loại lá thép.** Bên trong có hai lá thép mỏng đặt gần nhau. Nam châm tới gần thì hai lá hút vào nhau và **đóng mạch**. Nam châm đi xa thì hai lá tự bật ra. Có loại khác dùng linh kiện bán dẫn, không có lá thép, nhưng cách dùng giống nhau.",
+  "**Công tắc hành trình** thường có ba chân:",
+  {
+   "type": "list",
+   "items": [
+    "**COM**: chân chung.",
+    "**NC**: nối với COM khi **chưa bị ấn**.",
+    "**NO**: nối với COM khi **bị ấn**."
+   ]
+  },
+  "NO và NC sẽ học kỹ ở [[bai:HP06-05|bài 5]].",
+  {
+   "type": "note",
+   "text": "Cảm biến từ chỉ báo khi nam châm nằm **đúng dưới nó**. Cảm biến bị xê dịch vài mi-li-mét cũng có thể mất tín hiệu, dù xi lanh vẫn chạy tốt."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp06-03-so-do.svg",
+  "caption": "Bên trong cảm biến từ và công tắc hành trình",
+  "blocks": [
+   "Hàng trên: nam châm làm hai lá thép chạm nhau. Hàng dưới: thanh màu cam là lá tiếp điểm, nó đổi từ NC sang NO khi bị ấn.",
+   "Ký hiệu trên bản vẽ: [[kh:cb-tu|cảm biến từ]], [[kh:cb-hanh-trinh-no|công tắc hành trình NO]], [[kh:cb-hanh-trinh-nc|công tắc hành trình NC]]."
+  ]
+ },
+ "example": [
+  "Máy ép báo lỗi \"Xi lanh không về\". Kỹ thuật viên nhìn thấy xi lanh **đã về hết**, nhưng đèn trên cảm biến từ đầu lùi không sáng. Vậy lỗi không nằm ở xi lanh mà ở cảm biến: bị xê dịch, đứt dây hoặc hỏng.",
+  {
+   "type": "table",
+   "head": [
+    "Mắt thấy xi lanh",
+    "Đèn cảm biến",
+    "Nghi chỗ nào"
+   ],
+   "rows": [
+    [
+     "Đã về hết",
+     "Sáng",
+     "Dây hoặc ngõ vào PLC"
+    ],
+    [
+     "Đã về hết",
+     "Tắt",
+     "Cảm biến xê dịch, hỏng, mất nguồn"
+    ],
+    [
+     "Chưa về",
+     "Tắt",
+     "Xi lanh, van, khí nén hoặc bị kẹt"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: xi lanh chạy qua các cảm biến",
+   "diagram": "assets/diagrams/hp06-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Xi lanh ở nhà",
+     "text": "Nam châm nằm dưới B1 nên B1 sáng. Công tắc S1 chưa bị ấn.",
+     "on": [
+      "cb1"
+     ],
+     "show": [
+      "show-nghi"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Đang đi ra",
+     "text": "Khí vào bên trái. Pít-tông ở giữa đường nên **không cảm biến nào sáng**.",
+     "on": [],
+     "show": [
+      "show-nghi",
+      "show-khi1"
+     ],
+     "move": {
+      "mv-pt": [
+       50,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Ra tới nơi",
+     "text": "Nam châm nằm dưới B2 nên B2 sáng. Vấu ấn vào con lăn, S1 cũng đổi trạng thái.",
+     "on": [
+      "cb2"
+     ],
+     "show": [
+      "show-an",
+      "show-khi1"
+     ],
+     "move": {
+      "mv-pt": [
+       100,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Lỗi thử: B2 bị xê dịch",
+     "text": "Xi lanh đã ra hết, S1 đã bị ấn, nhưng B2 không sáng vì bị lệch. PLC sẽ đứng chờ và báo lỗi.",
+     "on": [],
+     "show": [
+      "show-an",
+      "show-khi1"
+     ],
+     "move": {
+      "mv-pt": [
+       100,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Trở về",
+     "text": "Khí vào bên phải, pít-tông về. B1 sáng lại.",
+     "on": [
+      "cb1"
+     ],
+     "show": [
+      "show-nghi",
+      "show-khi2"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem vị trí nhà",
+    "look": "Hai ô B1, B2 phía trên xi lanh.",
+    "choose": "Bước 1.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "B1 màu vàng, B2 màu xám.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Cho xi lanh chạy ra",
+    "look": "Vòng đỏ trên pít-tông, đó là nam châm.",
+    "choose": "Bước 2 và 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Giữa đường không đèn nào sáng. Tới nơi thì B2 vàng và cần của S1 bị đẩy.",
+    "ifWrong": "Nếu B1 vẫn sáng thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Nhận ra lỗi cảm biến",
+    "look": "Vị trí pít-tông và ô B2.",
+    "choose": "Bước 4.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Pít-tông đã tới mà B2 không vàng. Bạn nói được: lỗi ở cảm biến, không phải ở xi lanh.",
+    "ifWrong": "Chưa rõ thì bấm **Lùi** để so với bước 3."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được lúc nào B1 sáng, lúc nào B2 sáng, lúc nào cả hai cùng tắt.",
+  "Phân biệt được lỗi xi lanh và lỗi cảm biến bằng cách nhìn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy cả hai đèn tắt là kết luận cảm biến hỏng",
+   "why": "Quên rằng giữa đường thì không cảm biến nào thấy nam châm.",
+   "fix": "Nhìn xem pít-tông đang ở đâu trước."
+  },
+  {
+   "wrong": "Dùng tay ấn công tắc hành trình để máy chạy tiếp",
+   "why": "Muốn máy hết báo lỗi cho nhanh.",
+   "fix": "Tuyệt đối không làm. Máy sẽ hiểu sai vị trí và có thể kẹp tay. Hãy báo kỹ thuật."
+  },
+  {
+   "wrong": "Gắn cảm biến từ lên xi lanh không có nam châm",
+   "why": "Không đọc mã xi lanh.",
+   "fix": "Kiểm tra tài liệu xem xi lanh có vòng nam châm không."
+  }
+ ],
+ "check": [
+  "Che dòng chữ mô phỏng, chỉ nhìn hình và nói cảm biến nào phải sáng.",
+  "Trả lời: xi lanh đang ở giữa đường, cả B1 và B2 đều tắt, có lỗi không? Đáp án: chưa chắc, có thể nó đang chạy."
+ ],
+ "mnemonic": "**Từ thì gần, Hành trình thì ấn.**",
+ "remember": "Cảm biến từ thấy nam châm trên pít-tông. Công tắc hành trình cần vật ấn vào.",
+ "quiz": [
+  {
+   "q": "Vì sao cảm biến từ gắn ngoài vỏ mà biết pít-tông tới?",
+   "options": [
+    "Vì pít-tông có vòng nam châm",
+    "Vì vỏ xi lanh trong suốt",
+    "Vì nghe được tiếng",
+    "Vì đo nhiệt độ"
+   ],
+   "answer": 0,
+   "explain": "Từ trường của nam châm đi xuyên qua vỏ nhôm của xi lanh."
+  },
+  {
+   "q": "Công tắc hành trình chưa bị ấn. COM nối với chân nào?",
+   "options": [
+    "NC",
+    "NO",
+    "Không chân nào",
+    "Cả hai chân"
+   ],
+   "answer": 0,
+   "explain": "NC là thường đóng: chưa tác động thì đã nối sẵn."
+  },
+  {
+   "q": "Xi lanh đã ra hết, đèn cảm biến đầu ra không sáng. Nghi gì trước?",
+   "options": [
+    "Cảm biến bị xê dịch hoặc mất nguồn",
+    "Máy nén khí hỏng",
+    "Xi lanh thiếu lực",
+    "PLC hết pin"
+   ],
+   "answer": 0,
+   "explain": "Xi lanh đã tới nơi nên phần khí và cơ khí đã làm xong. Còn lại là phần báo về."
+  },
+  {
+   "q": "Pít-tông ở giữa đường. Đèn hai cảm biến từ ở hai đầu sẽ thế nào?",
+   "options": [
+    "Cả hai tắt",
+    "Cả hai sáng",
+    "Chỉ B1 sáng",
+    "Chỉ B2 sáng"
+   ],
+   "answer": 0,
+   "explain": "Nam châm không nằm dưới cảm biến nào."
+  },
+  {
+   "q": "Công tắc hành trình ở cửa che bị kẹt, máy không chạy. Việc đúng là gì?",
+   "options": [
+    "Báo kỹ thuật, không tự nối tắt",
+    "Buộc dây giữ cần gạt lại",
+    "Tháo công tắc bỏ đi",
+    "Dùng băng dính ấn sẵn"
+   ],
+   "answer": 0,
+   "explain": "Công tắc ở cửa che thường là liên động bảo vệ người. Vô hiệu hoá nó là cực kỳ nguy hiểm."
+  }
+ ],
+ "symbols": [
+  "cb-tu",
+  "cb-hanh-trinh-no",
+  "cb-hanh-trinh-nc",
+  "xl-tac-dong-kep"
+ ],
+ "sources": [
+  {
+   "title": "Omron: hướng dẫn kỹ thuật cảm biến tiệm cận (tài liệu PDF)",
+   "url": "https://www.ia.omron.com/data_pdf/guide/41/proximity_tg_e_5_1_5(engineering).pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

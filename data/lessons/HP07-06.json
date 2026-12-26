@@ -1,0 +1,433 @@
+{
+ "id": "HP07-06",
+ "title": "Cách đọc sơ đồ khí nén và thủy lực",
+ "minutes": 20,
+ "summary": "Đọc sơ đồ theo đường đi của khí hoặc dầu: từ nguồn, qua van, tới xi lanh, rồi về cửa xả hoặc về thùng.",
+ "keywords": [
+  "sơ đồ khí nén",
+  "sơ đồ thủy lực",
+  "ISO 1219",
+  "ký hiệu",
+  "lần theo đường khí"
+ ],
+ "goals": [
+  "Nhận ra 8 ký hiệu trên một sơ đồ khí nén.",
+  "Lần được đường khí khi van có điện và khi mất điện.",
+  "Phân biệt sơ đồ khí nén với sơ đồ thủy lực."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xem bản đồ xe buýt, bạn không cần biết từng căn nhà. Bạn chỉ cần tìm bến đầu, đi theo đường kẻ và xem ghé những bến nào. Đọc sơ đồ khí cũng vậy."
+  },
+  "**Bốn bước đọc sơ đồ:**",
+  {
+   "type": "list",
+   "items": [
+    "**Tìm nguồn**: khí nén hoặc bơm dầu. Thường ở phía dưới.",
+    "**Tìm cơ cấu chấp hành**: xi lanh hoặc mô tơ. Thường ở phía trên.",
+    "**Tìm van** ở giữa. Xem van có mấy ô, đang đứng ở ô nào.",
+    "**Lần đường đi**: từ nguồn qua van tới xi lanh, rồi từ xi lanh về cửa xả hoặc về thùng."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Sơ đồ vẽ máy lúc **đứng yên, chưa cấp điện**. Các đường ống nối vào ô đang có tác dụng ở lúc đó."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp07-06-cau-tao.svg",
+  "caption": "Sơ đồ khí nén điều khiển một xi lanh",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nguồn khí nén",
+    "desc": "Nơi khí từ nhà máy vào."
+   },
+   {
+    "n": 2,
+    "vi": "Cụm lọc và điều áp",
+    "desc": "Khung nét chấm gạch. Bên trong có bộ lọc, bộ điều áp và đồng hồ."
+   },
+   {
+    "n": 3,
+    "vi": "Cuộn điện Y1",
+    "desc": "Chữ nhật có gạch chéo. Có điện thì ô bên cạnh nó có tác dụng."
+   },
+   {
+    "n": 4,
+    "vi": "Lò xo của van",
+    "desc": "Đường gấp khúc. Mất điện thì ô bên cạnh nó có tác dụng."
+   },
+   {
+    "n": 5,
+    "vi": "Van tiết lưu phía sau xi lanh",
+    "desc": "Chỉnh tốc độ đi về."
+   },
+   {
+    "n": 6,
+    "vi": "Van tiết lưu phía trước xi lanh",
+    "desc": "Chỉnh tốc độ đi ra."
+   },
+   {
+    "n": 7,
+    "vi": "Xi lanh hai tác động",
+    "desc": "Hai cửa khí, không có lò xo."
+   },
+   {
+    "n": 8,
+    "vi": "Bộ giảm thanh",
+    "desc": "Gắn ở cửa xả 5 và 3."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Circuit diagram",
+   "say": "xơ-kịt đai-ơ-gram",
+   "vi": "Sơ đồ mạch"
+  },
+  {
+   "en": "Symbol",
+   "say": "xim-bồ",
+   "vi": "Ký hiệu"
+  },
+  {
+   "en": "Working line",
+   "say": "uốc-kinh lai",
+   "vi": "Đường làm việc"
+  },
+  {
+   "en": "Pilot line",
+   "say": "pai-lợt lai",
+   "vi": "Đường điều khiển"
+  },
+  {
+   "en": "Port",
+   "say": "po-t",
+   "vi": "Cửa van"
+  },
+  {
+   "en": "Tank (T)",
+   "say": "tenk",
+   "vi": "Thùng dầu, đường về"
+  },
+  {
+   "en": "Pressure (P)",
+   "say": "pre-sờ",
+   "vi": "Đường có áp"
+  }
+ ],
+ "principle": [
+  "**Các quy ước hay gặp:**",
+  {
+   "type": "table",
+   "head": [
+    "Nét vẽ",
+    "Ý nghĩa"
+   ],
+   "rows": [
+    [
+     "Nét liền",
+     "Đường làm việc, có khí hoặc dầu chạy"
+    ],
+    [
+     "Nét đứt",
+     "Đường điều khiển, chỉ mang áp suất để báo"
+    ],
+    [
+     "Khung chấm gạch",
+     "Các phần lắp chung một cụm"
+    ],
+    [
+     "Mũi tên xiên cắt qua ký hiệu",
+     "Chỉnh được"
+    ],
+    [
+     "Tam giác **rỗng**",
+     "Khí nén"
+    ],
+    [
+     "Tam giác **tô đen**",
+     "Dầu thủy lực"
+    ],
+    [
+     "Chữ T trong ô van",
+     "Cửa bị bịt"
+    ]
+   ]
+  },
+  "**Mẹo đọc van:** hãy tưởng tượng các ô vuông là toa tàu. Đường ống đứng yên. Có điện thì cả đoàn toa trượt sang, ô mới nằm vào đúng chỗ các đường ống.",
+  "**Khí nén và thủy lực khác nhau ở đường về.** Khí xả thẳng ra ngoài. Dầu phải có đường về **thùng**.",
+  "Cửa van dầu hay ghi chữ: **P** là đường có áp, **T** là về thùng, **A** và **B** là hai đường tới xi lanh."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp07-06-so-do.svg",
+  "caption": "Sơ đồ thủy lực đơn giản, van 4/3 đang ở ô giữa",
+  "blocks": [
+   "Đọc từ dưới lên: thùng dầu → lọc → bơm → đường P → van 4/3 → xi lanh. Dầu về theo đường T.",
+   "Van 4/3 có 4 cửa và 3 ô. Ô giữa có bốn chữ T nhỏ nghĩa là **cả bốn cửa bị bịt**, xi lanh đứng lại.",
+   "Van tràn vẽ một ô vuông, mũi tên **lệch** khỏi đường ống nghĩa là bình thường đóng. Nét đứt cho biết nó nhìn áp suất ở phía vào.",
+   "Hình van 4/3 và van tràn do chúng tôi vẽ theo mô tả trong tài liệu kỹ thuật, theo quy ước ISO 1219-1. Chưa so với bản tiêu chuẩn gốc, nên khi gặp bản vẽ thật hãy xem trang chú giải của bản vẽ đó."
+  ]
+ },
+ "example": [
+  "Bản vẽ ghi Y1 điều khiển xi lanh đẩy hàng. Máy báo \"Xi lanh đẩy không ra\". Lần theo sơ đồ:",
+  {
+   "type": "list",
+   "items": [
+    "Y1 có điện không? Nhìn đèn trên đầu van.",
+    "Cửa 1 có khí không? Nhìn đồng hồ ở cụm lọc.",
+    "Khí từ cửa 4 tới xi lanh có qua van tiết lưu không? Có thể tiết lưu bị khép kín.",
+    "Phía bên kia có xả được không? Bộ giảm thanh ở cửa 3 có thể nghẹt."
+   ],
+   "ordered": true
+  },
+  "Mỗi câu hỏi ứng với một ký hiệu trên bản vẽ. Người mới quan sát và ghi lại, còn tháo kiểm tra là việc của kỹ thuật viên sau khi đã khoá và xả khí."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "giấy",
+   "bút màu"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: trượt ô van trên sơ đồ",
+   "diagram": "assets/diagrams/hp07-06-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Mất điện",
+     "text": "Ô bên phải, cạnh lò xo, đang có tác dụng. Khí đi 1 → 2 tới phía trước xi lanh. Cần ở phía trong.",
+     "on": [],
+     "show": [
+      "show-n1",
+      "show-b-vao",
+      "show-khong"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Y1 có điện: đoàn ô trượt sang phải",
+     "text": "Bây giờ ô bên trái nằm đúng chỗ các đường ống. Đường ống không di chuyển.",
+     "on": [],
+     "show": [
+      "show-n1",
+      "show-dien"
+     ],
+     "move": {
+      "mv-van": [
+       60,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Lần đường khí vào",
+     "text": "Khí đi 1 → 4, qua van tiết lưu, vào phía sau xi lanh. Cần đi ra.",
+     "on": [],
+     "show": [
+      "show-n1",
+      "show-a-vao",
+      "show-dien"
+     ],
+     "move": {
+      "mv-van": [
+       60,
+       0
+      ],
+      "mv-pt": [
+       36,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Lần đường khí xả",
+     "text": "Khí phía trước xi lanh đi xuống, qua cửa 2 → 3 và bộ giảm thanh ra ngoài.",
+     "on": [],
+     "show": [
+      "show-n1",
+      "show-a-vao",
+      "show-b-xa",
+      "show-dien",
+      "show-xa3"
+     ],
+     "move": {
+      "mv-van": [
+       60,
+       0
+      ],
+      "mv-pt": [
+       36,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Ngắt điện",
+     "text": "Lò xo đẩy đoàn ô về. Khí 1 → 2 đẩy cần về, khí cũ xả 4 → 5.",
+     "on": [],
+     "show": [
+      "show-n1",
+      "show-b-vao",
+      "show-a-xa",
+      "show-khong",
+      "show-xa5"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm ô đang có tác dụng",
+    "look": "Van ở giữa hình, hai ô vuông.",
+    "choose": "Bước 1.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Các đường ống nối vào ô bên phải, cạnh lò xo.",
+    "ifWrong": "Chưa rõ thì tìm số 4, 2, 5, 1, 3 ghi quanh van. Ô nào nằm giữa các số đó là ô đang có tác dụng."
+   },
+   {
+    "do": "Cho van đổi vị trí",
+    "look": "Hai ô vuông trượt sang phải.",
+    "choose": "Bước 2.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Ô Y1 chuyển vàng, cả van trượt sang một ô, đường ống vẫn đứng yên.",
+    "ifWrong": "Van không trượt thì xem dòng chữ đã ghi \"Bước 2/5\" chưa."
+   },
+   {
+    "do": "Lần cả hai đường",
+    "look": "Đường xanh là khí vào, đường xám là khí xả.",
+    "choose": "Bước 3 và bước 4.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường xanh từ 1 qua 4 tới xi lanh. Đường xám từ xi lanh về 2 rồi ra 3.",
+    "ifWrong": "Lẫn hai đường thì bấm **Lùi** về bước 3, chỉ xem đường xanh trước."
+   },
+   {
+    "do": "Tự tô lại trên giấy",
+    "look": "Hình ở mục 4.",
+    "choose": "Vẽ lại sơ đồ đơn giản: một van, một xi lanh.",
+    "press": "Không nhấn nút. Tô xanh đường vào, tô xám đường xả lúc **mất điện**.",
+    "input": "Ghi số 1, 2, 4, 3, 5 vào các cửa.",
+    "expect": "Đường xanh 1 → 2, đường xám 4 → 5.",
+    "ifWrong": "Ra 1 → 4 là bạn đã tô lúc có điện."
+   }
+  ]
+ },
+ "expected": [
+  "Lần được cả đường vào và đường xả ở hai trạng thái.",
+  "Nhìn tam giác rỗng hay đen là biết khí nén hay thủy lực."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đọc cả hai ô van cùng lúc",
+   "why": "Tưởng khí đi qua mọi mũi tên trên hình.",
+   "fix": "Mỗi lúc chỉ **một ô** có tác dụng. Lấy tay che ô còn lại."
+  },
+  {
+   "wrong": "Tưởng nhiều ký hiệu thùng dầu là nhiều thùng",
+   "why": "Trên sơ đồ thủy lực, ký hiệu thùng được vẽ ở nhiều chỗ cho gọn.",
+   "fix": "Thường chúng đều là cùng một thùng."
+  },
+  {
+   "wrong": "Nghĩ vị trí trên giấy giống vị trí trên máy",
+   "why": "Sơ đồ nhìn rất ngay ngắn.",
+   "fix": "Sơ đồ chỉ cho biết **cái gì nối với cái gì**. Tìm thiết bị thật bằng tên ghi trên nhãn, ví dụ Y1."
+  }
+ ],
+ "check": [
+  "Che chữ, chỉ vào từng số trên hình ở mục 4 và đọc tên.",
+  "Trả lời: sơ đồ có bơm là vòng tròn với tam giác tô đen. Hệ này dùng gì? Đáp án: dầu thủy lực."
+ ],
+ "mnemonic": "**Nguồn – Van – Xi lanh – Đường về.**",
+ "remember": "Mỗi lúc chỉ một ô van có tác dụng. Rỗng là khí, đen là dầu.",
+ "quiz": [
+  {
+   "q": "Bước đầu tiên khi đọc sơ đồ khí nén là gì?",
+   "options": [
+    "Tìm nguồn khí",
+    "Tìm màu giấy",
+    "Đếm số trang",
+    "Tính lực xi lanh"
+   ],
+   "answer": 0,
+   "explain": "Bắt đầu từ nguồn rồi đi theo đường ống."
+  },
+  {
+   "q": "Tam giác tô đen trong vòng tròn cho biết điều gì?",
+   "options": [
+    "Hệ thống dùng dầu thủy lực",
+    "Hệ thống dùng khí nén",
+    "Van đang hỏng",
+    "Có điện áp cao"
+   ],
+   "answer": 0,
+   "explain": "Tam giác đen là dầu, tam giác rỗng là khí."
+  },
+  {
+   "q": "Nét đứt trên sơ đồ thường là gì?",
+   "options": [
+    "Đường điều khiển",
+    "Ống bị thủng",
+    "Dây điện 3 pha",
+    "Đường làm việc chính"
+   ],
+   "answer": 0,
+   "explain": "Đường làm việc vẽ nét liền, đường điều khiển vẽ nét đứt."
+  },
+  {
+   "q": "Van 5/2 một cuộn điện đang mất điện. Ô nào có tác dụng?",
+   "options": [
+    "Ô cạnh lò xo",
+    "Ô cạnh cuộn điện",
+    "Cả hai ô",
+    "Không ô nào"
+   ],
+   "answer": 0,
+   "explain": "Lò xo giữ van ở ô của nó khi không có điện."
+  },
+  {
+   "q": "Mũi tên xiên cắt qua một ký hiệu nghĩa là gì?",
+   "options": [
+    "Bộ phận đó chỉnh được",
+    "Bộ phận đó bị hỏng",
+    "Khí đi xiên",
+    "Cấm chạm vào"
+   ],
+   "answer": 0,
+   "explain": "Gặp ở van điều áp, van tiết lưu và bơm chỉnh được lưu lượng."
+  }
+ ],
+ "symbols": [
+  "cum-frl",
+  "van-5-2",
+  "tiet-luu-1c",
+  "xl-tac-dong-kep",
+  "giam-thanh",
+  "bom-dau",
+  "thung-dau",
+  "van-tran",
+  "van-4-3"
+ ],
+ "sources": [
+  {
+   "title": "Tài liệu tóm tắt ký hiệu khí nén theo ISO 1219-1",
+   "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
+  },
+  {
+   "title": "LibreTexts: van tràn và ký hiệu",
+   "url": "https://eng.libretexts.org/Courses/Northeast_Wisconsin_Technical_College/Fluids_2%3A_Basic_Hydraulics_(NWTC)/13%3A_Relief_Valves/13.02%3A_Operation_of_a_Direct-Acting_Relief_Valve_and_Its_Schematic_Symbol"
+  },
+  {
+   "title": "Tameson: van 5/2 và 4/2",
+   "url": "https://tameson.com/pages/52-way-and-42-way-pneumatic-valve"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -1134,6 +1134,115 @@
    "say": "tai-tồ blóc",
    "vi": "Khung tên",
    "desc": "Ô ghi tên máy, số trang và bản sửa đổi của bản vẽ."
+  },
+  {
+   "en": "Inductive",
+   "say": "in-đấc-tiv",
+   "vi": "Điện cảm",
+   "desc": "Kiểu cảm biến tiệm cận chỉ nhận kim loại."
+  },
+  {
+   "en": "Capacitive",
+   "say": "cờ-pa-xi-tiv",
+   "vi": "Điện dung",
+   "desc": "Kiểu cảm biến tiệm cận nhận được cả nhựa, nước, giấy và kim loại."
+  },
+  {
+   "en": "Hysteresis",
+   "say": "hít-tơ-ri-xít",
+   "vi": "Độ trễ",
+   "desc": "Khoảng chênh giữa điểm bật và điểm tắt, giúp tín hiệu không nhấp nháy."
+  },
+  {
+   "en": "Sensing distance",
+   "abbr": "Sn",
+   "say": "xen-xinh đít-tần",
+   "vi": "Khoảng cách phát hiện",
+   "desc": "Khoảng xa nhất mà cảm biến còn nhận ra vật."
+  },
+  {
+   "en": "Through-beam",
+   "say": "thru-bim",
+   "vi": "Thu phát riêng",
+   "desc": "Cảm biến quang có bộ phát và bộ thu đặt ở hai bên."
+  },
+  {
+   "en": "Retro-reflective",
+   "say": "re-trâu ri-phléc-tiv",
+   "vi": "Phản xạ gương",
+   "desc": "Cảm biến quang dùng gương để đưa tia sáng quay về."
+  },
+  {
+   "en": "Diffuse",
+   "say": "đi-phiu-zd",
+   "vi": "Khuếch tán",
+   "desc": "Cảm biến quang nhận tia sáng dội về từ chính vật."
+  },
+  {
+   "en": "Load",
+   "say": "lâu-đ",
+   "vi": "Tải",
+   "desc": "Thiết bị dùng điện hoặc dùng tín hiệu, ví dụ ngõ vào PLC, đèn, rơ-le."
+  },
+  {
+   "en": "Air receiver",
+   "say": "e ri-xi-vờ",
+   "vi": "Bình chứa khí nén",
+   "desc": "Bình trữ khí nén, giữ cho áp suất đỡ lên xuống."
+  },
+  {
+   "en": "Condensate",
+   "say": "con-đen-xây-t",
+   "vi": "Nước đọng",
+   "desc": "Nước tạo ra khi khí nén nguội đi, phải xả định kỳ."
+  },
+  {
+   "en": "Spool",
+   "say": "xpu-l",
+   "vi": "Ống trượt",
+   "desc": "Thanh trượt trong van, đổi đường đi của khí hoặc dầu."
+  },
+  {
+   "en": "Port",
+   "say": "po-t",
+   "vi": "Cửa van",
+   "desc": "Lỗ nối ống trên van, được đánh số hoặc ghi chữ."
+  },
+  {
+   "en": "Exhaust",
+   "say": "ích-zo-xt",
+   "vi": "Xả khí",
+   "desc": "Khí đã dùng thoát ra ngoài."
+  },
+  {
+   "en": "Silencer",
+   "say": "xai-lần-xờ",
+   "vi": "Bộ giảm thanh",
+   "desc": "Gắn ở cửa xả để giảm tiếng ồn."
+  },
+  {
+   "en": "Stroke",
+   "say": "xtrâuk",
+   "vi": "Hành trình",
+   "desc": "Quãng đường pít-tông chạy được."
+  },
+  {
+   "en": "Bore",
+   "say": "bo",
+   "vi": "Đường kính trong",
+   "desc": "Đường kính bên trong của ống xi lanh."
+  },
+  {
+   "en": "Reservoir",
+   "say": "re-dơ-voa",
+   "vi": "Thùng dầu",
+   "desc": "Thùng chứa dầu thủy lực."
+  },
+  {
+   "en": "Pressure reducing valve",
+   "say": "pre-sờ ri-điu-xinh vanv",
+   "vi": "Van giảm áp",
+   "desc": "Giữ một nhánh ở áp suất thấp hơn đường chính."
   }
  ]
 }

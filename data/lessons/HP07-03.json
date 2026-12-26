@@ -1,0 +1,380 @@
+{
+ "id": "HP07-03",
+ "title": "Xi lanh khí nén",
+ "minutes": 18,
+ "summary": "Xi lanh biến áp suất khí thành lực đẩy thẳng. Pít-tông càng to, áp suất càng cao thì lực càng lớn.",
+ "keywords": [
+  "xi lanh",
+  "pít-tông",
+  "một tác động",
+  "hai tác động",
+  "lực đẩy",
+  "phớt"
+ ],
+ "goals": [
+  "Chỉ ra các bộ phận của xi lanh.",
+  "Phân biệt xi lanh một tác động và hai tác động.",
+  "Tính được lực đẩy của một xi lanh."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Ống tiêm: ấn vào đầu này thì nước chạy ra đầu kia. Làm ngược lại, thổi khí vào thì pít-tông bị đẩy đi. Xi lanh khí nén chính là ống tiêm chạy ngược."
+  },
+  "**Xi lanh** là một ống kín, bên trong có **pít-tông** trượt qua lại. Khí vào một phía thì đẩy pít-tông sang phía kia. Pít-tông gắn với **cần**, cần kéo theo bộ phận máy.",
+  {
+   "type": "list",
+   "items": [
+    "**Một tác động** (Single-acting): khí chỉ đẩy một chiều, **lò xo** kéo về. Có 1 cửa khí.",
+    "**Hai tác động** (Double-acting): khí đẩy cả hai chiều. Có 2 cửa khí. Đây là loại gặp nhiều nhất."
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Tắt điện **không** làm mất khí nén. Khí vẫn còn trong bình, trong ống và trong xi lanh. Không tháo ống, không tháo xi lanh khi còn áp suất. Việc khoá nguồn khí, xả khí và kiểm tra phải do người có thẩm quyền làm. Xi lanh đang đứng yên vẫn có thể bật ra bất ngờ khi khí còn kẹt bên trong."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp07-03-cau-tao.svg",
+  "caption": "Xi lanh hai tác động nhìn cắt đôi",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Vỏ ống",
+    "desc": "Ống trơn nhẵn bên trong để pít-tông trượt êm."
+   },
+   {
+    "n": 2,
+    "vi": "Pít-tông",
+    "desc": "Chỗ khí ép vào để sinh lực."
+   },
+   {
+    "n": 3,
+    "vi": "Cần xi lanh",
+    "desc": "Thanh thép truyền lực ra ngoài."
+   },
+   {
+    "n": 4,
+    "vi": "Cửa khí phía sau",
+    "desc": "Khí vào đây thì cần đi **ra**."
+   },
+   {
+    "n": 5,
+    "vi": "Cửa khí phía trước",
+    "desc": "Khí vào đây thì cần đi **về**."
+   },
+   {
+    "n": 6,
+    "vi": "Phớt pít-tông",
+    "desc": "Vòng cao su ngăn khí lọt từ bên này sang bên kia."
+   },
+   {
+    "n": 7,
+    "vi": "Phớt cần",
+    "desc": "Ngăn khí rò ra quanh cần."
+   },
+   {
+    "n": 8,
+    "vi": "Nắp sau",
+    "desc": "Bịt kín đuôi xi lanh."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Cylinder",
+   "say": "xi-lin-đờ",
+   "vi": "Xi lanh"
+  },
+  {
+   "en": "Piston",
+   "say": "pít-tần",
+   "vi": "Pít-tông"
+  },
+  {
+   "en": "Rod",
+   "say": "rót",
+   "vi": "Cần"
+  },
+  {
+   "en": "Bore",
+   "say": "bo",
+   "vi": "Đường kính trong của xi lanh"
+  },
+  {
+   "en": "Stroke",
+   "say": "xtrâuk",
+   "vi": "Hành trình, quãng đường chạy"
+  },
+  {
+   "en": "Seal",
+   "say": "xiu",
+   "vi": "Phớt, gioăng"
+  },
+  {
+   "en": "Extend",
+   "say": "ích-xten",
+   "vi": "Đi ra"
+  },
+  {
+   "en": "Retract",
+   "say": "ri-trách-t",
+   "vi": "Đi về"
+  }
+ ],
+ "principle": [
+  "Muốn pít-tông chạy, cần **hai việc cùng lúc**: khí vào một phía và phía kia phải **xả khí ra**. Nếu phía kia bị bịt, pít-tông không chạy được.",
+  "**Lực đẩy** tính bằng áp suất nhân diện tích pít-tông:",
+  {
+   "type": "formula",
+   "formula": "F = p × S",
+   "where": [
+    "**F** là lực, tính bằng niu-tơn (N). 10 N gần bằng sức nặng của vật 1 kg.",
+    "**p** là áp suất, ở đây đổi ra N trên mỗi cm². 1 bar = 10 N/cm².",
+    "**S** là diện tích mặt pít-tông, tính bằng cm². S = 3,14 × bán kính × bán kính."
+   ],
+   "calc": "Ví dụ: xi lanh đường kính 32 mm, áp suất 6 bar. Bán kính 1,6 cm. S = 3,14 × 1,6 × 1,6 = 8,04 cm². p = 6 × 10 = 60 N/cm². F = 60 × 8,04 = khoảng 482 N, gần bằng sức nặng 48 kg."
+  },
+  "**Chiều về yếu hơn chiều ra**, vì cần chiếm mất một phần diện tích. Cũng xi lanh trên, cần 12 mm: diện tích cần là 3,14 × 0,6 × 0,6 = 1,13 cm². Còn 8,04 − 1,13 = 6,91 cm², lực về khoảng 60 × 6,91 = 415 N.",
+  {
+   "type": "note",
+   "text": "Đây là lực tính trên giấy. Lực thật nhỏ hơn vì có ma sát."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp07-03-so-do.svg",
+  "caption": "Xi lanh một tác động và hai tác động, kèm ký hiệu",
+  "blocks": [
+   "Bên trái là hình vẽ cho dễ hiểu, bên phải là ký hiệu trên bản vẽ. Có lò xo trong ký hiệu là loại [[kh:xl-tac-dong-don|một tác động]]. Không lò xo, có hai cửa là loại [[kh:xl-tac-dong-kep|hai tác động]]."
+  ]
+ },
+ "example": [
+  "Máy ép khí nén dùng xi lanh đường kính 100 mm, áp suất 5 bar.",
+  {
+   "type": "list",
+   "items": [
+    "Bán kính = 5 cm.",
+    "S = 3,14 × 5 × 5 = 78,5 cm².",
+    "p = 5 × 10 = 50 N/cm².",
+    "F = 50 × 78,5 = 3925 N, gần bằng sức nặng 390 kg."
+   ],
+   "ordered": true
+  },
+  "Áp suất tụt còn 4 bar thì lực còn 40 × 78,5 = 3140 N. Đó là lý do máy ép **thiếu lực** khi khí yếu, dù xi lanh không hỏng."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: xi lanh hai tác động",
+   "diagram": "assets/diagrams/hp07-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Cần ở phía trong",
+     "text": "Cửa B có khí nên giữ pít-tông ở phía sau.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-khitr1",
+      "show-bvao"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Cần đi ra",
+     "text": "Khí vào cửa A. Khí ở phía trước thoát ra cửa B.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-khisau2",
+      "show-avao",
+      "show-bra"
+     ],
+     "move": {
+      "mv-pt": [
+       84,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Giữ lực",
+     "text": "Cần đã ra hết, cửa A vẫn có khí. Xi lanh tiếp tục đẩy, đây là lúc máy đang ép.",
+     "on": [],
+     "show": [
+      "show-khisau2",
+      "show-avao"
+     ],
+     "move": {
+      "mv-pt": [
+       84,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Cần đi về",
+     "text": "Đổi chiều: khí vào cửa B, khí cũ thoát ra cửa A.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-khitr1",
+      "show-bvao",
+      "show-ara"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Nguy hiểm: tắt điện nhưng còn khí",
+     "text": "Không còn khí cấp thêm, nhưng khí cũ vẫn kẹt bên trong và vẫn đang đẩy. Tháo ống lúc này rất nguy hiểm.",
+     "on": [],
+     "show": [
+      "show-conlai"
+     ],
+     "move": {
+      "mv-pt": [
+       84,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm cửa vào và cửa xả",
+    "look": "Mũi tên xanh và mũi tên xám ở hai cửa A, B.",
+    "choose": "Bước 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Mũi tên xanh ở cửa A chỉ xuống, mũi tên xám ở cửa B chỉ lên. Cần đi ra.",
+    "ifWrong": "Thấy ngược lại thì bạn đang ở bước 4."
+   },
+   {
+    "do": "Nhận ra khí còn kẹt",
+    "look": "Phần xanh bên trong xi lanh.",
+    "choose": "Bước 5.",
+    "press": "Bấm **Bước tiếp** cho tới \"Bước 5/5\".",
+    "input": "Không cần nhập số.",
+    "expect": "Không còn mũi tên nào nhưng bên trong vẫn xanh, có chữ \"khí còn kẹt lại\".",
+    "ifWrong": "Còn mũi tên thì chưa phải bước 5."
+   },
+   {
+    "do": "Tự tính lực",
+    "look": "Đề bài: đường kính 40 mm, áp suất 6 bar.",
+    "choose": "Công thức ở mục 7.",
+    "press": "Bấm máy tính 3,14 × 2 × 2 × 60 =",
+    "input": "Bán kính 2 cm, p = 60 N/cm².",
+    "expect": "Ra khoảng 754 N.",
+    "ifWrong": "Ra khoảng 3014 là bạn đã lấy cả đường kính 4 cm thay vì bán kính 2 cm."
+   }
+  ]
+ },
+ "expected": [
+  "Tính ra khoảng 754 N.",
+  "Nói được vì sao chiều về yếu hơn chiều ra."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dùng đường kính thay cho bán kính",
+   "why": "Nhãn xi lanh ghi đường kính.",
+   "fix": "Chia đôi đường kính trước khi tính. Nhớ đổi mm sang cm: chia cho 10."
+  },
+  {
+   "wrong": "Kéo xi lanh bằng tay khi nó bị kẹt",
+   "why": "Nghĩ là hết khí.",
+   "fix": "Khí còn kẹt có thể làm cần bật đi rất mạnh. Đứng ra xa và báo kỹ thuật."
+  },
+  {
+   "wrong": "Thấy cần chạy chậm là đòi thay xi lanh",
+   "why": "Chưa xem áp suất và đường xả.",
+   "fix": "Xem đồng hồ áp suất trước, rồi tới van tiết lưu và bộ giảm thanh có bị nghẹt không."
+  }
+ ],
+ "check": [
+  "Tính lại ví dụ đường kính 32 mm mà không nhìn lời giải.",
+  "Trả lời: áp suất tăng gấp đôi thì lực thế nào? Đáp án: tăng gấp đôi."
+ ],
+ "mnemonic": "**Một bên vào, một bên xả.** Thiếu một trong hai là xi lanh đứng im.",
+ "remember": "Lực = áp suất × diện tích. Khí yếu thì lực yếu.",
+ "quiz": [
+  {
+   "q": "Xi lanh hai tác động có mấy cửa khí?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "Một cửa để đi ra, một cửa để đi về."
+  },
+  {
+   "q": "Xi lanh một tác động về bằng cách nào?",
+   "options": [
+    "Lò xo đẩy về",
+    "Khí ở cửa thứ hai",
+    "Động cơ điện",
+    "Người kéo"
+   ],
+   "answer": 0,
+   "explain": "Khí chỉ đẩy một chiều, chiều còn lại nhờ lò xo."
+  },
+  {
+   "q": "Khí vào cửa A nhưng cửa B bị bịt kín. Pít-tông thế nào?",
+   "options": [
+    "Gần như không chạy tới được",
+    "Chạy nhanh gấp đôi",
+    "Quay tròn",
+    "Về vị trí đầu"
+   ],
+   "answer": 0,
+   "explain": "Khí phía trước không thoát được nên cản pít-tông lại."
+  },
+  {
+   "q": "Diện tích pít-tông 10 cm², áp suất 6 bar. Lực là bao nhiêu?",
+   "options": [
+    "600 N",
+    "60 N",
+    "16 N",
+    "6000 N"
+   ],
+   "answer": 0,
+   "explain": "6 bar = 60 N/cm². F = 60 × 10 = 600 N."
+  },
+  {
+   "q": "Vì sao lực chiều về nhỏ hơn chiều ra?",
+   "options": [
+    "Cần chiếm bớt diện tích pít-tông",
+    "Khí bị lạnh",
+    "Lò xo giữ lại",
+    "Vì trọng lực luôn kéo ra"
+   ],
+   "answer": 0,
+   "explain": "Phía có cần, khí chỉ ép được vào phần diện tích còn lại."
+  }
+ ],
+ "symbols": [
+  "xl-tac-dong-don",
+  "xl-tac-dong-kep",
+  "cb-tu"
+ ],
+ "sources": [
+  {
+   "title": "HSE (Anh): HSG39, an toàn khí nén",
+   "url": "https://www.hse.gov.uk/PUBNS/books/hsg39.htm"
+  },
+  {
+   "title": "Tài liệu tóm tắt ký hiệu khí nén theo ISO 1219-1",
+   "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

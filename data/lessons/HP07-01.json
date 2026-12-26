@@ -1,0 +1,404 @@
+{
+ "id": "HP07-01",
+ "title": "Khí nén là gì? Máy nén khí",
+ "minutes": 15,
+ "summary": "Khí nén là không khí bị ép vào chỗ nhỏ nên có sức đẩy. Máy nén khí ép không khí vào bình chứa để cả nhà máy dùng.",
+ "keywords": [
+  "khí nén",
+  "máy nén khí",
+  "áp suất",
+  "bar",
+  "MPa",
+  "bình chứa",
+  "xả nước"
+ ],
+ "goals": [
+  "Giải thích được khí nén là gì bằng lời của mình.",
+  "Đọc được các đơn vị bar, MPa và psi.",
+  "Chỉ ra 8 bộ phận của máy nén khí và biết vì sao phải xả nước."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bơm xe đạp: bạn ấn không khí vào ruột xe. Càng bơm, bánh càng cứng và đẩy được cả người ngồi trên xe. Không khí trong bánh xe chính là khí nén."
+  },
+  "**Khí nén** là không khí thường bị ép vào một chỗ nhỏ hơn. Khi bị ép, nó luôn muốn bung ra. Sức bung đó đẩy được xi lanh, bắn được vít, thổi được bụi.",
+  "**Áp suất** cho biết khí bung mạnh cỡ nào. Đơn vị hay gặp:",
+  {
+   "type": "table",
+   "head": [
+    "Đơn vị",
+    "So với 1 bar",
+    "Gặp ở đâu"
+   ],
+   "rows": [
+    [
+     "bar",
+     "1",
+     "Đồng hồ máy châu Âu"
+    ],
+    [
+     "MPa (mê-ga-pát-can)",
+     "0,1 MPa",
+     "Máy Nhật, Hàn"
+    ],
+    [
+     "psi",
+     "khoảng 14,5 psi",
+     "Máy Mỹ"
+    ]
+   ]
+  },
+  "1 bar gần bằng sức đè của vật nặng **1 kg lên mỗi xăng-ti-mét vuông**. Nhiều máy trong nhà máy dùng khí khoảng 5 đến 6 bar.",
+  {
+   "type": "warn",
+   "text": "Tắt điện **không** làm mất khí nén. Khí vẫn còn trong bình, trong ống và trong xi lanh. Không tháo ống, không tháo xi lanh khi còn áp suất. Việc khoá nguồn khí, xả khí và kiểm tra phải do người có thẩm quyền làm. Không thổi khí nén vào người, vào mắt hoặc vào quần áo đang mặc."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp07-01-cau-tao.svg",
+  "caption": "Máy nén khí kiểu pít-tông có bình chứa",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Động cơ điện",
+    "desc": "Kéo đầu nén quay nhờ dây đai. Dây đai nằm trong vỏ che."
+   },
+   {
+    "n": 2,
+    "vi": "Đầu nén",
+    "desc": "Bên trong có pít-tông chạy lên xuống để ép không khí."
+   },
+   {
+    "n": 3,
+    "vi": "Lọc gió hút vào",
+    "desc": "Chặn bụi trước khi không khí vào máy."
+   },
+   {
+    "n": 4,
+    "vi": "Bình chứa",
+    "desc": "Trữ khí nén và giữ cho áp suất đỡ lên xuống."
+   },
+   {
+    "n": 5,
+    "vi": "Công tắc áp suất",
+    "desc": "Đủ áp thì cho máy nghỉ, thiếu áp thì cho máy chạy lại."
+   },
+   {
+    "n": 6,
+    "vi": "Đồng hồ áp suất",
+    "desc": "Cho biết trong bình có bao nhiêu bar."
+   },
+   {
+    "n": 7,
+    "vi": "Van an toàn",
+    "desc": "Tự xả khi áp suất lên quá cao. **Không được chỉnh, bịt hay tháo.**"
+   },
+   {
+    "n": 8,
+    "vi": "Van xả nước",
+    "desc": "Nằm ở đáy bình, để nước đọng chảy ra."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Compressed air",
+   "say": "cầm-prét e",
+   "vi": "Khí nén"
+  },
+  {
+   "en": "Air compressor",
+   "say": "e cầm-pre-sờ",
+   "vi": "Máy nén khí"
+  },
+  {
+   "en": "Air receiver, tank",
+   "say": "e ri-xi-vờ, tenk",
+   "vi": "Bình chứa khí"
+  },
+  {
+   "en": "Pressure",
+   "say": "pre-sờ",
+   "vi": "Áp suất"
+  },
+  {
+   "en": "Pressure switch",
+   "say": "pre-sờ xuých",
+   "vi": "Công tắc áp suất"
+  },
+  {
+   "en": "Safety valve",
+   "say": "xây-phti vanv",
+   "vi": "Van an toàn"
+  },
+  {
+   "en": "Drain",
+   "say": "đrên",
+   "vi": "Xả nước"
+  },
+  {
+   "en": "Condensate",
+   "say": "con-đen-xây-t",
+   "vi": "Nước đọng"
+  }
+ ],
+ "principle": [
+  "Máy nén kiểu pít-tông làm hai việc lặp đi lặp lại:",
+  {
+   "type": "list",
+   "items": [
+    "**Hút**: pít-tông đi xuống, cửa hút mở, không khí tràn vào.",
+    "**Nén**: pít-tông đi lên, cửa hút đóng, không khí bị ép và đẩy vào bình."
+   ],
+   "ordered": true
+  },
+  "Bình đầy dần, áp suất tăng. Tới mức đặt, công tắc áp suất cho máy nghỉ. Máy khác dùng khí, áp suất giảm, máy nén lại chạy.",
+  "Nhà máy lớn hay dùng máy nén **trục vít**: hai trục xoắn quay vào nhau và ép khí liên tục. Máy êm hơn, nhưng nhiệm vụ vẫn là ép không khí.",
+  "**Nước ở đâu ra?** Trong không khí luôn có hơi nước. Khi bị nén rồi nguội đi, hơi nước đọng thành giọt, giống giọt nước bám ngoài ly đá. Nước theo khí vào máy sẽ làm rỉ van và xi lanh."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp07-01-so-do.svg",
+  "caption": "Đường đi của khí nén từ máy nén tới máy sản xuất",
+  "blocks": [
+   "Đi theo mũi tên xanh. Hàng dưới là ba ký hiệu trên bản vẽ: [[kh:may-nen|máy nén khí]], [[kh:binh-khi|bình chứa]], [[kh:loc-khi|bộ lọc có tách nước]].",
+   "Mỗi nhà máy có thể xếp các khối khác nhau, ví dụ đặt lọc trước máy sấy."
+  ]
+ },
+ "example": [
+  "Buổi sáng, máy ép chạy chậm và yếu hơn thường ngày. Đồng hồ khí ở máy chỉ 3 bar, trong khi bình thường là 6 bar.",
+  "Người vận hành nhìn các máy bên cạnh, thấy cũng yếu. Vậy lỗi không nằm ở máy ép mà ở **nguồn khí chung**: máy nén chưa chạy, hoặc có chỗ rò lớn. Báo đúng chỗ giúp sửa nhanh hơn nhiều."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: nén khí vào bình",
+   "diagram": "assets/diagrams/hp07-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Hút",
+     "text": "Pít-tông đi xuống. Cửa hút mở, không khí tràn vào.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-hut",
+      "show-b1",
+      "show-t1"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       50
+      ]
+     }
+    },
+    {
+     "title": "Bắt đầu nén",
+     "text": "Hai cửa đều đóng. Pít-tông đi lên, không khí bị ép lại.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-kin",
+      "show-b1",
+      "show-t1"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       22
+      ]
+     }
+    },
+    {
+     "title": "Đẩy vào bình",
+     "text": "Cửa xả mở, khí bị đẩy vào bình. Áp suất trong bình tăng.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-day",
+      "show-b2",
+      "show-t2"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Đủ áp, máy nghỉ",
+     "text": "Bình đạt 8 bar. Công tắc áp suất cho máy nén nghỉ. Bình vẫn **đầy khí** dù máy đứng yên.",
+     "on": [],
+     "show": [
+      "show-kin",
+      "show-b3",
+      "show-t3"
+     ],
+     "move": {}
+    },
+    {
+     "title": "Nhà máy dùng khí",
+     "text": "Áp suất giảm còn 5 bar. Công tắc áp suất cho máy nén chạy lại.",
+     "on": [
+      "pt"
+     ],
+     "show": [
+      "show-kin",
+      "show-b2",
+      "show-t2"
+     ],
+     "move": {
+      "mv-pt": [
+       0,
+       22
+      ]
+     }
+    },
+    {
+     "title": "Xả nước đáy bình",
+     "text": "Nước đọng được xả ra ở đáy. Việc này người phụ trách máy nén làm theo lịch.",
+     "on": [],
+     "show": [
+      "show-kin",
+      "show-b3",
+      "show-t3",
+      "show-xa"
+     ],
+     "move": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem một lần hút và nén",
+    "look": "Pít-tông bên trái và mũi tên xanh.",
+    "choose": "Bước 1 tới bước 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 1 khí đi vào. Bước 3 khí đi sang bình và số bar tăng.",
+    "ifWrong": "Mũi tên khó thấy thì bấm **Lùi** rồi xem lại."
+   },
+   {
+    "do": "Tìm lúc máy nghỉ",
+    "look": "Con số trong bình.",
+    "choose": "Bước 4.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Bình ghi 8 bar, pít-tông đứng yên. Bạn nói được: máy đứng yên nhưng bình vẫn nguy hiểm.",
+    "ifWrong": "Nếu số là 5 bar thì bạn đang ở bước 3 hoặc 5."
+   },
+   {
+    "do": "Đổi đơn vị",
+    "look": "Con số 8 bar.",
+    "choose": "Bảng đơn vị ở mục 2.",
+    "press": "Bấm máy tính 8 × 0,1 =",
+    "input": "8 bar.",
+    "expect": "Ra 0,8 MPa.",
+    "ifWrong": "Ra 80 là bạn đã nhân với 10."
+   }
+  ]
+ },
+ "expected": [
+  "Kể lại được hai việc hút và nén.",
+  "Đổi được 6 bar thành 0,6 MPa."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ máy nén tắt là hết khí",
+   "why": "Không thấy tiếng ồn nữa.",
+   "fix": "Nhìn đồng hồ áp suất. Bình có thể còn đầy khí nhiều giờ, nhiều ngày."
+  },
+  {
+   "wrong": "Quên xả nước trong bình",
+   "why": "Nước nằm ở đáy, không ai nhìn thấy.",
+   "fix": "Làm theo lịch bảo trì của máy. Bình đọng nước lâu ngày sẽ rỉ từ bên trong."
+  },
+  {
+   "wrong": "Dùng khí nén thổi bụi trên áo",
+   "why": "Thấy tiện.",
+   "fix": "Không bao giờ làm. Khí nén có thể xuyên qua da hoặc bắn bụi vào mắt."
+  }
+ ],
+ "check": [
+  "Che cột bên phải của bảng đơn vị rồi tự đổi 5 bar ra MPa. Đáp án: 0,5 MPa.",
+  "Trả lời: các máy cùng yếu đi một lúc thì nghi chỗ nào? Đáp án: nguồn khí chung."
+ ],
+ "mnemonic": "**Hút – Ép – Trữ – Xả nước.**",
+ "remember": "Máy nén đứng yên không có nghĩa là bình đã hết khí.",
+ "quiz": [
+  {
+   "q": "Khí nén là gì?",
+   "options": [
+    "Không khí thường bị ép vào chỗ nhỏ hơn",
+    "Một loại khí đốt",
+    "Hơi nước nóng",
+    "Khí lấy từ bình ga"
+   ],
+   "answer": 0,
+   "explain": "Nó chỉ là không khí quanh ta, nhưng bị ép nên có sức đẩy."
+  },
+  {
+   "q": "6 bar bằng bao nhiêu MPa?",
+   "options": [
+    "0,6 MPa",
+    "6 MPa",
+    "60 MPa",
+    "0,06 MPa"
+   ],
+   "answer": 0,
+   "explain": "1 bar = 0,1 MPa, nên 6 bar = 0,6 MPa."
+  },
+  {
+   "q": "Vì sao phải xả nước ở đáy bình chứa?",
+   "options": [
+    "Hơi nước trong không khí đọng lại thành nước",
+    "Vì máy nén bằng nước",
+    "Để làm mát động cơ",
+    "Để giảm tiếng ồn"
+   ],
+   "answer": 0,
+   "explain": "Không khí bị nén rồi nguội đi thì hơi nước đọng thành giọt."
+  },
+  {
+   "q": "Máy nén vừa tắt. Điều nào đúng?",
+   "options": [
+    "Bình chứa vẫn có thể còn đầy khí áp suất cao",
+    "Tháo ống ngay được",
+    "Áp suất tự về 0 ngay",
+    "Van an toàn không cần nữa"
+   ],
+   "answer": 0,
+   "explain": "Muốn biết phải nhìn đồng hồ và làm đúng quy trình xả khí."
+  },
+  {
+   "q": "Van an toàn trên bình dùng để làm gì?",
+   "options": [
+    "Tự xả khi áp suất lên quá cao",
+    "Tăng áp suất",
+    "Lọc bụi",
+    "Khoá máy khi hết giờ"
+   ],
+   "answer": 0,
+   "explain": "Nó là lớp bảo vệ cuối cùng giúp bình không bị nổ. Không ai được bịt nó lại."
+  }
+ ],
+ "symbols": [
+  "may-nen",
+  "binh-khi",
+  "loc-khi",
+  "dong-ho-ap"
+ ],
+ "sources": [
+  {
+   "title": "Atlas Copco: các bộ phận của máy nén khí",
+   "url": "https://www.atlascopco.com/en-uk/compressors/air-compressor-blog/air-compressor-components"
+  },
+  {
+   "title": "HSE (Anh): HSG39, an toàn khí nén",
+   "url": "https://www.hse.gov.uk/PUBNS/books/hsg39.htm"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

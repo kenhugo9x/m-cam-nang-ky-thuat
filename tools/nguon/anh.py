@@ -26,7 +26,7 @@ B={
 'HP01-01':[('bang-tai','**Băng tải** trong nhà xưởng. Hàng nằm trên đó và tự đi theo đường cong, không cần người khiêng.')],
 'HP01-02':[('trong-tu-dien','**Bên trong một tủ điện** của máy tự động. Ba khối đen là thiết bị đóng cắt điện, có nút ON (đóng) và OFF (cắt). Chỉ xem ảnh, không tự mở tủ điện.')],
 'HP01-03':[('plc-s7-1200','**PLC** Siemens S7-1200, bộ não của nhiều máy. Khối lớn bên trái là khối chính, hai khối nhỏ bên phải là khối mở rộng để nối thêm dây.')],
-'HP01-04':[('cam-bien-tu-cam','**Cảm biến từ cảm**, loại phát hiện vật kim loại ở gần mà không cần chạm. Hai đai ốc dùng để bắt cảm biến vào máy.')],
+'HP01-04':[('cam-bien-tu-cam','**Cảm biến tiệm cận điện cảm**, loại phát hiện vật kim loại ở gần mà không cần chạm. Hai đai ốc dùng để bắt cảm biến vào máy.')],
 'HP01-05':[('bang-nut-bam','**Bảng nút bấm** của người vận hành. Nút đỏ hình nấm trên nền vàng ở phía dưới là nút dừng khẩn cấp.'),('nut-dung-khan-cap','**Nút dừng khẩn cấp** nhìn gần. Đây là máy kéo thử vật liệu trong phòng thí nghiệm.')],
 'HP02-01':[('pin-aa','**Pin AA**, điện áp 1,5 V. Đầu có núm nhô lên là cực dương (+), đầu phẳng là cực âm (–).'),('pin-9v','**Pin 9 V**. Hai cực nằm cùng một đầu. Đừng để đồng xu hay chìa khoá chạm vào cả hai cực vì sẽ gây chập.')],
 'HP02-02':[('day-dong','**Dây điện đã tuốt vỏ.** Phần màu đồng là lõi cho điện đi qua, phần nhựa bên ngoài giữ điện không rò ra.'),('dien-tro-220','**Điện trở 220 Ω** ngoài đời. Các vòng màu cho biết giá trị.')],
