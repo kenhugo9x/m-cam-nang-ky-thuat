@@ -36,7 +36,7 @@ Cẩm nang tự học kỹ thuật công nghiệp từ con số 0. HTML, CSS, Ja
 Khối nội dung: chuỗi chữ, hoặc `{type}` là `like`, `note`, `warn` (`text`), `list` (`items`, `ordered`), `table` (`head`, `rows`), `formula` (`formula`, `where`, `calc`), `diagram` (`src`, `caption`).
 Trong chữ: `**đậm**`, `[[kh:mã|chữ]]` tới ký hiệu, `[[bai:HP02-03|chữ]]` tới bài.
 
-Mô phỏng (`practice.sim`): `ohm`, `steps` (tô sáng `id`, di chuyển `mv-…`, ẩn hiện `show-…` trong SVG), `ladder` (`rungs:[{in:["S1","!S2",{"or":[["K1"],["S3"]]}],out:{id,type}}]`, `type`: coil, set, reset, ton). Tuỳ chọn cho `ladder`: `rung.hidden: true` (bậc tính ngầm, giả lập máy), `diagram` (hình SVG phía trên), `bind: {hot:{id:[điều kiện]}, show:{id:[điều kiện]}, move:{id:[{when:[điều kiện],to:[x,y]}]}}`, điều kiện viết như `rung.in`. Xem mẫu ở HP01-03, HP01-04, HP02-03.
+Mô phỏng (`practice.sim`): `ohm`, `steps` (tô sáng `id`, di chuyển `mv-…`, ẩn hiện `show-…` trong SVG), `ladder` (`rungs:[{in:["S1","!S2",{"or":[["K1"],["S3"]]}],out:{id,type}}]`, `type`: coil, set, reset, ton). Tuỳ chọn cho `ladder`: `rung.hidden: true` (bậc tính ngầm, giả lập máy), `out.init: true` (bật sẵn lúc mở bài), `diagram` (hình SVG phía trên), `bind: {hot:{id:[điều kiện]}, show:{id:[điều kiện]}, move:{id:[{when:[điều kiện],to:[x,y]}]}}`, điều kiện viết như `rung.in`. Xem mẫu ở HP01-03, HP01-04, HP02-03.
 
 `tools/nguon/` là mã Python dùng để vẽ hình và viết 8 bài đầu (không bắt buộc). Sửa bài đã có thì sửa thẳng JSON.
 

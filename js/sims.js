@@ -65,7 +65,7 @@ async function steps(root, d) {
  *   bind        : {hot:{id:[điều kiện]}, show:{"show-x":[điều kiện]}, move:{"mv-x":[{when:[điều kiện], to:[x,y]}]}}
  *                 điều kiện viết như rung.in; move lấy dòng đầu tiên đúng, không dòng nào đúng thì về chỗ cũ */
 function ladder(root, d) {
-  const st = {}, tmr = {}; d.inputs.forEach(i => st[i.id] = !!i.init); d.rungs.forEach(r => st[r.out.id] ??= false);
+  const st = {}, tmr = {}; d.inputs.forEach(i => st[i.id] = !!i.init); d.rungs.forEach(r => st[r.out.id] ??= !!r.out.init);
   const names = d.labels || {}, seen = d.rungs.filter(r => !r.hidden), B = d.bind || {};
   root.innerHTML = `<h3>${esc(d.title)}</h3>${d.diagram ? figure(d.diagram, '') : ''}<div class="lad"></div><div class="outs"></div>
     <div class="ins">${d.inputs.map(i => `<button type="button" class="pb ${i.color || ''}" data-in="${i.id}" data-kind="${i.kind}"><b>${esc(i.id)}</b> ${esc(i.label)}<small>${i.kind === 'push' ? 'Giữ để nhấn' : 'Bấm để gạt'}</small></button>`).join('')}</div>
