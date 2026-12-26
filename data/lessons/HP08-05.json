@@ -1,0 +1,425 @@
+{
+ "id": "HP08-05",
+ "title": "Lần theo tín hiệu trên bản vẽ thật",
+ "minutes": 25,
+ "summary": "Bản vẽ thật có nhiều trang. Chỉ dẫn kiểu /5.4 đưa bạn từ cảm biến, qua PLC, tới động cơ mà không lạc.",
+ "keywords": [
+  "lần tín hiệu",
+  "cross reference",
+  "trang",
+  "cột",
+  "bản vẽ",
+  "PLC",
+  "tìm lỗi"
+ ],
+ "goals": [
+  "Đọc được chỉ dẫn trang và cột như /5.4.",
+  "Lần được một tín hiệu từ cảm biến tới động cơ qua ba trang.",
+  "Biết chia đôi đường đi để tìm chỗ gãy nhanh."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Truyện phiêu lưu có câu \"muốn mở cửa, xem trang 54\". Bạn lật tới trang đó và đọc tiếp. Bản vẽ điện cũng vậy: hết trang này, có một dòng nhỏ chỉ bạn lật tới trang nào, cột nào."
+  },
+  "Mép trên mỗi trang chia thành các **cột** đánh số. Chỉ dẫn viết theo kiểu **/trang.cột**:",
+  {
+   "type": "list",
+   "items": [
+    "**/5.4** là trang 5, cột 4.",
+    "**/2.2** là trang 2, cột 2."
+   ]
+  },
+  "Bạn sẽ gặp chỉ dẫn ở ba chỗ:",
+  {
+   "type": "list",
+   "items": [
+    "**Cạnh tiếp điểm**: cuộn dây của nó nằm ở đâu.",
+    "**Dưới cuộn dây**: các tiếp điểm của nó nằm ở đâu.",
+    "**Cuối đường dây**: đường này đi tiếp sang trang nào."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Mỗi phần mềm vẽ có kiểu riêng: có nơi viết 5.4, có nơi viết 5/4 hoặc thêm chữ hàng như 5.4B. Trang giải thích ở đầu bản vẽ sẽ nói rõ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp08-05-cau-tao.svg",
+  "caption": "Trang 5 của một bản vẽ mẫu: ngõ ra PLC",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Số cột",
+    "desc": "Trang này có 6 cột. Dùng để tìm chỗ theo chỉ dẫn."
+   },
+   {
+    "n": 2,
+    "vi": "Ngõ ra PLC Q0.0",
+    "desc": "PLC tên A1, ngõ ra Q0.0. Chương trình bật thì chỗ này ra 24 V."
+   },
+   {
+    "n": 3,
+    "vi": "Số dây 501",
+    "desc": "Dây thứ 1 của trang 5."
+   },
+   {
+    "n": 4,
+    "vi": "Cuộn dây rơ-le K1",
+    "desc": "Nằm ở cột 2, nên địa chỉ của nó là /5.2."
+   },
+   {
+    "n": 5,
+    "vi": "Bảng tiếp điểm của K1",
+    "desc": "Tiếp điểm 11-14 nằm ở /5.4, tức trang 5 cột 4."
+   },
+   {
+    "n": 6,
+    "vi": "Tiếp điểm K1 11-14",
+    "desc": "Ghi chú /5.2 bên cạnh cho biết cuộn dây nằm ở đâu."
+   },
+   {
+    "n": 7,
+    "vi": "Nguồn từ trang khác",
+    "desc": "Đường +24 V này tới từ trang 3, cột 5."
+   },
+   {
+    "n": 8,
+    "vi": "Khung tên",
+    "desc": "Tên máy, tên mạch, số trang. Luôn đọc trước tiên."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Cross-reference",
+   "say": "crót re-phơ-rần",
+   "vi": "Chỉ dẫn chéo sang chỗ khác"
+  },
+  {
+   "en": "Page",
+   "say": "pây-chờ",
+   "vi": "Trang"
+  },
+  {
+   "en": "Column",
+   "say": "co-lầm",
+   "vi": "Cột"
+  },
+  {
+   "en": "Signal path",
+   "say": "xích-nồ pát",
+   "vi": "Đường đi của tín hiệu"
+  },
+  {
+   "en": "Title block",
+   "say": "tai-tồ blóc",
+   "vi": "Khung tên"
+  },
+  {
+   "en": "Revision",
+   "say": "ri-vi-dần",
+   "vi": "Lần sửa bản vẽ"
+  },
+  {
+   "en": "Trace",
+   "say": "trây-xờ",
+   "vi": "Lần theo"
+  }
+ ],
+ "principle": [
+  "Hầu hết chức năng của máy tự động đi theo một đường giống nhau:",
+  {
+   "type": "list",
+   "items": [
+    "**Cảm biến hoặc nút** thấy sự việc.",
+    "Tín hiệu qua **cầu đấu** vào **ngõ vào PLC**.",
+    "**Chương trình** trong PLC quyết định.",
+    "**Ngõ ra PLC** bật rơ-le hoặc van.",
+    "**Khởi động từ** đóng, **động cơ** chạy."
+   ],
+   "ordered": true
+  },
+  "Khi máy đứng, đường này bị gãy ở đâu đó. Đừng kiểm tra lần lượt từ đầu. Hãy **chia đôi**: nhìn ở giữa đường trước.",
+  {
+   "type": "table",
+   "head": [
+    "Nhìn đèn trên PLC",
+    "Nghĩa là",
+    "Tìm ở"
+   ],
+   "rows": [
+    [
+     "Đèn ngõ vào tắt",
+     "Tín hiệu chưa tới PLC",
+     "Nửa đầu: cảm biến, dây, cầu đấu"
+    ],
+    [
+     "Đèn ngõ vào sáng, đèn ngõ ra tắt",
+     "PLC đã biết nhưng chưa ra lệnh",
+     "Chương trình đang chờ một điều kiện khác"
+    ],
+    [
+     "Đèn ngõ ra sáng mà máy không chạy",
+     "Lệnh đã ra khỏi PLC",
+     "Nửa sau: rơ-le, khởi động từ, động cơ"
+    ]
+   ]
+  },
+  "Chỉ hai cái nhìn là biết lỗi thuộc phần nào. Đèn PLC xem được qua kính hoặc trên màn hình máy, không cần chạm vào điện."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp08-05-so-do.svg",
+  "caption": "Đường đi của tín hiệu \"có hàng thì băng tải chạy\" qua ba trang",
+  "blocks": [
+   "Ô **xanh dương** nằm ở trang 4, ô **xanh lá** ở trang 5, ô **vàng** ở trang 2.",
+   "Từ I0.2 sang Q0.0 **không có dây nào**. Chỗ đó là chương trình trong PLC. Muốn hiểu phải xem chương trình, bạn sẽ học ở [[bai:HP09-04|học phần 09]]."
+  ]
+ },
+ "example": [
+  "Bạn lần đường chạy của băng tải, bắt đầu từ trang 5:",
+  {
+   "type": "list",
+   "items": [
+    "Ngõ ra **Q0.0**, dây **501**, tới cuộn dây **K1** ở cột 2.",
+    "Dưới K1 ghi **11-14 /5.4**. Nhìn sang cột 4.",
+    "Ở cột 4: +24 V qua K1 11-14, qua F2 95-96, dây **503**, tới cuộn dây **KM1**.",
+    "Dưới KM1 ghi **1-2 /2.2**. Lật sang trang 2, cột 2.",
+    "Trang 2: ba tiếp điểm chính KM1 đưa điện 3 pha tới động cơ **M1**."
+   ],
+   "ordered": true
+  },
+  "Bạn vừa đọc qua ba trang chỉ bằng cách đi theo số."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Bài này chỉ làm trên màn hình và trên giấy.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: có hàng mà băng tải không chạy",
+   "diagram": "assets/diagrams/hp08-05-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Lúc máy tốt",
+     "text": "Có hàng, mọi đèn bên phải đều sáng. Tín hiệu đi thông từ B1 tới M1.",
+     "on": [],
+     "show": [
+      "show-l0",
+      "show-l1",
+      "show-l2",
+      "show-l3",
+      "show-l4",
+      "show-l5",
+      "show-l6"
+     ]
+    },
+    {
+     "title": "Máy đứng",
+     "text": "Có hàng mà băng tải không chạy. Ta chưa biết gãy ở đâu, mới thấy B1 sáng và M1 tắt.",
+     "on": [
+      "b1",
+      "m1"
+     ],
+     "show": [
+      "show-l0"
+     ]
+    },
+    {
+     "title": "Nhìn giữa đường: I0.2",
+     "text": "Đèn ngõ vào I0.2 trên PLC **sáng**. Vậy B1, X1:12 và dây 402 đều tốt. Bỏ qua nửa đầu.",
+     "on": [
+      "i"
+     ],
+     "show": [
+      "show-l0",
+      "show-l1",
+      "show-l2"
+     ]
+    },
+    {
+     "title": "Nhìn tiếp: Q0.0",
+     "text": "Đèn ngõ ra Q0.0 cũng **sáng**. Chương trình đã ra lệnh. Lỗi nằm phía sau PLC.",
+     "on": [
+      "q"
+     ],
+     "show": [
+      "show-l0",
+      "show-l1",
+      "show-l2",
+      "show-l3"
+     ]
+    },
+    {
+     "title": "Tới rơ-le K1",
+     "text": "Đèn trên K1 **tắt**. Q0.0 có lệnh mà K1 không nhận.",
+     "on": [
+      "k1"
+     ],
+     "show": [
+      "show-l0",
+      "show-l1",
+      "show-l2",
+      "show-l3"
+     ]
+    },
+    {
+     "title": "Khoanh vùng",
+     "text": "Giữa Q0.0 và K1 chỉ có **dây 501** và cuộn dây K1. Kỹ thuật viên khoá nguồn rồi kiểm tra đúng hai thứ này.",
+     "on": [
+      "q",
+      "k1"
+     ],
+     "show": [
+      "show-l0",
+      "show-l1",
+      "show-l2",
+      "show-l3"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem đường đi khi máy tốt",
+    "look": "Cột đèn xanh bên phải.",
+    "choose": "Bước 1.",
+    "press": "Chưa cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Cả 7 đèn sáng.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Đoán trước khi xem",
+    "look": "Hai ô vàng ở bước 2.",
+    "choose": "Tự hỏi: nên nhìn vào đâu trước?",
+    "press": "Bấm **Bước tiếp** tới bước 3.",
+    "input": "Không cần nhập số.",
+    "expect": "Nhìn vào giữa đường, tức đèn ngõ vào PLC.",
+    "ifWrong": "Nếu bạn định kiểm tra từ cảm biến đi xuống thì vẫn ra lỗi, chỉ là lâu hơn."
+   },
+   {
+    "do": "Khoanh vùng lỗi",
+    "look": "Chỗ đèn sáng cuối cùng và đèn tắt đầu tiên.",
+    "choose": "Bước 4, 5 và 6.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Đèn sáng cuối là Q0.0, đèn tắt đầu là K1. Lỗi nằm giữa hai chỗ này.",
+    "ifWrong": "Chưa rõ thì bấm **Lùi** và đọc lại từng bước."
+   },
+   {
+    "do": "Tập đọc chỉ dẫn",
+    "look": "Hình trang 5 ở mục 4.",
+    "choose": "Tìm chữ dưới cuộn dây KM1.",
+    "press": "Không cần bấm nút.",
+    "input": "Ghi ra giấy: trang mấy, cột mấy.",
+    "expect": "Ba tiếp điểm chính 1-2, 3-4, 5-6 đều ở /2.2, tức trang 2 cột 2.",
+    "ifWrong": "Đọc nhầm thành cột 2 trang 2 vẫn đúng ở đây, nhưng với /5.4 thì khác. Số trước dấu chấm luôn là trang."
+   }
+  ]
+ },
+ "expected": [
+  "Lật đúng trang, đúng cột theo chỉ dẫn.",
+  "Kể lại đường đi 7 chặng từ B1 tới M1.",
+  "Khoanh được vùng lỗi giữa đèn sáng cuối và đèn tắt đầu."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đọc /5.4 thành cột 5 trang 4",
+   "why": "Cả hai đều là số.",
+   "fix": "Trang trước, cột sau. Giống tìm trong sách: mở trang rồi mới dò dòng."
+  },
+  {
+   "wrong": "Tìm sợi dây nối I0.2 với Q0.0",
+   "why": "Tưởng mọi thứ đều nối bằng dây.",
+   "fix": "Giữa ngõ vào và ngõ ra là chương trình, không phải dây."
+  },
+  {
+   "wrong": "Thay cảm biến ngay khi máy không chạy",
+   "why": "Cảm biến là thứ dễ thấy nhất.",
+   "fix": "Nhìn đèn ngõ vào trước. Đèn sáng khi có hàng thì cảm biến đang tốt."
+  }
+ ],
+ "check": [
+  "Dùng hình trang 5, tìm chỗ của tiếp điểm K1 mà chỉ dựa vào chữ dưới cuộn dây.",
+  "Trả lời: đèn I0.2 sáng, đèn Q0.0 tắt. Có nên thay K1 không? Đáp án: không, vì PLC chưa ra lệnh. Phải xem chương trình đang chờ gì."
+ ],
+ "mnemonic": "**Trang trước, cột sau. Nhìn giữa trước, chia đôi mà tìm.**",
+ "remember": "Lỗi nằm giữa đèn sáng cuối cùng và đèn tắt đầu tiên.",
+ "quiz": [
+  {
+   "q": "Cạnh tiếp điểm K3 ghi /7.2. Nghĩa là gì?",
+   "options": [
+    "Cuộn dây K3 nằm ở trang 7, cột 2",
+    "K3 có 7 tiếp điểm",
+    "Dây số 72",
+    "K3 dùng 7,2 V"
+   ],
+   "answer": 0,
+   "explain": "Số trước dấu chấm là trang, số sau là cột."
+  },
+  {
+   "q": "Dưới cuộn dây thường ghi gì?",
+   "options": [
+    "Vị trí các tiếp điểm của nó",
+    "Giá tiền",
+    "Màu dây",
+    "Tên người vẽ"
+   ],
+   "answer": 0,
+   "explain": "Nhờ đó bạn biết cuộn dây này hút thì ảnh hưởng tới đâu."
+  },
+  {
+   "q": "Có hàng, đèn I0.2 tắt. Tìm lỗi ở đâu trước?",
+   "options": [
+    "Cảm biến, dây và cầu đấu phía trước PLC",
+    "Động cơ",
+    "Khởi động từ",
+    "Rơ-le nhiệt"
+   ],
+   "answer": 0,
+   "explain": "Tín hiệu chưa tới được PLC nên lỗi ở nửa đầu."
+  },
+  {
+   "q": "Đèn Q0.0 sáng, đèn trên rơ-le K1 tắt. Khoanh vùng nào?",
+   "options": [
+    "Dây 501 và rơ-le K1",
+    "Cảm biến B1",
+    "Chương trình PLC",
+    "Động cơ M1"
+   ],
+   "answer": 0,
+   "explain": "Lệnh đã ra khỏi PLC nhưng chưa tới K1."
+  },
+  {
+   "q": "Giữa ngõ vào I0.2 và ngõ ra Q0.0 có gì?",
+   "options": [
+    "Chương trình trong PLC",
+    "Một sợi dây đỏ",
+    "Rơ-le nhiệt",
+    "Cầu đấu X1"
+   ],
+   "answer": 0,
+   "explain": "PLC đọc ngõ vào rồi chương trình quyết định bật ngõ ra nào."
+  }
+ ],
+ "symbols": [
+  "cb-quang-3day",
+  "cuon-day",
+  "no",
+  "contactor",
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "Cách đọc chỉ dẫn trang.cột trên bản vẽ điện",
+   "url": "https://automationtop.com/how-to-read-electrical-schematics-5-control-systems-part-1-2/"
+  },
+  {
+   "title": "IGE+XAO: hướng dẫn SEE Electrical V8R2 (IEC)",
+   "url": "https://www.ige-xao.com/wp-content/uploads/SEE_Electrical_V8R2_IEC_Tutorial.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật đã kiểm tra giấy phép. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

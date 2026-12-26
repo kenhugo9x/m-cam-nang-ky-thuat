@@ -1,0 +1,441 @@
+{
+ "id": "HP09-05",
+ "title": "Function Block Diagram",
+ "minutes": 22,
+ "summary": "FBD vẽ chương trình bằng các ô nối với nhau. Mỗi ô làm một việc, tín hiệu đi từ trái sang phải.",
+ "keywords": [
+  "FBD",
+  "function block diagram",
+  "khối chức năng",
+  "AND",
+  "OR",
+  "NOT",
+  "SR",
+  "RS"
+ ],
+ "goals": [
+  "Đọc được ba khối cơ bản: & (VÀ), >=1 (HOẶC) và đảo (KHÔNG).",
+  "Chuyển được mạch chạy, dừng từ Ladder sang FBD.",
+  "Biết khối nhớ SR và RS khác nhau ở chỗ ưu tiên."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Dây chuyền làm bánh mì: máy trộn nhận bột và nước, đưa ra khối bột. Lò nhận khối bột, đưa ra bánh. Mỗi máy là một ô, đường nối là băng chuyền. **FBD** vẽ chương trình đúng kiểu đó."
+  },
+  "**Function Block Diagram** nghĩa là **sơ đồ khối chức năng**. Bên trái mỗi ô là đầu vào, bên phải là đầu ra.",
+  {
+   "type": "table",
+   "head": [
+    "Khối",
+    "Tên tiếng Anh",
+    "Nghĩa",
+    "Đầu ra bằng 1 khi"
+   ],
+   "rows": [
+    [
+     "**&**",
+     "AND",
+     "VÀ",
+     "**Tất cả** đầu vào bằng 1"
+    ],
+    [
+     "**>=1**",
+     "OR",
+     "HOẶC",
+     "**Ít nhất một** đầu vào bằng 1"
+    ],
+    [
+     "**vòng tròn nhỏ** ở chân",
+     "NOT (negation)",
+     "Đảo ngược",
+     "Tín hiệu trước vòng tròn bằng 0"
+    ],
+    [
+     "**=**",
+     "Assignment",
+     "Gán",
+     "Ghi kết quả vào một bit"
+    ]
+   ]
+  },
+  "Vì sao HOẶC lại viết là **>=1**? Vì chỉ cần đếm được **từ 1 đầu vào trở lên** đang bằng 1 là đủ.",
+  {
+   "type": "note",
+   "text": "FBD và Ladder nói cùng một điều bằng hai cách vẽ. Trong TIA Portal, khối viết bằng LAD có thể đổi sang xem dạng FBD và ngược lại."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-05-cau-tao.svg",
+  "caption": "Mạch chạy, dừng băng tải viết bằng FBD (Siemens S7-1200)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đầu vào Bang_tai, Q0.0",
+    "desc": "Lấy chính kết quả quay lại làm đầu vào. Đây là phần tự giữ."
+   },
+   {
+    "n": 2,
+    "vi": "Khối >=1",
+    "desc": "HOẶC: đang nhấn Start, hoặc băng tải đang chạy."
+   },
+   {
+    "n": 3,
+    "vi": "Khối &",
+    "desc": "VÀ: kết quả bên trái, và nút dừng chưa bị nhấn."
+   },
+   {
+    "n": 4,
+    "vi": "Đường nối",
+    "desc": "Mang số 0 hoặc 1 từ khối này sang khối kia."
+   },
+   {
+    "n": 5,
+    "vi": "Khối gán =",
+    "desc": "Ghi kết quả vào Q0.0, băng tải."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Function Block Diagram (FBD)",
+   "say": "phăng-sần blóc đai-ờ-gram",
+   "vi": "Sơ đồ khối chức năng"
+  },
+  {
+   "en": "AND",
+   "say": "en",
+   "vi": "VÀ"
+  },
+  {
+   "en": "OR",
+   "say": "o",
+   "vi": "HOẶC"
+  },
+  {
+   "en": "NOT",
+   "say": "nót",
+   "vi": "KHÔNG, đảo ngược"
+  },
+  {
+   "en": "Block",
+   "say": "blóc",
+   "vi": "Khối"
+  },
+  {
+   "en": "Set",
+   "say": "xét",
+   "vi": "Đặt lên 1"
+  },
+  {
+   "en": "Reset",
+   "say": "ri-xét",
+   "vi": "Xoá về 0"
+  },
+  {
+   "en": "Priority",
+   "say": "prai-o-ri-ti",
+   "vi": "Ưu tiên"
+  }
+ ],
+ "principle": [
+  "Đọc theo ba bước: tìm khối **cuối cùng** bên phải để biết kết quả là gì, rồi lần ngược về trái xem nó cần gì, cuối cùng đọc xuôi lại.",
+  "**Bảng của khối & hai đầu vào** (gọi là bảng chân trị):",
+  {
+   "type": "table",
+   "head": [
+    "A",
+    "B",
+    "A & B",
+    "A >=1 B"
+   ],
+   "rows": [
+    [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "**Khối nhớ** giữ giá trị sau khi tín hiệu đã mất. Có hai loại, theo tiêu chuẩn IEC 61131-3:",
+  {
+   "type": "table",
+   "head": [
+    "Khối",
+    "Tên",
+    "Chân",
+    "Khi Set và Reset cùng bằng 1"
+   ],
+   "rows": [
+    [
+     "**SR**",
+     "Set dominant",
+     "S1, R",
+     "Đầu ra = **1**, Set thắng"
+    ],
+    [
+     "**RS**",
+     "Reset dominant",
+     "S, R1",
+     "Đầu ra = **0**, Reset thắng"
+    ]
+   ]
+  },
+  "Mẹo: chân nào có **số 1** đi kèm (S1 hoặc R1) thì chân đó **thắng**.",
+  {
+   "type": "warn",
+   "text": "Các phần mềm có thể đặt tên SR, RS khác nhau. Đừng đoán theo tên khối. Hãy tìm chân có số 1, và đọc trợ giúp của đúng phần mềm đang dùng. Với lệnh chạy và dừng, phải để **dừng thắng**."
+  },
+  "Các khối TON, TOF, CTU ở [[bai:HP09-04|bài Ladder]] cũng có trong FBD, chân giống hệt."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-05-so-do.svg",
+  "caption": "Ba phép cơ bản: bên trái là Ladder, bên phải là FBD",
+  "blocks": [
+   "Nối tiếp thành khối **&**. Song song thành khối **>=1**.",
+   "Tiếp điểm có gạch chéo thành **vòng tròn nhỏ**. Hình vẽ khối đảo đứng riêng, có số 1 ở giữa và vòng tròn ở đầu ra."
+  ]
+ },
+ "example": [
+  "Yêu cầu: \"Quạt chạy khi máy nóng **hoặc** bật tay, **nhưng** không chạy khi cửa mở\". Đặt tên: Nong, Bat_tay, Cua_mo, Quat.",
+  {
+   "type": "list",
+   "items": [
+    "\"hoặc\" thành khối **>=1**, đầu vào là Nong và Bat_tay.",
+    "\"nhưng không... khi cửa mở\" thành khối **&**, thêm đầu vào Cua_mo **có vòng tròn đảo**.",
+    "Đầu ra khối & nối tới khối gán **Quat**."
+   ],
+   "ordered": true
+  },
+  "Viết gọn: Quat = (Nong HOẶC Bat_tay) VÀ KHÔNG Cua_mo. Biết dịch câu nói thành ba chữ VÀ, HOẶC, KHÔNG là bạn đã biết lập trình."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: số 1 chạy qua các khối",
+   "diagram": "assets/diagrams/hp09-05-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Máy chờ",
+     "text": "Nút dừng NC chưa nhấn nên Stop_NC = 1. Khối >=1 chưa có đầu vào nào bằng 1.",
+     "on": [],
+     "show": [
+      "show-st"
+     ]
+    },
+    {
+     "title": "Nhấn Start",
+     "text": "Start = 1. Khối >=1 chỉ cần một đầu vào, nên đưa ra 1.",
+     "on": [
+      "or"
+     ],
+     "show": [
+      "show-st",
+      "show-s1",
+      "show-oro"
+     ]
+    },
+    {
+     "title": "Khối & đủ hai đầu vào",
+     "text": "Cả hai đầu vào của & đều bằng 1. Nó đưa ra 1, băng tải chạy.",
+     "on": [
+      "and",
+      "out"
+     ],
+     "show": [
+      "show-st",
+      "show-s1",
+      "show-oro",
+      "show-ando"
+     ]
+    },
+    {
+     "title": "Tự giữ",
+     "text": "Băng tải chạy nên đầu vào Bang_tai bằng 1. Thả Start, khối >=1 vẫn có một đầu vào bằng 1.",
+     "on": [
+      "or",
+      "out"
+     ],
+     "show": [
+      "show-st",
+      "show-q",
+      "show-oro",
+      "show-ando"
+     ]
+    },
+    {
+     "title": "Nhấn nút dừng",
+     "text": "Stop_NC về 0. Khối & thiếu một đầu vào nên đưa ra 0. Băng tải dừng, tự giữ mất theo.",
+     "on": [
+      "and"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Theo dõi khối HOẶC",
+    "look": "Khối >=1 bên trái.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Chỉ một dây vào màu cam, dây ra đã màu cam.",
+    "ifWrong": "Dây ra chưa cam thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Theo dõi khối VÀ",
+    "look": "Khối & ở giữa.",
+    "choose": "Bước 3 và 5.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 3 có đủ hai dây cam vào thì mới có dây cam ra. Bước 5 mất hết.",
+    "ifWrong": "So lại với bảng chân trị ở mục 7."
+   },
+   {
+    "do": "Tự vẽ mạch quạt",
+    "look": "Đề bài ở mục 9.",
+    "choose": "Dùng hai khối: >=1 và &.",
+    "press": "Không cần bấm nút. Vẽ ra giấy.",
+    "input": "Ghi tên bốn tín hiệu vào hình.",
+    "expect": "Nong và Bat_tay vào >=1. Đầu ra của nó và Cua_mo (có vòng tròn) vào &. Đầu ra & tới Quat.",
+    "ifWrong": "Quên vòng tròn ở Cua_mo thì quạt lại chạy khi mở cửa."
+   }
+  ]
+ },
+ "expected": [
+  "Dịch được câu có \"và\", \"hoặc\", \"không\" thành hình khối.",
+  "Nhìn SR, RS biết tìm chân ưu tiên."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nhầm & với >=1",
+   "why": "Cả hai đều là ô vuông có nhiều đầu vào.",
+   "fix": "& là phải **đủ hết**. >=1 là **một cái cũng được**."
+  },
+  {
+   "wrong": "Bỏ sót vòng tròn nhỏ",
+   "why": "Vòng tròn rất bé.",
+   "fix": "Rà từng chân. Có vòng tròn là đảo ngược 0 thành 1."
+  },
+  {
+   "wrong": "Dùng khối để Start thắng Stop",
+   "why": "Chọn SR vì quen miệng.",
+   "fix": "Với chạy và dừng, chọn khối mà **Reset thắng**."
+  }
+ ],
+ "check": [
+  "Che bảng chân trị, tự điền lại cột & và cột >=1.",
+  "Trả lời: khối & có 3 đầu vào, đang là 1, 1, 0. Đầu ra là mấy? Đáp án: 0."
+ ],
+ "mnemonic": "**& là đủ hết, >=1 là có một, vòng tròn là đảo.**",
+ "remember": "Khối nhớ: chân mang số 1 là chân thắng.",
+ "quiz": [
+  {
+   "q": "Khối >=1 có ba đầu vào 0, 1, 0. Đầu ra là mấy?",
+   "options": [
+    "1",
+    "0",
+    "3",
+    "Không xác định"
+   ],
+   "answer": 0,
+   "explain": "HOẶC chỉ cần ít nhất một đầu vào bằng 1."
+  },
+  {
+   "q": "Vòng tròn nhỏ ở đầu vào một khối nghĩa là gì?",
+   "options": [
+    "Đảo ngược tín hiệu",
+    "Tín hiệu quan trọng",
+    "Chân bị hỏng",
+    "Hẹn giờ"
+   ],
+   "answer": 0,
+   "explain": "Tín hiệu 0 đi qua vòng tròn thành 1 và ngược lại."
+  },
+  {
+   "q": "Hai tiếp điểm nối tiếp trong Ladder tương đương khối nào?",
+   "options": [
+    "&",
+    ">=1",
+    "TON",
+    "SR"
+   ],
+   "answer": 0,
+   "explain": "Nối tiếp là phải đủ cả hai, tức là VÀ."
+  },
+  {
+   "q": "Khối RS theo IEC có chân S và R1. Cả hai cùng bằng 1 thì đầu ra là gì?",
+   "options": [
+    "0, vì Reset có số 1 nên thắng",
+    "1, vì Set luôn thắng",
+    "Nhấp nháy",
+    "PLC dừng"
+   ],
+   "answer": 0,
+   "explain": "Chân có số 1 đi kèm được ưu tiên."
+  },
+  {
+   "q": "\"Chạy khi có hàng và không có lỗi\" cần khối nào?",
+   "options": [
+    "& với đầu vào lỗi có vòng tròn đảo",
+    ">=1 với hai đầu vào",
+    "Chỉ khối gán",
+    "TON"
+   ],
+   "answer": 0,
+   "explain": "\"và\" là &, \"không có lỗi\" là đảo tín hiệu lỗi."
+  }
+ ],
+ "symbols": [
+  "ld-no",
+  "ld-nc",
+  "ld-out",
+  "ld-s",
+  "ld-r",
+  "fbd-and",
+  "fbd-or",
+  "fbd-not",
+  "fbd-rs"
+ ],
+ "sources": [
+  {
+   "title": "Siemens SCE 031-100: lập trình FC, từ TIA Portal V14 SP1",
+   "url": "https://www.automation.siemens.com/sce-static/learning-training-documents/tia-portal/basics-programming-s7-1200/sce-031-100-fc-programming-s7-1200-r1709-en.docx"
+  },
+  {
+   "title": "Siemens: bảng so sánh lệnh S7-300/400/1200/1500",
+   "url": "https://cache.industry.siemens.com/dl/files/648/109797648/att_1067421/v1/s71500_compare_table_en.pdf"
+  },
+  {
+   "title": "Các khối chuẩn của IEC 61131-3 (tóm tắt)",
+   "url": "https://johannespettersson80.github.io/trust-platform/reference/specifications/08-standard-function-blocks/"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật đã kiểm tra giấy phép. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

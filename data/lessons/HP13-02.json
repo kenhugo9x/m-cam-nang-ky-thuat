@@ -431,6 +431,17 @@
    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.217"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/may-ep-thuy-luc.webp",
+   "alt": "Máy ép thủy lực màu xanh, bên phải là tủ điều khiển có nút dừng khẩn cấp màu đỏ",
+   "caption": "**Máy ép thủy lực thật**, lực kẹp 200 tấn ở áp suất 160 bar theo người chụp. Trụ kim loại sáng ở giữa phía dưới là pít-tông đẩy bàn ép lên.",
+   "credit": "Cjp24",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hydraulic_press.jpg",
+   "w": 800,
+   "h": 829
+  }
+ ]
 }

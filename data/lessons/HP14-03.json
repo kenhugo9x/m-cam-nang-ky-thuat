@@ -443,6 +443,17 @@
    "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/ma-in.webp",
+   "alt": "Mã Data Matrix hình vuông và hai dòng ngày tháng tạo từ các chấm tròn",
+   "caption": "**Mã Data Matrix và ngày tháng** nhìn gần. Mã này được **in phun mực**, không phải khắc laser, nhưng cách nhìn chất lượng giống nhau: chấm rõ, đủ chấm, không nhoè.",
+   "credit": "Sokolikmawwer0",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Data_Matrix_code_and_expiration_date_on_Ryazhenka_package.jpg",
+   "w": 800,
+   "h": 243
+  }
+ ]
 }

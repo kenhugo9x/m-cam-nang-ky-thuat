@@ -1,0 +1,544 @@
+{
+ "id": "HP09-07",
+ "title": "Siemens, Mitsubishi và Omron",
+ "minutes": 28,
+ "summary": "Ba hãng PLC hay gặp. Cách nghĩ giống nhau, chỉ khác cách đặt địa chỉ, tên lệnh và phần mềm.",
+ "keywords": [
+  "Siemens",
+  "Mitsubishi",
+  "Omron",
+  "S7-1200",
+  "FX5U",
+  "FX3U",
+  "CP1E",
+  "TIA Portal",
+  "GX Works",
+  "CX-Programmer",
+  "địa chỉ"
+ ],
+ "goals": [
+  "Nhìn địa chỉ I0.0, X0 hay 0.00 là đoán được hãng nào.",
+  "Đọc được cùng một mạch viết theo ba hãng.",
+  "Tránh được bẫy: địa chỉ X, Y của Mitsubishi FX đếm theo hệ bát phân."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Ba người bạn từ ba miền: cùng một món mà người gọi \"chén\", người gọi \"bát\". Biết ăn cơm rồi thì chỉ cần học thêm vài từ. Biết đọc Ladder của một hãng thì sang hãng khác cũng vậy."
+  },
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Siemens S7-1200",
+    "Mitsubishi FX5U",
+    "Omron CP1E"
+   ],
+   "rows": [
+    [
+     "Phần mềm",
+     "TIA Portal",
+     "GX Works3",
+     "CX-Programmer"
+    ],
+    [
+     "Ngõ vào",
+     "%I0.0",
+     "X0",
+     "0.00"
+    ],
+    [
+     "Ngõ ra",
+     "%Q0.0",
+     "Y0",
+     "100.00"
+    ],
+    [
+     "Bit nhớ",
+     "%M0.0",
+     "M0",
+     "W0.00"
+    ],
+    [
+     "Ô nhớ số",
+     "%MW20, khối DB",
+     "D0",
+     "D0"
+    ],
+    [
+     "Bộ hẹn giờ",
+     "TON (khối IEC)",
+     "T0",
+     "TIM 0000"
+    ]
+   ]
+  },
+  "Dòng cũ **Mitsubishi FX3U, FX3G** dùng GX Works2, cũng ghi X, Y, M, T, D, hay viết ba chữ số như X000. Dòng **Omron NJ, NX** dùng Sysmac Studio và đặt tên biến, không theo bảng trên.",
+  {
+   "type": "warn",
+   "text": "Bảng này chỉ đúng cho đúng dòng máy ghi trong đó. Cùng một hãng, dòng khác có thể khác. Đọc mã trên thân PLC rồi mới tra tài liệu."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-07-cau-tao.svg",
+  "caption": "Mổ xẻ ba kiểu địa chỉ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Chữ I",
+    "desc": "Input, ngõ vào của Siemens. Q là ngõ ra, M là bit nhớ. Dấu % do phần mềm thêm."
+   },
+   {
+    "n": 2,
+    "vi": "Số byte",
+    "desc": "Mỗi byte là một nhóm 8 bit. Ở đây là nhóm số 0."
+   },
+   {
+    "n": 3,
+    "vi": "Số bit",
+    "desc": "Từ 0 tới 7. Sau %I0.7 là %I1.0."
+   },
+   {
+    "n": 4,
+    "vi": "Chữ X",
+    "desc": "Ngõ vào của Mitsubishi. Y là ngõ ra."
+   },
+   {
+    "n": 5,
+    "vi": "Số bát phân",
+    "desc": "Chỉ dùng chữ số 0 tới 7. Sau X7 là X10, sau X17 là X20."
+   },
+   {
+    "n": 6,
+    "vi": "Số kênh",
+    "desc": "Kênh (CIO) của Omron. Trên CP1E, CP1L: ngõ vào từ kênh 0, ngõ ra từ kênh 100."
+   },
+   {
+    "n": 7,
+    "vi": "Số bit của Omron",
+    "desc": "Hai chữ số, từ 00 tới 15."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Address",
+   "say": "ờ-đrét",
+   "vi": "Địa chỉ"
+  },
+  {
+   "en": "Octal",
+   "say": "óc-tồ",
+   "vi": "Hệ bát phân, đếm bằng 8 chữ số"
+  },
+  {
+   "en": "Load (LD)",
+   "say": "lâu-đ",
+   "vi": "Bắt đầu mạch bằng tiếp điểm thường mở"
+  },
+  {
+   "en": "Load Inverse (LDI)",
+   "say": "lâu-đ in-vớt",
+   "vi": "Bắt đầu mạch bằng tiếp điểm thường đóng"
+  },
+  {
+   "en": "Download",
+   "say": "đao-lâu-đ",
+   "vi": "Nạp chương trình xuống PLC"
+  },
+  {
+   "en": "Monitor",
+   "say": "mon-ni-tờ",
+   "vi": "Theo dõi chương trình đang chạy"
+  },
+  {
+   "en": "Simulation",
+   "say": "xim-miu-lây-sần",
+   "vi": "Mô phỏng trên máy tính"
+  },
+  {
+   "en": "Convert / Compile",
+   "say": "cần-vớt / cầm-pai",
+   "vi": "Dịch, kiểm tra chương trình"
+  }
+ ],
+ "principle": [
+  "**Tên lệnh của từng hãng.** Khi xem dạng danh sách lệnh hoặc gõ tắt, bạn sẽ gặp các tên này:",
+  {
+   "type": "table",
+   "head": [
+    "Việc",
+    "Siemens S7-1200 (LAD)",
+    "Mitsubishi FX",
+    "Omron CP1E"
+   ],
+   "rows": [
+    [
+     "Tiếp điểm thường mở",
+     "‑‑| |‑‑",
+     "LD, AND, OR",
+     "LD, AND, OR"
+    ],
+    [
+     "Tiếp điểm thường đóng",
+     "‑‑|/|‑‑",
+     "LDI, ANI, ORI",
+     "LD NOT, AND NOT, OR NOT"
+    ],
+    [
+     "Ngõ ra",
+     "‑‑( )‑‑",
+     "OUT",
+     "OUT"
+    ],
+    [
+     "Đặt và giữ",
+     "‑‑(S)‑‑",
+     "SET",
+     "SET"
+    ],
+    [
+     "Xoá",
+     "‑‑(R)‑‑",
+     "RST",
+     "RSET"
+    ],
+    [
+     "Đóng trễ 5 giây",
+     "TON, PT = T#5s",
+     "OUT T0 K50",
+     "TIM 0000 #0050"
+    ],
+    [
+     "Kết quả hẹn giờ",
+     "chân Q",
+     "tiếp điểm T0",
+     "tiếp điểm T0000"
+    ]
+   ]
+  },
+  "**LD** dùng cho tiếp điểm **đầu mạch**, **AND** cho tiếp điểm nối tiếp, **OR** cho tiếp điểm song song.",
+  "**Vì sao K50 là 5 giây?** T0 của Mitsubishi FX và TIM của Omron đếm bằng đơn vị **0,1 giây** (100 ms).",
+  {
+   "type": "formula",
+   "formula": "t = số đặt × 0,1",
+   "where": [
+    "**t** là thời gian chờ, tính bằng giây.",
+    "**Số đặt** là số sau chữ K (Mitsubishi) hoặc dấu # (Omron).",
+    "**0,1** là đơn vị đếm: 100 ms bằng 0,1 giây."
+   ],
+   "calc": "50 × 0,1 = 5 giây."
+  },
+  {
+   "type": "note",
+   "text": "Trên FX3U, số thứ tự của T quyết định đơn vị: T0–T199 là 100 ms, T200–T245 là 10 ms. Trên FX5U thì tên lệnh quyết định: OUT là 100 ms, OUTH là 10 ms. Cùng K50 nhưng thời gian khác nhau."
+  },
+  "**Bẫy bát phân.** PLC Mitsubishi FX có 16 ngõ vào thì ghi X0–X7 và X10–X17. **Không có X8, X9.**"
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-07-so-do.svg",
+  "caption": "Cùng mạch chạy, dừng, ba cách ghi địa chỉ",
+  "blocks": [
+   "Hình dạng giống hệt nhau. Chỉ chữ màu xanh là khác.",
+   "Cả ba đều dùng nút dừng thật loại NC, nên tiếp điểm Stop_NC là thường mở. Xem lại [[bai:HP09-04|bài Ladder]]."
+  ]
+ },
+ "example": [
+  "**Các bước viết mạch trên ba phần mềm**, theo tài liệu của hãng. Đọc để biết trước, khi có máy tính thì đối chiếu.",
+  "**TIA Portal (Siemens S7-1200)**",
+  {
+   "type": "list",
+   "items": [
+    "Bấm **Create new project**, đặt tên, bấm **Create**.",
+    "Mở khối **Main** (OB1).",
+    "Bấm biểu tượng tiếp điểm, rồi cuộn dây trên thanh **Favorites**. Nhánh song song dùng **Open branch**.",
+    "Bấm đúp vào chỗ **<??.?>**, gõ địa chỉ I0.0.",
+    "Bấm biểu tượng **Compile** để kiểm tra lỗi. Chạy thử không cần PLC bằng phần mềm S7-PLCSIM."
+   ],
+   "ordered": true
+  },
+  "**GX Works3 (Mitsubishi FX5U)**",
+  {
+   "type": "list",
+   "items": [
+    "Chọn **Project > New** (Ctrl+N). Series: FX5CPU, Type: FX5U, ngôn ngữ: Ladder. Bấm **OK**.",
+    "Phím **F5** thêm tiếp điểm, gõ X0. Phím **/** đổi qua lại thường mở, thường đóng.",
+    "Phím **F7** thêm cuộn dây, gõ Y0.",
+    "Phím **F4** (Convert) để dịch chương trình.",
+    "Chạy thử: **Debug > Simulation > Start Simulation**."
+   ],
+   "ordered": true
+  },
+  "**CX-Programmer 9 (Omron CP1E)**",
+  {
+   "type": "list",
+   "items": [
+    "Chọn **File > New**. Device Type: CP1E. Bấm **OK**.",
+    "Phím **C** thêm tiếp điểm thường mở, gõ 0.00. Phím **/** là thường đóng, phím **W** là nhánh song song.",
+    "Phím **O** thêm cuộn dây, gõ 100.00.",
+    "Chọn **Program > Compile All PLC Programs** để kiểm tra lỗi.",
+    "Chạy thử: **Simulation > Work Online Simulator**."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Nguồn: TIA Portal theo Getting Started S7-1200 (2009) và bài SCE cho V14 SP1 trở lên, GX Works3 theo giáo trình iQ-F, CX-Programmer theo tài liệu CP1L/CP1E và một bài hướng dẫn mô phỏng. Bản mới hơn có thể đổi vị trí nút. Chưa bước nào được thử trực tiếp trên phần mềm khi viết bài này."
+  },
+  {
+   "type": "warn",
+   "text": "Chỉ tập trên mô phỏng. **Không nạp (Download) xuống PLC của máy thật.** Nạp nhầm sẽ xoá chương trình đang chạy của nhà máy, máy có thể chuyển động bất ngờ."
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một mạch, ba hãng",
+   "diagram": "assets/diagrams/hp09-07-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Siemens: nhấn Start",
+     "text": "%I0.0 bằng 1. Đường cam đi qua Start, qua Stop_NC (%I0.1), tới %Q0.0.",
+     "on": [],
+     "show": [
+      "show-sm",
+      "show-start",
+      "show-sau"
+     ]
+    },
+    {
+     "title": "Siemens: thả Start",
+     "text": "%Q0.0 tự giữ qua nhánh dưới.",
+     "on": [],
+     "show": [
+      "show-sm",
+      "show-giu",
+      "show-sau"
+     ]
+    },
+    {
+     "title": "Mitsubishi: nhấn Start",
+     "text": "Vẫn mạch đó. Bây giờ là X0, X1 và Y0.",
+     "on": [],
+     "show": [
+      "show-mi",
+      "show-start",
+      "show-sau"
+     ]
+    },
+    {
+     "title": "Mitsubishi: thả Start",
+     "text": "Y0 tự giữ.",
+     "on": [],
+     "show": [
+      "show-mi",
+      "show-giu",
+      "show-sau"
+     ]
+    },
+    {
+     "title": "Omron: nhấn Start",
+     "text": "Địa chỉ là 0.00, 0.01 và 100.00.",
+     "on": [],
+     "show": [
+      "show-om",
+      "show-start",
+      "show-sau"
+     ]
+    },
+    {
+     "title": "Omron: thả Start",
+     "text": "100.00 tự giữ. Cách chạy không khác gì hai hãng kia.",
+     "on": [],
+     "show": [
+      "show-om",
+      "show-giu",
+      "show-sau"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "So địa chỉ",
+    "look": "Các chữ màu xanh phía trên tiếp điểm.",
+    "choose": "Bước 1, 3 và 5.",
+    "press": "Bấm **Bước tiếp**, dừng ở mỗi hãng.",
+    "input": "Ghi ra giấy ba địa chỉ của Start.",
+    "expect": "Start lần lượt là %I0.0, X0, 0.00.",
+    "ifWrong": "Hình chồng chữ thì chờ tải xong rồi bấm **Bước tiếp**."
+   },
+   {
+    "do": "Tập đếm bát phân",
+    "look": "Đề bài: PLC Mitsubishi FX có 16 ngõ vào, bắt đầu từ X0.",
+    "choose": "Viết đủ 16 địa chỉ.",
+    "press": "Không cần bấm nút.",
+    "input": "Viết 16 địa chỉ.",
+    "expect": "X0 tới X7, rồi X10 tới X17.",
+    "ifWrong": "Có X8 hoặc X9 là sai. Hết 7 thì sang 10."
+   },
+   {
+    "do": "Đổi thời gian",
+    "look": "Công thức ở mục 7.",
+    "choose": "Đề bài: cần chờ 2,5 giây trên FX (T0) và Omron (TIM 0000).",
+    "press": "Bấm máy tính: 2,5 ÷ 0,1 =",
+    "input": "Nhập 2,5 và 0,1.",
+    "expect": "Ra 25. Viết OUT T0 K25 và TIM 0000 #0025.",
+    "ifWrong": "Viết K250 là chờ 25 giây, sai 10 lần."
+   },
+   {
+    "do": "Nhận hãng từ địa chỉ",
+    "look": "Ba địa chỉ: Y12, %Q0.3, 100.05.",
+    "choose": "Đoán hãng và loại ngõ.",
+    "press": "Không cần bấm nút.",
+    "input": "Ghi tên hãng cạnh mỗi địa chỉ.",
+    "expect": "Mitsubishi ngõ ra, Siemens ngõ ra, Omron ngõ ra.",
+    "ifWrong": "Sai thì xem lại bảng ở mục 2."
+   }
+  ]
+ },
+ "expected": [
+  "Viết được mạch chạy, dừng bằng địa chỉ của cả ba hãng.",
+  "Đổi được số đặt của timer ra giây."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tìm ngõ vào X8 trên PLC Mitsubishi FX",
+   "why": "Quen đếm 7, 8, 9.",
+   "fix": "X và Y đếm bát phân. Sau X7 là X10."
+  },
+  {
+   "wrong": "Chép T#5s của Siemens thành K5 của Mitsubishi",
+   "why": "Thấy cùng số 5.",
+   "fix": "T0 đếm 0,1 giây nên phải là K50."
+  },
+  {
+   "wrong": "Học thuộc phím tắt một hãng rồi dùng cho hãng khác",
+   "why": "Phím trông giống nhau.",
+   "fix": "Phím **O** ở CX-Programmer là cuộn dây, ở GX Works3 thì dùng F7. Xem trợ giúp của đúng phần mềm."
+  }
+ ],
+ "check": [
+  "Che bảng ở mục 2, điền lại hàng ngõ vào và ngõ ra.",
+  "Trả lời: OUT T5 K100 trên FX3U là bao nhiêu giây? Đáp án: 10 giây, vì T5 thuộc nhóm 100 ms."
+ ],
+ "mnemonic": "**Siemens I Q, Mitsubishi X Y, Omron 0 và 100.** Mạch giống nhau, tên khác nhau.",
+ "remember": "Địa chỉ X, Y của Mitsubishi FX không có số 8 và 9.",
+ "quiz": [
+  {
+   "q": "Y0 là ngõ ra của hãng nào?",
+   "options": [
+    "Mitsubishi",
+    "Siemens",
+    "Omron CP1E",
+    "Cả ba"
+   ],
+   "answer": 0,
+   "explain": "X là ngõ vào, Y là ngõ ra của Mitsubishi."
+  },
+  {
+   "q": "Trên Mitsubishi FX, ngõ vào ngay sau X7 là gì?",
+   "options": [
+    "X10",
+    "X8",
+    "X9",
+    "X70"
+   ],
+   "answer": 0,
+   "explain": "X đếm theo bát phân, chỉ dùng chữ số 0 tới 7."
+  },
+  {
+   "q": "OUT T0 K30 trên FX3U chờ bao lâu?",
+   "options": [
+    "3 giây",
+    "30 giây",
+    "0,3 giây",
+    "30 phút"
+   ],
+   "answer": 0,
+   "explain": "T0 đếm đơn vị 0,1 giây: 30 × 0,1 = 3 giây."
+  },
+  {
+   "q": "Omron CP1E: 100.00 thường là gì?",
+   "options": [
+    "Ngõ ra đầu tiên",
+    "Ngõ vào thứ 100",
+    "100 V",
+    "Bộ hẹn giờ"
+   ],
+   "answer": 0,
+   "explain": "Trên CP1E, ngõ vào bắt đầu ở kênh 0, ngõ ra ở kênh 100."
+  },
+  {
+   "q": "Vì sao không nên nạp thử chương trình tập xuống PLC máy thật?",
+   "options": [
+    "Nó đè mất chương trình đang chạy và máy có thể chuyển động bất ngờ",
+    "Vì tốn điện",
+    "Vì PLC sẽ nóng",
+    "Không sao cả"
+   ],
+   "answer": 0,
+   "explain": "Chỉ người được giao việc, có bản sao lưu và biện pháp an toàn mới được nạp."
+  }
+ ],
+ "symbols": [
+  "ld-no",
+  "ld-nc",
+  "ld-out",
+  "ld-s",
+  "ld-r"
+ ],
+ "sources": [
+  {
+   "title": "Siemens: Getting Started with S7-1200 (11/2009)",
+   "url": "https://cache.industry.siemens.com/dl/files/875/39644875/att_76194/v1/s71200_getting_started_en-US_en-US.pdf"
+  },
+  {
+   "title": "Siemens SCE 031-100: lập trình FC, từ TIA Portal V14 SP1",
+   "url": "https://www.automation.siemens.com/sce-static/learning-training-documents/tia-portal/basics-programming-s7-1200/sce-031-100-fc-programming-s7-1200-r1709-en.docx"
+  },
+  {
+   "title": "Mitsubishi: MELSEC iQ-F Basic Course, GX Works3 (JY997D69701)",
+   "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d69701/jy997d69701a.pdf"
+  },
+  {
+   "title": "Mitsubishi: Your First PLC, FX3G và GX Works2 (JY997D22101)",
+   "url": "https://fa-alarm.mitsubishielectric.co.jp/fa/service-support/global/satellite/pdf/jy997d22101f.pdf"
+  },
+  {
+   "title": "Đơn vị timer của FX3U và FX5U",
+   "url": "https://plcprogramming.io/guides/mitsubishi-timers-hvac-control"
+  },
+  {
+   "title": "Omron: CP1L/CP1E Introduction Manual (W461)",
+   "url": "https://files.omron.eu/downloads/latest/manual/en/w461_cp1e_cp1l_getting_started_guide_en.pdf?v=1"
+  },
+  {
+   "title": "Omron: CP1E/CP2E Instructions Reference (W483)",
+   "url": "https://files.omron.eu/downloads/latest/manual/en/w483_cp1e_cp2e_cpu_unit_instructions_reference_manual_en.pdf?v=1"
+  },
+  {
+   "title": "Mô phỏng CP1E bằng CX-Programmer",
+   "url": "https://www.ditempel.com/2020/10/menggunakan-cx-programmer-untuk-membuat.html"
+  }
+ ],
+ "photos": [
+  {
+   "src": "assets/photos/plc-s7-1200.webp",
+   "alt": "PLC Siemens S7-1200 màu xám, bên phải gắn thêm hai khối mở rộng",
+   "caption": "**Siemens S7-1200**, một trong ba dòng PLC của bài. Muốn biết đúng loại, luôn đọc mã in trên thân.",
+   "credit": "UlrichAAB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+   "w": 800,
+   "h": 570
+  }
+ ]
+}

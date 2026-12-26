@@ -424,6 +424,17 @@
    "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/vong-bi.webp",
+   "alt": "Vòng bi nhìn thẳng, thấy vòng ngoài, vòng trong và rãnh ở giữa",
+   "caption": "**Vòng bi 6304** nhìn thẳng. Vòng ngoài lắp vào vỏ máy, vòng trong ôm trục, các viên bi nằm giữa.",
+   "credit": "R. Henrik Nilsson",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1990s_FAG_6304_RSR_single_row_deep_groove_ball_bearing_made_in_Germany_view_1.jpg",
+   "w": 800,
+   "h": 790
+  }
+ ]
 }

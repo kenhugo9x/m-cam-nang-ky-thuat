@@ -468,6 +468,26 @@
    "url": "https://www.keyence.com/products/marker/laser-marker/resources/laser-marking-resources/comprehensive-guide-to-laser-enclosures-laser-safety-classes-and-laser-safety.jsp"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/laser-thung-inox.webp",
+   "alt": "Đầu laser có tam giác vàng cảnh báo, chiếu một điểm sáng lên thùng thép không gỉ",
+   "caption": "**Laser đang khắc lên thùng thép không gỉ.** Đây **không phải máy CAJO**. Chú ý tam giác vàng cảnh báo tia laser. Trong xưởng phải có tấm che, không nhìn vào điểm sáng.",
+   "credit": "clemens rainer pohl",
+   "license": "Cho phép dùng tự do (Copyrighted free use)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lasergravieren.JPG",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "assets/photos/may-laser-khac.webp",
+   "alt": "Máy khắc laser Gravograph LS800 dạng tủ có nắp trong suốt đang mở",
+   "caption": "**Máy khắc laser dạng tủ** của hãng Gravograph, **không phải máy CAJO**. Nắp che là một phần bảo vệ.",
+   "credit": "Jason7825",
+   "license": "Phạm vi công cộng",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laser_Engraving_Machine.jpg",
+   "w": 800,
+   "h": 600
+  }
+ ]
 }

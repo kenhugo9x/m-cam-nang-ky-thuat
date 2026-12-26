@@ -481,6 +481,17 @@
    "title": "Các phép tính trong bài là kiến thức máy điện phổ thông, số đã được tính lại"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/bien-tan-siemens.webp",
+   "alt": "Biến tần Siemens trong tủ, màn hình hiện 0.00 Hz, nhãn thiết bị -15A2, các dây có nhãn -15A2:1, -15A2:2",
+   "caption": "**Biến tần Siemens trong tủ.** Màn hình hiện 0.00 Hz. Nút xanh là chạy, nút đỏ là dừng, **P** là vào thông số. Dòng cảnh báo ghi phải chờ **5 phút** cho điện xả hết.",
+   "credit": "Sarah Adrita",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siemens_VFD.jpg",
+   "w": 675,
+   "h": 900
+  }
+ ]
 }

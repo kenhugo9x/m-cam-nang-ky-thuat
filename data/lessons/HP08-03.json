@@ -1,0 +1,412 @@
+{
+ "id": "HP08-03",
+ "title": "Đánh số dây và đánh số chân",
+ "minutes": 20,
+ "summary": "Số chân cho biết đấu vào lỗ nào của thiết bị. Số dây cho biết những đầu dây nào là cùng một điểm điện.",
+ "keywords": [
+  "số dây",
+  "số chân",
+  "wire number",
+  "terminal",
+  "13-14",
+  "21-22",
+  "A1",
+  "A2",
+  "EN 50005"
+ ],
+ "goals": [
+  "Đọc được số chân: 13-14 là thường mở, 21-22 là thường đóng, A1-A2 là cuộn dây.",
+  "Hiểu quy tắc: cùng số dây là cùng một điểm điện.",
+  "Từ nhãn trên một sợi dây tìm ra đầu kia của nó."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "**Số chân** giống số nhà: cố định, gắn chặt vào ngôi nhà. **Số dây** giống số tuyến xe buýt: nhiều trạm khác nhau nhưng cùng một tuyến thì cùng một số."
+  },
+  "**Số chân** do hãng in sẵn trên thiết bị. Tiếp điểm phụ dùng hai chữ số:",
+  {
+   "type": "table",
+   "head": [
+    "Chữ số",
+    "Cho biết",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "**Số đầu**",
+     "Tiếp điểm thứ mấy",
+     "**1**3-**1**4 là tiếp điểm số 1, **2**1-**2**2 là tiếp điểm số 2"
+    ],
+    [
+     "**Số cuối 1-2**",
+     "Thường đóng (NC)",
+     "2**1**-2**2**, 1**1**-1**2**"
+    ],
+    [
+     "**Số cuối 3-4**",
+     "Thường mở (NO)",
+     "1**3**-1**4**, 4**3**-4**4**"
+    ],
+    [
+     "**1-2-4 cùng số đầu**",
+     "Tiếp điểm chuyển đổi",
+     "11-12-14: chân chung 11, đóng sẵn 12, mở sẵn 14"
+    ]
+   ]
+  },
+  "Các số đặc biệt nên thuộc: **A1, A2** là cuộn dây. **1/L1 tới 6/T3** là tiếp điểm chính. **95-96** và **97-98** là của rơ-le nhiệt.",
+  "**Số dây** in trên ống nhựa nhỏ lồng ở hai đầu dây. Quy tắc quan trọng nhất: **các dây nối thẳng với nhau thì mang cùng một số. Đi qua một thiết bị thì đổi số.**",
+  {
+   "type": "note",
+   "text": "Cách đặt số dây do người thiết kế chọn: đánh liên tục 1, 2, 3 hoặc theo số trang, ví dụ 503 là dây thứ 3 của trang 5. Có máy lại in thẳng nơi đến, ví dụ KM1:14. Xem trang giải thích đầu bản vẽ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp08-03-cau-tao.svg",
+  "caption": "Số chân trên khởi động từ, số dây trên ống nhãn",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Chân động lực phía vào",
+    "desc": "Số lẻ 1, 3, 5, đi cùng L1, L2, L3."
+   },
+   {
+    "n": 2,
+    "vi": "Chân động lực phía ra",
+    "desc": "Số chẵn 2, 4, 6, đi cùng T1, T2, T3."
+   },
+   {
+    "n": 3,
+    "vi": "Chân tiếp điểm phụ 13",
+    "desc": "Cặp 13-14: tiếp điểm số 1, thường mở."
+   },
+   {
+    "n": 4,
+    "vi": "Chân cuộn dây A1, A2",
+    "desc": "Đưa điện điều khiển vào đây thì khởi động từ hút."
+   },
+   {
+    "n": 5,
+    "vi": "Ống nhãn số dây",
+    "desc": "Ghi 104. Đầu kia của sợi dây cũng phải ghi 104."
+   },
+   {
+    "n": 6,
+    "vi": "Số cực trên cầu đấu",
+    "desc": "Viết là X1:5, nghĩa là dãy X1, cực số 5."
+   },
+   {
+    "n": 7,
+    "vi": "Tên dãy cầu đấu",
+    "desc": "Một tủ có thể có X1, X2, X3. Phải đọc cả tên dãy."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Wire number",
+   "say": "oai-ờ năm-bờ",
+   "vi": "Số dây"
+  },
+  {
+   "en": "Terminal number",
+   "say": "tơ-mi-nồ năm-bờ",
+   "vi": "Số chân, số cực"
+  },
+  {
+   "en": "Wire marker",
+   "say": "oai-ờ mác-cờ",
+   "vi": "Ống nhãn số dây"
+  },
+  {
+   "en": "Auxiliary contact",
+   "say": "óoc-zi-lơ-ri con-tác",
+   "vi": "Tiếp điểm phụ"
+  },
+  {
+   "en": "Potential",
+   "say": "pờ-ten-sồ",
+   "vi": "Điểm điện (cùng điện áp)"
+  },
+  {
+   "en": "Label",
+   "say": "lây-bồ",
+   "vi": "Nhãn"
+  }
+ ],
+ "principle": [
+  "Vì sao đi qua thiết bị thì đổi số? Vì công tắc có thể **hở**. Khi hở, hai bên nó không còn là một điểm điện nữa: bên này có 24 V, bên kia không. Hai bên khác nhau nên phải mang hai số.",
+  "Xem mạch ở mục 8, từ trên xuống:",
+  {
+   "type": "table",
+   "head": [
+    "Số dây",
+    "Nối những chân nào",
+    "Có 24 V khi"
+   ],
+   "rows": [
+    [
+     "**101**",
+     "+24 V, F2:95",
+     "Luôn có khi bật nguồn"
+    ],
+    [
+     "**102**",
+     "F2:96, S0:21",
+     "F2 chưa nhảy"
+    ],
+    [
+     "**103**",
+     "S0:22, S1:13, KM1:13",
+     "F2 chưa nhảy và S0 chưa nhấn"
+    ],
+    [
+     "**104**",
+     "S1:14, KM1:14, KM1:A1",
+     "Đang ra lệnh chạy hoặc đang tự giữ"
+    ],
+    [
+     "**100**",
+     "KM1:A2, 0 V",
+     "Đường về, luôn là 0 V"
+    ]
+   ]
+  },
+  "Cách viết **S0:22** đọc là \"thiết bị S0, chân 22\". Dấu hai chấm ngăn giữa tên thiết bị và số chân.",
+  {
+   "type": "note",
+   "text": "Dây 103 tới ba chân. Đó là lý do trên thiết bị thật bạn thấy hai sợi dây cùng cắm vào một chân."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp08-03-so-do.svg",
+  "caption": "Mạch chạy, dừng có ghi đủ số chân (xám) và số dây (khung xanh)",
+  "blocks": [
+   "Số **xám** nhỏ là số chân của thiết bị.",
+   "Số trong **khung xanh** là số dây.",
+   "Thử nhìn dây 103: nó rẽ hai nhánh, tới S1:13 và KM1:13. Vẫn một số, vì không đi qua thiết bị nào."
+  ]
+ },
+ "example": [
+  "Bạn thấy một sợi dây tuột khỏi chân, ống nhãn ghi **104**. Nó phải nằm ở đâu?",
+  {
+   "type": "list",
+   "items": [
+    "Mở bản vẽ, tìm số 104.",
+    "Bản vẽ cho thấy 104 đi tới ba chỗ: S1:14, KM1:14 và KM1:A1.",
+    "Nhìn ba chỗ đó, chỗ nào đang thiếu dây thì là chỗ của nó.",
+    "Báo kỹ thuật viên. Họ khoá nguồn rồi mới đấu lại."
+   ],
+   "ordered": true
+  },
+  "Không có ống nhãn thì phải đo dò từng sợi, mất cả giờ. Vì vậy **không bao giờ vứt ống nhãn** khi thay dây."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Bài này chỉ làm trên màn hình và trên giấy.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: mỗi số dây là một điểm điện",
+   "diagram": "assets/diagrams/hp08-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Dây 101",
+     "text": "Từ +24 V tới chân 95 của F2.",
+     "on": [],
+     "show": [
+      "show-d101"
+     ]
+    },
+    {
+     "title": "Dây 102",
+     "text": "Qua F2 thì đổi số. Dây 102 nối F2:96 với S0:21.",
+     "on": [],
+     "show": [
+      "show-d102"
+     ]
+    },
+    {
+     "title": "Dây 103",
+     "text": "Qua S0 lại đổi số. Dây 103 tới **ba** chân: S0:22, S1:13, KM1:13.",
+     "on": [],
+     "show": [
+      "show-d103"
+     ]
+    },
+    {
+     "title": "Dây 104",
+     "text": "Dây 104 cũng tới ba chân: S1:14, KM1:14 và A1 của cuộn dây.",
+     "on": [],
+     "show": [
+      "show-d104"
+     ]
+    },
+    {
+     "title": "Dây 100",
+     "text": "Từ A2 của cuộn dây về 0 V. Mọi đường về 0 V đều mang số 100.",
+     "on": [],
+     "show": [
+      "show-d100"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm nơi đổi số",
+    "look": "Đoạn dây màu cam.",
+    "choose": "Bước 1 và 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "101 dừng ở chân 95, 102 bắt đầu từ chân 96.",
+    "ifWrong": "Nếu thấy cam ở đường 0 V thì bạn đang ở bước 5."
+   },
+   {
+    "do": "Đếm số chân của dây 103",
+    "look": "Các chỗ dây cam chạm vào thiết bị.",
+    "choose": "Bước 3.",
+    "press": "Bấm **Bước tiếp**, rồi đếm.",
+    "input": "Viết ra giấy: S0:22, S1:13, KM1:13.",
+    "expect": "Đếm được 3: S0:22, S1:13, KM1:13.",
+    "ifWrong": "Đếm ra 2 là bạn bỏ sót nhánh bên phải."
+   },
+   {
+    "do": "Tự lập bảng",
+    "look": "Bước 4 và 5.",
+    "choose": "Kẻ bảng hai cột: số dây, các chân.",
+    "press": "Bấm **Bước tiếp**, ghi từng dòng.",
+    "input": "Ghi 5 dòng: 101, 102, 103, 104, 100.",
+    "expect": "Bảng của bạn giống bảng ở mục 7.",
+    "ifWrong": "Khác chỗ nào thì bấm **Lùi** tới đúng số dây đó."
+   },
+   {
+    "do": "Đọc số chân",
+    "look": "Các số: 13-14, 21-22, 43-44, 31-32.",
+    "choose": "Che mục 2.",
+    "press": "Không cần bấm nút.",
+    "input": "Ghi NO hoặc NC cạnh mỗi cặp.",
+    "expect": "NO: 13-14, 43-44. NC: 21-22, 31-32.",
+    "ifWrong": "Nhớ lại: chữ số cuối 1-2 là đóng, 3-4 là mở."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn cặp số chân là biết thường đóng hay thường mở.",
+  "Lập được bảng số dây cho một mạch nhỏ."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tưởng 13-14 và 23-24 là hai loại khác nhau",
+   "why": "Số trông khác nhau.",
+   "fix": "Đều kết thúc bằng 3-4 nên đều thường mở. Số đầu chỉ là thứ tự."
+  },
+  {
+   "wrong": "Nhầm số dây với số chân",
+   "why": "Đều là con số nằm cạnh dây.",
+   "fix": "Số chân in trên thiết bị. Số dây in trên ống nhãn lồng vào dây."
+  },
+  {
+   "wrong": "Chỉ nói \"cực số 5\"",
+   "why": "Quên rằng có nhiều dãy cầu đấu.",
+   "fix": "Nói đủ tên dãy và số: X1:5."
+  }
+ ],
+ "check": [
+  "Đọc to nghĩa của: KM1:A1, X1:3, S0:21.",
+  "Trả lời: đo thấy 102 có 24 V mà 103 không có, chưa ai nhấn nút. Hỏng ở đâu? Đáp án: ở S0 hoặc hai đầu dây của nó, vì chỉ có S0 nằm giữa 102 và 103."
+ ],
+ "mnemonic": "**1-2 là đóng, 3-4 là mở. Qua thiết bị là đổi số.**",
+ "remember": "Cùng số dây là cùng một điểm điện.",
+ "quiz": [
+  {
+   "q": "Tiếp điểm phụ ghi 31-32 là loại gì?",
+   "options": [
+    "Thường đóng (NC)",
+    "Thường mở (NO)",
+    "Cuộn dây",
+    "Tiếp điểm chính"
+   ],
+   "answer": 0,
+   "explain": "Chữ số cuối 1-2 nghĩa là thường đóng. Số 3 ở đầu là thứ tự."
+  },
+  {
+   "q": "Hai đầu dây cách nhau 2 mét cùng ghi 104. Điều đó nghĩa là gì?",
+   "options": [
+    "Chúng là cùng một điểm điện",
+    "Chúng dài 104 cm",
+    "Chúng mang 104 V",
+    "Chúng không liên quan"
+   ],
+   "answer": 0,
+   "explain": "Cùng số dây là nối thẳng với nhau, không qua thiết bị nào."
+  },
+  {
+   "q": "X1:7 nghĩa là gì?",
+   "options": [
+    "Dãy cầu đấu X1, cực số 7",
+    "Dây số 7 trong 1 cáp",
+    "Trang 7 cột 1",
+    "Thiết bị X17"
+   ],
+   "answer": 0,
+   "explain": "Trước dấu hai chấm là tên, sau là số cực."
+  },
+  {
+   "q": "Dây 102 có 24 V, dây 103 thì không. Giữa hai dây chỉ có nút S0. Kết luận?",
+   "options": [
+    "S0 đang hở hoặc dây ở S0 bị lỏng",
+    "Bộ nguồn hỏng",
+    "Cuộn dây KM1 cháy",
+    "Động cơ kẹt"
+   ],
+   "answer": 0,
+   "explain": "Điện mất ngay sau thiết bị nào thì nghi thiết bị đó."
+  },
+  {
+   "q": "A1 và A2 trên khởi động từ là gì?",
+   "options": [
+    "Hai chân của cuộn dây",
+    "Hai tiếp điểm phụ",
+    "Hai dây pha",
+    "Hai chân tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Đưa điện điều khiển vào A1, A2 thì khởi động từ hút."
+  }
+ ],
+ "symbols": [
+  "no",
+  "nc",
+  "co",
+  "cuon-day",
+  "cau-dau"
+ ],
+ "sources": [
+  {
+   "title": "Đánh số chân khởi động từ (EN 50005, EN 50012), tài liệu ABB",
+   "url": "https://docs.rs-online.com/1311/0900766b8145f792.pdf"
+  },
+  {
+   "title": "Số chân của khởi động từ và rơ-le",
+   "url": "https://electrotechnical-officer.com/standard-terminal-markings-and-contact-designation-on-ship-electrical-system"
+  }
+ ],
+ "photos": [
+  {
+   "src": "assets/photos/bien-tan-siemens.webp",
+   "alt": "Biến tần Siemens trong tủ, màn hình hiện 0.00 Hz, nhãn thiết bị -15A2, các dây có nhãn -15A2:1, -15A2:2",
+   "caption": "**Nhãn thật trong tủ điện.** Nhãn vàng **-15A2** là tên thiết bị. Ống nhãn trên dây ghi **-15A2:1**, **-15A2:2**: dây này cắm vào thiết bị 15A2, chân 1, chân 2.",
+   "credit": "Sarah Adrita",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siemens_VFD.jpg",
+   "w": 675,
+   "h": 900
+  }
+ ]
+}

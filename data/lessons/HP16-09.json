@@ -629,8 +629,19 @@
   "m-kinh",
   "m-doc"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/galvo.webp",
+   "alt": "Hai động cơ nhỏ màu đen, mỗi trục gắn một gương mỏng, đặt cạnh bộ phát laser",
+   "caption": "**Hai gương quét** bên trong một máy chiếu laser, cùng nguyên lý với đầu quét của máy khắc.",
+   "credit": "Autopilot",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laser_galvo.jpg",
+   "w": 800,
+   "h": 593
+  }
+ ],
  "sources": [
   {
    "title": "OSHA Technical Manual: nguy hiểm của laser",

@@ -1928,6 +1928,204 @@
    "say": "phiu-m ích-xtrác-sần",
    "vi": "Hút khói",
    "desc": "Hệ thống hút khói và bụi sinh ra khi khắc laser hoặc hàn."
+  },
+  {
+   "en": "Wire duct",
+   "say": "oai-ờ đắc",
+   "vi": "Máng đi dây",
+   "desc": "Ống nhựa vuông có khe và nắp, chứa dây trong tủ điện."
+  },
+  {
+   "en": "Cable gland",
+   "say": "kê-bồ glen",
+   "vi": "Ốc siết cáp",
+   "desc": "Giữ chặt cáp và làm kín chỗ cáp vào tủ."
+  },
+  {
+   "en": "Mounting plate",
+   "say": "mao-tinh plết",
+   "vi": "Tấm gắn thiết bị",
+   "desc": "Tấm thép trong tủ để gắn ray và thiết bị."
+  },
+  {
+   "en": "Cross-reference",
+   "say": "crót re-phơ-rần",
+   "vi": "Chỉ dẫn chéo",
+   "desc": "Dòng ghi trang và cột để tìm phần còn lại của thiết bị trên bản vẽ."
+  },
+  {
+   "en": "Layout drawing",
+   "say": "lây-ao đro-inh",
+   "vi": "Bản vẽ bố trí",
+   "desc": "Cho biết thiết bị nằm ở đâu trong tủ."
+  },
+  {
+   "en": "Parts list",
+   "say": "pát lít",
+   "vi": "Bảng kê thiết bị",
+   "desc": "Danh sách tên, hãng và mã hàng của thiết bị."
+  },
+  {
+   "en": "Terminal diagram",
+   "say": "tơ-mi-nồ đai-ờ-gram",
+   "vi": "Bảng đấu cầu đấu dây",
+   "desc": "Cho biết dây nào vào cực nào của cầu đấu."
+  },
+  {
+   "en": "Revision",
+   "say": "ri-vi-dần",
+   "vi": "Lần sửa bản vẽ",
+   "desc": "Số lần bản vẽ đã được cập nhật."
+  },
+  {
+   "en": "Digital input",
+   "abbr": "DI",
+   "say": "đi-chi-tồ in-pút",
+   "vi": "Ngõ vào số",
+   "desc": "Kênh của PLC nhận tín hiệu có hoặc không."
+  },
+  {
+   "en": "Digital output",
+   "abbr": "DO",
+   "say": "đi-chi-tồ ao-pút",
+   "vi": "Ngõ ra số",
+   "desc": "Kênh của PLC bật hoặc tắt một tải."
+  },
+  {
+   "en": "Analog input",
+   "abbr": "AI",
+   "say": "a-na-lóc in-pút",
+   "vi": "Ngõ vào tương tự",
+   "desc": "Kênh của PLC nhận tín hiệu nhiều mức, ví dụ 0-10 V."
+  },
+  {
+   "en": "Analog output",
+   "abbr": "AO",
+   "say": "a-na-lóc ao-pút",
+   "vi": "Ngõ ra tương tự",
+   "desc": "Kênh của PLC đưa ra tín hiệu nhiều mức."
+  },
+  {
+   "en": "Optocoupler",
+   "say": "óp-tô-cáp-lờ",
+   "vi": "Bộ cách ly quang",
+   "desc": "Truyền tín hiệu bằng ánh sáng để ngăn cách hai mạch điện."
+  },
+  {
+   "en": "Bit",
+   "say": "bít",
+   "vi": "Ô nhớ 0 hoặc 1",
+   "desc": "Đơn vị nhỏ nhất trong PLC, chỉ có hai giá trị."
+  },
+  {
+   "en": "Address",
+   "say": "ờ-đrét",
+   "vi": "Địa chỉ",
+   "desc": "Tên của một ô nhớ hoặc một kênh, ví dụ I0.0, X0."
+  },
+  {
+   "en": "Tag",
+   "say": "tác",
+   "vi": "Tên biến, tên gợi nhớ",
+   "desc": "Tên đặt cho một địa chỉ để dễ đọc chương trình."
+  },
+  {
+   "en": "Scan time",
+   "say": "xờ-can tham",
+   "vi": "Thời gian quét",
+   "desc": "Thời gian PLC đi hết một vòng quét."
+  },
+  {
+   "en": "Process image",
+   "say": "prâu-xét i-mịt",
+   "vi": "Ảnh ngõ vào, ngõ ra",
+   "desc": "Bảng nhớ chụp trạng thái ngõ vào, ngõ ra trong một vòng quét."
+  },
+  {
+   "en": "Watchdog",
+   "say": "goát-đóc",
+   "vi": "Bộ canh thời gian",
+   "desc": "Báo lỗi khi vòng quét dài quá giới hạn."
+  },
+  {
+   "en": "Rung",
+   "say": "răng",
+   "vi": "Bậc thang, một mạch Ladder",
+   "desc": "Một hàng logic trong chương trình Ladder. Siemens gọi là Network."
+  },
+  {
+   "en": "Rising edge",
+   "say": "rai-dinh ét-chờ",
+   "vi": "Cạnh lên",
+   "desc": "Khoảnh khắc tín hiệu đổi từ 0 sang 1."
+  },
+  {
+   "en": "Falling edge",
+   "say": "pho-linh ét-chờ",
+   "vi": "Cạnh xuống",
+   "desc": "Khoảnh khắc tín hiệu đổi từ 1 về 0."
+  },
+  {
+   "en": "Preset time",
+   "abbr": "PT",
+   "say": "pri-xét tham",
+   "vi": "Thời gian đặt",
+   "desc": "Khoảng thời gian bộ hẹn giờ phải chờ."
+  },
+  {
+   "en": "Elapsed time",
+   "abbr": "ET",
+   "say": "i-lép tham",
+   "vi": "Thời gian đã trôi qua",
+   "desc": "Thời gian bộ hẹn giờ đã đếm được."
+  },
+  {
+   "en": "Double coil",
+   "say": "đáp-bồ coi-ồ",
+   "vi": "Cuộn dây trùng",
+   "desc": "Lỗi dùng một ngõ ra ở hai mạch, mạch sau đè mạch trước."
+  },
+  {
+   "en": "Variable",
+   "say": "ve-ri-ờ-bồ",
+   "vi": "Biến",
+   "desc": "Ô nhớ có tên và có kiểu dữ liệu."
+  },
+  {
+   "en": "Assignment",
+   "say": "ờ-xai-mần",
+   "vi": "Phép gán",
+   "desc": "Bỏ một giá trị vào biến, viết bằng dấu := trong ST."
+  },
+  {
+   "en": "Octal",
+   "say": "óc-tồ",
+   "vi": "Hệ bát phân",
+   "desc": "Cách đếm chỉ dùng chữ số 0 tới 7."
+  },
+  {
+   "en": "Download",
+   "say": "đao-lâu-đ",
+   "vi": "Nạp chương trình",
+   "desc": "Đưa chương trình từ máy tính xuống PLC."
+  },
+  {
+   "en": "Simulation",
+   "say": "xim-miu-lây-sần",
+   "vi": "Mô phỏng",
+   "desc": "Chạy thử trên máy tính, không cần máy thật."
+  },
+  {
+   "en": "Scaling",
+   "say": "xờ-kêu-linh",
+   "vi": "Đổi thang đo",
+   "desc": "Đổi con số analog ra đơn vị thật như bar, độ C."
+  },
+  {
+   "en": "Expansion module",
+   "say": "ích-xpen-sần mo-diu",
+   "vi": "Module mở rộng",
+   "desc": "Khối gắn thêm để có thêm ngõ vào, ngõ ra."
   }
  ]
 }

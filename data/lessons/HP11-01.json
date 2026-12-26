@@ -361,6 +361,17 @@
    "url": "https://qelectrotech.org/"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/banh-rang.webp",
+   "alt": "Hai bánh răng côn ăn khớp bên trái, trục vít ở giữa ăn khớp với bánh răng lớn phía trên",
+   "caption": "**Hai kiểu truyền động trong một ảnh.** Bên trái là cặp bánh răng côn đổi hướng quay. Ở giữa là trục vít kéo bánh răng lớn phía trên. Đây là cơ cấu ngoài trời ở một đập nước.",
+   "credit": "ChristianSW",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wehr_Quintusstraße_Getriebe1.jpg",
+   "w": 800,
+   "h": 659
+  }
+ ]
 }

@@ -1,0 +1,407 @@
+{
+ "id": "HP09-01",
+ "title": "PLC là gì? Cấu tạo PLC",
+ "minutes": 18,
+ "summary": "PLC là máy tính nhỏ chịu được môi trường nhà máy. Nó nghe cảm biến, nghĩ theo chương trình, rồi ra lệnh cho máy.",
+ "keywords": [
+  "PLC",
+  "CPU",
+  "bộ điều khiển",
+  "programmable logic controller",
+  "đèn RUN",
+  "module"
+ ],
+ "goals": [
+  "Nói được PLC làm việc gì bằng ba chữ: nghe, nghĩ, làm.",
+  "Chỉ ra được CPU, ngõ vào, ngõ ra và đèn trạng thái.",
+  "Hiểu vì sao PLC thay được một tủ đầy rơ-le."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Người gác cổng: mắt nhìn khách (**nghe**), đầu nhớ nội quy (**nghĩ**), tay mở cổng (**làm**). Muốn đổi nội quy, chỉ cần dặn lại, không phải thay người. PLC cũng vậy, muốn máy làm khác thì sửa chương trình."
+  },
+  "**PLC** là viết tắt của Programmable Logic Controller, nghĩa là **bộ điều khiển logic lập trình được**.",
+  "Ngày trước, muốn máy chạy theo trình tự phải dùng hàng chục [[bai:HP04-03|rơ-le]] nối dây với nhau. Đổi cách chạy là phải tháo dây đấu lại. PLC đưa phần đó vào **chương trình**.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Tủ rơ-le",
+    "PLC"
+   ],
+   "rows": [
+    [
+     "Đổi cách chạy",
+     "Đấu lại dây",
+     "Sửa chương trình"
+    ],
+    [
+     "Thêm bộ hẹn giờ",
+     "Mua thêm rơ-le thời gian",
+     "Thêm một lệnh"
+    ],
+    [
+     "Tìm lỗi",
+     "Dò từng tiếp điểm",
+     "Xem đèn và màn hình theo dõi"
+    ],
+    [
+     "Phần vẫn cần",
+     "Rơ-le, khởi động từ",
+     "Vẫn cần rơ-le, khởi động từ để đóng tải lớn"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "PLC **không** cấp điện trực tiếp cho động cơ. Ngõ ra của nó chỉ chịu dòng nhỏ. Nó bật rơ-le, rơ-le bật khởi động từ, khởi động từ mới cấp điện cho động cơ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-01-cau-tao.svg",
+  "caption": "Một PLC loại nhỏ gọn (hình vẽ chung, xếp chỗ gần giống dòng Siemens S7-1200)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cực nguồn",
+    "desc": "Ghi L+ và M. L+ là +24 V, M là 0 V."
+   },
+   {
+    "n": 2,
+    "vi": "Cực ngõ vào",
+    "desc": "Dây từ nút nhấn, cảm biến đấu vào đây."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn ngõ vào",
+    "desc": "Mỗi ngõ vào một đèn. Sáng là PLC đang nhận tín hiệu."
+   },
+   {
+    "n": 4,
+    "vi": "Đèn trạng thái",
+    "desc": "RUN là đang chạy chương trình. ERROR là có lỗi. MAINT là cần bảo trì."
+   },
+   {
+    "n": 5,
+    "vi": "Đèn ngõ ra",
+    "desc": "Sáng là PLC đang ra lệnh ở ngõ ra đó."
+   },
+   {
+    "n": 6,
+    "vi": "Cực ngõ ra",
+    "desc": "Dây tới rơ-le, van điện từ, đèn báo."
+   },
+   {
+    "n": 7,
+    "vi": "Cổng mạng",
+    "desc": "Cắm cáp để nối máy tính, màn hình HMI hoặc PLC khác."
+   },
+   {
+    "n": 8,
+    "vi": "Module mở rộng",
+    "desc": "Gắn thêm khi thiếu ngõ vào, ngõ ra."
+   },
+   {
+    "n": 9,
+    "vi": "CPU",
+    "desc": "Bộ xử lý và bộ nhớ, nơi chương trình được chạy."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Programmable Logic Controller (PLC)",
+   "say": "pi-eo-xi",
+   "vi": "Bộ điều khiển logic lập trình được"
+  },
+  {
+   "en": "Central Processing Unit (CPU)",
+   "say": "xi-pi-diu",
+   "vi": "Bộ xử lý trung tâm"
+  },
+  {
+   "en": "Input",
+   "say": "in-pút",
+   "vi": "Ngõ vào"
+  },
+  {
+   "en": "Output",
+   "say": "ao-pút",
+   "vi": "Ngõ ra"
+  },
+  {
+   "en": "Memory",
+   "say": "mem-mơ-ri",
+   "vi": "Bộ nhớ"
+  },
+  {
+   "en": "Program",
+   "say": "prâu-gram",
+   "vi": "Chương trình"
+  },
+  {
+   "en": "RUN / STOP",
+   "say": "răn / xtóp",
+   "vi": "Đang chạy / đang dừng chương trình"
+  },
+  {
+   "en": "Expansion module",
+   "say": "ích-xpen-sần mo-diu",
+   "vi": "Module mở rộng"
+  }
+ ],
+ "principle": [
+  {
+   "type": "list",
+   "items": [
+    "**Nghe**: PLC đọc các ngõ vào, xem cái nào có điện.",
+    "**Nghĩ**: CPU so với chương trình trong bộ nhớ. Ví dụ: \"có hàng VÀ không nhấn dừng thì chạy băng tải\".",
+    "**Làm**: PLC bật hoặc tắt các ngõ ra.",
+    "Lặp lại ngay từ đầu, mỗi giây rất nhiều lần."
+   ],
+   "ordered": true
+  },
+  "Trong đầu PLC mọi thứ có/không đều là **bit**: số **1** là có tín hiệu, số **0** là không.",
+  "**Đèn trạng thái** trên Siemens S7-1200:",
+  {
+   "type": "table",
+   "head": [
+    "Đèn RUN/STOP",
+    "Nghĩa là"
+   ],
+   "rows": [
+    [
+     "Xanh lá, sáng đều",
+     "RUN: chương trình đang chạy"
+    ],
+    [
+     "Vàng, sáng đều",
+     "STOP: chương trình không chạy"
+    ],
+    [
+     "Nháy xen kẽ xanh và vàng",
+     "Đang khởi động"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Hãng khác dùng màu và chữ khác. Tra đúng tài liệu của loại đang đứng trước mặt bạn."
+  },
+  {
+   "type": "warn",
+   "text": "PLC ở STOP không có nghĩa là máy đã an toàn. Điện, khí nén và vật nặng vẫn còn đó. Muốn đưa tay vào máy phải khoá nguồn theo quy định."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-01-so-do.svg",
+  "caption": "Nghe, nghĩ, làm: tín hiệu đi từ trái sang phải",
+  "blocks": [
+   "Bên trái là những thứ báo tin. Bên phải là những thứ làm việc theo lệnh.",
+   "Mũi tên **cam** là tín hiệu vào, mũi tên **xanh lá** là lệnh ra."
+  ]
+ },
+ "example": [
+  "Băng tải đang dùng luật: có hàng thì chạy. Quản đốc muốn: có hàng **đủ 3 giây** mới chạy.",
+  {
+   "type": "list",
+   "items": [
+    "Với tủ rơ-le: mua rơ-le thời gian, tắt máy, tháo dây, đấu lại.",
+    "Với PLC: người lập trình thêm một lệnh hẹn giờ. Không thêm sợi dây nào."
+   ]
+  },
+  "Đó là lý do hầu hết máy tự động ngày nay dùng PLC."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một cú nhấn nút đi qua PLC",
+   "diagram": "assets/diagrams/hp09-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Nhấn nút S1",
+     "text": "Người vận hành nhấn nút chạy.",
+     "on": [
+      "s1"
+     ]
+    },
+    {
+     "title": "Ngõ vào nhận",
+     "text": "Điện 24 V tới ngõ vào. Đèn ngõ vào sáng, bit đổi từ 0 thành 1.",
+     "on": [
+      "s1",
+      "vao"
+     ]
+    },
+    {
+     "title": "CPU xem chương trình",
+     "text": "CPU đọc trong bộ nhớ: nhấn S1 và không nhấn S0 thì chạy băng tải.",
+     "on": [
+      "cpu",
+      "nho"
+     ]
+    },
+    {
+     "title": "Ngõ ra ra lệnh",
+     "text": "Đủ điều kiện, CPU bật ngõ ra. Đèn ngõ ra sáng.",
+     "on": [
+      "ra"
+     ]
+    },
+    {
+     "title": "Máy làm việc",
+     "text": "Rơ-le K1 hút, kéo theo khởi động từ. Băng tải chạy.",
+     "on": [
+      "ra",
+      "k1"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đi theo tín hiệu",
+    "look": "Ô màu vàng trong hình.",
+    "choose": "Khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** bốn lần, dừng lại đọc từng bước.",
+    "input": "Không cần nhập số.",
+    "expect": "Màu vàng đi từ trái sang phải: S1, ngõ vào, CPU, ngõ ra, K1.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Đặt tên ba giai đoạn",
+    "look": "Ba chữ trên hình: NGHE, NGHĨ, LÀM.",
+    "choose": "Bước 2, 3 và 5.",
+    "press": "Bấm **Lùi** để xem lại.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 2 là nghe, bước 3 là nghĩ, bước 5 là làm.",
+    "ifWrong": "Lẫn giữa nghĩ và làm thì nhớ: CPU là đầu, K1 là tay."
+   },
+   {
+    "do": "Tự nghĩ một ví dụ",
+    "look": "Một thiết bị quanh bạn: cửa tự động, máy giặt.",
+    "choose": "Viết ba dòng: nghe gì, nghĩ gì, làm gì.",
+    "press": "Không cần bấm nút.",
+    "input": "Ba dòng chữ trên giấy.",
+    "expect": "Ví dụ cửa tự động: nghe cảm biến người, nghĩ \"có người thì mở\", làm là chạy động cơ cửa.",
+    "ifWrong": "Không nghĩ ra thì hỏi: máy này biết điều gì, và nó động đậy cái gì?"
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ vào hình PLC và gọi tên 9 bộ phận.",
+  "Kể được đường đi của một cú nhấn nút qua PLC."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ PLC cấp điện cho động cơ",
+   "why": "Thấy PLC bật thì động cơ chạy.",
+   "fix": "PLC chỉ ra lệnh bằng dòng nhỏ. Khởi động từ mới cấp điện cho động cơ."
+  },
+  {
+   "wrong": "Máy lỗi là nghĩ PLC hỏng",
+   "why": "PLC là bộ não nên dễ bị nghi.",
+   "fix": "Lỗi hay gặp hơn ở cảm biến, dây và cơ khí. Nhìn đèn ngõ vào, ngõ ra trước."
+  },
+  {
+   "wrong": "Tắt nguồn PLC để \"khởi động lại\" khi máy đang giữa chu trình",
+   "why": "Quen tay như khởi động lại điện thoại.",
+   "fix": "Mất điện giữa chừng, máy có thể đứng ở vị trí nguy hiểm. Làm theo quy trình của máy và báo kỹ thuật."
+  }
+ ],
+ "check": [
+  "Che mục 5, đọc tên từng số trên hình.",
+  "Trả lời: đèn RUN vàng đều trên S7-1200, máy có chạy tự động được không? Đáp án: không, vì PLC đang STOP."
+ ],
+ "mnemonic": "**Nghe, nghĩ, làm.** Ngõ vào là tai, CPU là đầu, ngõ ra là tay.",
+ "remember": "PLC chỉ ra lệnh bằng dòng nhỏ, không trực tiếp kéo động cơ.",
+ "quiz": [
+  {
+   "q": "PLC làm gì?",
+   "options": [
+    "Đọc tín hiệu, xử lý theo chương trình, ra lệnh",
+    "Tạo ra khí nén",
+    "Đổi 380 V thành 24 V",
+    "Thay cho động cơ"
+   ],
+   "answer": 0,
+   "explain": "Nghe, nghĩ, làm là ba việc PLC lặp lại liên tục."
+  },
+  {
+   "q": "Lợi ích lớn nhất của PLC so với tủ rơ-le?",
+   "options": [
+    "Đổi cách chạy bằng cách sửa chương trình",
+    "Không cần điện",
+    "Không cần cảm biến",
+    "Kéo được động cơ lớn"
+   ],
+   "answer": 0,
+   "explain": "Không phải tháo dây đấu lại khi đổi trình tự."
+  },
+  {
+   "q": "Đèn ngõ vào của PLC sáng nghĩa là gì?",
+   "options": [
+    "PLC đang nhận được tín hiệu ở ngõ đó",
+    "Động cơ đang chạy",
+    "PLC bị lỗi",
+    "Ngõ ra đang bật"
+   ],
+   "answer": 0,
+   "explain": "Mỗi ngõ vào có một đèn riêng để báo tín hiệu đã tới."
+  },
+  {
+   "q": "Vì sao phải có rơ-le hoặc khởi động từ giữa PLC và động cơ?",
+   "options": [
+    "Ngõ ra PLC chỉ chịu dòng nhỏ",
+    "Để trang trí tủ",
+    "Vì PLC dùng khí nén",
+    "Để PLC nghỉ"
+   ],
+   "answer": 0,
+   "explain": "Động cơ cần dòng lớn, ngõ ra PLC không chịu nổi."
+  },
+  {
+   "q": "CPU nằm ở phần nào của \"nghe, nghĩ, làm\"?",
+   "options": [
+    "Nghĩ",
+    "Nghe",
+    "Làm",
+    "Không phần nào"
+   ],
+   "answer": 0,
+   "explain": "CPU chạy chương trình và quyết định."
+  }
+ ],
+ "symbols": [
+  "cb-quang-3day",
+  "nut-nhan",
+  "cuon-day"
+ ],
+ "sources": [
+  {
+   "title": "Siemens: S7-1200 Easy Book",
+   "url": "https://cache.industry.siemens.com/dl/files/145/39710145/att_5787/v1/s71200_easy_book_en-US_en-US.pdf"
+  },
+  {
+   "title": "Siemens: S7-1200 System Manual",
+   "url": "https://support.industry.siemens.com/cs/attachments/91696622/s71200_system_manual_en-US_en-US.pdf"
+  }
+ ],
+ "photos": [
+  {
+   "src": "assets/photos/plc-s7-1200.webp",
+   "alt": "PLC Siemens S7-1200 màu xám, bên phải gắn thêm hai khối mở rộng",
+   "caption": "**PLC Siemens S7-1200.** Khối lớn bên trái có CPU, hai khối nhỏ bên phải là module mở rộng.",
+   "credit": "UlrichAAB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+   "w": 800,
+   "h": 570
+  }
+ ]
+}

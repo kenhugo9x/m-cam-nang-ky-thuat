@@ -163,6 +163,126 @@
     "RESET",
     "unlatch"
    ]
+  },
+  {
+   "id": "fbd-and",
+   "code": "& (AND)",
+   "en": "AND block",
+   "vi": "Khối VÀ",
+   "standard": "IEC 61131-3 (ngôn ngữ Function Block Diagram)",
+   "verify": "web",
+   "source": "Vẽ theo tài liệu lập trình khối chức năng của Siemens (SCE 031-100) và mô tả khối chuẩn IEC 61131-3. Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/fbd-and.svg",
+   "function": "Chỉ cho ra 1 khi tất cả đầu vào bằng 1.",
+   "principle": "PLC xét mọi đầu vào. Có một đầu vào bằng 0 thì đầu ra bằng 0.",
+   "example": "Có hàng VÀ cửa đã đóng thì mới cho ép.",
+   "recognize": "Ô chữ nhật có chữ **&**.",
+   "distinguish": "Khối HOẶC ghi >=1 và chỉ cần một đầu vào.",
+   "similar": [
+    "fbd-or",
+    "ld-no"
+   ],
+   "keywords": [
+    "va",
+    "and",
+    "fbd"
+   ]
+  },
+  {
+   "id": "fbd-or",
+   "code": ">=1 (OR)",
+   "en": "OR block",
+   "vi": "Khối HOẶC",
+   "standard": "IEC 61131-3 (ngôn ngữ Function Block Diagram)",
+   "verify": "web",
+   "source": "Vẽ theo tài liệu lập trình khối chức năng của Siemens (SCE 031-100) và mô tả khối chuẩn IEC 61131-3. Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/fbd-or.svg",
+   "function": "Cho ra 1 khi có ít nhất một đầu vào bằng 1.",
+   "principle": "Đếm số đầu vào bằng 1. Từ một trở lên thì đầu ra bằng 1.",
+   "example": "Nhấn Start HOẶC băng tải đang chạy: phần tự giữ.",
+   "recognize": "Ô chữ nhật có chữ **>=1**.",
+   "distinguish": "Khối VÀ ghi & và cần đủ mọi đầu vào.",
+   "similar": [
+    "fbd-and",
+    "ld-no"
+   ],
+   "keywords": [
+    "hoac",
+    "or",
+    "fbd"
+   ]
+  },
+  {
+   "id": "fbd-not",
+   "code": "1 có vòng tròn (NOT)",
+   "en": "NOT block, negation",
+   "vi": "Khối ĐẢO",
+   "standard": "IEC 61131-3 (ngôn ngữ Function Block Diagram)",
+   "verify": "web",
+   "source": "Vẽ theo tài liệu lập trình khối chức năng của Siemens (SCE 031-100) và mô tả khối chuẩn IEC 61131-3. Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/fbd-not.svg",
+   "function": "Đổi 0 thành 1 và 1 thành 0.",
+   "principle": "Vòng tròn nhỏ ở chân nào thì tín hiệu ở chân đó bị đảo.",
+   "example": "Không có lỗi thì mới cho chạy.",
+   "recognize": "**Vòng tròn nhỏ** ở đầu ra hoặc đầu vào của khối.",
+   "distinguish": "Không có vòng tròn thì tín hiệu đi thẳng, không đảo.",
+   "similar": [
+    "ld-nc",
+    "fbd-and"
+   ],
+   "keywords": [
+    "khong",
+    "not",
+    "dao"
+   ]
+  },
+  {
+   "id": "fbd-ton",
+   "code": "TON",
+   "en": "On-delay timer",
+   "vi": "Bộ hẹn giờ đóng trễ",
+   "standard": "IEC 61131-3 (ngôn ngữ Function Block Diagram)",
+   "verify": "web",
+   "source": "Vẽ theo tài liệu lập trình khối chức năng của Siemens (SCE 031-100) và mô tả khối chuẩn IEC 61131-3. Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/fbd-ton.svg",
+   "function": "Chờ đủ thời gian PT rồi mới cho Q bằng 1.",
+   "principle": "IN bằng 1 thì bắt đầu đếm, ET tăng dần. ET đạt PT thì Q bằng 1. IN về 0 thì Q và ET về 0.",
+   "example": "Có hàng đủ 3 giây mới chạy băng tải.",
+   "recognize": "Ô có chữ **TON**, chân IN, PT, Q, ET.",
+   "distinguish": "TOF chờ rồi mới **tắt**. Mitsubishi FX dùng T0, Omron CP1E dùng TIM.",
+   "similar": [
+    "cuon-on",
+    "ld-out"
+   ],
+   "keywords": [
+    "timer",
+    "hen gio",
+    "on delay"
+   ]
+  },
+  {
+   "id": "fbd-rs",
+   "code": "RS (R1)",
+   "en": "Reset dominant bistable",
+   "vi": "Khối nhớ, ưu tiên xoá",
+   "standard": "IEC 61131-3 (ngôn ngữ Function Block Diagram)",
+   "verify": "web",
+   "source": "Vẽ theo tài liệu lập trình khối chức năng của Siemens (SCE 031-100) và mô tả khối chuẩn IEC 61131-3. Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/fbd-rs.svg",
+   "function": "Nhớ đã được bật, cho tới khi bị xoá.",
+   "principle": "S bằng 1 thì Q1 bằng 1 và giữ. R1 bằng 1 thì Q1 bằng 0. Cả hai cùng bằng 1 thì R1 thắng.",
+   "example": "S là nút chạy, R1 là lệnh dừng.",
+   "recognize": "Ô có chân **S** và **R1**. Số 1 đi với chữ R.",
+   "distinguish": "Khối SR có chân S1 và R, Set thắng. Tên khối có thể khác giữa các phần mềm, hãy nhìn số 1.",
+   "similar": [
+    "ld-s",
+    "ld-r"
+   ],
+   "keywords": [
+    "flip flop",
+    "nho",
+    "reset"
+   ]
   }
  ]
 }

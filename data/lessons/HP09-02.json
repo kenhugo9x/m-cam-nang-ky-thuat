@@ -1,0 +1,449 @@
+{
+ "id": "HP09-02",
+ "title": "Module Input và Output",
+ "minutes": 24,
+ "summary": "Tín hiệu số chỉ có 0 và 1. Tín hiệu tương tự có nhiều mức. Module ngõ vào, ngõ ra đổi điện thật thành con số cho PLC.",
+ "keywords": [
+  "digital input",
+  "digital output",
+  "analog",
+  "DI",
+  "DO",
+  "AI",
+  "AO",
+  "module",
+  "27648",
+  "I0.0",
+  "Q0.0"
+ ],
+ "goals": [
+  "Phân biệt tín hiệu số (Digital) và tương tự (Analog).",
+  "Kể được đường đi từ cảm biến tới bit trong PLC.",
+  "Đổi được con số analog ra áp suất bằng phép tính đơn giản."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Công tắc đèn chỉ có bật hoặc tắt: đó là tín hiệu **số**. Vòi nước vặn được ít, vừa, nhiều: đó là tín hiệu **tương tự**."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tên",
+    "Viết tắt",
+    "Làm gì",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "Digital Input",
+     "DI",
+     "Nhận có hoặc không",
+     "Nút nhấn, cảm biến tiệm cận"
+    ],
+    [
+     "Digital Output",
+     "DO",
+     "Bật hoặc tắt",
+     "Rơ-le, van điện từ, đèn"
+    ],
+    [
+     "Analog Input",
+     "AI",
+     "Nhận nhiều mức",
+     "Cảm biến áp suất, nhiệt độ"
+    ],
+    [
+     "Analog Output",
+     "AO",
+     "Đưa ra nhiều mức",
+     "Lệnh tốc độ cho biến tần"
+    ]
+   ]
+  },
+  "**Module Input** gồm nhiều kênh ngõ vào, **Module Output** gồm nhiều kênh ngõ ra. PLC nhỏ có sẵn vài kênh, thiếu thì gắn thêm module.",
+  "Mỗi kênh có một **địa chỉ**, giống số nhà. Ví dụ trên Siemens S7-1200: **I0.2** là ngõ vào (Input), **Q0.0** là ngõ ra. Hãng khác viết khác, xem [[bai:HP09-07|bài 09-07]].",
+  {
+   "type": "note",
+   "text": "Siemens dùng chữ **Q** cho ngõ ra, không dùng chữ O, để khỏi nhầm với số 0."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-02-cau-tao.svg",
+  "caption": "Bên trong một kênh ngõ vào và một kênh ngõ ra",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cảm biến B1",
+    "desc": "Cảm biến PNP. Có hàng thì đưa +24 V ra dây tín hiệu."
+   },
+   {
+    "n": 2,
+    "vi": "Cực I0.2",
+    "desc": "Nơi dây tín hiệu đấu vào PLC."
+   },
+   {
+    "n": 3,
+    "vi": "Bộ cách ly quang",
+    "desc": "Bên trong có đèn LED nhỏ. Tín hiệu truyền bằng ánh sáng nên điện bên ngoài không vào thẳng CPU."
+   },
+   {
+    "n": 4,
+    "vi": "Bit I0.2",
+    "desc": "Ô nhớ trong PLC. Có điện là 1, không có điện là 0."
+   },
+   {
+    "n": 5,
+    "vi": "Đèn báo ngõ vào",
+    "desc": "Sáng khi kênh nhận được tín hiệu."
+   },
+   {
+    "n": 6,
+    "vi": "Bit Q0.0",
+    "desc": "Chương trình ghi 1 hoặc 0 vào ô nhớ này."
+   },
+   {
+    "n": 7,
+    "vi": "Công tắc ngõ ra",
+    "desc": "Bên trong là tranzito hoặc rơ-le nhỏ. Bit bằng 1 thì đóng."
+   },
+   {
+    "n": 8,
+    "vi": "Rơ-le K1",
+    "desc": "Tải nằm ngoài PLC, được ngõ ra cấp điện."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Digital input (DI)",
+   "say": "đi-chi-tồ in-pút",
+   "vi": "Ngõ vào số"
+  },
+  {
+   "en": "Digital output (DO)",
+   "say": "đi-chi-tồ ao-pút",
+   "vi": "Ngõ ra số"
+  },
+  {
+   "en": "Analog input (AI)",
+   "say": "a-na-lóc in-pút",
+   "vi": "Ngõ vào tương tự"
+  },
+  {
+   "en": "Analog output (AO)",
+   "say": "a-na-lóc ao-pút",
+   "vi": "Ngõ ra tương tự"
+  },
+  {
+   "en": "Channel",
+   "say": "cha-nồ",
+   "vi": "Kênh"
+  },
+  {
+   "en": "Address",
+   "say": "ờ-đrét",
+   "vi": "Địa chỉ"
+  },
+  {
+   "en": "Optocoupler",
+   "say": "óp-tô-cáp-lờ",
+   "vi": "Bộ cách ly quang"
+  },
+  {
+   "en": "Bit",
+   "say": "bít",
+   "vi": "Ô nhớ chỉ chứa 0 hoặc 1"
+  }
+ ],
+ "principle": [
+  "**Ngõ vào số** so điện áp với hai mốc. Ngõ vào 24 V có sẵn trên CPU S7-1200:",
+  {
+   "type": "table",
+   "head": [
+    "Điện áp tới ngõ vào",
+    "PLC hiểu là"
+   ],
+   "rows": [
+    [
+     "Từ 15 V trở lên",
+     "**1**, có tín hiệu"
+    ],
+    [
+     "Từ 5 V trở xuống",
+     "**0**, không có tín hiệu"
+    ],
+    [
+     "Giữa 5 V và 15 V",
+     "Không chắc chắn, lúc được lúc không"
+    ]
+   ]
+  },
+  "Vì vậy dây lỏng, tiếp điểm bẩn làm điện áp tụt xuống vùng giữa sẽ gây lỗi **chập chờn**, rất khó chịu.",
+  "**Ngõ ra số** có hai loại hay gặp:",
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Ưu điểm",
+    "Nhược điểm"
+   ],
+   "rows": [
+    [
+     "**Tranzito** (Transistor)",
+     "Nhanh, không mòn",
+     "Chỉ dùng điện một chiều, dòng nhỏ. Ví dụ 0,5 A mỗi ngõ"
+    ],
+    [
+     "**Rơ-le** (Relay)",
+     "Đóng được cả xoay chiều và một chiều",
+     "Chậm, tiếp điểm mòn dần"
+    ]
+   ]
+  },
+  "**Ngõ vào tương tự** đổi điện áp hoặc dòng điện thành một con số. Trên S7-1200, 0 đến 10 V thành **0 đến 27648**. Con số này do Siemens chọn, hãng khác dùng số khác.",
+  {
+   "type": "note",
+   "text": "Chọn PNP hay NPN phải hợp với kiểu ngõ vào. Xem lại [[bai:HP06-05|bài 06-05]]."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-02-so-do.svg",
+  "caption": "Đổi điện áp thành con số: ngõ vào 0–10 V của Siemens S7-1200",
+  "blocks": [
+   "Điện áp tăng gấp đôi thì con số cũng tăng gấp đôi. Đường thẳng nghĩa là **đều đặn**.",
+   "Dò thử: 5 V nằm giữa 0 và 10, nên con số cũng nằm giữa: 27648 : 2 = **13824**."
+  ]
+ },
+ "example": [
+  "Cảm biến áp suất đo 0 đến 10 bar, đưa ra 0 đến 10 V. PLC S7-1200 đọc được số **13824**. Áp suất là bao nhiêu?",
+  {
+   "type": "formula",
+   "formula": "P = (N : 27648) × Pmax",
+   "where": [
+    "**P** là áp suất cần tìm, đơn vị bar.",
+    "**N** là con số PLC đọc được, ở đây 13824.",
+    "**27648** là con số khi cảm biến đưa ra đủ 10 V.",
+    "**Pmax** là áp suất lớn nhất cảm biến đo được, ở đây 10 bar."
+   ],
+   "calc": "(13824 : 27648) × 10 = 0,5 × 10 = 5 bar."
+  },
+  "Trong chương trình, phép đổi này gọi là **Scaling**, nghĩa là đổi thang đo. Nếu người lập trình gõ nhầm Pmax thành 16, màn hình sẽ hiện 8 bar dù thật ra chỉ có 5 bar.",
+  {
+   "type": "warn",
+   "text": "Màn hình hiện sai không có nghĩa là áp suất an toàn. Luôn đối chiếu đồng hồ cơ trên máy."
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: từ cảm biến tới bit, từ bit tới rơ-le",
+   "diagram": "assets/diagrams/hp09-02-kenh.svg",
+   "steps": [
+    {
+     "title": "Chưa có hàng",
+     "text": "B1 không đưa điện ra. Bit I0.2 bằng 0, đèn tắt. Q0.0 cũng bằng 0.",
+     "on": [],
+     "show": [
+      "show-v0",
+      "show-r0"
+     ]
+    },
+    {
+     "title": "Có hàng",
+     "text": "B1 đưa +24 V vào cực I0.2. LED trong bộ cách ly sáng.",
+     "on": [
+      "b1",
+      "led"
+     ],
+     "show": [
+      "show-v1",
+      "show-r0"
+     ]
+    },
+    {
+     "title": "Bit thành 1",
+     "text": "Phía bên kia nhìn thấy ánh sáng, bit I0.2 đổi thành 1. Chương trình giờ biết là có hàng.",
+     "on": [
+      "bitv"
+     ],
+     "show": [
+      "show-v1",
+      "show-r0"
+     ]
+    },
+    {
+     "title": "Chương trình ra lệnh",
+     "text": "Chương trình ghi 1 vào bit Q0.0.",
+     "on": [
+      "bitr"
+     ],
+     "show": [
+      "show-v1",
+      "show-r1"
+     ]
+    },
+    {
+     "title": "Rơ-le hút",
+     "text": "Công tắc ngõ ra đóng (hình vẽ lúc chưa tác động). +24 V qua Q0.0 tới K1.",
+     "on": [
+      "tran",
+      "k1"
+     ],
+     "show": [
+      "show-v1",
+      "show-r1"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Theo ngõ vào",
+    "look": "Đường cam ở nửa trên và ô \"bit I0.2\".",
+    "choose": "Bước 1 tới 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bit đổi từ 0 thành 1, đèn I0.2 xanh lên.",
+    "ifWrong": "Vẫn thấy = 0 thì bạn đang ở bước 1."
+   },
+   {
+    "do": "Theo ngõ ra",
+    "look": "Nửa dưới của hình.",
+    "choose": "Bước 4 và 5.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bit Q0.0 bằng 1, đường cam chạy tới K1.",
+    "ifWrong": "Nếu nửa dưới chưa có cam thì bấm tiếp."
+   },
+   {
+    "do": "Tính một giá trị analog",
+    "look": "Đồ thị ở mục 8 và công thức ở mục 9.",
+    "choose": "Đề bài: PLC đọc 6912, cảm biến 0–10 bar, 0–10 V.",
+    "press": "Bấm máy tính: 6912 ÷ 27648 × 10 =",
+    "input": "Nhập 6912, 27648 và 10.",
+    "expect": "2,5 bar.",
+    "ifWrong": "Ra 4 là bạn chia ngược. Ra 0,25 là quên nhân 10."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn một thiết bị và nói được nó cần DI, DO, AI hay AO.",
+  "Đổi được con số analog ra đơn vị thật."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Đấu cảm biến áp suất analog vào ngõ vào số",
+   "why": "Cả hai đều là \"ngõ vào\".",
+   "fix": "Ngõ vào số chỉ hiểu 0 và 1. Tín hiệu nhiều mức phải vào kênh analog."
+  },
+  {
+   "wrong": "Nghĩ đèn cảm biến sáng là PLC đã nhận",
+   "why": "Đèn nằm trên cảm biến.",
+   "fix": "Phải xem đèn của **kênh PLC**. Giữa hai nơi còn dây, cầu đấu và loại PNP/NPN."
+  },
+  {
+   "wrong": "Dùng số 27648 cho mọi hãng",
+   "why": "Học trên Siemens rồi nhớ luôn.",
+   "fix": "Mỗi hãng, mỗi module có thang riêng. Tra tài liệu module."
+  }
+ ],
+ "check": [
+  "Xếp loại: nút nhấn, cảm biến nhiệt 0–10 V, van điện từ, lệnh tốc độ biến tần. Đáp án: DI, AI, DO, AO.",
+  "Trả lời: ngõ vào đo được 9 V thì bit là mấy? Đáp án: không chắc chắn, phải tìm chỗ tiếp xúc kém."
+ ],
+ "mnemonic": "**Số thì có/không, tương tự thì nhiều/ít.** I là vào, Q là ra.",
+ "remember": "Đèn kênh PLC sáng mới chắc là PLC đã nhận tín hiệu.",
+ "quiz": [
+  {
+   "q": "Cảm biến áp suất đưa ra 0–10 V cần loại ngõ vào nào?",
+   "options": [
+    "Analog Input",
+    "Digital Input",
+    "Digital Output",
+    "Analog Output"
+   ],
+   "answer": 0,
+   "explain": "Tín hiệu có nhiều mức nên phải dùng kênh tương tự."
+  },
+  {
+   "q": "Trên Siemens S7-1200, Q0.0 là gì?",
+   "options": [
+    "Ngõ ra số",
+    "Ngõ vào số",
+    "Ngõ vào tương tự",
+    "Bộ hẹn giờ"
+   ],
+   "answer": 0,
+   "explain": "Chữ Q là ngõ ra, chữ I là ngõ vào."
+  },
+  {
+   "q": "Ngõ vào 24 V của S7-1200 nhận được 20 V. Bit là mấy?",
+   "options": [
+    "1",
+    "0",
+    "20",
+    "Không xác định"
+   ],
+   "answer": 0,
+   "explain": "Từ 15 V trở lên được hiểu là 1."
+  },
+  {
+   "q": "S7-1200 đọc số 27648 từ kênh 0–10 V. Điện áp là bao nhiêu?",
+   "options": [
+    "10 V",
+    "5 V",
+    "27,6 V",
+    "0 V"
+   ],
+   "answer": 0,
+   "explain": "27648 là con số ứng với mức lớn nhất, 10 V."
+  },
+  {
+   "q": "Bộ cách ly quang dùng để làm gì?",
+   "options": [
+    "Truyền tín hiệu bằng ánh sáng để bảo vệ CPU",
+    "Làm đẹp mặt PLC",
+    "Tăng điện áp lên 380 V",
+    "Đo ánh sáng trong xưởng"
+   ],
+   "answer": 0,
+   "explain": "Phần điện bên ngoài và phần điện tử bên trong không nối trực tiếp."
+  }
+ ],
+ "symbols": [
+  "opto",
+  "pnp",
+  "npn",
+  "cb-quang-3day",
+  "cuon-day"
+ ],
+ "sources": [
+  {
+   "title": "Siemens: thông số S7-1200 (mức 0 và 1 của ngõ vào)",
+   "url": "https://docs.rs-online.com/d0fc/0900766b81134822.pdf"
+  },
+  {
+   "title": "Control.com: ngõ vào tương tự của S7-1200",
+   "url": "https://control.com/technical-articles/siemens-tia-portal-and-s7-1200-tutorial-2-analog-inputs/"
+  }
+ ],
+ "photos": [
+  {
+   "src": "assets/photos/plc-s7-1200.webp",
+   "alt": "PLC Siemens S7-1200 màu xám, bên phải gắn thêm hai khối mở rộng",
+   "caption": "**PLC Siemens S7-1200** gắn thêm hai module ở bên phải để có thêm ngõ vào, ngõ ra.",
+   "credit": "UlrichAAB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+   "w": 800,
+   "h": 570
+  }
+ ]
+}

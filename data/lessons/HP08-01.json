@@ -1,0 +1,405 @@
+{
+ "id": "HP08-01",
+ "title": "Tủ điện công nghiệp và cách bố trí",
+ "minutes": 18,
+ "summary": "Tủ điện xếp thành từng tầng: điện vào ở trên, bộ não ở giữa, cầu đấu ở dưới. Biết tầng nào làm gì thì tìm thiết bị rất nhanh.",
+ "keywords": [
+  "tủ điện",
+  "bố trí",
+  "máng dây",
+  "ray DIN",
+  "control panel",
+  "cabinet",
+  "cầu đấu"
+ ],
+ "goals": [
+  "Kể được các tầng trong một tủ điện và việc của mỗi tầng.",
+  "Chỉ ra được Q0, T1, PLC, KM1, X1 và thanh PE trên hình.",
+  "Biết vì sao dây lớn và dây tín hiệu phải đi riêng."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Hãy nghĩ tới căn bếp gọn gàng: bếp lửa một góc, đồ dễ cháy để xa, dao có chỗ của dao. Ai vào cũng tìm được đồ. **Tủ điện** cũng vậy, mỗi thiết bị có chỗ, và chỗ đó có lý do."
+  },
+  "Tủ điện là hộp kim loại chứa thiết bị cấp điện và điều khiển của máy. Nó làm ba việc:",
+  {
+   "type": "list",
+   "items": [
+    "**Che chắn**: ngăn người chạm vào điện.",
+    "**Bảo vệ thiết bị**: chống bụi, nước, dầu. Độ kín ghi bằng cấp IP, ví dụ IP54.",
+    "**Gom về một chỗ**: dễ tìm, dễ sửa."
+   ]
+  },
+  "Thiết bị được gài lên **ray DIN**. Dây chạy trong **máng nhựa có nắp**. Nhờ vậy tủ nhìn gọn và thay thiết bị nhanh.",
+  {
+   "type": "warn",
+   "text": "Tắt công tắc chính Q0 rồi, **phía trên Q0 vẫn còn điện**. Chỉ người được đào tạo và được giao việc mới mở tủ, sau khi khoá nguồn, treo thẻ và đo xác nhận hết điện."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp08-01-cau-tao.svg",
+  "caption": "Bên trong một tủ điện mẫu",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Vỏ tủ",
+    "desc": "Thép dày, có cửa khoá. Vỏ phải được nối với dây tiếp địa PE."
+   },
+   {
+    "n": 2,
+    "vi": "Công tắc chính Q0",
+    "desc": "Cắt điện cho cả tủ. Tay vặn thường thò ra ngoài cửa và khoá móc được."
+   },
+   {
+    "n": 3,
+    "vi": "Máy cắt nhánh Q1, Q2",
+    "desc": "Mỗi cái bảo vệ một nhánh. Q1 cho động cơ, Q2 cho bộ nguồn."
+   },
+   {
+    "n": 4,
+    "vi": "Bộ nguồn T1",
+    "desc": "Đổi điện lưới thành 24 V một chiều cho phần điều khiển."
+   },
+   {
+    "n": 5,
+    "vi": "PLC",
+    "desc": "Bộ não. Trên bản vẽ này có tên A1. Có hàng đèn nhỏ báo ngõ vào, ngõ ra."
+   },
+   {
+    "n": 6,
+    "vi": "Rơ-le K1, K2, K3",
+    "desc": "Nhận lệnh nhỏ từ PLC, đóng cắt mạch lớn hơn."
+   },
+   {
+    "n": 7,
+    "vi": "Khởi động từ KM1 và rơ-le nhiệt F2",
+    "desc": "Đóng cắt và canh quá tải cho động cơ."
+   },
+   {
+    "n": 8,
+    "vi": "Máng đi dây",
+    "desc": "Ống nhựa vuông có khe và nắp. Dây nằm bên trong."
+   },
+   {
+    "n": 9,
+    "vi": "Ray DIN",
+    "desc": "Thanh kim loại để gài thiết bị. Tháo lắp không cần khoan lỗ."
+   },
+   {
+    "n": 10,
+    "vi": "Cầu đấu X1",
+    "desc": "Nơi dây trong tủ gặp dây ngoài máy. Mỗi cực có số."
+   },
+   {
+    "n": 11,
+    "vi": "Thanh tiếp địa PE",
+    "desc": "Gom các dây vàng sọc xanh lá về một chỗ."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Control panel",
+   "say": "cần-trâu pa-nồ",
+   "vi": "Tủ điện điều khiển"
+  },
+  {
+   "en": "Main switch",
+   "say": "mên xuých",
+   "vi": "Công tắc chính"
+  },
+  {
+   "en": "DIN rail",
+   "say": "đin rêu",
+   "vi": "Ray gài thiết bị"
+  },
+  {
+   "en": "Wire duct",
+   "say": "oai-ờ đắc",
+   "vi": "Máng đi dây"
+  },
+  {
+   "en": "Terminal strip",
+   "say": "tơ-mi-nồ xtríp",
+   "vi": "Dãy cầu đấu dây"
+  },
+  {
+   "en": "Mounting plate",
+   "say": "mao-tinh plết",
+   "vi": "Tấm gắn thiết bị"
+  },
+  {
+   "en": "Cable gland",
+   "say": "kê-bồ glen",
+   "vi": "Ốc siết cáp ở vỏ tủ"
+  }
+ ],
+ "principle": [
+  "Cách xếp chỗ thường dựa vào ba lý do:",
+  {
+   "type": "table",
+   "head": [
+    "Lý do",
+    "Nghĩa là",
+    "Cách bố trí hay gặp"
+   ],
+   "rows": [
+    [
+     "**Nhiệt**",
+     "Khí nóng bay lên cao. Thiết bị nóng quá sẽ hỏng sớm",
+     "Chừa khoảng trống trên và dưới thiết bị toả nhiệt. Không đặt PLC ngay trên biến tần"
+    ],
+    [
+     "**Nhiễu**",
+     "Dây lớn đóng cắt làm dây tín hiệu nằm sát bị \"nghe nhầm\"",
+     "Dây động lực và dây tín hiệu đi máng riêng. Phải cắt nhau thì cắt vuông góc"
+    ],
+    [
+     "**Dễ thao tác**",
+     "Cáp từ máy thường vào từ đáy tủ",
+     "Cầu đấu X1 và thanh PE ở dưới, gần chỗ cáp vào"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Đây là cách làm phổ biến, không phải luật cho mọi tủ. Tủ nhỏ có thể xếp ngang, tủ lớn chia nhiều ngăn. Khoảng hở phải theo tài liệu của từng thiết bị."
+  },
+  "**Tên trên thiết bị giống hệt tên trên bản vẽ.** Bản vẽ ghi KM1 thì trên thiết bị cũng phải có nhãn KM1. Đó là chiếc cầu nối giữa tờ giấy và cái tủ."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp08-01-so-do.svg",
+  "caption": "Bốn vùng thường gặp trong tủ, tính từ trên xuống",
+  "blocks": [
+   "Mỗi màu là một vùng. Đọc từ trên xuống: điện vào, bộ não, thiết bị dòng lớn, rồi tới chỗ nối ra ngoài.",
+   "Khi mở **bản vẽ bố trí tủ** (Layout), hãy tìm bốn vùng này trước, rồi mới tìm từng thiết bị."
+  ]
+ },
+ "example": [
+  "Máy báo \"Mất nguồn 24 V\". Bạn được đứng cạnh kỹ thuật viên và nhìn vào hình bố trí tủ. Tìm theo thứ tự:",
+  {
+   "type": "list",
+   "items": [
+    "Tìm bộ nguồn **T1** ở tầng trên. Đèn \"DC OK\" của nó có sáng không?",
+    "Lần ngược về máy cắt cấp điện cho nó là **Q2**. Cần gạt đang ở trên hay đã rơi xuống?",
+    "Q2 đã nhảy thì có lý do. Kỹ thuật viên tìm chỗ chập **trước khi** đóng lại."
+   ],
+   "ordered": true
+  },
+  "Chỉ nhìn đúng tầng, bạn đã khoanh từ cả tủ xuống còn hai thiết bị."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Bài này chỉ làm trên màn hình và trên giấy.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đi tìm thiết bị trong tủ",
+   "diagram": "assets/diagrams/hp08-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Điện vào",
+     "text": "Điện lưới vào **Q0** trước tiên. Mọi thứ trong tủ đều đi sau nó.",
+     "on": [
+      "q0"
+     ]
+    },
+    {
+     "title": "Chia nhánh",
+     "text": "Sau Q0, điện chia ra **Q1** và **Q2**. Một nhánh chập thì chỉ nhánh đó ngắt.",
+     "on": [
+      "q1",
+      "q2"
+     ]
+    },
+    {
+     "title": "Tạo 24 V",
+     "text": "**T1** lấy điện qua Q2, đổi thành 24 V một chiều.",
+     "on": [
+      "t1"
+     ]
+    },
+    {
+     "title": "Bộ não",
+     "text": "**PLC** dùng 24 V. Nó nhận tín hiệu cảm biến và quyết định.",
+     "on": [
+      "plc"
+     ]
+    },
+    {
+     "title": "Chuyển lệnh",
+     "text": "PLC bật rơ-le **K1**. Rơ-le đưa điện tới cuộn dây khởi động từ.",
+     "on": [
+      "k1"
+     ]
+    },
+    {
+     "title": "Đóng cắt động cơ",
+     "text": "**KM1** đóng, dòng lớn đi qua **F2** ra động cơ.",
+     "on": [
+      "km1",
+      "f2"
+     ]
+    },
+    {
+     "title": "Ra ngoài tủ",
+     "text": "Dây tới cảm biến, nút nhấn và động cơ đi qua cầu đấu **X1**.",
+     "on": [
+      "x1"
+     ]
+    },
+    {
+     "title": "Bảo vệ người",
+     "text": "Vỏ máy và vỏ tủ nối về thanh **PE**. Bình thường nó không mang dòng điện.",
+     "on": [
+      "pe"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đi theo dòng điện",
+    "look": "Thiết bị có màu vàng trong hình tủ.",
+    "choose": "Khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** từ bước 1 tới bước 3.",
+    "input": "Không cần nhập số.",
+    "expect": "Màu vàng đi từ Q0, sang Q1 và Q2, rồi tới T1.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Tìm trước, bấm sau",
+    "look": "Tầng thứ hai và thứ ba của tủ.",
+    "choose": "Tự chỉ tay vào chỗ bạn nghĩ là PLC, K1 và KM1.",
+    "press": "Bấm **Bước tiếp** để kiểm tra từng cái.",
+    "input": "Không cần nhập số.",
+    "expect": "Chỗ bạn chỉ trùng với ô sáng.",
+    "ifWrong": "Chỉ nhầm thì đọc lại bảng chú thích ở mục 5 rồi bấm **Lùi**."
+   },
+   {
+    "do": "Vẽ lại tủ",
+    "look": "Cả hình tủ.",
+    "choose": "Lấy một tờ giấy, vẽ khung chữ nhật và chia 4 tầng.",
+    "press": "Không cần bấm nút.",
+    "input": "Ghi tên thiết bị vào từng tầng.",
+    "expect": "Tầng 1: Q0, Q1, Q2, T1. Tầng 2: PLC, K1. Tầng 3: KM1, F2. Tầng 4: X1, PE.",
+    "ifWrong": "Thiếu thiết bị nào thì chạy lại mô phỏng."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn hình tủ và gọi tên được 11 bộ phận.",
+  "Nói được vì sao cầu đấu hay nằm dưới, và vì sao dây lớn đi riêng."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ tắt Q0 là cả tủ hết điện",
+   "why": "Đèn và màn hình đều tắt.",
+   "fix": "Dây vào phía trên Q0 vẫn có điện. Dây màu cam cũng có thể có điện từ nguồn khác."
+  },
+  {
+   "wrong": "Nhét thêm dây tín hiệu vào máng dây động lực",
+   "why": "Thấy còn chỗ trống.",
+   "fix": "Đi máng riêng. Tín hiệu nằm sát dây lớn dễ chập chờn, rất khó tìm lỗi."
+  },
+  {
+   "wrong": "Mở cửa tủ cho mát",
+   "why": "Tủ báo nóng.",
+   "fix": "Mở cửa làm bụi, dầu lọt vào và người dễ chạm điện. Hãy kiểm tra quạt và tấm lọc bụi."
+  }
+ ],
+ "check": [
+  "Che bảng chú thích, chỉ vào hình và đọc tên từng số.",
+  "Trả lời: T1 mất điện thì những gì tắt theo? Đáp án: mọi thứ dùng 24 V như PLC, cảm biến, rơ-le."
+ ],
+ "mnemonic": "**Trên vào, giữa nghĩ, dưới ra.** Điện vào ở trên, PLC ở giữa, dây ra máy ở dưới.",
+ "remember": "Tên trên thiết bị phải giống tên trên bản vẽ.",
+ "quiz": [
+  {
+   "q": "Cầu đấu X1 thường nằm ở đâu trong tủ?",
+   "options": [
+    "Phía dưới, gần chỗ cáp đi vào",
+    "Trên cùng, cạnh công tắc chính",
+    "Bên trong PLC",
+    "Ngoài cửa tủ"
+   ],
+   "answer": 0,
+   "explain": "Cáp từ máy thường vào từ đáy tủ nên đặt cầu đấu gần đó cho gọn."
+  },
+  {
+   "q": "Vì sao dây động lực và dây tín hiệu nên đi máng riêng?",
+   "options": [
+    "Để tín hiệu không bị nhiễu từ dây lớn",
+    "Để tủ nặng hơn",
+    "Vì dây tín hiệu nóng hơn",
+    "Để đỡ tốn dây"
+   ],
+   "answer": 0,
+   "explain": "Dòng lớn đóng cắt tạo nhiễu sang dây nằm sát bên."
+  },
+  {
+   "q": "Đã tắt Q0. Chỗ nào chắc chắn vẫn có thể còn điện lưới?",
+   "options": [
+    "Các cực phía trên Q0",
+    "Ngõ ra 24 V của T1",
+    "Cuộn dây KM1",
+    "Đèn trên PLC"
+   ],
+   "answer": 0,
+   "explain": "Phía trên Q0 nối thẳng với nguồn cấp, Q0 không cắt được phần này."
+  },
+  {
+   "q": "PLC, cảm biến và rơ-le cùng tắt, nhưng đèn báo có điện lưới vẫn sáng. Nghi chỗ nào trước?",
+   "options": [
+    "Q2 và bộ nguồn T1",
+    "Động cơ M1",
+    "Rơ-le nhiệt F2",
+    "Thanh PE"
+   ],
+   "answer": 0,
+   "explain": "Các thiết bị đó cùng dùng 24 V, nên nghi chỗ tạo ra 24 V."
+  },
+  {
+   "q": "Ray DIN dùng để làm gì?",
+   "options": [
+    "Gài thiết bị vào tủ",
+    "Dẫn điện 24 V",
+    "Làm mát động cơ",
+    "Đánh số dây"
+   ],
+   "answer": 0,
+   "explain": "Đó là thanh kim loại để gài thiết bị, không phải đường cấp điện."
+  }
+ ],
+ "symbols": [
+  "w-dien",
+  "m-ngat-dien",
+  "cau-dau",
+  "pe",
+  "cb"
+ ],
+ "sources": [
+  {
+   "title": "DigiKey: thiết kế tủ điều khiển công nghiệp",
+   "url": "https://www.digikey.com/en/articles/how-to-design-industrial-control-panels-for-space-efficiency-safety"
+  },
+  {
+   "title": "iewc: tách riêng đường dây trong tủ",
+   "url": "https://www.iewc.com/resources/technical-guide/control-panel-cable-routing-and-separation"
+  }
+ ],
+ "photos": [
+  {
+   "src": "assets/photos/trong-tu-dien.webp",
+   "alt": "Bên trong tủ điện: ba thiết bị đóng cắt có nút ON, OFF, nhiều dây điện và máng nhựa",
+   "caption": "**Bên trong một tủ điện thật.** Dây chạy trong máng nhựa có khe, thiết bị xếp thành hàng. Chỉ xem ảnh, không tự mở tủ.",
+   "credit": "Bridgeland Copyright",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Typical_contents_of_a_control_panel_for_automated_equipment.jpg",
+   "w": 800,
+   "h": 600
+  }
+ ]
+}

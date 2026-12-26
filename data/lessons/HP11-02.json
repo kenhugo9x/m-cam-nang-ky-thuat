@@ -368,6 +368,17 @@
    "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dai-thang.webp",
+   "alt": "Bộ truyền nhiều dây đai thang nối bánh đai nhỏ trên động cơ với bánh đai lớn",
+   "caption": "**Nhiều dây đai thang chạy song song.** Bánh nhỏ ở động cơ kéo bánh lớn, nên bánh lớn quay chậm hơn. Ảnh để lộ dây đai, khi chạy phải có tấm che.",
+   "credit": "Three-quarter-ten",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Multiple-V-belt_drive_001.jpg",
+   "w": 675,
+   "h": 900
+  }
+ ]
 }

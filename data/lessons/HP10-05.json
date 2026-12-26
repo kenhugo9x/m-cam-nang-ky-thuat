@@ -525,6 +525,17 @@
    "url": "https://qelectrotech.org/"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/hmi-op77b.webp",
+   "alt": "Màn hình vận hành Siemens OP77B có phím số, phím mũi tên, phím ACK màu vàng và ENTER màu xanh",
+   "caption": "**HMI loại phím bấm** Siemens OP77B. Phím vàng **ACK** là xác nhận cảnh báo, phím xanh **ENTER** là nhập. HMI đời mới thường là màn hình cảm ứng.",
+   "credit": "Alf van Beem",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siemens_Operator_Panel_OP77B,_voorkant.JPG",
+   "w": 751,
+   "h": 900
+  }
+ ]
 }

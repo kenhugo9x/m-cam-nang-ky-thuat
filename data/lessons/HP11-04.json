@@ -394,6 +394,17 @@
    "title": "Kiến thức chi tiết máy phổ thông: tỉ số truyền, bước dẫn. Số trong bài đã được tính lại"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/vit-me-bi.webp",
+   "alt": "Hai trục vít me bi có đai ốc ở giữa, hai ảnh nhỏ phóng to đai ốc và các viên bi",
+   "caption": "**Hai trục vít me bi.** Khối ở giữa mỗi trục là đai ốc. Ảnh nhỏ cho thấy các viên bi chạy trong rãnh.",
+   "credit": "Glenn McKechnie (Graibeard)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BallScrews-with-detail-insets.jpg",
+   "w": 800,
+   "h": 484
+  }
+ ]
 }

@@ -405,6 +405,17 @@
    "url": "https://qelectrotech.org/"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dong-co-buoc.webp",
+   "alt": "Động cơ bước thân vuông màu đen bạc, có trục ngắn và bốn dây màu",
+   "caption": "**Động cơ bước** cỡ Nema 17, có bốn dây. Động cơ servo công nghiệp thường dài hơn và có thêm cáp encoder.",
+   "credit": "oomlout",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg",
+   "w": 800,
+   "h": 533
+  }
+ ]
 }

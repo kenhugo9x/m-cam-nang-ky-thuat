@@ -1,0 +1,536 @@
+{
+ "id": "HP09-04",
+ "title": "Ladder Diagram: ngôn ngữ bậc thang",
+ "minutes": 30,
+ "summary": "Ladder vẽ chương trình giống sơ đồ rơ-le: tiếp điểm là điều kiện, cuộn dây là kết quả. Đây là ngôn ngữ gặp nhiều nhất trong nhà máy.",
+ "keywords": [
+  "ladder",
+  "LAD",
+  "LD",
+  "bậc thang",
+  "tiếp điểm",
+  "TON",
+  "SET",
+  "RESET",
+  "CTU",
+  "tự giữ"
+ ],
+ "goals": [
+  "Đọc được một mạch Ladder: điều kiện bên trái, kết quả bên phải.",
+  "Biết tên Anh, nghĩa Việt và việc của 9 lệnh cơ bản.",
+  "Giải thích được vì sao nút dừng NC lại dùng tiếp điểm thường mở trong chương trình."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Hãy nghĩ tới con đường có nhiều cây cầu. Cầu nào cũng hạ xuống thì xe qua được, tới nhà và bật đèn. Một cầu nhấc lên là xe đứng lại. Trong Ladder, **tiếp điểm là cây cầu**, **cuộn dây là ngọn đèn** cuối đường."
+  },
+  "Đọc Ladder rất giống đọc sơ đồ điện nằm ngang:",
+  {
+   "type": "list",
+   "items": [
+    "Hai vạch đứng hai bên là **thanh nguồn**.",
+    "Mỗi hàng ngang là một **mạch** (Siemens gọi là Network).",
+    "Tiếp điểm nối tiếp nghĩa là **VÀ**: phải đủ hết.",
+    "Tiếp điểm song song nghĩa là **HOẶC**: có một là được."
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Chỗ người mới hay nhầm nhất: tiếp điểm trong Ladder **không phải công tắc thật**. Nó là một câu hỏi về bit."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Ký hiệu",
+    "Câu hỏi",
+    "Thông khi"
+   ],
+   "rows": [
+    [
+     "**‑‑| |‑‑** thường mở",
+     "Bit này có bằng 1 không?",
+     "Bit = 1"
+    ],
+    [
+     "**‑‑|/|‑‑** thường đóng",
+     "Bit này có bằng 0 không?",
+     "Bit = 0"
+    ]
+   ]
+  },
+  "Ví dụ trong bài viết theo **Siemens S7-1200, phần mềm TIA Portal**. Cách viết của Mitsubishi và Omron ở [[bai:HP09-07|bài 09-07]]."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-04-cau-tao.svg",
+  "caption": "Mạch chạy, dừng băng tải viết bằng Ladder",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Thanh nguồn trái",
+    "desc": "Chỗ bắt đầu. Tưởng tượng điện luôn có sẵn ở đây."
+   },
+   {
+    "n": 2,
+    "vi": "Tiếp điểm Start, I0.0",
+    "desc": "Nút chạy S1. Nhấn thì bit bằng 1, tiếp điểm thông."
+   },
+   {
+    "n": 3,
+    "vi": "Tiếp điểm tự giữ Bang_tai, Q0.0",
+    "desc": "Song song với Start. Băng tải đang chạy thì nhánh này thông."
+   },
+   {
+    "n": 4,
+    "vi": "Tiếp điểm Stop_NC, I0.1",
+    "desc": "Nút dừng S0 loại NC. Chưa nhấn thì bit đã bằng 1 nên thông."
+   },
+   {
+    "n": 5,
+    "vi": "Cuộn dây Bang_tai, Q0.0",
+    "desc": "Kết quả. Đường thông tới đây thì Q0.0 bằng 1."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Ladder Diagram (LD, LAD)",
+   "say": "lát-đờ đai-ờ-gram",
+   "vi": "Sơ đồ bậc thang"
+  },
+  {
+   "en": "Network / Rung",
+   "say": "nét-uớc / răng",
+   "vi": "Một mạch, một bậc thang"
+  },
+  {
+   "en": "Normally open contact",
+   "say": "no-mơ-li âu-pần con-tác",
+   "vi": "Tiếp điểm thường mở"
+  },
+  {
+   "en": "Normally closed contact",
+   "say": "no-mơ-li clâu-zd con-tác",
+   "vi": "Tiếp điểm thường đóng"
+  },
+  {
+   "en": "Coil",
+   "say": "coi-ồ",
+   "vi": "Cuộn dây, ngõ ra của mạch"
+  },
+  {
+   "en": "Tag",
+   "say": "tác",
+   "vi": "Tên đặt cho một địa chỉ"
+  },
+  {
+   "en": "Timer",
+   "say": "tai-mờ",
+   "vi": "Bộ hẹn giờ"
+  },
+  {
+   "en": "Counter",
+   "say": "cao-tờ",
+   "vi": "Bộ đếm"
+  },
+  {
+   "en": "Rising edge",
+   "say": "rai-dinh ét-chờ",
+   "vi": "Cạnh lên, lúc đổi từ 0 sang 1"
+  }
+ ],
+ "principle": [
+  "**Chín lệnh cơ bản** (tên lệnh theo TIA Portal, dòng S7-1200):",
+  {
+   "type": "table",
+   "head": [
+    "Lệnh, tên tiếng Anh",
+    "Nghĩa và chức năng",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "**‑‑| |‑‑** Normally open contact",
+     "Tiếp điểm thường mở: thông khi bit = 1",
+     "Hỏi \"đang nhấn Start?\""
+    ],
+    [
+     "**‑‑|/|‑‑** Normally closed contact",
+     "Tiếp điểm thường đóng: thông khi bit = 0",
+     "Hỏi \"không có lỗi?\""
+    ],
+    [
+     "**‑‑( )‑‑** Assignment",
+     "Gán: ghi kết quả của mạch vào bit",
+     "Bật băng tải Q0.0"
+    ],
+    [
+     "**‑‑(S)‑‑** Set output",
+     "Đặt lên 1 và giữ, dù mạch đã tắt",
+     "Nhớ là đã có lỗi"
+    ],
+    [
+     "**‑‑(R)‑‑** Reset output",
+     "Xoá về 0",
+     "Nút Reset xoá lỗi"
+    ],
+    [
+     "**‑‑|P|‑‑** Scan operand for positive signal edge",
+     "Bắt cạnh lên: thông đúng một vòng quét",
+     "Mỗi lần nhấn chỉ tính một"
+    ],
+    [
+     "**TON** Generate on-delay",
+     "Đóng trễ: đủ thời gian PT thì Q = 1",
+     "Có hàng đủ 3 giây mới chạy"
+    ],
+    [
+     "**TOF** Generate off-delay",
+     "Ngắt trễ: mất tín hiệu rồi chờ PT mới tắt",
+     "Quạt chạy thêm 30 giây"
+    ],
+    [
+     "**CTU** Count up",
+     "Đếm lên: đủ số PV thì Q = 1",
+     "Đủ 10 sản phẩm thì báo đầy thùng"
+    ]
+   ]
+  },
+  "**Bốn chân của TON**: **IN** là tín hiệu bắt đầu, **PT** (Preset Time) là thời gian đặt, viết T#3s là 3 giây. **Q** là kết quả, **ET** (Elapsed Time) là thời gian đã trôi qua. IN tắt giữa chừng thì ET về 0, đếm lại từ đầu.",
+  "**Đọc mạch ở mục 4:** nếu (Start = 1 **hoặc** Bang_tai = 1) **và** Stop_NC = 1 thì Bang_tai = 1.",
+  {
+   "type": "note",
+   "text": "Đây chính là mạch tự giữ bạn đã học ở [[bai:HP04-04|bài khởi động từ]], chỉ khác là nằm trong chương trình."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-04-so-do.svg",
+  "caption": "Nút dừng NC: dây thật và tiếp điểm trong chương trình",
+  "blocks": [
+   "**Không nhấn**: nút NC đang nối, 24 V vào I0.1, bit = **1**. Tiếp điểm thường mở thông, máy được phép chạy.",
+   "**Nhấn**: nút hở, bit = **0**. Tiếp điểm không thông, máy dừng.",
+   "Dây tới nút bị **đứt** thì bit cũng bằng 0, máy cũng dừng. Đó là lý do nút dừng luôn chọn loại NC.",
+   {
+    "type": "warn",
+    "text": "Nút dừng **khẩn cấp** không được chỉ dựa vào chương trình PLC thường. Nó phải đi qua mạch an toàn riêng, ví dụ rơ-le an toàn hoặc PLC an toàn. Không bao giờ nối tắt hay bỏ qua mạch này."
+   }
+  ]
+ },
+ "example": [
+  "Yêu cầu: \"Có hàng đủ 3 giây thì bật đèn báo\". Người lập trình suy nghĩ:",
+  {
+   "type": "list",
+   "items": [
+    "Điều kiện: cảm biến B1, địa chỉ I0.2, đặt tên Co_hang.",
+    "Cần chờ, nên dùng **TON** với PT = T#3s.",
+    "Kết quả: đèn P1, địa chỉ Q0.1.",
+    "Mạch: tiếp điểm Co_hang nối vào IN của TON, Q của TON nối tới cuộn dây Q0.1."
+   ],
+   "ordered": true
+  },
+  "Hàng chỉ lướt qua 1 giây thì TON chưa đủ giờ, đèn không sáng. Nhờ vậy lọc được tín hiệu thoáng qua."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [],
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: chương trình băng tải và đèn báo",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy (NO)",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng (NC)",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "B1",
+     "label": "Có hàng",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "S1"
+     ],
+     "out": {
+      "id": "I0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "!S0"
+     ],
+     "out": {
+      "id": "I0.1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      {
+       "or": [
+        [
+         "I0.0"
+        ],
+        [
+         "Q0.0"
+        ]
+       ]
+      },
+      "I0.1"
+     ],
+     "out": {
+      "id": "Q0.0",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "B1"
+     ],
+     "out": {
+      "id": "T1",
+      "type": "ton",
+      "ms": 3000
+     }
+    },
+    {
+     "in": [
+      "T1"
+     ],
+     "out": {
+      "id": "Q0.1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "I0.0",
+    "I0.1",
+    "Q0.0",
+    "T1",
+    "Q0.1"
+   ],
+   "labels": {
+    "I0.0": {
+     "text": "Bit nút chạy",
+     "on": "1",
+     "off": "0"
+    },
+    "I0.1": {
+     "text": "Bit nút dừng",
+     "on": "1",
+     "off": "0"
+    },
+    "Q0.0": {
+     "text": "Băng tải",
+     "on": "CHẠY",
+     "off": "DỪNG"
+    },
+    "T1": {
+     "text": "TON 3 giây",
+     "on": "ĐỦ GIỜ",
+     "off": "CHƯA"
+    },
+    "Q0.1": {
+     "text": "Đèn báo",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Giữ S1. I0.0 = 1, băng tải chạy.",
+     "state": {
+      "S1": true,
+      "Q0.0": true
+     }
+    },
+    {
+     "text": "Thả S1. Băng tải **vẫn chạy** nhờ tự giữ.",
+     "state": {
+      "S1": false,
+      "S0": false,
+      "Q0.0": true
+     }
+    },
+    {
+     "text": "Giữ S0. I0.1 về 0, băng tải dừng.",
+     "state": {
+      "S0": true,
+      "I0.1": false,
+      "Q0.0": false
+     }
+    },
+    {
+     "text": "Thả S0, rồi gạt B1 và chờ đủ 3 giây. Đèn sáng.",
+     "state": {
+      "S0": false,
+      "B1": true,
+      "Q0.1": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đọc sơ đồ trước khi bấm",
+    "look": "Năm hàng trong khung mô phỏng, tính từ trên xuống.",
+    "choose": "Hai hàng đầu là **dây thật** từ nút tới ngõ vào. Ba hàng dưới là **chương trình**.",
+    "press": "Chưa bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "I0.1 đang bằng 1 dù chưa ai nhấn, vì S0 là nút NC.",
+    "ifWrong": "I0.1 bằng 0 thì ngón tay đang chạm vào nút S0."
+   },
+   {
+    "do": "Chạy và tự giữ",
+    "look": "Hàng thứ ba và dòng \"Q0.0: Băng tải\".",
+    "choose": "Nút S1 màu xanh.",
+    "press": "Giữ S1 một giây rồi thả ra.",
+    "input": "Không cần nhập số.",
+    "expect": "Q0.0 CHẠY. Sau khi thả, đường cam đi qua tiếp điểm Q0.0 ở nhánh dưới.",
+    "ifWrong": "Thả ra mà dừng thì bạn đã chạm S0. Nhấn lại S1."
+   },
+   {
+    "do": "Dừng",
+    "look": "Dòng \"I0.1: Bit nút dừng\".",
+    "choose": "Nút S0 màu đỏ.",
+    "press": "Giữ S0, nhìn, rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "Lúc giữ, I0.1 về 0 và băng tải DỪNG. Thả ra vẫn DỪNG.",
+    "ifWrong": "Băng tải chạy lại thì bạn vừa chạm S1."
+   },
+   {
+    "do": "Thử hẹn giờ",
+    "look": "Dòng \"T1\" và \"Q0.1\".",
+    "choose": "Công tắc B1.",
+    "press": "Gạt B1, đếm thầm tới 3.",
+    "input": "Không cần nhập. Thời gian 3 giây đã đặt sẵn trong mô phỏng.",
+    "expect": "Sau 3 giây T1 báo ĐỦ GIỜ, đèn SÁNG. Gạt B1 về thì tắt ngay.",
+    "ifWrong": "Đèn không sáng thì B1 đã bị gạt về trước khi đủ 3 giây."
+   }
+  ]
+ },
+ "expected": [
+  "Đọc to được một mạch Ladder bằng câu \"nếu... và... thì...\".",
+  "Dùng được TON để tạo độ trễ trên giấy."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nút dừng NC mà lại vẽ tiếp điểm thường đóng --|/|--",
+   "why": "Nghĩ \"NC ngoài thì NC trong\".",
+   "fix": "Nút NC chưa nhấn thì bit đã là 1. Muốn thông lúc bình thường phải dùng tiếp điểm **thường mở**."
+  },
+  {
+   "wrong": "Quên lệnh Reset cho bit đã Set",
+   "why": "Tưởng thả nút thì bit tự về 0.",
+   "fix": "Đã dùng (S) thì phải có (R) ở đâu đó cho cùng một bit."
+  },
+  {
+   "wrong": "Nghĩ TON cộng dồn thời gian",
+   "why": "Bật 2 giây, tắt, bật 1 giây, tưởng đủ 3.",
+   "fix": "TON đếm lại từ 0 mỗi khi IN tắt. Muốn cộng dồn, Siemens có lệnh TONR."
+  }
+ ],
+ "check": [
+  "Đọc mạch: --| Tay |----|/| Loi |----( Quat )--. Đáp án: bật chế độ tay và không có lỗi thì quạt chạy.",
+  "Trả lời: dây tới nút dừng NC bị đứt, băng tải thế nào? Đáp án: dừng, vì I0.1 bằng 0."
+ ],
+ "mnemonic": "**Nối tiếp là VÀ, song song là HOẶC.** Tiếp điểm hỏi, cuộn dây trả lời.",
+ "remember": "Nút dừng NC ngoài thật thì trong Ladder dùng tiếp điểm thường mở.",
+ "quiz": [
+  {
+   "q": "Tiếp điểm --| |-- có địa chỉ I0.2 thông khi nào?",
+   "options": [
+    "Bit I0.2 bằng 1",
+    "Bit I0.2 bằng 0",
+    "Luôn luôn",
+    "Chỉ khi PLC dừng"
+   ],
+   "answer": 0,
+   "explain": "Tiếp điểm thường mở hỏi \"bit có bằng 1 không?\"."
+  },
+  {
+   "q": "Hai tiếp điểm A và B vẽ song song. Mạch thông khi nào?",
+   "options": [
+    "A hoặc B bằng 1",
+    "Phải cả A và B bằng 1",
+    "Cả hai bằng 0",
+    "Không bao giờ"
+   ],
+   "answer": 0,
+   "explain": "Song song là HOẶC, có một nhánh thông là đủ."
+  },
+  {
+   "q": "Nút dừng NC đấu vào I0.1, chưa ai nhấn. Bit I0.1 là mấy?",
+   "options": [
+    "1",
+    "0",
+    "Không xác định",
+    "24"
+   ],
+   "answer": 0,
+   "explain": "Nút NC đang nối mạch nên 24 V có ở ngõ vào."
+  },
+  {
+   "q": "TON có PT = T#5s. IN bật được 4 giây rồi tắt. Q thế nào?",
+   "options": [
+    "Vẫn bằng 0",
+    "Bằng 1 sau 1 giây nữa",
+    "Bằng 1 ngay",
+    "Nhấp nháy"
+   ],
+   "answer": 0,
+   "explain": "Chưa đủ 5 giây mà IN đã tắt nên Q không lên 1, thời gian về 0."
+  },
+  {
+   "q": "Lệnh --(S)-- khác --( )-- ở điểm nào?",
+   "options": [
+    "Bật rồi giữ nguyên cho tới khi có Reset",
+    "Chạy nhanh hơn",
+    "Chỉ dùng cho ngõ vào",
+    "Đảo ngược kết quả"
+   ],
+   "answer": 0,
+   "explain": "Assignment tắt ngay khi mạch tắt, Set thì giữ."
+  }
+ ],
+ "symbols": [
+  "ld-no",
+  "ld-nc",
+  "ld-out",
+  "ld-s",
+  "ld-r",
+  "ld-p"
+ ],
+ "sources": [
+  {
+   "title": "Siemens: TON, STEP 7 V20",
+   "url": "https://docs.tia.siemens.cloud/r/en-us/v20/fbd-s7-1200-s7-1500/timer-operations-s7-1200-s7-1500/ton-generate-on-delay-s7-1200-s7-1500"
+  },
+  {
+   "title": "Siemens: bảng so sánh lệnh S7-300/400/1200/1500",
+   "url": "https://cache.industry.siemens.com/dl/files/648/109797648/att_1067421/v1/s71500_compare_table_en.pdf"
+  },
+  {
+   "title": "Siemens: Getting Started with S7-1200 (11/2009)",
+   "url": "https://cache.industry.siemens.com/dl/files/875/39644875/att_76194/v1/s71200_getting_started_en-US_en-US.pdf"
+  },
+  {
+   "title": "Vì sao nút Stop đấu thường đóng",
+   "url": "https://coddy.tech/learn/plc/first_rungs/why_stop_is_wired_nc"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật đã kiểm tra giấy phép. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

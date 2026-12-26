@@ -1,0 +1,500 @@
+{
+ "id": "HP09-06",
+ "title": "Structured Text",
+ "minutes": 28,
+ "summary": "Structured Text viết chương trình bằng chữ, gần giống câu \"nếu... thì...\". Rất gọn khi phải tính toán và xử lý nhiều trường hợp.",
+ "keywords": [
+  "ST",
+  "SCL",
+  "structured text",
+  "IF",
+  "CASE",
+  "TON",
+  "gán",
+  "biến",
+  "BOOL",
+  "TIME"
+ ],
+ "goals": [
+  "Đọc hiểu được một chương trình ST ngắn.",
+  "Biết dấu := là gán và dấu = là so sánh.",
+  "Biết ý nghĩa của IF, ELSIF, ELSE, CASE và cách gọi TON."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Mẹ để lại tờ giấy: \"Nếu trời mưa thì cất quần áo, không thì tưới cây.\" Bạn đọc và làm theo từng dòng. **Structured Text** là tờ giấy như vậy, viết cho PLC."
+  },
+  "**Structured Text (ST)** nghĩa là **văn bản có cấu trúc**. Siemens gọi ngôn ngữ này là **SCL**.",
+  "Vài quy tắc viết:",
+  {
+   "type": "list",
+   "items": [
+    "Dấu **:=** là **gán**: lấy kết quả bên phải bỏ vào ô nhớ bên trái.",
+    "Mỗi câu kết thúc bằng dấu chấm phẩy **;**",
+    "Có IF thì phải có **END_IF;**",
+    "Chữ nằm giữa (* và *) là lời ghi chú, PLC bỏ qua."
+   ]
+  },
+  "**Biến** là ô nhớ có tên. Khi khai báo phải nói nó chứa loại gì:",
+  {
+   "type": "table",
+   "head": [
+    "Kiểu",
+    "Nghĩa",
+    "Ví dụ giá trị"
+   ],
+   "rows": [
+    [
+     "BOOL",
+     "Có hoặc không",
+     "TRUE, FALSE"
+    ],
+    [
+     "INT",
+     "Số nguyên",
+     "125"
+    ],
+    [
+     "REAL",
+     "Số có phần lẻ",
+     "4.5 (dùng dấu chấm)"
+    ],
+    [
+     "TIME",
+     "Thời gian",
+     "T#3s, T#500ms"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "TRUE là 1, FALSE là 0. Bài này dùng cú pháp chuẩn **IEC 61131-3**. Tên lệnh phải giữ nguyên tiếng Anh, không dịch khi gõ vào phần mềm."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-06-cau-tao.svg",
+  "caption": "Một chương trình ST hoàn chỉnh theo IEC 61131-3",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Khai báo biến",
+    "desc": "Từ VAR tới END_VAR. Báo trước tên và kiểu của từng ô nhớ."
+   },
+   {
+    "n": 2,
+    "vi": "Khai báo bộ hẹn giờ",
+    "desc": "T1 là một khối TON. Mỗi bộ hẹn giờ cần một tên riêng."
+   },
+   {
+    "n": 3,
+    "vi": "Câu gán",
+    "desc": "Mạch chạy, dừng: (Start hoặc đang chạy) và Stop_NC."
+   },
+   {
+    "n": 4,
+    "vi": "Gọi TON",
+    "desc": "Đưa tín hiệu Co_hang vào IN, đặt thời gian PT là 3 giây."
+   },
+   {
+    "n": 5,
+    "vi": "Câu IF",
+    "desc": "Hỏi: T1 đã đủ giờ chưa? T1.Q là đầu ra Q của T1."
+   },
+   {
+    "n": 6,
+    "vi": "Việc phải làm",
+    "desc": "Đúng thì làm dòng sau THEN, sai thì làm dòng sau ELSE."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Structured Text (ST)",
+   "say": "xtrắc-chờ tếch",
+   "vi": "Văn bản có cấu trúc"
+  },
+  {
+   "en": "Variable",
+   "say": "ve-ri-ờ-bồ",
+   "vi": "Biến"
+  },
+  {
+   "en": "Assignment",
+   "say": "ờ-xai-mần",
+   "vi": "Phép gán"
+  },
+  {
+   "en": "Statement",
+   "say": "xtết-mần",
+   "vi": "Câu lệnh"
+  },
+  {
+   "en": "Condition",
+   "say": "cần-đi-sần",
+   "vi": "Điều kiện"
+  },
+  {
+   "en": "TRUE / FALSE",
+   "say": "tru / phon",
+   "vi": "Đúng / sai"
+  },
+  {
+   "en": "Comment",
+   "say": "com-mần",
+   "vi": "Ghi chú"
+  }
+ ],
+ "principle": [
+  "**Các lệnh hay gặp:**",
+  {
+   "type": "table",
+   "head": [
+    "Lệnh",
+    "Nghĩa và chức năng",
+    "Ví dụ"
+   ],
+   "rows": [
+    [
+     "**:=** (Assignment)",
+     "Gán: bỏ kết quả vào biến",
+     "Den := TRUE;"
+    ],
+    [
+     "**AND, OR, NOT**",
+     "Và, hoặc, không: ghép điều kiện",
+     "A AND NOT B"
+    ],
+    [
+     "**IF … THEN … END_IF;**",
+     "Nếu … thì …: làm khi điều kiện đúng",
+     "IF Nong THEN Quat := TRUE; END_IF;"
+    ],
+    [
+     "**ELSIF**",
+     "Nếu không, mà lại …: thêm trường hợp",
+     "ELSIF Ap_suat > 7.0 THEN"
+    ],
+    [
+     "**ELSE**",
+     "Còn lại: khi không điều kiện nào đúng",
+     "ELSE Den := FALSE;"
+    ],
+    [
+     "**CASE … OF … END_CASE;**",
+     "Tuỳ trường hợp: chọn việc theo một con số",
+     "CASE Buoc OF 1: … 2: …"
+    ],
+    [
+     "**=, <>, >, <, >=, <=**",
+     "So sánh: cho ra TRUE hoặc FALSE. <> là khác nhau",
+     "Dem >= 10"
+    ]
+   ]
+  },
+  "**Gọi bộ hẹn giờ** gồm hai phần: gọi khối, rồi lấy kết quả.",
+  {
+   "type": "list",
+   "items": [
+    "T1(IN := Co_hang, PT := T#3s); là cho T1 chạy.",
+    "T1.Q là hỏi T1 đã đủ giờ chưa. Dấu chấm nghĩa là \"của\": Q **của** T1."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Dòng gọi T1 phải được chạy **mỗi vòng quét**. Đặt nó bên trong IF thì lúc IF sai, bộ hẹn giờ không được cập nhật và chạy sai."
+  },
+  "**CASE rất hợp với máy chạy theo bước.** Biến Buoc giữ số bước hiện tại, mỗi bước chờ một điều kiện rồi đổi Buoc sang số mới. Đó là cách viết của [[bai:HP01-04|chu trình tự động]]."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-06-so-do.svg",
+  "caption": "Cùng một mạch, ba ngôn ngữ",
+  "blocks": [
+   "Cả ba đều nói: (Start **hoặc** Bang_tai) **và** Stop_NC thì Bang_tai.",
+   "Dấu ngoặc trong ST thay cho nhánh song song trong Ladder. Bỏ ngoặc là đổi nghĩa, vì **AND được tính trước OR**."
+  ]
+ },
+ "example": [
+  "Máy ép chia áp suất ra ba mức, ghi vào biến Muc: 1 là thấp, 2 là vừa, 3 là cao. Viết bằng IF, đọc như tiếng nói:",
+  {
+   "type": "table",
+   "head": [
+    "Dòng ST",
+    "Đọc là"
+   ],
+   "rows": [
+    [
+     "IF Ap_suat < 4.0 THEN",
+     "Nếu áp suất dưới 4"
+    ],
+    [
+     "  Muc := 1;",
+     "thì là mức thấp"
+    ],
+    [
+     "ELSIF Ap_suat > 7.0 THEN",
+     "Nếu không, mà áp suất trên 7"
+    ],
+    [
+     "  Muc := 3;",
+     "thì là mức cao"
+    ],
+    [
+     "ELSE",
+     "Còn lại, tức từ 4 tới 7"
+    ],
+    [
+     "  Muc := 2;",
+     "là mức vừa"
+    ],
+    [
+     "END_IF;",
+     "hết câu nếu"
+    ]
+   ]
+  },
+  "Áp suất 3,2 thì Muc = 1. Áp suất 5 thì Muc = 2. PLC xét từ trên xuống, gặp điều kiện đúng đầu tiên là làm rồi nhảy tới END_IF.",
+  "Làm việc này bằng Ladder cũng được, nhưng khi có mười mức thì ST ngắn hơn nhiều."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: PLC đọc từng dòng",
+   "diagram": "assets/diagrams/hp09-06-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Nhấn Start",
+     "text": "Dòng 1 và 2: (TRUE OR FALSE) AND TRUE cho ra TRUE. Bang_tai thành TRUE.",
+     "on": [
+      "d1"
+     ],
+     "show": [
+      "show-a1",
+      "show-b1",
+      "show-d0",
+      "show-e0",
+      "show-f1",
+      "show-h0"
+     ]
+    },
+    {
+     "title": "Thả Start",
+     "text": "(FALSE OR **TRUE**) AND TRUE vẫn là TRUE. Bang_tai tự giữ.",
+     "on": [
+      "d1"
+     ],
+     "show": [
+      "show-a0",
+      "show-b1",
+      "show-d0",
+      "show-e0",
+      "show-f1",
+      "show-h0"
+     ]
+    },
+    {
+     "title": "Có hàng",
+     "text": "Dòng 3: Co_hang là TRUE nên T1 bắt đầu đếm. Chưa đủ 3 giây nên T1.Q vẫn FALSE.",
+     "on": [
+      "d2"
+     ],
+     "show": [
+      "show-a0",
+      "show-b1",
+      "show-d1",
+      "show-e0",
+      "show-f1",
+      "show-h0"
+     ]
+    },
+    {
+     "title": "Chưa đủ giờ",
+     "text": "Dòng 4 hỏi T1.Q, đang FALSE. PLC nhảy xuống ELSE, làm dòng 7: đèn tắt.",
+     "on": [
+      "d3",
+      "d5"
+     ],
+     "show": [
+      "show-a0",
+      "show-b1",
+      "show-d1",
+      "show-e0",
+      "show-f1",
+      "show-h0"
+     ]
+    },
+    {
+     "title": "Đủ 3 giây",
+     "text": "T1.Q thành TRUE. PLC làm dòng 5: Den := TRUE. Đèn sáng.",
+     "on": [
+      "d3",
+      "d4"
+     ],
+     "show": [
+      "show-a0",
+      "show-b1",
+      "show-d1",
+      "show-e1",
+      "show-f1",
+      "show-h1"
+     ]
+    },
+    {
+     "title": "Nhấn nút dừng",
+     "text": "Stop_NC là FALSE. (FALSE OR TRUE) AND FALSE cho ra FALSE. Băng tải dừng. Đèn vẫn sáng vì hàng còn đó.",
+     "on": [
+      "d1"
+     ],
+     "show": [
+      "show-a0",
+      "show-b0",
+      "show-d1",
+      "show-e1",
+      "show-f0",
+      "show-h1"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tính câu gán bằng tay",
+    "look": "Dòng 1, 2 và ba chấm Start, Stop_NC, Bang_tai.",
+    "choose": "Bước 1 và 2.",
+    "press": "Tự tính ra giấy, rồi bấm **Bước tiếp**.",
+    "input": "Viết: (FALSE OR TRUE) AND TRUE.",
+    "expect": "Trong ngoặc tính trước, rồi mới AND với Stop_NC. Cả hai bước đều ra TRUE.",
+    "ifWrong": "Ra FALSE ở bước 2 là quên rằng Bang_tai đang TRUE."
+   },
+   {
+    "do": "Theo nhánh IF",
+    "look": "Dòng nào đang có nền vàng.",
+    "choose": "Bước 4 và 5.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 4 vàng dòng 4 và 7. Bước 5 vàng dòng 4 và 5. Không bao giờ chạy cả hai nhánh.",
+    "ifWrong": "Chưa thấy nền vàng thì chờ hình tải xong."
+   },
+   {
+    "do": "Tự viết một câu",
+    "look": "Đề bài: có lỗi thì còi kêu, không thì còi im. Tên biến: Loi, Coi.",
+    "choose": "Dùng IF hoặc viết một câu gán.",
+    "press": "Không cần bấm nút.",
+    "input": "Viết ra giấy, đủ dấu := và ;",
+    "expect": "Coi := Loi; hoặc IF Loi THEN Coi := TRUE; ELSE Coi := FALSE; END_IF;",
+    "ifWrong": "Thiếu dấu chấm phẩy hoặc thiếu END_IF là phần mềm báo lỗi."
+   }
+  ]
+ },
+ "expected": [
+  "Đọc được chương trình ở mục 4 thành tiếng Việt.",
+  "Viết được một câu IF đúng cú pháp trên giấy."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Viết = thay cho :=",
+   "why": "Toán ở trường dùng dấu bằng.",
+   "fix": "Gán dùng **:=**. Dấu = chỉ để so sánh trong điều kiện."
+  },
+  {
+   "wrong": "Bỏ dấu ngoặc khi có cả OR và AND",
+   "why": "Nghĩ PLC đọc từ trái sang.",
+   "fix": "AND được tính trước OR. Start OR Bang_tai AND Stop_NC sẽ khiến Start chạy được cả khi đang nhấn dừng."
+  },
+  {
+   "wrong": "Đặt lệnh gọi TON trong IF",
+   "why": "Muốn chỉ đếm khi cần.",
+   "fix": "Gọi TON mỗi vòng, đưa điều kiện vào chân IN."
+  }
+ ],
+ "check": [
+  "Dịch sang tiếng Việt: IF Dem >= 10 THEN Day_thung := TRUE; END_IF;",
+  "Trả lời: câu trên, khi Dem xuống lại 3 thì Day_thung là gì? Đáp án: vẫn TRUE, vì không có dòng nào đưa nó về FALSE."
+ ],
+ "mnemonic": "**:= là bỏ vào, = là hỏi. IF mở thì END_IF đóng.**",
+ "remember": "Trong ST, AND tính trước OR, nên phải dùng ngoặc.",
+ "quiz": [
+  {
+   "q": "Dấu := nghĩa là gì?",
+   "options": [
+    "Lấy kết quả bên phải bỏ vào biến bên trái",
+    "So sánh hai bên có bằng nhau không",
+    "Kết thúc câu",
+    "Ghi chú"
+   ],
+   "answer": 0,
+   "explain": "So sánh bằng nhau thì dùng dấu = đứng một mình."
+  },
+  {
+   "q": "T#500ms là gì?",
+   "options": [
+    "Thời gian 500 mili giây",
+    "Bộ hẹn giờ số 500",
+    "500 phút",
+    "Nhiệt độ 500 độ"
+   ],
+   "answer": 0,
+   "explain": "T# mở đầu một giá trị kiểu TIME."
+  },
+  {
+   "q": "(FALSE OR TRUE) AND FALSE bằng gì?",
+   "options": [
+    "FALSE",
+    "TRUE",
+    "Lỗi cú pháp",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "Trong ngoặc ra TRUE, rồi TRUE AND FALSE ra FALSE."
+  },
+  {
+   "q": "T1.Q trong chương trình nghĩa là gì?",
+   "options": [
+    "Đầu ra Q của bộ hẹn giờ T1",
+    "Thời gian đặt của T1",
+    "Tên một ngõ ra PLC",
+    "T1 nhân với Q"
+   ],
+   "answer": 0,
+   "explain": "Dấu chấm đọc là \"của\". Q bằng TRUE khi đủ giờ."
+  },
+  {
+   "q": "Siemens gọi Structured Text là gì?",
+   "options": [
+    "SCL",
+    "LAD",
+    "FBD",
+    "HMI"
+   ],
+   "answer": 0,
+   "explain": "SCL là tên của Siemens cho ngôn ngữ dạng văn bản này."
+  }
+ ],
+ "symbols": [
+  "ld-no",
+  "ld-out"
+ ],
+ "sources": [
+  {
+   "title": "OpenPLC: ví dụ Structured Text",
+   "url": "https://edge.autonomylogic.com/docs/openplc-editor/programming-languages/structured-text/st-examples"
+  },
+  {
+   "title": "Các khối chuẩn của IEC 61131-3 (tóm tắt)",
+   "url": "https://johannespettersson80.github.io/trust-platform/reference/specifications/08-standard-function-blocks/"
+  },
+  {
+   "title": "Cách gọi TON trong SCL",
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/siemens-scl-iec-timer-ton-db-variable-wiring-and-syntax"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật đã kiểm tra giấy phép. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

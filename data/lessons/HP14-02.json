@@ -415,6 +415,17 @@
    "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/galvo.webp",
+   "alt": "Hai động cơ nhỏ màu đen, mỗi trục gắn một gương mỏng, đặt cạnh bộ phát laser",
+   "caption": "**Hai gương quét (galvo)**, mỗi gương gắn trên một động cơ nhỏ. Ảnh chụp trong máy chiếu laser, đầu khắc laser dùng cùng nguyên lý nhưng được đóng kín.",
+   "credit": "Autopilot",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laser_galvo.jpg",
+   "w": 800,
+   "h": 593
+  }
+ ]
 }

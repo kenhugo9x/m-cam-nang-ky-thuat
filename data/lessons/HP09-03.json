@@ -1,0 +1,381 @@
+{
+ "id": "HP09-03",
+ "title": "PLC hoạt động: vòng quét Scan Cycle",
+ "minutes": 20,
+ "summary": "PLC không nhìn mọi thứ cùng lúc. Nó đọc ngõ vào, chạy chương trình từ trên xuống, ghi ngõ ra, rồi quay lại từ đầu.",
+ "keywords": [
+  "scan cycle",
+  "vòng quét",
+  "scan time",
+  "process image",
+  "ảnh ngõ vào",
+  "watchdog"
+ ],
+ "goals": [
+  "Kể đúng thứ tự một vòng quét.",
+  "Hiểu \"ảnh ngõ vào\" là gì và vì sao cần nó.",
+  "Giải thích được vì sao tín hiệu quá ngắn có thể bị bỏ sót."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bảo vệ đi tuần: đi một vòng ghi sổ các cửa, về phòng đọc sổ và quyết định, rồi đi khoá những cửa cần khoá. Xong lại đi vòng mới. Có ai mở rồi đóng cửa **đúng lúc** bảo vệ đang ở phòng, bảo vệ không biết."
+  },
+  "Mỗi vòng như vậy của PLC gọi là **vòng quét** (Scan Cycle). Thời gian đi hết một vòng là **thời gian quét** (Scan time), thường từ vài mili giây tới vài chục mili giây.",
+  {
+   "type": "note",
+   "text": "1 mili giây (ms) là một phần nghìn giây. Vòng quét 10 ms thì mỗi giây PLC đi được 1000 : 10 = **100 vòng**."
+  },
+  "PLC không đọc thẳng cực dây mỗi khi cần. Đầu vòng, nó **chụp ảnh** tất cả ngõ vào, cất vào bộ nhớ. Suốt vòng đó chương trình chỉ nhìn tấm ảnh. Kết quả cũng ghi vào một tấm ảnh ngõ ra trước, rồi mới đưa ra cực dây một lượt."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp09-03-cau-tao.svg",
+  "caption": "Các việc trong một vòng quét",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đọc ngõ vào thật",
+    "desc": "Xem cực nào có điện, tất cả cùng một lúc."
+   },
+   {
+    "n": 2,
+    "vi": "Ảnh ngõ vào",
+    "desc": "Bảng 0 và 1 vừa chụp. Không đổi cho tới vòng sau."
+   },
+   {
+    "n": 3,
+    "vi": "Chạy chương trình",
+    "desc": "Từ mạch đầu tiên xuống mạch cuối cùng."
+   },
+   {
+    "n": 4,
+    "vi": "Ảnh ngõ ra",
+    "desc": "Kết quả được ghi tạm vào đây."
+   },
+   {
+    "n": 5,
+    "vi": "Ghi ra ngõ ra thật",
+    "desc": "Đưa cả bảng ra cực dây, rơ-le và van mới đổi."
+   },
+   {
+    "n": 6,
+    "vi": "Việc nội bộ",
+    "desc": "Tự kiểm tra, trao đổi với máy tính và màn hình HMI."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Scan cycle",
+   "say": "xờ-can xai-cồ",
+   "vi": "Vòng quét"
+  },
+  {
+   "en": "Scan time",
+   "say": "xờ-can tham",
+   "vi": "Thời gian quét"
+  },
+  {
+   "en": "Process image",
+   "say": "prâu-xét i-mịt",
+   "vi": "Ảnh ngõ vào, ngõ ra"
+  },
+  {
+   "en": "Execute",
+   "say": "éc-xi-kiút",
+   "vi": "Chạy, thực hiện"
+  },
+  {
+   "en": "Update",
+   "say": "ắp-đết",
+   "vi": "Cập nhật"
+  },
+  {
+   "en": "Watchdog",
+   "say": "goát-đóc",
+   "vi": "Bộ canh thời gian quét"
+  }
+ ],
+ "principle": [
+  "Vì sao phải chụp ảnh? Để trong một vòng, mọi dòng chương trình thấy **cùng một sự thật**. Nếu cảm biến đổi giữa chừng, dòng trên thấy có hàng mà dòng dưới thấy không có, máy sẽ làm lung tung.",
+  "**Chương trình chạy từ trên xuống.** Hệ quả rất quan trọng: nếu hai mạch cùng ghi vào một ngõ ra, **mạch nằm dưới thắng**.",
+  {
+   "type": "table",
+   "head": [
+    "Mạch",
+    "Kết quả ghi vào Q0.0"
+   ],
+   "rows": [
+    [
+     "Mạch 3: có hàng thì bật",
+     "1"
+    ],
+    [
+     "Mạch 8: chế độ tay thì bật (đang không ở chế độ tay)",
+     "0, **đè lên** số 1"
+    ],
+    [
+     "Ngõ ra thật",
+     "0, máy không chạy"
+    ]
+   ]
+  },
+  "Lỗi này gọi là **cuộn dây trùng** (Double coil). Mỗi ngõ ra chỉ nên có **một** cuộn dây thường trong cả chương trình.",
+  "**Độ trễ.** Nút vừa nhấn ngay sau lúc PLC đọc thì phải chờ vòng sau. Vì vậy từ lúc nhấn tới lúc ngõ ra đổi có thể mất gần 2 vòng quét, cộng thêm thời gian lọc của ngõ vào.",
+  "**Watchdog** là bộ canh giờ. Vòng quét dài quá giới hạn cài sẵn, PLC báo lỗi và có thể tự dừng.",
+  {
+   "type": "note",
+   "text": "Tài liệu các hãng kể thứ tự hơi khác. Siemens S7-1200 kể từ việc ghi ngõ ra trước, rồi đọc ngõ vào, chạy chương trình. Omron CP1E kể: việc nội bộ, chương trình, cập nhật ngõ vào ra. Vì là vòng tròn nên cách nghĩ vẫn như nhau."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp09-03-so-do.svg",
+  "caption": "PLC chỉ nhìn ngõ vào tại các vạch xanh dương",
+  "blocks": [
+   "Đường cam là tín hiệu thật. Đường xanh lá là điều PLC thấy.",
+   "Nhấn lâu: PLC thấy, chỉ trễ một chút. Xung ngắn nằm gọn giữa hai vạch: PLC **không thấy gì cả**."
+  ]
+ },
+ "example": [
+  "Cảm biến đếm sản phẩm trên băng tải nhanh. Mỗi sản phẩm che cảm biến 4 ms. Vòng quét của PLC là 10 ms.",
+  {
+   "type": "list",
+   "items": [
+    "4 ms ngắn hơn 10 ms, nên có sản phẩm đi qua lọt giữa hai lần đọc.",
+    "Số đếm bị **thiếu**, lúc thiếu ít lúc thiếu nhiều. Cảm biến không hỏng.",
+    "Cách xử lý của người lập trình: dùng ngõ vào đếm nhanh (High-speed counter) có sẵn trên PLC, nó đếm riêng, không chờ vòng quét."
+   ]
+  },
+  "Cách nhớ: tín hiệu phải kéo dài **hơn một vòng quét** thì mới chắc chắn được thấy."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Chỉ làm trên màn hình. Không nạp thử chương trình, không ép tín hiệu trên máy thật: máy có thể chuyển động bất ngờ.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đi hết hai vòng quét",
+   "diagram": "assets/diagrams/hp09-03-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Vòng 1: đọc ngõ vào",
+     "text": "S1 chưa nhấn. Ảnh ngõ vào ghi S1 = 0.",
+     "on": [
+      "doc",
+      "ai"
+     ],
+     "show": [
+      "show-i0",
+      "show-q0"
+     ]
+    },
+    {
+     "title": "Vòng 1: chạy chương trình",
+     "text": "Người vận hành **vừa nhấn S1**. Nhưng ảnh vẫn ghi S1 = 0, nên chương trình tính K1 = 0.",
+     "on": [
+      "ct"
+     ],
+     "show": [
+      "show-i0",
+      "show-q0"
+     ]
+    },
+    {
+     "title": "Vòng 1: ghi ngõ ra",
+     "text": "K1 vẫn tắt dù tay đang nhấn nút.",
+     "on": [
+      "aq",
+      "ghi"
+     ],
+     "show": [
+      "show-i0",
+      "show-q0"
+     ]
+    },
+    {
+     "title": "Vòng 2: đọc lại",
+     "text": "Bây giờ PLC mới thấy. Ảnh ngõ vào đổi thành S1 = 1.",
+     "on": [
+      "doc",
+      "ai"
+     ],
+     "show": [
+      "show-i1",
+      "show-q0"
+     ]
+    },
+    {
+     "title": "Vòng 2: chạy chương trình",
+     "text": "Chương trình thấy S1 = 1, ghi K1 = 1 vào ảnh ngõ ra. Rơ-le thật **chưa** hút.",
+     "on": [
+      "ct",
+      "aq"
+     ],
+     "show": [
+      "show-i1",
+      "show-q1"
+     ]
+    },
+    {
+     "title": "Vòng 2: ghi ngõ ra",
+     "text": "Ảnh ngõ ra được đưa ra cực dây. K1 hút.",
+     "on": [
+      "ghi"
+     ],
+     "show": [
+      "show-i1",
+      "show-q1"
+     ]
+    },
+    {
+     "title": "Việc nội bộ",
+     "text": "PLC tự kiểm tra, trao đổi với HMI, rồi quay lại đầu vòng.",
+     "on": [
+      "nb"
+     ],
+     "show": [
+      "show-i1",
+      "show-q1"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm chỗ bị trễ",
+    "look": "Nhãn \"S1\" phía trên ô Ảnh ngõ vào.",
+    "choose": "Bước 1 tới 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Tay đã nhấn ở bước 2 nhưng nhãn vẫn là S1 = 0.",
+    "ifWrong": "Thấy S1 = 1 thì bạn đã sang vòng 2."
+   },
+   {
+    "do": "Xem lúc ngõ ra đổi",
+    "look": "Nhãn \"K1\" và ô \"GHI ra ngõ ra thật\".",
+    "choose": "Bước 4 tới 6.",
+    "press": "Bấm **Bước tiếp** ba lần.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 = 1 xuất hiện ở bước 5, nhưng tới bước 6 rơ-le mới hút.",
+    "ifWrong": "Chưa thấy khác nhau thì bấm **Lùi** và đọc lại dòng chữ."
+   },
+   {
+    "do": "Tính số vòng",
+    "look": "Đề bài: thời gian quét 20 ms.",
+    "choose": "Tính số vòng trong 1 giây.",
+    "press": "Bấm máy tính: 1000 ÷ 20 =",
+    "input": "Nhập 1000 và 20.",
+    "expect": "50 vòng mỗi giây.",
+    "ifWrong": "Ra 0,02 là bạn chia ngược."
+   }
+  ]
+ },
+ "expected": [
+  "Kể được thứ tự: đọc, chạy, ghi, việc nội bộ.",
+  "Giải thích được vì sao đếm thiếu khi vật chạy quá nhanh."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ các mạch chạy cùng một lúc",
+   "why": "Mạch rơ-le thật đúng là chạy cùng lúc.",
+   "fix": "Trong PLC, mạch trên tính trước, mạch dưới tính sau."
+  },
+  {
+   "wrong": "Dùng cùng một ngõ ra ở hai mạch",
+   "why": "Muốn hai điều kiện đều bật được.",
+   "fix": "Gộp hai điều kiện vào **một** mạch bằng nhánh song song."
+  },
+  {
+   "wrong": "Đổ cho cảm biến khi đếm thiếu",
+   "why": "Đèn cảm biến vẫn nháy đủ.",
+   "fix": "So thời gian che cảm biến với thời gian quét trước đã."
+  }
+ ],
+ "check": [
+  "Vẽ vòng tròn 4 việc, không nhìn hình.",
+  "Trả lời: xung dài 3 ms, vòng quét 8 ms. PLC có chắc thấy không? Đáp án: không chắc, vì xung ngắn hơn một vòng."
+ ],
+ "mnemonic": "**Đọc, chạy, ghi, rồi quay lại.** Mạch dưới đè mạch trên.",
+ "remember": "Tín hiệu ngắn hơn một vòng quét có thể bị bỏ sót.",
+ "quiz": [
+  {
+   "q": "Thứ tự đúng của một vòng quét?",
+   "options": [
+    "Đọc ngõ vào, chạy chương trình, ghi ngõ ra",
+    "Ghi ngõ ra, tắt máy, đọc ngõ vào",
+    "Chạy chương trình từ dưới lên",
+    "Làm mọi việc cùng lúc"
+   ],
+   "answer": 0,
+   "explain": "Đọc trước để có dữ liệu, chạy để ra kết quả, rồi mới ghi ra ngoài."
+  },
+  {
+   "q": "Đang chạy chương trình thì cảm biến đổi trạng thái. Trong vòng đó, chương trình thấy gì?",
+   "options": [
+    "Vẫn giá trị cũ trong ảnh ngõ vào",
+    "Giá trị mới ngay lập tức",
+    "Lỗi và dừng",
+    "Cả hai giá trị"
+   ],
+   "answer": 0,
+   "explain": "Ảnh ngõ vào giữ nguyên tới lần đọc sau."
+  },
+  {
+   "q": "Mạch 2 ghi Q0.0 = 1, mạch 9 ghi Q0.0 = 0. Ngõ ra thật thế nào?",
+   "options": [
+    "Tắt, vì mạch 9 chạy sau",
+    "Bật, vì mạch 2 chạy trước",
+    "Nhấp nháy",
+    "PLC tự chọn ngẫu nhiên"
+   ],
+   "answer": 0,
+   "explain": "Kết quả ghi sau đè lên kết quả ghi trước."
+  },
+  {
+   "q": "Vòng quét 10 ms. Tín hiệu nào chắc chắn được thấy?",
+   "options": [
+    "Tín hiệu dài 25 ms",
+    "Tín hiệu dài 2 ms",
+    "Tín hiệu dài 5 ms",
+    "Không tín hiệu nào"
+   ],
+   "answer": 0,
+   "explain": "Phải dài hơn một vòng quét mới chắc chắn trúng lúc đọc."
+  },
+  {
+   "q": "Watchdog dùng để làm gì?",
+   "options": [
+    "Canh vòng quét không được dài quá giới hạn",
+    "Canh trộm trong xưởng",
+    "Đếm sản phẩm",
+    "Đo điện áp"
+   ],
+   "answer": 0,
+   "explain": "Quá giới hạn thì PLC báo lỗi để máy không chạy mất kiểm soát."
+  }
+ ],
+ "symbols": [
+  "nut-nhan",
+  "cuon-day"
+ ],
+ "sources": [
+  {
+   "title": "Siemens SCE 031-100: lập trình FC, từ TIA Portal V14 SP1",
+   "url": "https://www.automation.siemens.com/sce-static/learning-training-documents/tia-portal/basics-programming-s7-1200/sce-031-100-fc-programming-s7-1200-r1709-en.docx"
+  },
+  {
+   "title": "Siemens: S7-1200 Easy Book",
+   "url": "https://cache.industry.siemens.com/dl/files/145/39710145/att_5787/v1/s71200_easy_book_en-US_en-US.pdf"
+  },
+  {
+   "title": "Omron: CP1E Software User's Manual (W480)",
+   "url": "https://files.omron.eu/downloads/latest/manual/en/w480_cp1e_users_manual_en.pdf?v=1"
+  },
+  {
+   "title": "Mitsubishi: Your First PLC, FX3G và GX Works2 (JY997D22101)",
+   "url": "https://fa-alarm.mitsubishielectric.co.jp/fa/service-support/global/satellite/pdf/jy997d22101f.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật đã kiểm tra giấy phép. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

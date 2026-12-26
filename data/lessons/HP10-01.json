@@ -388,6 +388,17 @@
    "url": "https://qelectrotech.org/"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/bien-tan-nho.webp",
+   "alt": "Biến tần nhỏ màu xám đã tháo nắp, màn hình số đỏ hiện 60.0, có nút FUNC, RUN, STOP/RESET",
+   "caption": "**Biến tần nhỏ** đã tháo nắp. Màn hình đang hiện 60.0. Hàng ốc phía dưới là nơi đấu dây, chỉ thợ điện mở khi đã khoá nguồn và chờ xả hết điện.",
+   "credit": "C J Cowie",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Small_variable-frequency_drive.jpg",
+   "w": 784,
+   "h": 900
+  }
+ ]
 }

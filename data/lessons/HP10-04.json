@@ -400,6 +400,17 @@
    "url": "https://qelectrotech.org/"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/encoder.webp",
+   "alt": "Encoder hình trụ màu đen, trục kim loại ở mặt trước, bên cạnh là chỗ siết cáp",
+   "caption": "**Encoder có trục.** Trục này nối với trục máy, quay theo máy. Dây tín hiệu đi ra ở bên trái.",
+   "credit": "Joao Paulo Chagas",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rotary_encoder.jpg",
+   "w": 800,
+   "h": 603
+  }
+ ]
 }

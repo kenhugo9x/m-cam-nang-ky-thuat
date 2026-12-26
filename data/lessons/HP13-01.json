@@ -444,6 +444,28 @@
    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.217"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/may-ep-thuy-luc.webp",
+   "alt": "Máy ép thủy lực màu xanh, bên phải là tủ điều khiển có nút dừng khẩn cấp màu đỏ",
+   "caption": "**Máy ép thủy lực** dùng để ép nhựa, bên phải là tủ điều khiển.",
+   "credit": "Cjp24",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hydraulic_press.jpg",
+   "w": 800,
+   "h": 829
+  },
+  {
+   "src": "assets/photos/may-ep-servo.webp",
+   "alt": "Máy ép lớn màu trắng và xanh dương, có màn hình trên tay treo và trụ nút bấm màu đỏ",
+   "caption": "**Máy ép thủy lực dùng động cơ servo** 440 tấn. Loại này kết hợp dầu ép và servo, khác với máy ép servo dùng vít me.",
+   "credit": "Sam D. Wilbur",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HD2-440_ton_Servo_Hydraulic_Press.jpg",
+   "w": 691,
+   "h": 900
+  }
+ ]
 }

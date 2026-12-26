@@ -1,0 +1,424 @@
+{
+ "id": "HP08-04",
+ "title": "Sơ đồ nguyên lý và sơ đồ đấu nối",
+ "minutes": 22,
+ "summary": "Sơ đồ nguyên lý cho biết mạch chạy thế nào. Sơ đồ đấu nối cho biết dây nào cắm vào đâu. Tìm lỗi phải dùng cả hai.",
+ "keywords": [
+  "sơ đồ nguyên lý",
+  "sơ đồ đấu nối",
+  "schematic",
+  "wiring diagram",
+  "circuit diagram",
+  "bản vẽ"
+ ],
+ "goals": [
+  "Phân biệt được hai loại sơ đồ ngay khi nhìn.",
+  "Biết lúc nào dùng loại nào.",
+  "Tìm được cùng một sợi dây trên cả hai bản vẽ."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bản đồ tàu điện vẽ các ga thẳng hàng, dễ hiểu nhưng không đúng khoảng cách thật. Bản đồ đường phố vẽ đúng vị trí từng ngôi nhà nhưng rối. **Sơ đồ nguyên lý** là bản đồ tàu điện. **Sơ đồ đấu nối** là bản đồ đường phố."
+  },
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Sơ đồ nguyên lý",
+    "Sơ đồ đấu nối"
+   ],
+   "rows": [
+    [
+     "Trả lời câu hỏi",
+     "Mạch chạy thế nào?",
+     "Dây nào cắm vào đâu?"
+    ],
+    [
+     "Thiết bị",
+     "Tách ra từng phần, đặt chỗ nào dễ hiểu",
+     "Vẽ nguyên một khối, gần đúng chỗ thật"
+    ],
+    [
+     "Ví dụ KM1",
+     "Cuộn dây một nơi, tiếp điểm một nơi",
+     "Một ô KM1 có đủ các chân"
+    ],
+    [
+     "Dùng khi",
+     "Suy nghĩ tìm lỗi",
+     "Đi dây, thay thiết bị, tìm đúng chân"
+    ]
+   ]
+  },
+  "Hai bản vẽ nói về **cùng một mạch**. Chúng nối với nhau bằng **tên thiết bị, số chân và số dây**.",
+  {
+   "type": "note",
+   "text": "Tên tiếng Anh dễ lẫn: **Schematic** hoặc **Circuit diagram** là sơ đồ nguyên lý. **Wiring diagram** hoặc **Connection diagram** là sơ đồ đấu nối. Nhiều nhà máy gọi chung là \"bản vẽ điện\", nên hãy nhìn cách vẽ để nhận ra."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp08-04-cau-tao.svg",
+  "caption": "Sơ đồ đấu nối của mạch chạy, dừng",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Rơ-le nhiệt F2",
+    "desc": "Vẽ một ô, chỉ ghi các chân có dùng: 95, 96."
+   },
+   {
+    "n": 2,
+    "vi": "Khởi động từ KM1",
+    "desc": "Cuộn dây A1, A2 và tiếp điểm phụ 13, 14 nằm chung một ô."
+   },
+   {
+    "n": 3,
+    "vi": "Cầu đấu X1",
+    "desc": "Dây từ trong tủ ra cửa đi qua đây."
+   },
+   {
+    "n": 4,
+    "vi": "Nút dừng S0",
+    "desc": "Nút đỏ trên cửa tủ, dùng chân 21-22."
+   },
+   {
+    "n": 5,
+    "vi": "Nút chạy S1",
+    "desc": "Nút xanh trên cửa tủ, dùng chân 13-14."
+   },
+   {
+    "n": 6,
+    "vi": "Số dây",
+    "desc": "102 trong tủ và 102 ngoài cửa là cùng một điểm điện."
+   },
+   {
+    "n": 7,
+    "vi": "Khung đứt nét",
+    "desc": "Cho biết thiết bị nằm ở đâu: trong tủ hay trên cửa."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Schematic diagram",
+   "say": "xki-ma-tích đai-ờ-gram",
+   "vi": "Sơ đồ nguyên lý"
+  },
+  {
+   "en": "Wiring diagram",
+   "say": "oai-ờ-rinh đai-ờ-gram",
+   "vi": "Sơ đồ đấu nối"
+  },
+  {
+   "en": "Terminal diagram",
+   "say": "tơ-mi-nồ đai-ờ-gram",
+   "vi": "Bảng đấu cầu đấu dây"
+  },
+  {
+   "en": "Layout drawing",
+   "say": "lây-ao đro-inh",
+   "vi": "Bản vẽ bố trí"
+  },
+  {
+   "en": "Parts list",
+   "say": "pát lít",
+   "vi": "Bảng kê thiết bị"
+  },
+  {
+   "en": "Designation",
+   "say": "đe-dích-nây-sần",
+   "vi": "Tên, mã thiết bị"
+  }
+ ],
+ "principle": [
+  "Một bộ bản vẽ máy thường có nhiều loại trang, mỗi trang một việc:",
+  {
+   "type": "table",
+   "head": [
+    "Trang",
+    "Cho biết"
+   ],
+   "rows": [
+    [
+     "Trang bìa, mục lục",
+     "Tên máy, có những trang nào"
+    ],
+    [
+     "Giải thích ký hiệu",
+     "Bản vẽ này dùng ký hiệu, cách đặt tên nào"
+    ],
+    [
+     "Bố trí tủ (Layout)",
+     "Thiết bị nằm ở đâu"
+    ],
+    [
+     "**Sơ đồ nguyên lý**",
+     "Mạch chạy thế nào"
+    ],
+    [
+     "**Sơ đồ đấu nối, bảng cầu đấu**",
+     "Dây nào vào cực nào"
+    ],
+    [
+     "Bảng kê thiết bị",
+     "Hãng, mã hàng để mua thay thế"
+    ]
+   ]
+  },
+  "Trên bản vẽ đời mới, tên thiết bị có thể có dấu đứng trước, theo IEC 81346:",
+  {
+   "type": "list",
+   "items": [
+    "**=** là chức năng, ví dụ =CONV1 là cụm băng tải 1.",
+    "**+** là vị trí, ví dụ +TU1 là tủ số 1.",
+    "**-** là thiết bị, ví dụ -K1 là rơ-le K1."
+   ]
+  },
+  "Vậy **=CONV1+TU1-K1** đọc là: rơ-le K1, đặt ở tủ 1, thuộc băng tải 1. Bản vẽ nhỏ thường bỏ bớt, chỉ ghi K1.",
+  "**Bảng cầu đấu** là dạng gọn của sơ đồ đấu nối:",
+  {
+   "type": "table",
+   "head": [
+    "Phía trong tủ",
+    "Cực X1",
+    "Phía ngoài",
+    "Số dây"
+   ],
+   "rows": [
+    [
+     "F2:96",
+     "1",
+     "S0:21",
+     "102"
+    ],
+    [
+     "KM1:13",
+     "2",
+     "S0:22 và S1:13",
+     "103"
+    ],
+    [
+     "KM1:14 và KM1:A1",
+     "3",
+     "S1:14",
+     "104"
+    ]
+   ]
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp08-04-so-do.svg",
+  "caption": "Cùng mạch đó, vẽ kiểu nguyên lý",
+  "blocks": [
+   "Đối chiếu với hình đấu nối ở mục 4. Ở đây cuộn dây KM1 và tiếp điểm KM1 13-14 vẽ **tách rời**.",
+   "Dễ thấy ngay: S0 nối tiếp, S1 song song với KM1. Nhìn hình đấu nối thì rất khó nhận ra điều này.",
+   "Nhưng hình này không cho biết S0 nằm trên cửa tủ, cũng không cho biết dây đi qua X1."
+  ]
+ },
+ "example": [
+  "Nhấn S1 máy không chạy. Kỹ thuật viên dùng hai bản vẽ như sau:",
+  {
+   "type": "list",
+   "items": [
+    "**Nguyên lý**: cuộn dây KM1 cần dây 104 có điện. 104 lấy từ 103 qua S1, 103 lấy từ 102 qua S0.",
+    "Suy nghĩ: phải kiểm tra 102 có tới S0 không.",
+    "**Đấu nối**: dây 102 đi từ tủ ra cửa qua cầu đấu **X1:1**, tới chân S0:21.",
+    "Kết quả: X1:1 có điện mà S0:21 trên cửa không có. Vậy dây từ tủ ra cửa bị đứt, hay gặp ở chỗ bản lề vì cửa mở ra đóng vào nhiều lần."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "warn",
+   "text": "Việc đo điện trong ví dụ do kỹ thuật viên được đào tạo làm. Bài này chỉ học cách suy luận trên giấy."
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Bài này chỉ làm trên màn hình và trên giấy.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một sợi dây, hai bản vẽ",
+   "diagram": "assets/diagrams/hp08-04-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Dây 101",
+     "text": "Trên: từ +24 V tới F2. Dưới: vào chân 95 của ô F2.",
+     "on": [],
+     "show": [
+      "show-nl101",
+      "show-dn101"
+     ]
+    },
+    {
+     "title": "Dây 102",
+     "text": "Trên: một đoạn ngắn giữa F2 và S0. Dưới: sợi dây thật đi từ F2:96, qua X1:1, ra cửa tới S0:21.",
+     "on": [],
+     "show": [
+      "show-nl102",
+      "show-dn102"
+     ]
+    },
+    {
+     "title": "Dây 103",
+     "text": "Trên: một điểm rẽ nhánh. Dưới: đi qua X1:2, tới KM1:13, S0:22 và S1:13.",
+     "on": [],
+     "show": [
+      "show-nl103",
+      "show-dn103"
+     ]
+    },
+    {
+     "title": "Dây 104",
+     "text": "Trên: sau S1 và tiếp điểm KM1. Dưới: qua X1:3, rồi vào cả chân 14 và A1 của KM1.",
+     "on": [],
+     "show": [
+      "show-nl104",
+      "show-dn104"
+     ]
+    },
+    {
+     "title": "Dây 100",
+     "text": "Từ A2 về 0 V. Sợi này chỉ nằm trong tủ, không ra cửa.",
+     "on": [],
+     "show": [
+      "show-nl100",
+      "show-dn100"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "So dây 102",
+    "look": "Đường cam ở hình trên và hình dưới.",
+    "choose": "Bước 2.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Hình trên là đoạn rất ngắn, hình dưới đi vòng qua X1:1 ra cửa tủ.",
+    "ifWrong": "Chỉ thấy cam một nơi thì chờ hình tải xong."
+   },
+   {
+    "do": "So dây 103",
+    "look": "Ba đầu của đường cam ở hình dưới.",
+    "choose": "Bước 3.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Tới KM1:13, S0:22 và S1:13, đều qua X1:2.",
+    "ifWrong": "Nếu đang thấy A1 sáng thì bạn đang ở bước 4."
+   },
+   {
+    "do": "Chọn bản vẽ",
+    "look": "Ba câu hỏi: (a) vì sao nhả S1 máy vẫn chạy, (b) dây ra S1 đi qua cực nào, (c) S0 nằm trên cửa hay trong tủ.",
+    "choose": "Với mỗi câu, chọn nguyên lý hay đấu nối.",
+    "press": "Không cần bấm nút.",
+    "input": "Ghi a, b, c và câu trả lời.",
+    "expect": "(a) nguyên lý, (b) đấu nối, (c) đấu nối.",
+    "ifWrong": "Sai thì xem lại bảng so sánh ở mục 2."
+   }
+  ]
+ },
+ "expected": [
+  "Cầm một trang bản vẽ và nói ngay nó là loại nào.",
+  "Từ nguyên lý tìm ra đúng cực trên cầu đấu."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ vị trí trên sơ đồ nguyên lý là vị trí thật",
+   "why": "Thấy KM1 nằm dưới S1 trên giấy.",
+   "fix": "Sơ đồ nguyên lý xếp cho dễ hiểu. Vị trí thật xem ở bản vẽ bố trí hoặc đấu nối."
+  },
+  {
+   "wrong": "Thấy hai chỗ ghi KM1 nên đi tìm hai thiết bị",
+   "why": "Nguyên lý vẽ tách từng phần.",
+   "fix": "Cùng tên là cùng một thiết bị."
+  },
+  {
+   "wrong": "Tin bản vẽ tuyệt đối",
+   "why": "Máy có thể đã được sửa mà chưa cập nhật bản vẽ.",
+   "fix": "So với số dây thật. Thấy khác thì ghi chú lại và báo người quản lý bản vẽ."
+  }
+ ],
+ "check": [
+  "Mở lại hình mục 4 và mục 8, chỉ tay vào cùng dây 104 trên cả hai.",
+  "Trả lời: muốn biết vì sao mạch tự giữ được, xem bản vẽ nào? Đáp án: sơ đồ nguyên lý."
+ ],
+ "mnemonic": "**Nguyên lý để NGHĨ, đấu nối để TÌM.**",
+ "remember": "Hai bản vẽ gặp nhau ở tên thiết bị, số chân và số dây.",
+ "quiz": [
+  {
+   "q": "Cuộn dây KM1 và tiếp điểm KM1 vẽ ở hai chỗ khác nhau. Đây là loại sơ đồ nào?",
+   "options": [
+    "Sơ đồ nguyên lý",
+    "Sơ đồ đấu nối",
+    "Bản vẽ bố trí",
+    "Bảng kê thiết bị"
+   ],
+   "answer": 0,
+   "explain": "Sơ đồ nguyên lý tách từng phần để dễ thấy mạch chạy."
+  },
+  {
+   "q": "Muốn biết dây từ nút S1 vào cực nào của cầu đấu, xem ở đâu?",
+   "options": [
+    "Sơ đồ đấu nối hoặc bảng cầu đấu",
+    "Trang bìa",
+    "Bảng kê thiết bị",
+    "Nhãn động cơ"
+   ],
+   "answer": 0,
+   "explain": "Loại này chỉ rõ từng đầu dây cắm vào đâu."
+  },
+  {
+   "q": "Trong tên =CONV1+TU1-K1, phần nào là vị trí?",
+   "options": [
+    "+TU1",
+    "=CONV1",
+    "-K1",
+    "Không có"
+   ],
+   "answer": 0,
+   "explain": "Dấu + là vị trí, dấu = là chức năng, dấu - là thiết bị."
+  },
+  {
+   "q": "\"Wiring diagram\" là gì?",
+   "options": [
+    "Sơ đồ đấu nối",
+    "Sơ đồ nguyên lý",
+    "Bản vẽ cơ khí",
+    "Lưu đồ chương trình"
+   ],
+   "answer": 0,
+   "explain": "Wire là dây, wiring diagram chỉ cách đấu dây."
+  },
+  {
+   "q": "X1:1 có điện, S0:21 trên cửa không có điện, cả hai cùng số dây 102. Nghi gì?",
+   "options": [
+    "Dây giữa X1:1 và S0:21 bị đứt",
+    "Nút S1 hỏng",
+    "Cuộn dây KM1 cháy",
+    "Bộ nguồn yếu"
+   ],
+   "answer": 0,
+   "explain": "Cùng số dây phải cùng điện. Khác nhau thì đoạn giữa đã đứt hoặc lỏng."
+  }
+ ],
+ "symbols": [
+  "nut-nhan",
+  "cuon-day",
+  "no",
+  "nc",
+  "cau-dau"
+ ],
+ "sources": [
+  {
+   "title": "QElectroTech, bộ ký hiệu EN 60617",
+   "url": "https://qelectrotech.org/"
+  },
+  {
+   "title": "IEC 81346: chữ và dấu đặt tên thiết bị",
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/iec-81346-2-contactor-and-relay-numbering-conventions-for-wiring-diagrams"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật đã kiểm tra giấy phép. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

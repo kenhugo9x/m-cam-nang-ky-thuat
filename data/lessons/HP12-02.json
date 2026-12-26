@@ -451,6 +451,17 @@
    "url": "https://www.assemblymag.com/articles/98679-troubleshooting-the-screwdriving-process"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/mui-vit-ph2.webp",
+   "alt": "Mũi vít màu xám, thân lục giác, đầu bốn cạnh, có khắc chữ PH2",
+   "caption": "**Mũi vít PH2.** Chữ khắc trên thân cho biết cỡ. Mũi phải đúng loại và đúng cỡ với đầu vít.",
+   "credit": "Santeri Viinamäki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:PH2_screwdriver_bit.jpg",
+   "w": 800,
+   "h": 535
+  }
+ ]
 }

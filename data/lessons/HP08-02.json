@@ -1,0 +1,418 @@
+{
+ "id": "HP08-02",
+ "title": "Đường cấp nguồn và đường điều khiển",
+ "minutes": 20,
+ "summary": "Trong máy có hai dòng sông: mạch động lực dòng lớn làm việc nặng, mạch điều khiển dòng nhỏ ra lệnh.",
+ "keywords": [
+  "mạch động lực",
+  "mạch điều khiển",
+  "power circuit",
+  "control circuit",
+  "khởi động từ",
+  "24V"
+ ],
+ "goals": [
+  "Phân biệt được mạch động lực và mạch điều khiển trên bản vẽ.",
+  "Chỉ ra được chỗ hai mạch gặp nhau.",
+  "Từ hiện tượng đoán được lỗi nằm ở mạch nào."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Một người lái xe tải dùng ngón tay bấm nút, thùng xe nặng mấy tấn tự nâng lên. Ngón tay là **mạch điều khiển**. Dầu ép đẩy thùng xe là **mạch động lực**. Ngón tay không hề chạm vào dầu."
+  },
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Mạch động lực",
+    "Mạch điều khiển"
+   ],
+   "rows": [
+    [
+     "Việc",
+     "Cho động cơ, bộ sấy chạy",
+     "Ra lệnh, kiểm tra điều kiện"
+    ],
+    [
+     "Điện áp hay gặp",
+     "380 V 3 pha, 220 V",
+     "24 V một chiều, máy cũ có 110 V hoặc 220 V xoay chiều"
+    ],
+    [
+     "Dòng điện",
+     "Lớn, vài ampe tới hàng trăm ampe",
+     "Nhỏ, thường dưới vài ampe"
+    ],
+    [
+     "Dây",
+     "To, hay là màu đen",
+     "Nhỏ, xanh dương (DC) hoặc đỏ (AC)"
+    ],
+    [
+     "Thiết bị",
+     "Q1, KM1 (tiếp điểm chính), F2, M1",
+     "Nút nhấn, cảm biến, PLC, cuộn dây KM1"
+    ]
+   ]
+  },
+  "Hai mạch gặp nhau ở **khởi động từ KM1**. Cuộn dây của nó nằm ở mạch điều khiển, tiếp điểm chính nằm ở mạch động lực. Hai phần này không nối dây với nhau, chỉ kéo nhau bằng lực hút từ.",
+  {
+   "type": "warn",
+   "text": "Mạch điều khiển của máy cũ có thể dùng **220 V**. Đừng nghĩ \"dây nhỏ là điện yếu\". Màu dây chỉ để gợi ý, phải đọc bản vẽ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp08-02-cau-tao.svg",
+  "caption": "Mạch động lực (trái) và mạch điều khiển (phải) của cùng một động cơ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Máy cắt Q1",
+    "desc": "Ngắt khi chập hoặc quá dòng. Đầu mạch động lực."
+   },
+   {
+    "n": 2,
+    "vi": "Tiếp điểm chính KM1",
+    "desc": "Ba tiếp điểm đóng cùng lúc, cho dòng lớn đi qua."
+   },
+   {
+    "n": 3,
+    "vi": "Rơ-le nhiệt F2 (phần đo)",
+    "desc": "Dòng của động cơ đi xuyên qua đây."
+   },
+   {
+    "n": 4,
+    "vi": "Động cơ M1",
+    "desc": "Tải, nơi điện biến thành chuyển động."
+   },
+   {
+    "n": 5,
+    "vi": "Đường +24 V",
+    "desc": "Nguồn của mạch điều khiển."
+   },
+   {
+    "n": 6,
+    "vi": "Nút dừng S0 (NC)",
+    "desc": "Bình thường nối mạch. Nhấn thì cắt."
+   },
+   {
+    "n": 7,
+    "vi": "Tiếp điểm phụ KM1 13-14",
+    "desc": "Mắc song song với S1 để tự giữ."
+   },
+   {
+    "n": 8,
+    "vi": "Đường 0 V",
+    "desc": "Đường về của mạch điều khiển."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Power circuit",
+   "say": "pao-ờ xơ-kịt",
+   "vi": "Mạch động lực"
+  },
+  {
+   "en": "Control circuit",
+   "say": "cần-trâu xơ-kịt",
+   "vi": "Mạch điều khiển"
+  },
+  {
+   "en": "Main contact",
+   "say": "mên con-tác",
+   "vi": "Tiếp điểm chính"
+  },
+  {
+   "en": "Coil",
+   "say": "coi-ồ",
+   "vi": "Cuộn dây"
+  },
+  {
+   "en": "Self-holding",
+   "say": "xeo hâu-đinh",
+   "vi": "Tự giữ"
+  },
+  {
+   "en": "Supply",
+   "say": "xờ-plai",
+   "vi": "Nguồn cấp"
+  }
+ ],
+ "principle": [
+  "Muốn động cơ quay phải đủ **hai điều kiện cùng lúc**:",
+  {
+   "type": "list",
+   "items": [
+    "**Mạch điều khiển** thông: +24 V đi qua F2 (95-96), S0, S1 hoặc tiếp điểm tự giữ, tới cuộn dây KM1, về 0 V.",
+    "**Mạch động lực** thông: đủ ba pha qua Q1, KM1, F2 tới M1."
+   ]
+  },
+  "Tại sao phải tách hai mạch?",
+  {
+   "type": "list",
+   "items": [
+    "**An toàn hơn**: tay người chạm vào nút 24 V, không phải nút 380 V.",
+    "**Nhẹ hơn**: cảm biến và PLC chỉ chịu được dòng nhỏ.",
+    "**Dễ tìm lỗi**: nghe hoặc nhìn KM1 là biết lỗi thuộc bên nào."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Câu hỏi vàng khi động cơ không chạy: **\"KM1 có hút không?\"** Có hút thì nghi mạch động lực. Không hút thì nghi mạch điều khiển."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp08-02-so-do.svg",
+  "caption": "Từ lưới điện, dòng điện chia làm hai đường",
+  "blocks": [
+   "Đường **đỏ dày** là mạch động lực: Q0, Q1, KM1, F2, M1.",
+   "Đường **xanh** là mạch điều khiển: Q2, T1 đổi ra 24 V, rồi tới PLC, nút, cảm biến và cuộn dây KM1.",
+   "Mũi tên **đứt nét** là lệnh: cuộn dây hút thì tiếp điểm chính đóng. Đó là chỗ duy nhất hai đường gặp nhau."
+  ]
+ },
+ "example": [
+  "Hai máy cùng bị \"động cơ không quay\":",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Máy A",
+    "Máy B"
+   ],
+   "rows": [
+    [
+     "Nhấn Start",
+     "Nghe tiếng \"cạch\", KM1 hút",
+     "Im lặng, KM1 không hút"
+    ],
+    [
+     "Suy ra",
+     "Mạch điều khiển tốt",
+     "Mạch điều khiển chưa thông"
+    ],
+    [
+     "Nghi",
+     "Q1 nhảy, mất pha, tiếp điểm chính cháy, động cơ",
+     "Mất 24 V, S0 hở, F2 đã nhảy, cuộn dây đứt"
+    ]
+   ]
+  },
+  "Cùng một hiện tượng mà hai nơi tìm khác hẳn nhau. Chỉ cần lắng nghe là đã bỏ được một nửa số nghi vấn."
+ ],
+ "practice": {
+  "mode": "sim",
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Bài này chỉ làm trên màn hình và trên giấy.",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: hai mạch làm việc cùng nhau",
+   "diagram": "assets/diagrams/hp08-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Máy đang chờ",
+     "text": "Đường màu cam là chỗ đang có điện. Điện 24 V tới trên nút S1 thì dừng. Điện 3 pha tới trên KM1 thì dừng.",
+     "on": [],
+     "show": [
+      "show-den-s1",
+      "show-den-km"
+     ]
+    },
+    {
+     "title": "Nhấn S1",
+     "text": "S1 đóng. Điện 24 V chạy qua cuộn dây KM1 về 0 V. KM1 bắt đầu hút.",
+     "on": [],
+     "show": [
+      "show-den-s1",
+      "show-qua-s1",
+      "show-den-km"
+     ]
+    },
+    {
+     "title": "Động cơ chạy",
+     "text": "KM1 hút nên ba tiếp điểm chính đóng. Dòng lớn chạy tới M1.",
+     "on": [],
+     "show": [
+      "show-den-s1",
+      "show-qua-s1",
+      "show-dong-luc",
+      "show-quay"
+     ]
+    },
+    {
+     "title": "Thả S1",
+     "text": "S1 hở. Điện đi vòng qua tiếp điểm phụ KM1 13-14. Động cơ vẫn chạy.",
+     "on": [],
+     "show": [
+      "show-den-s1",
+      "show-qua-km",
+      "show-dong-luc",
+      "show-quay"
+     ]
+    },
+    {
+     "title": "Nhấn S0",
+     "text": "S0 cắt mạch điều khiển. Cuộn dây mất điện, KM1 nhả. Mạch động lực bị cắt, động cơ dừng.",
+     "on": [],
+     "show": [
+      "show-den-km"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lúc máy chờ",
+    "look": "Đường màu cam ở hai bên hình.",
+    "choose": "Bước 1 của mô phỏng.",
+    "press": "Chưa cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Bên trái cam dừng ở trên KM1. Bên phải cam dừng ở trên S1.",
+    "ifWrong": "Chưa thấy đường cam thì chờ hình tải xong."
+   },
+   {
+    "do": "Ra lệnh chạy",
+    "look": "Cuộn dây KM1 ở bên phải, rồi tiếp điểm KM1 ở bên trái.",
+    "choose": "Bước 2 và 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bên phải thông trước, bên trái thông sau. Chữ \"đang quay\" hiện ra.",
+    "ifWrong": "Bấm nhanh quá thì bấm **Lùi** và xem lại từng bước."
+   },
+   {
+    "do": "Tìm đường tự giữ",
+    "look": "Nhánh song song cạnh S1.",
+    "choose": "Bước 4.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường cam đổi sang nhánh KM1 13-14, động cơ vẫn quay.",
+    "ifWrong": "Vẫn thấy cam đi qua S1 thì bạn đang ở bước 3."
+   },
+   {
+    "do": "Dừng máy",
+    "look": "Cả hai mạch.",
+    "choose": "Bước 5.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Mạch điều khiển mất cam trước, rồi động cơ dừng.",
+    "ifWrong": "Muốn xem lại từ đầu thì bấm **Chạy lại từ đầu**."
+   }
+  ]
+ },
+ "expected": [
+  "Dùng hai màu bút tô được hai mạch trên một bản vẽ.",
+  "Trả lời được câu \"KM1 hút mà động cơ không quay thì tìm ở đâu\"."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tìm đường dây nối từ cuộn dây sang tiếp điểm chính",
+   "why": "Cùng tên KM1 nên tưởng phải có dây nối.",
+   "fix": "Hai phần liên hệ bằng lực hút cơ khí bên trong, không có dây điện nối."
+  },
+  {
+   "wrong": "KM1 không hút mà đi thay động cơ",
+   "why": "Thấy động cơ đứng im nên đổ cho động cơ.",
+   "fix": "KM1 chưa hút thì điện chưa hề tới động cơ. Tìm ở mạch điều khiển trước."
+  },
+  {
+   "wrong": "Coi mọi dây nhỏ là 24 V",
+   "why": "Đa số máy mới là vậy.",
+   "fix": "Đọc bản vẽ. Mạch điều khiển 220 V vẫn gặp ở máy cũ."
+  }
+ ],
+ "check": [
+  "Kể mạch điều khiển từ +24 V tới 0 V mà không nhìn hình.",
+  "Trả lời: F2 xuất hiện ở cả hai mạch, mỗi chỗ làm gì? Đáp án: bên động lực thì đo dòng, bên điều khiển thì mở 95-96 để cắt cuộn dây."
+ ],
+ "mnemonic": "**Nhỏ ra lệnh, lớn làm việc.** KM1 là chỗ hai bên bắt tay.",
+ "remember": "Động cơ không chạy, hỏi ngay: khởi động từ có hút không?",
+ "quiz": [
+  {
+   "q": "Cuộn dây KM1 thuộc mạch nào?",
+   "options": [
+    "Mạch điều khiển",
+    "Mạch động lực",
+    "Mạch tiếp địa",
+    "Cả ba mạch"
+   ],
+   "answer": 0,
+   "explain": "Cuộn dây nhận lệnh nên nằm ở mạch điều khiển. Tiếp điểm chính mới nằm ở mạch động lực."
+  },
+  {
+   "q": "Nhấn Start, KM1 hút nhưng động cơ không quay. Tìm ở đâu trước?",
+   "options": [
+    "Mạch động lực",
+    "Nút Start",
+    "Nút Stop",
+    "Bộ nguồn 24 V"
+   ],
+   "answer": 0,
+   "explain": "KM1 đã hút nghĩa là mạch điều khiển làm việc tốt."
+  },
+  {
+   "q": "Vì sao nút nhấn trên máy mới thường dùng 24 V?",
+   "options": [
+    "An toàn hơn cho người và hợp với PLC",
+    "Vì động cơ chạy bằng 24 V",
+    "Vì dây 24 V to hơn",
+    "Vì đèn sáng đẹp hơn"
+   ],
+   "answer": 0,
+   "explain": "Nút là chỗ tay người chạm vào nên dùng điện áp thấp."
+  },
+  {
+   "q": "F2 nhảy vì quá tải. Điều gì làm động cơ dừng?",
+   "options": [
+    "95-96 hở, cuộn dây KM1 mất điện, KM1 nhả",
+    "F2 tự cắt ba dây pha",
+    "Q0 tự tắt",
+    "Động cơ tự ngắt"
+   ],
+   "answer": 0,
+   "explain": "F2 chỉ ra lệnh qua mạch điều khiển, KM1 mới cắt dòng lớn."
+  },
+  {
+   "q": "Theo quy ước IEC 60204-1 hay gặp, dây điều khiển 24 V một chiều có màu gì?",
+   "options": [
+    "Xanh dương",
+    "Đỏ",
+    "Vàng sọc xanh lá",
+    "Cam"
+   ],
+   "answer": 0,
+   "explain": "Đỏ là điều khiển xoay chiều. Cam là mạch vẫn còn điện sau khi tắt công tắc chính."
+  }
+ ],
+ "symbols": [
+  "contactor",
+  "cuon-day",
+  "role-nhiet",
+  "dong-co-3pha",
+  "no",
+  "nc"
+ ],
+ "sources": [
+  {
+   "title": "QElectroTech, bộ ký hiệu EN 60617",
+   "url": "https://qelectrotech.org/"
+  },
+  {
+   "title": "Màu dây trong tủ máy, dẫn IEC 60204-1 mục 13.2.4",
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/european-control-panel-wire-colour-codes-per-iec-60204-1"
+  }
+ ],
+ "photos": [
+  {
+   "src": "assets/photos/contactor.webp",
+   "alt": "Khởi động từ màu xám đen gắn trên một đoạn thanh ray",
+   "caption": "**Khởi động từ**, nơi hai mạch gặp nhau: cuộn dây thuộc mạch điều khiển, tiếp điểm chính thuộc mạch động lực.",
+   "credit": "Kae",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contactor_DIN_IEK.jpg",
+   "w": 759,
+   "h": 900
+  }
+ ]
+}

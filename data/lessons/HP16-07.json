@@ -661,8 +661,19 @@
   "w-nghien",
   "bom-dau"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/may-ep-thuy-luc.webp",
+   "alt": "Máy ép thủy lực màu xanh, bên phải là tủ điều khiển có nút dừng khẩn cấp màu đỏ",
+   "caption": "**Máy ép thủy lực** và tủ điều khiển đứng cạnh.",
+   "credit": "Cjp24",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hydraulic_press.jpg",
+   "w": 800,
+   "h": 829
+  }
+ ],
  "sources": [
   {
    "title": "OSHA: điều khiển hai tay trên máy ép",
