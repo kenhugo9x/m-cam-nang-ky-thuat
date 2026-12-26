@@ -278,6 +278,28 @@
   "dung-khan",
   "khoa-lien-dong"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/bang-nut-bam.webp",
+   "alt": "Tủ điều khiển màu xám, mặt cửa có hai đồng hồ kim, nhiều nút, đèn và một nút dừng khẩn cấp",
+   "caption": "**Bảng nút bấm** của người vận hành. Nút đỏ hình nấm trên nền vàng ở phía dưới là nút dừng khẩn cấp.",
+   "credit": "Elmschrat",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:00-bma-automation-operator-panel-with-pushbuttons.JPG",
+   "w": 800,
+   "h": 800
+  },
+  {
+   "src": "assets/photos/nut-dung-khan-cap.webp",
+   "alt": "Nút dừng khẩn cấp màu đỏ hình nấm trên nền vàng, cạnh hai nút JOG và công tắc nguồn",
+   "caption": "**Nút dừng khẩn cấp** nhìn gần. Đây là máy kéo thử vật liệu trong phòng thí nghiệm.",
+   "credit": "Cjp24",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emergency_stop_button.jpg",
+   "w": 800,
+   "h": 504
+  }
+ ]
 }

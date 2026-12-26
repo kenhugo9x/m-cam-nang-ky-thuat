@@ -342,6 +342,17 @@
   "nut-nhan",
   "cb-tu"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/plc-s7-1200.webp",
+   "alt": "PLC Siemens S7-1200 màu xám, bên phải gắn thêm hai khối mở rộng",
+   "caption": "**PLC** Siemens S7-1200, bộ não của nhiều máy. Khối lớn bên trái là khối chính, hai khối nhỏ bên phải là khối mở rộng để nối thêm dây.",
+   "credit": "UlrichAAB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+   "w": 800,
+   "h": 570
+  }
+ ]
 }

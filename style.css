@@ -54,7 +54,7 @@ p.src{background:none;padding:0}
 .ticks{list-style:none;padding:0}.ticks li{padding-left:1.7rem;position:relative}.ticks li::before{content:"";position:absolute;left:.2rem;top:.45em;width:.75rem;height:.4rem;border:solid var(--ok);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .scroll{overflow-x:auto;margin:.8rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
 /* Hình kỹ thuật luôn nằm trên "tờ bản vẽ" sáng để nét và màu dây không đổi theo giao diện */
-figure{margin:1rem 0}figcaption{color:var(--mute);font-size:.9rem;margin-top:.4rem}.photo img{width:100%;height:auto;border-radius:8px;display:block}
+figure{margin:1rem 0}figcaption{color:var(--mute);font-size:.9rem;margin-top:.4rem}.photo img{max-width:100%;max-height:26rem;width:auto;height:auto;margin:0 auto;border-radius:8px;display:block}
 .dia .svg,.hero-sym,.symq,.lad{background:var(--sheet);color:var(--sheet-ink);border-radius:8px;padding:.5rem;--sym-bg:var(--sheet)}
 .dia .svg{min-height:8rem}.svg svg{display:block;width:100%;height:auto;max-height:78vh}
 .dia text{font-family:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif}

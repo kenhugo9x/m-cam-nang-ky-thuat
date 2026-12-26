@@ -39,7 +39,7 @@ export async function lessonPage(main, id, force) {
     <details class="toc"><summary>Mục lục bài học</summary><ol></ol></details>
     ${sec(1, 'muc-tieu', 'Mục tiêu bài học', ul(L.goals, 'ticks'))}
     ${sec(2, 'giai-thich', 'Giải thích dễ hiểu', blocks(L.explain))}
-    ${sec(3, 'anh-that', 'Hình ảnh thiết bị thực tế', L.photos?.length ? L.photos.map(p => `<figure class="photo"><img loading="lazy" decoding="async" src="${D.assetUrl(p.src)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}"><figcaption>${md(p.caption)}<br><small>Ảnh chụp: ${esc(p.credit)} · ${esc(p.license)}</small></figcaption></figure>`).join('')
+    ${sec(3, 'anh-that', 'Hình ảnh thiết bị thực tế', L.photos?.length ? L.photos.map(p => `<figure class="photo"><img loading="lazy" decoding="async" src="${D.assetUrl(p.src)}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}"><figcaption>${md(p.caption)}<br><small>Ảnh chụp: ${esc(p.credit)} · ${p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)} · <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Trang nguồn</a> · đã thu nhỏ</small></figcaption></figure>`).join('')
       : `<div class="box note"><b class="tag">Chưa có ảnh chụp</b><p>${md(L.photoNote)}</p></div>`)}
     ${sec(4, 'cau-tao', 'Hình cấu tạo có đánh số', figure(L.structure.diagram, L.structure.caption + ' (hình vẽ minh hoạ)', 'numbered'))}
     ${sec(5, 'chu-thich', 'Bảng chú thích từng bộ phận', `<ol class="parts">${L.structure.parts.map(p => `<li data-n="${p.n}"><span class="num">${p.n}</span><div><b>${md(p.vi)}</b><p>${md(p.desc)}</p></div></li>`).join('')}</ol>`)}

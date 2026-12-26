@@ -298,6 +298,27 @@
    "url": "https://www.electrical-installation.org/enwiki/Electric_shock"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/day-dong.webp",
+   "alt": "Dây điện đã tuốt vỏ, lộ ra nhiều sợi đồng nhỏ xoắn lại",
+   "caption": "**Dây điện đã tuốt vỏ.** Phần màu đồng là lõi cho điện đi qua, phần nhựa bên ngoài giữ điện không rò ra.",
+   "credit": "Scott Ehardt",
+   "license": "Phạm vi công cộng",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stripped_wire.jpg",
+   "w": 800,
+   "h": 272
+  },
+  {
+   "src": "assets/photos/dien-tro-220.webp",
+   "alt": "Điện trở nhỏ có vòng màu đỏ, đỏ, nâu và vàng kim",
+   "caption": "**Điện trở 220 Ω** ngoài đời. Các vòng màu cho biết giá trị.",
+   "credit": "oomlout",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:220_ohms_5%25_axial_resistor.jpg",
+   "w": 800,
+   "h": 533
+  }
+ ]
 }

@@ -296,6 +296,27 @@
   "den-bao",
   "w-dien"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/pin-aa.webp",
+   "alt": "Một viên pin AA màu đen, đầu có núm kim loại nhô lên",
+   "caption": "**Pin AA**, điện áp 1,5 V. Đầu có núm nhô lên là cực dương (+), đầu phẳng là cực âm (–).",
+   "credit": "Achiahe",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1.5V_AA_battery.jpg",
+   "w": 450,
+   "h": 900
+  },
+  {
+   "src": "assets/photos/pin-9v.webp",
+   "alt": "Viên pin vuông 9 V, hai cực kim loại nằm cùng một đầu",
+   "caption": "**Pin 9 V**. Hai cực nằm cùng một đầu. Đừng để đồng xu hay chìa khoá chạm vào cả hai cực vì sẽ gây chập.",
+   "credit": "Rmacker",
+   "license": "Phạm vi công cộng",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:9V_battery.jpg",
+   "w": 525,
+   "h": 900
+  }
+ ]
 }

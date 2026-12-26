@@ -290,6 +290,17 @@
   "xl-tac-dong-kep",
   "dung-khan"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/trong-tu-dien.webp",
+   "alt": "Bên trong tủ điện: ba thiết bị đóng cắt có nút ON, OFF, nhiều dây điện và máng nhựa",
+   "caption": "**Bên trong một tủ điện** của máy tự động. Ba khối đen là thiết bị đóng cắt điện, có nút ON (đóng) và OFF (cắt). Chỉ xem ảnh, không tự mở tủ điện.",
+   "credit": "Bridgeland Copyright",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Typical_contents_of_a_control_panel_for_automated_equipment.jpg",
+   "w": 800,
+   "h": 600
+  }
+ ]
 }

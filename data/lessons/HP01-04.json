@@ -402,6 +402,17 @@
   "nut-nhan",
   "w-tu-chay"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/cam-bien-tu-cam.webp",
+   "alt": "Cảm biến hình trụ bằng kim loại có ren, hai đai ốc và dây cáp ở đuôi",
+   "caption": "**Cảm biến từ cảm**, loại phát hiện vật kim loại ở gần mà không cần chạm. Hai đai ốc dùng để bắt cảm biến vào máy.",
+   "credit": "Ekbsensor",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inductive_proximity_sensor.jpg",
+   "w": 557,
+   "h": 900
+  }
+ ]
 }

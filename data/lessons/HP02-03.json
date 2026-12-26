@@ -280,6 +280,28 @@
   "cb",
   "von-ke"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dong-ho-do-dong.webp",
+   "alt": "Đồng hồ vạn năng Fluke 179 màu vàng, màn hình hiện 4,572 A DC",
+   "caption": "**Đồng hồ vạn năng đang đo dòng điện một chiều.** Màn hình hiện 4,572 A. Dây đỏ cắm ở lỗ 10 A, dây đen ở lỗ COM.",
+   "credit": "wdwd",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Multimeter_Strommessung.JPG",
+   "w": 374,
+   "h": 900
+  },
+  {
+   "src": "assets/photos/dien-tro-220.webp",
+   "alt": "Điện trở nhỏ có vòng màu đỏ, đỏ, nâu và vàng kim",
+   "caption": "**Điện trở 220 Ω** giống loại trong bộ thí nghiệm: đỏ, đỏ, nâu, vàng kim.",
+   "credit": "oomlout",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:220_ohms_5%25_axial_resistor.jpg",
+   "w": 800,
+   "h": 533
+  }
+ ]
 }

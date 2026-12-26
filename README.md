@@ -22,7 +22,7 @@ Cẩm nang tự học kỹ thuật công nghiệp từ con số 0. HTML, CSS, Ja
 |---|---|
 | `goals[]` | 1 Mục tiêu |
 | `explain[]` khối | 2 Giải thích, mở đầu bằng khối `like` |
-| `photos[]` `{src,alt,caption,credit,license,sourceUrl,w,h}` hoặc `photoNote` | 3 Ảnh thật. Chỉ ảnh chụp thật có giấy phép, WebP |
+| `photos[]` `{src,alt,caption,credit,license,licenseUrl?,sourceUrl,w,h}` hoặc `photoNote` | 3 Ảnh thật. Chỉ ảnh chụp thật có giấy phép, WebP. Ảnh và nguồn khai báo trong `tools/nguon/anh.py` |
 | `structure` `{diagram,caption,parts:[{n,vi,desc}]}` | 4 và 5. Trong SVG mỗi số là `<g data-n="1">`, phải khớp `parts` |
 | `vocab[]` `{en,say,vi}` | 6 Tên Anh - Việt |
 | `principle[]` khối | 7 Nguyên lý |
