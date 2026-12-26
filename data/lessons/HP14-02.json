@@ -11,7 +11,10 @@
   "f-theta",
   "tiêu cự",
   "CO2",
-  "fiber"
+  "fiber",
+  "UV",
+  "355 nm",
+  "Vega"
  ],
  "goals": [
   "Kể đường đi của tia từ nguồn tới sản phẩm.",
@@ -45,7 +48,7 @@
  ],
  "structure": {
   "diagram": "assets/diagrams/hp14-02-cau-tao.svg",
-  "caption": "Bên trong đầu laser (kiểu dẫn tia bằng sợi quang)",
+  "caption": "Bên trong đầu laser (kiểu dẫn tia bằng sợi quang, máy UV của bạn có thể khác)",
   "parts": [
    {
     "n": 1,
@@ -55,7 +58,7 @@
    {
     "n": 2,
     "vi": "Sợi quang",
-    "desc": "Dẫn tia từ nguồn tới đầu. **Không bẻ gập, không giẫm lên**. Máy CO2 thường dùng gương thay cho sợi quang."
+    "desc": "Dẫn tia từ nguồn tới đầu. **Không bẻ gập, không giẫm lên**. Tài liệu máy UV của CAJO **không nhắc tới sợi quang**, nên máy của bạn có thể không có phần này."
    },
    {
     "n": 3,
@@ -168,7 +171,46 @@
     ]
    ]
   },
-  "Trang của CAJO liệt kê cả bốn loại này. **Máy của bạn là loại nào thì phải đọc nhãn.**",
+  "**Máy ở xưởng bạn là loại UV**, ghi trên nhãn: 4 W / 355 nm. Tài liệu CAJO về bộ laser UV 4 W cho biết thêm:",
+  {
+   "type": "table",
+   "head": [
+    "Mục",
+    "Theo tài liệu CAJO",
+    "Hiểu đơn giản"
+   ],
+   "rows": [
+    [
+     "Bước sóng",
+     "355 nm",
+     "Tia cực tím, mắt không thấy"
+    ],
+    [
+     "Cấp của bộ laser",
+     "Class 4",
+     "Chỉ an toàn khi che kín"
+    ],
+    [
+     "Vùng đánh dấu",
+     "160 × 160 mm",
+     "Chữ phải nằm trong ô vuông này"
+    ],
+    [
+     "Làm mát",
+     "Bằng không khí",
+     "Không che khe thông gió"
+    ],
+    [
+     "Hướng tia",
+     "Gương quét galvo",
+     "Giống hình ở mục 4"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Nguồn tia nằm trong đầu laser hay trong tủ thì tài liệu này không nói rõ. Hỏi kỹ thuật viên của máy, đừng mở ra xem."
+  },
   "**Hai gương quét** (Galvo). Mỗi gương gắn trên một motor nhỏ xoay qua xoay lại rất nhanh. Gương X lo chiều ngang, gương Y lo chiều dọc. Phối hợp hai chiều thì vẽ được mọi hình.",
   "**Tiêu cự.** Sau thấu kính, tia hẹp dần, nhỏ nhất ở một khoảng cách nhất định, rồi lại toè ra. Chỗ nhỏ nhất là chỗ **nét**.",
   "**Vì sao chấm to thì mờ?** Vẫn bấy nhiêu năng lượng nhưng trải ra diện tích rộng hơn. Chấm to gấp đôi về đường kính thì diện tích gấp **bốn**, sức nóng mỗi chỗ chỉ còn **một phần tư**.",
@@ -331,7 +373,12 @@
   {
    "wrong": "Cuộn gập dây sợi quang cho gọn",
    "why": "Trông giống dây điện.",
-   "fix": "Bên trong là sợi thuỷ tinh. Gãy là tia có thể thoát ra. Để nguyên và báo nếu dây bị đè."
+   "fix": "Bên trong là sợi thuỷ tinh. Gãy là tia có thể thoát ra. Để nguyên và báo nếu dây bị đè. Với máy UV cũng vậy: không đè, không gập bất kỳ dây nào nối vào đầu laser."
+  },
+  {
+   "wrong": "Thấy đốm sáng trên sản phẩm nên tưởng đó là tia UV",
+   "why": "Mắt chỉ thấy phần sáng đó.",
+   "fix": "Tia 355 nm không nhìn thấy được. Tia có thể ở cả chỗ không sáng. Chỉ tin đèn trạng thái và cửa đã đóng."
   }
  ],
  "check": [
@@ -413,6 +460,14 @@
   {
    "title": "Keyence: vì sao dấu laser bị mờ",
    "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
+  },
+  {
+   "title": "CAJO: tờ giới thiệu bộ laser Tailor UV (bản 1.3)",
+   "url": "https://cajotechnologies.com/cajo2021/wp-content/uploads/CAJO_TAILOR_UV_brochure_EN_v.1.3.pdf"
+  },
+  {
+   "title": "CAJO: tờ giới thiệu máy Vega (bản 2.2)",
+   "url": "https://cajotechnologies.com/cajo2021/wp-content/uploads/CAJO_VEGA_brochure_EN_v.2.2.pdf"
   }
  ],
  "photos": [

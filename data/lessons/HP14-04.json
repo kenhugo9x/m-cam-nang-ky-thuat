@@ -258,6 +258,36 @@
   {
    "type": "note",
    "text": "Mẹo phân biệt: thay đổi **đột ngột** thường do ai đó vừa đổi thứ gì. Thay đổi **từ từ** thường do bẩn hoặc mòn."
+  },
+  "**Riêng máy Vega của bạn**, theo tờ giới thiệu dòng Vega của CAJO:",
+  {
+   "type": "table",
+   "head": [
+    "Điều cần biết",
+    "Dùng khi tìm lỗi"
+   ],
+   "rows": [
+    [
+     "Phòng đặt máy từ 15 tới 35 °C, độ ẩm không quá 80%",
+     "Trời nóng hoặc ẩm hơn thì ghi vào phiếu báo lỗi"
+    ],
+    [
+     "Máy có dây 24 V điều khiển máy hút khói",
+     "Hút khói không tự chạy thì nghi dây này"
+    ],
+    [
+     "Máy nhận tín hiệu bắt đầu khắc từ bên ngoài",
+     "Hàng tới mà không khắc thì nghi cảm biến hoặc dây này"
+    ],
+    [
+     "Cửa có công tắc an toàn",
+     "Cửa hở thì máy không khắc là **đúng**"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Máy bạn có **băng tải**. Tia 355 nm không nhìn thấy, nên không thò tay, không cúi nhìn vào chỗ hàng ra vào, kể cả khi thấy máy đứng yên."
   }
  ],
  "schematic": {
@@ -438,9 +468,9 @@
     "look": "Ví dụ ở mục 9.",
     "choose": "Chọn một trong bốn nhóm lỗi.",
     "press": "Không nhấn nút. Viết ra giấy.",
-    "input": "Ghi: model, số máy, dòng lỗi, tên mẫu, bắt đầu lúc nào, đột ngột hay từ từ, vừa thay đổi gì.",
+    "input": "Ghi: model (Vega with conveyor UV 4W), số máy, dòng lỗi, tên mẫu, bắt đầu lúc nào, đột ngột hay từ từ, vừa thay đổi gì.",
     "expect": "Đủ 7 ý và có ảnh chụp màn hình.",
-    "ifWrong": "Chưa có model thì làm lại bước cuối của [[bai:HP14-01|bài 1]]."
+    "ifWrong": "Thiếu số máy thì chép ở dòng Serial number trên nhãn, xem [[bai:HP14-01|bài 1]]."
    }
   ]
  },
@@ -555,6 +585,10 @@
   {
    "title": "CAJO: trang chủ, có liên kết tới cổng hỗ trợ",
    "url": "https://cajotechnologies.com/"
+  },
+  {
+   "title": "CAJO: tờ giới thiệu máy Vega (bản 2.2)",
+   "url": "https://cajotechnologies.com/cajo2021/wp-content/uploads/CAJO_VEGA_brochure_EN_v.2.2.pdf"
   }
  ],
  "photos": [],

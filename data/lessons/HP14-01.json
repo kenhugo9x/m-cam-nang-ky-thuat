@@ -2,7 +2,7 @@
  "id": "HP14-01",
  "title": "Tổng quan CAJO và nguyên lý đánh dấu laser",
  "minutes": 20,
- "summary": "Laser dồn ánh sáng vào một chấm rất nhỏ, làm bề mặt đổi màu hoặc bốc bay. Muốn biết máy mình, phải đọc nhãn.",
+ "summary": "Laser dồn ánh sáng vào một chấm rất nhỏ, làm bề mặt đổi màu hoặc bốc bay. Máy ở xưởng bạn là CAJO Vega, dùng tia UV mắt không thấy được.",
  "keywords": [
   "CAJO",
   "laser",
@@ -10,12 +10,15 @@
   "đánh dấu",
   "nhãn máy",
   "model",
-  "class 4"
+  "class 4",
+  "Vega",
+  "UV",
+  "355 nm"
  ],
  "goals": [
   "Giải thích được laser để lại dấu bằng cách nào.",
   "Kể ba kiểu dấu: đổi màu, khắc lõm, bóc lớp phủ.",
-  "Biết tìm **model** và **cấp an toàn laser** trên nhãn máy.",
+  "Đọc được nhãn máy **CAJO Vega UV 4 W** và biết còn phải tìm **cấp an toàn laser**.",
   "Nhớ các điều cấm khi đứng gần máy laser."
  ],
  "explain": [
@@ -29,9 +32,54 @@
   },
   "**Máy đánh dấu laser** (Laser marking machine) dùng chấm sáng đó để viết chữ, số, ngày tháng hoặc mã vạch lên sản phẩm. Không dùng mực, không cần dán nhãn.",
   "**CAJO là ai?** Cajo Technologies là công ty Phần Lan, trụ sở và nơi sản xuất ở Kempele. Theo trang của hãng, công ty bắt đầu từ năm 2010 và mang tên Cajo từ năm 2015. Tên lấy từ chữ Phần Lan \"kajo\", chỉ ánh sáng hắt lên đầu tiên.",
+  "**Máy ở xưởng bạn**, đọc từ nhãn máy:",
+  {
+   "type": "table",
+   "head": [
+    "Trên nhãn",
+    "Ghi",
+    "Nghĩa là"
+   ],
+   "rows": [
+    [
+     "Type of equipment",
+     "Laser Marking Machine",
+     "Máy đánh dấu bằng laser"
+    ],
+    [
+     "Model name",
+     "Vega with conveyor UV 4W",
+     "Dòng Vega, có băng tải, tia cực tím, 4 W"
+    ],
+    [
+     "Laser",
+     "4 W / 355 nm",
+     "Tia mạnh 4 W, bước sóng 355 nm"
+    ],
+    [
+     "Input",
+     "AC 230 V 50 Hz",
+     "Cắm điện xoay chiều 230 V"
+    ],
+    [
+     "Power",
+     "575 W",
+     "Điện cả máy tiêu thụ, **không phải** sức mạnh tia laser"
+    ],
+    [
+     "Year",
+     "2026",
+     "Năm sản xuất"
+    ]
+   ]
+  },
   {
    "type": "warn",
-   "text": "**Chưa thể biết máy của bạn là loại nào nếu chưa đọc nhãn.** CAJO bán nhiều loại nguồn laser: sợi quang, CO2, tia cực tím (UV), tia xanh lục và loại xung cực ngắn. Mỗi loại khác nhau về bước sóng, công suất, kính bảo vệ và cách chỉnh. Vì vậy bài này chỉ dạy nguyên lý chung. Mọi con số thao tác phải lấy từ tài liệu đúng model."
+   "text": "**355 nm là tia cực tím (UV), mắt không nhìn thấy.** Đừng chờ thấy tia mới sợ. Tia UV loại này có thể gây đục thuỷ tinh thể và làm bỏng da. 4 W nghe nhỏ, nhưng CAJO xếp bộ laser UV 4 W của hãng vào **Class 4**, cấp nguy hiểm nhất."
+  },
+  {
+   "type": "note",
+   "text": "Nhãn này **không ghi cấp laser** của cả máy. Tờ giới thiệu của CAJO ghi dòng Vega là Class 1 nhờ vỏ che và cửa có công tắc an toàn. Bản **có băng tải** thì chưa tìm được tài liệu riêng, nên phải xem nhãn laser vàng trên máy hoặc sổ tay đi kèm."
   }
  ],
  "structure": {
@@ -161,6 +209,10 @@
     ]
    ]
   },
+  {
+   "type": "note",
+   "text": "**Riêng tia UV 355 nm:** nhiều loại nhựa hút tia UV rất tốt. Tia bẻ gãy liên kết bên trong vật liệu nên bề mặt đổi màu mà **ít bị nóng** hơn các loại laser khác. Người ta hay gọi là đánh dấu lạnh. \"Lạnh\" là nói về vật liệu, **không phải an toàn cho người**."
+  },
   "**Cấp an toàn laser** (Laser class) ghi trên nhãn:",
   {
    "type": "table",
@@ -189,7 +241,7 @@
   },
   {
    "type": "note",
-   "text": "Máy ghi Class 1 vẫn có thể chứa **nguồn laser Class 4** bên trong. Nó chỉ an toàn vì được che kín. Mở che hoặc phá khoá thì nó trở lại là Class 4."
+   "text": "Đây đúng là trường hợp máy Vega: theo CAJO, bộ laser UV bên trong là **Class 4**, còn máy Vega là **Class 1** vì được che kín. Mở che hoặc phá khoá thì người đứng cạnh gặp tia Class 4."
   },
   {
    "type": "warn",
@@ -210,39 +262,39 @@
    "type": "table",
    "head": [
     "Tìm trên nhãn",
-    "Chữ thường gặp",
+    "Máy ở xưởng bạn",
     "Để làm gì"
    ],
    "rows": [
     [
      "Hãng",
-     "Cajo Technologies",
+     "Cajo Technologies Oy, Phần Lan",
      "Gọi đúng nơi"
     ],
     [
-     "Model",
-     "Model, Type",
+     "Model (Model name)",
+     "Vega with conveyor UV 4W",
      "Tìm đúng tài liệu"
     ],
     [
-     "Số máy",
-     "Serial No., S/N",
+     "Số máy (Serial number)",
+     "Chép đúng từng chữ trên nhãn",
      "Hãng tra được lịch sử máy"
     ],
     [
-     "Cấp laser",
-     "Laser Class",
-     "Biết mức nguy hiểm"
-    ],
-    [
      "Bước sóng",
-     "nm hoặc µm",
+     "355 nm",
      "Chọn kính bảo vệ đúng loại"
     ],
     [
-     "Công suất",
-     "W",
-     "Phải đọc nhãn, không đoán"
+     "Công suất laser",
+     "4 W",
+     "Đừng nhầm với 575 W là điện tiêu thụ"
+    ],
+    [
+     "Cấp laser (Laser Class)",
+     "Nhãn này không ghi",
+     "Phải tìm thêm nhãn laser vàng"
     ]
    ]
   },
@@ -347,19 +399,20 @@
     "ifWrong": "Còn vòng đỏ thì bạn đang ở bước 3."
    },
    {
-    "do": "Tìm nhãn máy ở xưởng",
+    "do": "Tìm nhãn cấp laser ở xưởng",
     "look": "Mặt sau hoặc bên hông tủ máy. **Không** mở cửa, không tháo tấm che để tìm.",
-    "choose": "Chọn nhãn có chữ Model và nhãn vàng có chữ Laser Class.",
+    "choose": "Chọn nhãn vàng có chữ Laser Class. Nhãn kim loại có chữ CAJO thì bạn đã có rồi.",
     "press": "Không nhấn nút nào. Xin phép tổ trưởng rồi chụp ảnh hoặc chép lại.",
-    "input": "Ghi: hãng, model, số máy, cấp laser, bước sóng, công suất.",
-    "expect": "Có đủ 6 dòng trên giấy.",
+    "input": "Ghi: chữ sau Laser Class, và bước sóng trên nhãn đó.",
+    "expect": "Có cấp laser trên giấy, và bước sóng ghi 355 nm, khớp với nhãn máy.",
     "ifWrong": "Nhãn mờ hoặc không có: ghi \"không đọc được\" và hỏi kỹ thuật. Đừng đoán."
    }
   ]
  },
  "expected": [
   "Nói được ba kiểu dấu.",
-  "Có tờ giấy ghi model và cấp laser của máy trong xưởng, hoặc biết phải hỏi ai."
+  "Phân biệt được 4 W và 575 W trên nhãn.",
+  "Ghi được cấp laser của máy trong xưởng, hoặc biết phải hỏi ai."
  ],
  "mistakes": [
   {
@@ -370,7 +423,7 @@
   {
    "wrong": "Lấy kính râm hoặc kính của máy khác",
    "why": "Kính nào cũng tối như nhau.",
-   "fix": "Kính bảo vệ phải đúng **bước sóng** và mức cản ghi trên kính. Sai loại là không có tác dụng. Kính cũng không thay thế buồng che."
+   "fix": "Kính bảo vệ phải đúng **bước sóng** và mức cản ghi trên kính. Máy Vega của bạn cần kính ghi có chặn **355 nm**. Kính cho máy laser sợi quang hay CO2 không thay được. Sai loại là không có tác dụng. Kính cũng không thay thế buồng che."
   },
   {
    "wrong": "Tìm thông số trên mạng rồi nhập vào máy",
@@ -380,7 +433,8 @@
  ],
  "check": [
   "Trả lời: máy ghi Class 1, cửa bị tháo để chạy thử. Còn là Class 1 không? Đáp án: không. Nguồn bên trong có thể là Class 4.",
-  "Nhìn một sản phẩm có dấu laser, nghiêng ra ánh sáng xem có rãnh không để đoán kiểu dấu."
+  "Nhìn một sản phẩm có dấu laser, nghiêng ra ánh sáng xem có rãnh không để đoán kiểu dấu.",
+  "Trả lời: nhãn ghi \"Laser 4 W / 355 nm\" và \"Power 575 W\". Con số nào là sức mạnh của tia? Đáp án: 4 W."
  ],
  "mnemonic": "**Gom sáng – Nóng chấm – Nối nét.** Và: **Che kín mới an toàn.**",
  "remember": "Laser mạnh vì gom vào một chấm. Muốn biết máy mình, đọc nhãn, đừng đoán.",
@@ -416,7 +470,7 @@
     "Có thể đưa tay vào"
    ],
    "answer": 0,
-   "explain": "Nhiều tia laser công nghiệp mắt không thấy được."
+   "explain": "Tia UV 355 nm của máy Vega mắt không thấy được."
   },
   {
    "q": "Muốn biết loại nguồn laser của máy, làm gì?",
@@ -466,6 +520,18 @@
   {
    "title": "Keyence: cấp an toàn laser và buồng che",
    "url": "https://www.keyence.com/products/marker/laser-marker/resources/laser-marking-resources/comprehensive-guide-to-laser-enclosures-laser-safety-classes-and-laser-safety.jsp"
+  },
+  {
+   "title": "CAJO: tờ giới thiệu máy Vega (bản 2.2)",
+   "url": "https://cajotechnologies.com/cajo2021/wp-content/uploads/CAJO_VEGA_brochure_EN_v.2.2.pdf"
+  },
+  {
+   "title": "CAJO: tờ giới thiệu bộ laser Tailor UV (bản 1.3)",
+   "url": "https://cajotechnologies.com/cajo2021/wp-content/uploads/CAJO_TAILOR_UV_brochure_EN_v.1.3.pdf"
+  },
+  {
+   "title": "Keyence: máy đánh dấu laser UV",
+   "url": "https://www.keyence.com/products/marker/laser-marker/types/uv-laser-marking.jsp"
   }
  ],
  "photos": [

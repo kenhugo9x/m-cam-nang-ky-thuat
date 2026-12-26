@@ -26,11 +26,11 @@
   "Hệ thống đánh dấu laser gồm: **nguồn laser** tạo tia, **đầu laser** lái tia vẽ thành chữ, **bộ điều khiển và phần mềm** cho biết vẽ gì, **cảm biến** báo có hàng, **hút khói** và **cửa che có khoá liên động**.",
   {
    "type": "note",
-   "text": "Bài này nói về hệ thống laser **nói chung**. Máy CAJO ở xưởng bạn có thể có thêm hoặc bớt bộ phận. Trước khi thao tác thật, hãy xem **nhãn model** trên máy và hỏi sổ tay đúng model đó. Bài không đưa ra công suất, tốc độ hay thông số nào vì chúng phụ thuộc model."
+   "text": "Bài này nói về hệ thống laser **nói chung**. Máy ở xưởng bạn là **CAJO Vega with conveyor UV 4W**, tia 355 nm mắt không thấy được, và có thể có thêm hoặc bớt bộ phận. Trước khi thao tác thật, hãy hỏi sổ tay đúng model này. Bài không đưa ra công suất, tốc độ hay thông số nào vì chúng phụ thuộc model."
   },
   {
    "type": "warn",
-   "text": "Tia laser công nghiệp có thể **làm mù mắt vĩnh viễn**, kể cả tia phản xạ, và nhiều loại **mắt không nhìn thấy**. Không nhìn vào vùng đánh dấu qua khe hở. Không che, chèn, nối tắt công tắc cửa. Không mở vỏ nguồn laser. Khói khi khắc cũng độc."
+   "text": "Tia laser công nghiệp có thể **làm mù mắt vĩnh viễn**, kể cả tia phản xạ, và tia UV của máy bạn **mắt không nhìn thấy**. Không nhìn vào vùng đánh dấu qua khe hở. Không che, chèn, nối tắt công tắc cửa. Không mở vỏ nguồn laser. Khói khi khắc cũng độc."
   }
  ],
  "structure": {
@@ -540,7 +540,7 @@
  "expected": [
   "Năm việc trong mô phỏng đều hiện \"đã làm được\".",
   "Kể được hai cửa ải và từng điều kiện.",
-  "Biết tìm nhãn model trên máy ở xưởng và hỏi sổ tay đúng model."
+  "Nói được model máy ở xưởng và hỏi sổ tay đúng model."
  ],
  "mistakes": [
   {

@@ -11,7 +11,9 @@
   "data matrix",
   "cảm biến sản phẩm",
   "encoder",
-  "chất lượng"
+  "chất lượng",
+  "CajoSuite",
+  "Vega"
  ],
  "goals": [
   "Nói được bộ điều khiển nhận gì và ra lệnh gì.",
@@ -50,7 +52,8 @@
     ]
    ]
   },
-  "**Phần mềm của CAJO.** Theo trang của hãng, phần mềm trên máy tính tên là CajoSuite, có chế độ **thiết kế** và chế độ **sản xuất**. Hãng cũng có loại chạy ngay trong bộ điều khiển, không cần máy tính. Máy của bạn dùng loại nào phải xem trên máy, nên bài này không chỉ tên nút.",
+  "**Phần mềm của CAJO.** Theo trang của hãng, phần mềm trên máy tính tên là CajoSuite, có chế độ **thiết kế** và chế độ **sản xuất**. Tờ giới thiệu dòng **Vega** cũng ghi dùng CajoSuite trên máy tính Windows. Bài này chưa chỉ tên từng nút, vì chưa có sổ tay hoặc ảnh màn hình của máy bạn.",
+  "Trên dòng Vega, theo tài liệu CAJO, **vị trí đầu laser** cũng được chỉnh bằng CajoSuite. Người vận hành không tự đổi mục này.",
   {
    "type": "note",
    "text": "Quy tắc chung: chế độ thiết kế dành cho người được giao soạn mẫu. Người vận hành dùng chế độ sản xuất."
@@ -149,11 +152,11 @@
     "**v** là tốc độ chấm laser chạy, mi-li-mét mỗi giây (mm/s).",
     "Kết quả tính bằng jun trên mi-li-mét (J/mm)."
    ],
-   "calc": "P = 20 W, v = 1000 mm/s: 20 : 1000 = 0,02 J/mm. Chạy nhanh gấp đôi, 2000 mm/s, thì còn 0,01 J/mm, dấu nhạt đi."
+   "calc": "P = 4 W, v = 200 mm/s: 4 : 200 = 0,02 J/mm. Chạy nhanh gấp đôi, 400 mm/s, thì còn 0,01 J/mm, dấu nhạt đi."
   },
   {
    "type": "note",
-   "text": "Đây là số **để học phép tính**, không phải thông số cài cho máy nào. Thông số thật lấy từ tài liệu đúng model và mẫu đã được duyệt."
+   "text": "Đây là số **để học phép tính**, không phải thông số cài cho máy nào. 4 W là mức ghi trên nhãn máy Vega của bạn, còn tốc độ 200 là số ví dụ cho dễ tính. Thông số thật lấy từ tài liệu đúng model và mẫu đã được duyệt."
   },
   "Ngoài ra còn **tần số xung** (mỗi giây chớp bao nhiêu lần), **số lần lặp** và **khoảng cách giữa các nét**. Chúng ảnh hưởng lẫn nhau nên không chỉnh mò.",
   {
@@ -441,6 +444,10 @@
   {
    "title": "Keyence: vì sao dấu laser bị mờ",
    "url": "https://www.keyence.com/blog/faint-laser-marks-and-read-errors-causes-and-how-to-prevent-them.jsp"
+  },
+  {
+   "title": "CAJO: tờ giới thiệu máy Vega (bản 2.2)",
+   "url": "https://cajotechnologies.com/cajo2021/wp-content/uploads/CAJO_VEGA_brochure_EN_v.2.2.pdf"
   }
  ],
  "photos": [
