@@ -1,0 +1,345 @@
+{
+ "id": "HP05-03",
+ "title": "Cách đọc nhãn động cơ",
+ "structure": {
+  "diagram": "assets/diagrams/hp05-03-cau-tao.svg",
+  "caption": "Nhãn động cơ ví dụ, vẽ để học",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Công suất 1,5 kW",
+    "desc": "Sức làm việc **đưa ra ở trục**, không phải điện lấy vào."
+   },
+   {
+    "n": 2,
+    "vi": "Điện áp Δ 230 / Y 400 V",
+    "desc": "Đấu tam giác khi điện áp giữa hai pha là 230 V, đấu sao khi là 400 V."
+   },
+   {
+    "n": 3,
+    "vi": "Tốc độ 1445 vòng/phút",
+    "desc": "Tốc độ khi kéo đủ tải."
+   },
+   {
+    "n": 4,
+    "vi": "IP55",
+    "desc": "Mức chống bụi và nước của vỏ."
+   },
+   {
+    "n": 5,
+    "vi": "Chế độ S1",
+    "desc": "Được chạy liên tục."
+   },
+   {
+    "n": 6,
+    "vi": "Tần số 50 Hz",
+    "desc": "Tần số lưới điện để đạt tốc độ ghi trên nhãn."
+   },
+   {
+    "n": 7,
+    "vi": "Dòng điện 5,5 / 3,2 A",
+    "desc": "5,5 A khi đấu tam giác 230 V, 3,2 A khi đấu sao 400 V."
+   },
+   {
+    "n": 8,
+    "vi": "cos φ 0,79",
+    "desc": "Hệ số công suất, phần dòng điện sinh công có ích."
+   },
+   {
+    "n": 9,
+    "vi": "Cấp cách điện F",
+    "desc": "Cách điện dây quấn chịu tới 155 °C."
+   },
+   {
+    "n": 10,
+    "vi": "Hiệu suất IE3, 85,3 %",
+    "desc": "Phần điện biến thành sức quay. IE càng cao càng ít hao."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp05-03-so-do.svg",
+  "caption": "Hai cách nối trong hộp đấu dây 6 cực",
+  "blocks": [
+   "Hình này để **nhận biết**, không phải để tự đấu.",
+   {
+    "type": "list",
+    "items": [
+     "**Sao (Y)**: một thanh ngang nối ba cực W2, U2, V2.",
+     "**Tam giác (Δ)**: ba thanh dọc nối U1-W2, V1-U2, W1-V2."
+    ]
+   },
+   "Tên cực U1, V1, W1, U2, V2, W2 theo tiêu chuẩn IEC 60034-8."
+  ]
+ },
+ "photos": [],
+ "minutes": 20,
+ "summary": "Nhãn cho biết động cơ cần điện gì, ăn bao nhiêu ampe, quay nhanh bao nhiêu.",
+ "keywords": [
+  "nhãn động cơ",
+  "nameplate",
+  "công suất",
+  "cos phi",
+  "IP55",
+  "sao tam giác",
+  "kW",
+  "HP",
+  "S1",
+  "IE3"
+ ],
+ "goals": [
+  "Đọc được 10 thông số trên nhãn.",
+  "Biết lấy con số nào để chỉnh rơ-le nhiệt.",
+  "Hiểu cặp số 230/400 V và 5,5/3,2 A."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Mua thuốc phải đọc nhãn: liều bao nhiêu, ngày mấy lần. Động cơ cũng có nhãn. Dùng sai điện áp hay chỉnh sai dòng cũng như uống sai liều."
+  },
+  "Nhãn (Nameplate) là tấm kim loại gắn trên thân. **Luôn đọc nhãn trước**, không đoán theo kích thước.",
+  "Bốn thông số cần tìm đầu tiên:",
+  {
+   "type": "list",
+   "items": [
+    "**V**: điện áp và cách đấu.",
+    "**A**: dòng định mức, dùng để chỉnh bảo vệ.",
+    "**kW**: công suất ở trục. Nhãn cũ ghi HP, 1 HP khoảng 0,746 kW.",
+    "**vòng/phút** (rpm, min⁻¹): tốc độ."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Hai số cách nhau bằng dấu / đi theo cặp. Số thứ nhất của điện áp đi với số thứ nhất của dòng."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Nameplate",
+   "say": "nêm-plết",
+   "vi": "Nhãn máy"
+  },
+  {
+   "en": "Rated power",
+   "say": "rây-tịt pao-ờ",
+   "vi": "Công suất định mức"
+  },
+  {
+   "en": "Rated current",
+   "say": "rây-tịt ca-rần",
+   "vi": "Dòng định mức"
+  },
+  {
+   "en": "Power factor (cos φ)",
+   "say": "pao-ờ phác-tờ",
+   "vi": "Hệ số công suất"
+  },
+  {
+   "en": "Rpm",
+   "say": "a-pi-em",
+   "vi": "Vòng mỗi phút"
+  },
+  {
+   "en": "Duty",
+   "say": "điu-ti",
+   "vi": "Chế độ làm việc"
+  },
+  {
+   "en": "Insulation class",
+   "say": "in-xiu-lây-sần cla-x",
+   "vi": "Cấp cách điện"
+  },
+  {
+   "en": "Star / Delta",
+   "say": "xta / đen-tờ",
+   "vi": "Sao / Tam giác"
+  }
+ ],
+ "principle": [
+  "**Vì sao có hai điện áp?** Mỗi cuộn dây của động cơ này chịu được 230 V.",
+  {
+   "type": "list",
+   "items": [
+    "Lưới 230 V giữa hai pha: đấu tam giác, mỗi cuộn nhận đủ 230 V.",
+    "Lưới 400 V giữa hai pha: đấu sao, mỗi cuộn chỉ nhận 400 : 1,73 ≈ 231 V. Vẫn đúng."
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Đấu tam giác động cơ 230/400 V vào lưới 400 V thì mỗi cuộn phải chịu 400 V và cháy rất nhanh. Động cơ ghi 400/690 V thì ngược lại, đấu tam giác ở lưới 400 V."
+  },
+  "**IP55** gồm hai chữ số:",
+  {
+   "type": "table",
+   "head": [
+    "Chữ số",
+    "Nói về",
+    "Số 5 nghĩa là"
+   ],
+   "rows": [
+    [
+     "Thứ nhất",
+     "Vật rắn, bụi",
+     "Bụi vào không đủ gây hại"
+    ],
+    [
+     "Thứ hai",
+     "Nước",
+     "Chịu được tia nước phun"
+    ]
+   ]
+  },
+  "**S1** là chạy liên tục. Các số khác như S2, S3 là chạy ngắn hạn hoặc chạy nghỉ xen kẽ."
+ ],
+ "example": [
+  "Kiểm tra lại nhãn: điện lấy vào có hợp với 1,5 kW ở trục không?",
+  {
+   "type": "formula",
+   "formula": "P = 1,73 × U × I × cos φ × η",
+   "where": [
+    "**P** là công suất ở trục, oát (W).",
+    "**1,73** là căn bậc hai của 3, dùng cho điện 3 pha.",
+    "**U** là điện áp giữa hai pha: 400 V.",
+    "**I** là dòng một dây pha: 3,2 A.",
+    "**cos φ** là hệ số công suất: 0,79.",
+    "**η** (đọc là ê-ta) là hiệu suất: 85,3 % viết thành 0,853."
+   ],
+   "calc": "1,73 × 400 × 3,2 × 0,79 × 0,853 ≈ 1492 W, xấp xỉ 1,5 kW. Nhãn hợp lý."
+  },
+  "Lưới 380 đến 400 V, động cơ này đấu sao. Vậy núm rơ-le nhiệt đặt quanh **3,2 A**, không phải 5,5 A."
+ ],
+ "practice": {
+  "mode": "theory",
+  "tools": [
+   "giấy, bút",
+   "máy tính trên điện thoại"
+  ],
+  "steps": [
+   {
+    "do": "Đọc điện áp và dòng",
+    "look": "Ô số 2 và ô số 7 trên hình nhãn ở mục 4.",
+    "choose": "Trường hợp lưới 400 V.",
+    "press": "Chạm vào số 2 rồi số 7 trên hình để sáng dòng chú thích.",
+    "input": "Ghi ra giấy: 400 V, đấu Y, 3,2 A.",
+    "expect": "Lấy số **thứ hai** của cả hai ô.",
+    "ifWrong": "Ghi 5,5 A là bạn đã lấy số của cách đấu tam giác."
+   },
+   {
+    "do": "Tính độ trượt",
+    "look": "Ô số 3: 1445 vòng/phút.",
+    "choose": "Tốc độ từ trường của động cơ này là 1500 vòng/phút.",
+    "press": "Bấm máy tính 1500 − 1445 =, rồi ÷ 1500 × 100 =",
+    "input": "1500 và 1445.",
+    "expect": "Ra 55 vòng, tức khoảng 3,7 %.",
+    "ifWrong": "Ra số âm là bạn đã trừ ngược."
+   },
+   {
+    "do": "Đổi HP sang kW",
+    "look": "Ví dụ nhãn cũ ghi 2 HP.",
+    "choose": "Công thức: kW = HP × 0,746.",
+    "press": "Bấm máy tính 2 × 0.746 =",
+    "input": "2.",
+    "expect": "Ra 1,492, tức khoảng 1,5 kW.",
+    "ifWrong": "Ra 2,68 là bạn đã chia thay vì nhân."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn nhãn ví dụ, nói đúng dòng dùng để chỉnh rơ-le nhiệt ở lưới 400 V.",
+  "Phân biệt được thanh nối kiểu sao và kiểu tam giác trên hình."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lấy nhầm số dòng",
+   "why": "Nhãn có hai số.",
+   "fix": "Xem đang đấu sao hay tam giác, rồi lấy số cùng vị trí với điện áp."
+  },
+  {
+   "wrong": "Nghĩ 1,5 kW là điện tiêu thụ",
+   "why": "kW trên nhãn động cơ là ở trục.",
+   "fix": "Điện lấy vào lớn hơn: 1,5 : 0,853 ≈ 1,76 kW."
+  },
+  {
+   "wrong": "IP55 là nhúng nước được",
+   "why": "Thấy có chống nước.",
+   "fix": "IP55 chỉ chịu tia nước phun. Không được ngâm."
+  }
+ ],
+ "check": [
+  "Nhìn ảnh nhãn thật ở nơi làm việc khi máy đã dừng và có người hướng dẫn, đọc V, A, kW, vòng/phút.",
+  "Trả lời: động cơ 400/690 V trên lưới 400 V thì đấu gì? Đáp án: tam giác."
+ ],
+ "mnemonic": "**Vôn cho cách đấu, Ampe cho bảo vệ, kW cho sức, vòng cho tốc độ.**",
+ "remember": "Hai số trên nhãn đi theo cặp: điện áp nào thì lấy dòng ở cùng vị trí.",
+ "quiz": [
+  {
+   "q": "Nhãn ghi Δ/Y 230/400 V, 5,5/3,2 A. Lưới 400 V thì dòng định mức là?",
+   "options": [
+    "3,2 A",
+    "5,5 A",
+    "8,7 A",
+    "2,3 A"
+   ],
+   "answer": 0,
+   "explain": "400 V là số thứ hai nên lấy dòng thứ hai: 3,2 A, đấu sao."
+  },
+  {
+   "q": "Số kW trên nhãn động cơ là gì?",
+   "options": [
+    "Công suất đưa ra ở trục",
+    "Điện năng dùng mỗi ngày",
+    "Điện áp",
+    "Khối lượng"
+   ],
+   "answer": 0,
+   "explain": "Điện lấy vào lớn hơn vì có hao phí."
+  },
+  {
+   "q": "IP55 nói về điều gì?",
+   "options": [
+    "Mức chống bụi và nước của vỏ",
+    "Tốc độ quay",
+    "Hiệu suất",
+    "Loại vòng bi"
+   ],
+   "answer": 0,
+   "explain": "Chữ số đầu nói về bụi, chữ số sau nói về nước."
+  },
+  {
+   "q": "Chế độ S1 nghĩa là gì?",
+   "options": [
+    "Chạy liên tục được",
+    "Chỉ chạy 1 giờ",
+    "Chạy 1 pha",
+    "Chỉ chạy một chiều"
+   ],
+   "answer": 0,
+   "explain": "S1 là tải không đổi, chạy lâu dài."
+  },
+  {
+   "q": "Trong hộp đấu dây có một thanh ngang nối ba cực W2, U2, V2. Đó là kiểu gì?",
+   "options": [
+    "Hình sao (Y)",
+    "Tam giác (Δ)",
+    "Một pha",
+    "Nối đất"
+   ],
+   "answer": 0,
+   "explain": "Ba đầu cuối gom về một điểm là hình sao. Ba thanh dọc là tam giác."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "Electrical Volt: cách đọc nhãn động cơ",
+   "url": "https://www.electricalvolt.com/how-to-read-a-motor-nameplate/"
+  },
+  {
+   "title": "IEC 60034-1 (chế độ làm việc), IEC 60034-5 (cấp IP), IEC 60034-8 (tên cực): nêu theo kiến thức phổ thông, chưa so bản gốc"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -343,6 +343,54 @@
     "ANSI",
     "NEMA"
    ]
+  },
+  {
+   "id": "nut-nhan-nc",
+   "code": "S (bản vẽ cũ: SB)",
+   "en": "Push-button, break contact",
+   "vi": "Nút nhấn thường đóng",
+   "standard": "Ghép theo quy ước IEC 60617: tiếp điểm thường đóng (07-02-03) và đầu tác động nút nhấn (07-07-02)",
+   "verify": "web",
+   "source": "Ghép từ hai ký hiệu của QElectroTech (CC BY 3.0). Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/nut-nhan-nc.svg",
+   "function": "Cắt mạch khi nhấn, thường dùng làm nút dừng.",
+   "principle": "Thả tay thì mạch nối. Nhấn thì mạch hở. Lò xo đẩy nút về khi thả.",
+   "example": "Nút dừng S0 nằm đầu mạch điều khiển của khởi động từ, chân 21-22 hoặc 11-12.",
+   "recognize": "Tiếp điểm **thường đóng** có đuôi hình chữ E của nút nhấn.",
+   "distinguish": "Nút thường mở có tiếp điểm hở. Nút dừng khẩn cấp có đầu hình nấm.",
+   "similar": [
+    "nut-nhan",
+    "nc",
+    "dung-khan"
+   ],
+   "keywords": [
+    "stop",
+    "nut dung",
+    "NC"
+   ]
+  },
+  {
+   "id": "co-giua",
+   "code": "S hoặc K",
+   "en": "Change-over contact with off-position",
+   "vi": "Tiếp điểm chuyển đổi có vị trí giữa ngắt",
+   "standard": "IEC 60617 (số hiệu cũ 07-02-05)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/co-giua.svg",
+   "function": "Chọn một trong hai mạch hoặc không chọn mạch nào.",
+   "principle": "Có ba vị trí: nối bên trái, ở giữa thì hở cả hai, nối bên phải.",
+   "example": "Công tắc xoay 3 vị trí TAY - 0 - TỰ ĐỘNG.",
+   "recognize": "Chân chung ở dưới, hai chân ở trên, **không chạm** bên nào.",
+   "distinguish": "Tiếp điểm chuyển đổi thường luôn nối với một bên lúc nghỉ.",
+   "similar": [
+    "co",
+    "cong-tac"
+   ],
+   "keywords": [
+    "3 vi tri",
+    "man off auto"
+   ]
   }
  ]
 }

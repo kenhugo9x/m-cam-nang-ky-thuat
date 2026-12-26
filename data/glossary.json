@@ -1243,6 +1243,97 @@
    "say": "pre-sờ ri-điu-xinh vanv",
    "vi": "Van giảm áp",
    "desc": "Giữ một nhánh ở áp suất thấp hơn đường chính."
+  },
+  {
+   "en": "Overload relay",
+   "abbr": "OL",
+   "say": "âu-vờ-lâuđ ri-lây",
+   "vi": "Rơ-le nhiệt, rơ-le quá tải",
+   "desc": "Canh dòng động cơ. Quá tải lâu thì mở mạch điều khiển để dừng động cơ."
+  },
+  {
+   "en": "Motor protection circuit breaker",
+   "abbr": "MPCB",
+   "say": "mâu-tờ prờ-tếch-sần",
+   "vi": "Máy cắt bảo vệ động cơ",
+   "desc": "Máy cắt có chỉnh dòng, lo cả quá tải và ngắn mạch cho động cơ."
+  },
+  {
+   "en": "Auxiliary contact",
+   "say": "óc-di-li-ơ-ri con-tắc",
+   "vi": "Tiếp điểm phụ",
+   "desc": "Tiếp điểm nhỏ của khởi động từ, dùng cho mạch điều khiển."
+  },
+  {
+   "en": "Changeover contact",
+   "abbr": "CO",
+   "say": "chên-giờ-âu-vờ con-tắc",
+   "vi": "Tiếp điểm chuyển đổi",
+   "desc": "Một chân chung nối với một trong hai chân kia."
+  },
+  {
+   "en": "On-delay",
+   "abbr": "TON",
+   "say": "on đi-lây",
+   "vi": "Đóng trễ",
+   "desc": "Có lệnh rồi chờ đủ giờ mới đóng."
+  },
+  {
+   "en": "Off-delay",
+   "abbr": "TOF",
+   "say": "óp đi-lây",
+   "vi": "Ngắt trễ",
+   "desc": "Mất lệnh rồi chờ đủ giờ mới mở."
+  },
+  {
+   "en": "DIN rail",
+   "say": "đin rêu",
+   "vi": "Ray gắn thiết bị",
+   "desc": "Thanh kim loại trong tủ điện để gài thiết bị."
+  },
+  {
+   "en": "Winding",
+   "say": "oai-đinh",
+   "vi": "Dây quấn",
+   "desc": "Các vòng dây đồng tạo từ trường trong động cơ, máy biến áp."
+  },
+  {
+   "en": "Slip",
+   "abbr": "s",
+   "say": "xlịp",
+   "vi": "Độ trượt",
+   "desc": "Phần rô-to quay chậm hơn từ trường."
+  },
+  {
+   "en": "Brush",
+   "say": "brấtsh",
+   "vi": "Chổi than",
+   "desc": "Cục than đưa điện vào phần quay của động cơ. Mòn dần."
+  },
+  {
+   "en": "Commutator",
+   "say": "com-miu-tây-tờ",
+   "vi": "Cổ góp",
+   "desc": "Vành đồng chia lá, quay cùng rô-to động cơ DC."
+  },
+  {
+   "en": "Soft starter",
+   "say": "xóp-t xta-tờ",
+   "vi": "Bộ khởi động mềm",
+   "desc": "Tăng điện áp từ từ để động cơ khởi động êm."
+  },
+  {
+   "en": "Star-delta starter",
+   "abbr": "Y-Δ",
+   "say": "xta đen-tờ xta-tờ",
+   "vi": "Bộ khởi động sao - tam giác",
+   "desc": "Chạy sao trước cho dòng nhỏ, sau đổi sang tam giác."
+  },
+  {
+   "en": "Insulation class",
+   "say": "in-xiu-lây-sần cla-x",
+   "vi": "Cấp cách điện",
+   "desc": "Mức nhiệt mà cách điện dây quấn chịu được."
   }
  ]
 }

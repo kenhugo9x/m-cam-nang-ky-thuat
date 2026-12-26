@@ -1,0 +1,374 @@
+{
+ "id": "HP05-02",
+ "title": "Động cơ DC, AC, 1 pha và 3 pha",
+ "structure": {
+  "diagram": "assets/diagrams/hp05-02-cau-tao.svg",
+  "caption": "Ba loại động cơ hay gặp",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nam châm đứng yên",
+    "desc": "Có cực N và S, tạo từ trường cho động cơ DC."
+   },
+   {
+    "n": 2,
+    "vi": "Rô-to có dây quấn",
+    "desc": "Phần quay của động cơ DC, có điện chạy qua."
+   },
+   {
+    "n": 3,
+    "vi": "Cổ góp",
+    "desc": "Vành đồng chia nhiều lá, quay cùng rô-to."
+   },
+   {
+    "n": 4,
+    "vi": "Chổi than",
+    "desc": "Hai cục than tì vào cổ góp để đưa điện vào. Mòn dần theo thời gian."
+   },
+   {
+    "n": 5,
+    "vi": "Hai cực + và –",
+    "desc": "Đảo hai cực thì động cơ DC nam châm đổi chiều quay."
+   },
+   {
+    "n": 6,
+    "vi": "Tụ điện",
+    "desc": "Giúp động cơ 1 pha tự khởi động."
+   },
+   {
+    "n": 7,
+    "vi": "Hộp đấu dây 3 pha",
+    "desc": "Nối ba dây pha vào các cực U, V, W."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp05-02-so-do.svg",
+  "caption": "Ba ký hiệu động cơ theo IEC 60617",
+  "blocks": [
+   "Chữ **M** trong vòng tròn là Motor. Dấu bên dưới cho biết loại điện:",
+   {
+    "type": "list",
+    "items": [
+     "Nét liền trên nét đứt: một chiều ([[kh:dc|DC]]).",
+     "**1~**: xoay chiều 1 pha. Hai dây bên hông là hai đầu cuộn phụ.",
+     "**3~**: xoay chiều 3 pha ([[kh:dong-co-3pha|xem ký hiệu]])."
+    ]
+   },
+   "Chữ M có thể mang nghĩa khác tuỳ vị trí. Trong PLC, M thường là ô nhớ. Trên bản vẽ Mỹ, M cạnh cuộn dây là khởi động từ của động cơ."
+  ]
+ },
+ "photos": [],
+ "minutes": 20,
+ "summary": "Động cơ DC dùng điện một chiều, động cơ AC dùng điện xoay chiều. Nhà máy dùng nhiều nhất loại AC 3 pha.",
+ "keywords": [
+  "động cơ DC",
+  "động cơ AC",
+  "1 pha",
+  "3 pha",
+  "chổi than",
+  "cổ góp",
+  "tụ điện",
+  "đổi chiều quay"
+ ],
+ "goals": [
+  "Phân biệt động cơ DC, AC 1 pha và AC 3 pha.",
+  "Biết mỗi loại thường dùng ở đâu.",
+  "Biết cách đổi chiều quay của từng loại về lý thuyết."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Xe đạp thì một người đạp, có lúc chân ở điểm chết phải lấy đà. Ba người thay nhau đạp thì bánh quay đều. Động cơ 1 pha giống một người đạp, cần thêm \"cú hích\" lúc đầu. Động cơ 3 pha giống ba người thay nhau."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Điện dùng",
+    "Dấu hiệu dễ thấy",
+    "Gặp ở đâu"
+   ],
+   "rows": [
+    [
+     "**DC có chổi than**",
+     "Một chiều, ví dụ 12, 24 V",
+     "2 dây, + và –",
+     "Xe điều khiển, cơ cấu nhỏ, máy vặn vít cầm tay"
+    ],
+    [
+     "**DC không chổi than** (BLDC)",
+     "Một chiều, qua mạch điều khiển",
+     "Thường nhiều hơn 2 dây",
+     "Quạt tủ điện, đầu vặn vít"
+    ],
+    [
+     "**AC 1 pha**",
+     "Xoay chiều, 220 V",
+     "Nhiều loại có tụ điện",
+     "Quạt, bơm nhỏ, đồ gia đình"
+    ],
+    [
+     "**AC 3 pha**",
+     "Xoay chiều, 380 đến 400 V",
+     "Hộp đấu dây có 6 cực hoặc 3 cực",
+     "Băng tải, bơm, máy nén khí"
+    ]
+   ]
+  },
+  "Nhà máy thích loại 3 pha vì cấu tạo đơn giản, bền, tự khởi động được và chạy đều."
+ ],
+ "vocab": [
+  {
+   "en": "DC motor",
+   "say": "đi-xi mâu-tờ",
+   "vi": "Động cơ một chiều"
+  },
+  {
+   "en": "AC motor",
+   "say": "ây-xi mâu-tờ",
+   "vi": "Động cơ xoay chiều"
+  },
+  {
+   "en": "Single-phase",
+   "say": "xinh-gồ phây-z",
+   "vi": "Một pha"
+  },
+  {
+   "en": "Three-phase",
+   "say": "thri phây-z",
+   "vi": "Ba pha"
+  },
+  {
+   "en": "Brush",
+   "say": "brấtsh",
+   "vi": "Chổi than"
+  },
+  {
+   "en": "Commutator",
+   "say": "com-miu-tây-tờ",
+   "vi": "Cổ góp"
+  },
+  {
+   "en": "Capacitor",
+   "say": "cờ-pa-xi-tờ",
+   "vi": "Tụ điện"
+  },
+  {
+   "en": "Direction of rotation",
+   "say": "đai-réc-sần ợp râu-tây-sần",
+   "vi": "Chiều quay"
+  }
+ ],
+ "principle": [
+  "**DC có chổi than**: điện vào rô-to qua chổi than và cổ góp. Cổ góp liên tục đổi chiều dòng trong rô-to, nên rô-to luôn bị đẩy về một phía. Chổi than cọ xát nên mòn, phải thay định kỳ.",
+  "**AC 1 pha**: một pha chỉ làm từ trường mạnh yếu tại chỗ, không tự quay được. Người ta thêm **cuộn phụ và tụ điện** để tạo cú hích ban đầu.",
+  "**AC 3 pha**: ba pha tự tạo ra từ trường quay, xem [[bai:HP05-01|bài 05-01]].",
+  "Đổi chiều quay:",
+  {
+   "type": "table",
+   "head": [
+    "Loại",
+    "Cách đổi chiều về nguyên lý"
+   ],
+   "rows": [
+    [
+     "DC nam châm",
+     "Đảo cực + và –"
+    ],
+    [
+     "AC 1 pha dùng tụ",
+     "Đảo chiều cuộn phụ so với cuộn chính"
+    ],
+    [
+     "AC 3 pha",
+     "Đổi chỗ **hai** trong ba pha"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Tụ điện có thể còn giữ điện sau khi tắt máy. Không chạm vào hai đầu tụ. Đổi chiều quay trên máy thật là việc của người có thẩm quyền."
+  }
+ ],
+ "example": [
+  "Sau khi sửa điện trong xưởng, mọi bơm và băng tải 3 pha đều quay ngược. Vì sao?",
+  {
+   "type": "list",
+   "items": [
+    "Tất cả cùng ngược nên lỗi nằm ở **nguồn chung**, không phải từng động cơ.",
+    "Khả năng lớn là hai pha đã bị đổi chỗ khi nối lại.",
+    "Phải dừng máy và báo người phụ trách điện. Bơm và máy nén quay ngược có thể hỏng."
+   ]
+  },
+  "Nếu chỉ **một** động cơ ngược thì nghi dây của riêng động cơ đó."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đổi chiều động cơ 3 pha",
+   "diagram": "assets/diagrams/hp05-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Quay thuận",
+     "text": "L1 vào U, L2 vào V, L3 vào W. Động cơ quay theo mũi tên đỏ.",
+     "on": [
+      "dc"
+     ],
+     "show": [
+      "show-thuan",
+      "show-t"
+     ]
+    },
+    {
+     "title": "Dừng lại trước",
+     "text": "Muốn đổi chiều phải cho động cơ dừng. Đổi đột ngột làm dòng tăng rất cao và gây sốc cơ khí.",
+     "on": [],
+     "show": [
+      "show-thuan"
+     ]
+    },
+    {
+     "title": "Đổi chỗ L1 và L2",
+     "text": "L1 sang V, L2 sang U. L3 giữ nguyên. Từ trường quay ngược lại.",
+     "on": [
+      "dc"
+     ],
+     "show": [
+      "show-nguoc",
+      "show-n"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem quay thuận",
+    "look": "Ba dây từ nguồn tới U, V, W.",
+    "choose": "Khung mô phỏng, \"Bước 1/3\".",
+    "press": "Chưa cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Ba dây chạy thẳng, mũi tên đỏ.",
+    "ifWrong": "Thấy dây bắt chéo thì bấm **Lùi** về bước 1."
+   },
+   {
+    "do": "Xem quay ngược",
+    "look": "Chỗ hai dây bắt chéo.",
+    "choose": "Xem bước 2 rồi bước 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Dây nâu và dây đen bắt chéo, mũi tên đổi sang màu xanh.",
+    "ifWrong": "Mũi tên biến mất là bạn đang ở bước 2."
+   },
+   {
+    "do": "Tự trả lời",
+    "look": "Ba dây trên hình.",
+    "choose": "Nghĩ trường hợp đổi **cả ba** dây theo vòng: L1 sang V, L2 sang W, L3 sang U.",
+    "press": "Không cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Chiều quay **không đổi**, vì thứ tự các pha vẫn như cũ.",
+    "ifWrong": "Lẫn thì viết ra giấy thứ tự L1, L2, L3 theo vòng."
+   }
+  ]
+ },
+ "expected": [
+  "Nhìn ký hiệu nói được loại động cơ.",
+  "Nói được: 3 pha đổi chiều bằng cách đổi chỗ hai pha."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy 3 dây là kết luận động cơ 3 pha",
+   "why": "Động cơ 1 pha cũng có thể có 3 dây.",
+   "fix": "Đọc nhãn. Tìm chữ 1~ hoặc 3~, hoặc chữ DC."
+  },
+  {
+   "wrong": "Cắm động cơ DC vào điện xoay chiều",
+   "why": "Chỉ nhìn số vôn.",
+   "fix": "Phải đúng cả số vôn lẫn loại điện DC hay AC."
+  }
+ ],
+ "check": [
+  "Nhìn sơ đồ ở mục 8, che chữ phía trên và gọi tên từng loại.",
+  "Trả lời: bộ phận nào của động cơ DC có chổi than cần thay định kỳ? Đáp án: chổi than."
+ ],
+ "mnemonic": "**DC đảo cực, ba pha đổi đôi.**",
+ "remember": "Động cơ 3 pha: đổi chỗ hai pha bất kỳ thì quay ngược lại.",
+ "quiz": [
+  {
+   "q": "Động cơ nào phổ biến nhất trong nhà máy để kéo băng tải, bơm?",
+   "options": [
+    "AC 3 pha",
+    "DC có chổi than",
+    "AC 1 pha",
+    "Động cơ xăng"
+   ],
+   "answer": 0,
+   "explain": "Nó đơn giản, bền, tự khởi động được và chạy đều."
+  },
+  {
+   "q": "Chổi than dùng để làm gì?",
+   "options": [
+    "Đưa điện vào rô-to đang quay",
+    "Quét bụi",
+    "Làm mát",
+    "Đỡ trục"
+   ],
+   "answer": 0,
+   "explain": "Chổi than tì vào cổ góp, tạo đường điện vào phần quay."
+  },
+  {
+   "q": "Nhiều động cơ 1 pha có tụ điện để làm gì?",
+   "options": [
+    "Giúp động cơ tự khởi động",
+    "Đo tốc độ",
+    "Giảm tiếng ồn vòng bi",
+    "Thay cầu chì"
+   ],
+   "answer": 0,
+   "explain": "Tụ cùng cuộn phụ tạo cú hích ban đầu mà một pha không tự có."
+  },
+  {
+   "q": "Đổi chiều quay động cơ 3 pha theo nguyên lý nào?",
+   "options": [
+    "Đổi chỗ hai trong ba pha",
+    "Đổi cả ba pha theo vòng",
+    "Tăng điện áp",
+    "Tháo dây tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Đổi hai pha làm thứ tự pha đảo ngược. Đổi cả ba theo vòng thì thứ tự không đổi."
+  },
+  {
+   "q": "Trong ký hiệu động cơ, \"3~\" nghĩa là gì?",
+   "options": [
+    "Xoay chiều 3 pha",
+    "3 vôn",
+    "3 tốc độ",
+    "Động cơ số 3"
+   ],
+   "answer": 0,
+   "explain": "Dấu ~ là xoay chiều, số 3 là ba pha."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha",
+  "dc",
+  "ac",
+  "dong-co-buoc",
+  "dong-co-1pha",
+  "dong-co-dc"
+ ],
+ "sources": [
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  },
+  {
+   "title": "Kiến thức máy điện cơ bản về động cơ DC, 1 pha và 3 pha"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

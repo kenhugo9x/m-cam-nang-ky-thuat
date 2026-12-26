@@ -1,0 +1,431 @@
+{
+ "id": "HP04-07",
+ "title": "Thiết bị bảo vệ động cơ",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-07-cau-tao.svg",
+  "caption": "Rơ-le nhiệt nhìn vào bên trong",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cực vào 1/L1, 3/L2, 5/L3",
+    "desc": "Gắn ngay dưới khởi động từ."
+   },
+   {
+    "n": 2,
+    "vi": "Thanh lưỡng kim và dây đốt",
+    "desc": "Dòng động cơ đi qua làm nóng. Quá tải lâu thì thanh cong."
+   },
+   {
+    "n": 3,
+    "vi": "Thanh đẩy",
+    "desc": "Bị thanh lưỡng kim đẩy sang, làm bật tiếp điểm."
+   },
+   {
+    "n": 4,
+    "vi": "Núm chỉnh dòng",
+    "desc": "Đặt theo dòng định mức của động cơ."
+   },
+   {
+    "n": 5,
+    "vi": "Nút đặt lại (Reset)",
+    "desc": "Đưa tiếp điểm về chỗ cũ sau khi đã nguội."
+   },
+   {
+    "n": 6,
+    "vi": "Nút thử (Test)",
+    "desc": "Giả làm quá tải để thử mạch."
+   },
+   {
+    "n": 7,
+    "vi": "Tiếp điểm 95-96 (NC)",
+    "desc": "Nhảy thì hở, cắt cuộn dây khởi động từ."
+   },
+   {
+    "n": 8,
+    "vi": "Tiếp điểm 97-98 (NO)",
+    "desc": "Nhảy thì đóng, bật đèn báo lỗi."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-07-so-do.svg",
+  "caption": "Mạch động cơ có rơ-le nhiệt F2 và đèn báo lỗi P1",
+  "blocks": [
+   "Tìm **F2** ở ba chỗ, đều là một thiết bị:",
+   {
+    "type": "list",
+    "items": [
+     "Trong mạch động lực: [[kh:role-nhiet|phần đo dòng]], nằm giữa khởi động từ và động cơ.",
+     "Tiếp điểm **95-96** nằm đầu mạch điều khiển. Nhảy thì cả mạch mất điện.",
+     "Tiếp điểm **97-98** nối với đèn P1."
+    ]
+   },
+   "Bản vẽ cũ hay ghi rơ-le nhiệt là FR hoặc OL."
+  ]
+ },
+ "photos": [],
+ "minutes": 20,
+ "summary": "Rơ-le nhiệt và máy cắt bảo vệ động cơ canh dòng điện, dừng động cơ trước khi nó cháy.",
+ "keywords": [
+  "rơ-le nhiệt",
+  "overload relay",
+  "MPCB",
+  "bảo vệ động cơ",
+  "quá tải",
+  "mất pha",
+  "95 96",
+  "97 98",
+  "reset"
+ ],
+ "goals": [
+  "Biết vì sao MCB chưa đủ để bảo vệ động cơ.",
+  "Hiểu rơ-le nhiệt dừng động cơ bằng cách nào.",
+  "Biết việc cần làm trước khi nhấn Reset."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn vác bao gạo quá nặng. Một lát thì chưa sao, vác mãi sẽ kiệt sức. Rơ-le nhiệt giống người bạn đứng cạnh, thấy bạn nóng bừng quá lâu thì bắt đặt xuống nghỉ."
+  },
+  "Động cơ bị kẹt hoặc kéo quá nặng sẽ ăn dòng cao hơn bình thường, nóng lên và cháy cuộn dây. MCB chọn theo **dây điện** và phải chịu được dòng lúc khởi động, nên thường không cắt kịp trường hợp này.",
+  "Các thiết bị bảo vệ động cơ:",
+  {
+   "type": "table",
+   "head": [
+    "Thiết bị",
+    "Canh cái gì",
+    "Cắt bằng cách nào"
+   ],
+   "rows": [
+    [
+     "**Rơ-le nhiệt** (Overload relay)",
+     "Quá tải kéo dài",
+     "Mở tiếp điểm 95-96, khởi động từ nhả"
+    ],
+    [
+     "**Máy cắt bảo vệ động cơ** (MPCB)",
+     "Quá tải và ngắn mạch",
+     "Tự cắt mạch động lực"
+    ],
+    [
+     "**Rơ-le bảo vệ pha**",
+     "Mất pha, ngược pha, lệch áp",
+     "Mở tiếp điểm điều khiển"
+    ],
+    [
+     "**Cảm biến nhiệt trong cuộn dây** (PTC)",
+     "Nhiệt độ thật của động cơ",
+     "Báo cho bộ bảo vệ"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Rơ-le nhiệt **không tự cắt** dòng lớn. Nó chỉ ra lệnh, khởi động từ mới là thứ cắt. Rơ-le nhiệt cũng không chống được ngắn mạch, nên phía trước vẫn phải có cầu chì hoặc máy cắt."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Overload relay",
+   "say": "âu-vờ-lâuđ ri-lây",
+   "vi": "Rơ-le nhiệt, rơ-le quá tải"
+  },
+  {
+   "en": "MPCB (Motor protection circuit breaker)",
+   "say": "em-pi-xi-bi",
+   "vi": "Máy cắt bảo vệ động cơ"
+  },
+  {
+   "en": "Phase failure",
+   "say": "phây-z phêu-lìa",
+   "vi": "Mất pha"
+  },
+  {
+   "en": "Reset",
+   "say": "ri-xét",
+   "vi": "Đặt lại"
+  },
+  {
+   "en": "Trip class",
+   "say": "trịp cla-x",
+   "vi": "Cấp thời gian nhả"
+  },
+  {
+   "en": "Bimetal",
+   "say": "bai-mê-tồ",
+   "vi": "Lưỡng kim"
+  },
+  {
+   "en": "Full load current (FLC)",
+   "say": "phun lâuđ ca-rần",
+   "vi": "Dòng khi đầy tải"
+  }
+ ],
+ "principle": [
+  {
+   "type": "list",
+   "items": [
+    "Dòng của động cơ đi qua ba dây đốt, làm nóng ba thanh lưỡng kim.",
+    "Dòng cao kéo dài, thanh cong nhiều, đẩy thanh gạt.",
+    "Tiếp điểm 95-96 hở. Cuộn dây khởi động từ mất điện, động cơ dừng.",
+    "Cùng lúc 97-98 đóng, đèn báo lỗi sáng."
+   ],
+   "ordered": true
+  },
+  "Quá tải càng nặng thì nhảy càng nhanh. Lúc khởi động dòng lớn nhưng ngắn nên chưa kịp nhảy.",
+  "**Cấp nhả** (Trip class), ví dụ 10 hay 20, cho biết nó chịu được thời gian khởi động dài hay ngắn. Tải nặng, khởi động lâu cần cấp lớn hơn. Việc chọn do người thiết kế làm.",
+  "**Núm chỉnh** đặt theo dòng định mức trên nhãn động cơ, đúng với cách đấu đang dùng. Học đọc nhãn ở [[bai:HP05-03|bài 05-03]]."
+ ],
+ "example": [
+  "Nhãn động cơ ghi 3,2 A ở cách đấu đang dùng. Núm rơ-le nhiệt nên ở đâu?",
+  {
+   "type": "list",
+   "items": [
+    "Đặt quanh **3,2 A** là đúng.",
+    "Vặn lên 4 A: dòng 4 A cao hơn định mức 0,8 A mà rơ-le vẫn coi là bình thường. Động cơ nóng dần rồi cháy.",
+    "Vặn xuống 1,6 A: động cơ chạy bình thường mà cứ nhảy."
+   ]
+  },
+  "Máy ép dừng, đèn quá tải sáng. Kỹ thuật viên không nhấn Reset ngay. Họ khoá máy, kiểm tra thì thấy ổ bi băng tải bị kẹt. Thay ổ bi xong mới Reset. Nếu chỉ Reset, nó sẽ nhảy lại và động cơ hỏng dần."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: động cơ quá tải",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "F2",
+     "label": "Rơ-le nhiệt nhảy",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!F2",
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "KM1"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "F2"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "KM1",
+    "P1"
+   ],
+   "labels": {
+    "KM1": {
+     "text": "Động cơ",
+     "on": "CHẠY",
+     "off": "DỪNG"
+    },
+    "P1": {
+     "text": "Đèn quá tải",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1 cho động cơ chạy.",
+     "state": {
+      "KM1": true,
+      "F2": false
+     }
+    },
+    {
+     "text": "Bật F2 (giả quá tải). Động cơ dừng, đèn sáng.",
+     "state": {
+      "F2": true,
+      "KM1": false,
+      "P1": true
+     }
+    },
+    {
+     "text": "Tắt F2 (đặt lại). Động cơ **không** tự chạy.",
+     "state": {
+      "F2": false,
+      "S1": false,
+      "KM1": false,
+      "P1": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Cho động cơ chạy",
+    "look": "Dòng \"KM1: Động cơ\".",
+    "choose": "Chọn nút S1.",
+    "press": "Nhấn S1 rồi thả.",
+    "input": "Không cần nhập số.",
+    "expect": "KM1 báo CHẠY, đèn P1 TẮT.",
+    "ifWrong": "Không chạy thì xem F2 có đang bật không. Bấm F2 để tắt."
+   },
+   {
+    "do": "Giả lập quá tải",
+    "look": "Tiếp điểm F2 ở đầu đường ngang thứ nhất.",
+    "choose": "Chọn nút F2.",
+    "press": "Bấm F2 một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "KM1 DỪNG và P1 SÁNG cùng lúc.",
+    "ifWrong": "Chỉ đèn sáng mà động cơ không đổi thì lúc đó động cơ chưa chạy. Làm lại bước 1."
+   },
+   {
+    "do": "Đặt lại",
+    "look": "Cả hai dòng trạng thái.",
+    "choose": "Chọn nút F2.",
+    "press": "Bấm F2 lần nữa. Không bấm S1.",
+    "input": "Không cần nhập số.",
+    "expect": "P1 TẮT, KM1 vẫn DỪNG. Phải có người nhấn S1 mới chạy.",
+    "ifWrong": "Động cơ chạy lại thì bạn đã chạm S1."
+   }
+  ]
+ },
+ "expected": [
+  "Ba việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nói được vì sao rơ-le nhiệt nhảy mà động cơ dừng, dù nó không tự cắt mạch động lực."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nhấn Reset liên tục cho máy chạy",
+   "why": "Coi đó là nút sửa lỗi.",
+   "fix": "Reset chỉ xoá báo động. Phải tìm lý do dòng cao: kẹt cơ khí, tải nặng, mất pha."
+  },
+  {
+   "wrong": "Vặn núm dòng lên cho khỏi nhảy",
+   "why": "Thấy hết nhảy là yên tâm.",
+   "fix": "Không làm. Đó là tắt người canh gác, động cơ sẽ cháy."
+  },
+  {
+   "wrong": "Reset ngay mà không được thì cho là hỏng",
+   "why": "Thanh lưỡng kim còn nóng.",
+   "fix": "Loại dùng nhiệt cần vài phút để nguội mới đặt lại được."
+  }
+ ],
+ "check": [
+  "Đọc sơ đồ ở mục 8, chỉ đủ ba chỗ có F2.",
+  "Trả lời: 95-96 hở thì cái gì mất điện? Đáp án: cuộn dây KM1."
+ ],
+ "mnemonic": "**95-96 để dừng, 97-98 để báo.** Reset sau cùng, tìm nguyên nhân trước.",
+ "remember": "Rơ-le nhiệt nhảy: tìm vì sao dòng cao rồi mới Reset.",
+ "quiz": [
+  {
+   "q": "Rơ-le nhiệt bảo vệ động cơ khỏi điều gì?",
+   "options": [
+    "Quá tải kéo dài",
+    "Ngắn mạch cực lớn",
+    "Điện giật",
+    "Bụi bẩn"
+   ],
+   "answer": 0,
+   "explain": "Nó nhả khi dòng cao kéo dài. Ngắn mạch phải do cầu chì hoặc máy cắt lo."
+  },
+  {
+   "q": "Khi rơ-le nhiệt nhảy, động cơ dừng nhờ đâu?",
+   "options": [
+    "Tiếp điểm 95-96 hở, khởi động từ nhả",
+    "Rơ-le nhiệt tự cắt ba dây pha",
+    "Nút dừng tự nhấn",
+    "Động cơ hết pin"
+   ],
+   "answer": 0,
+   "explain": "Rơ-le nhiệt chỉ mở mạch điều khiển. Khởi động từ mất điện cuộn dây nên cắt mạch động lực."
+  },
+  {
+   "q": "Núm chỉnh dòng đặt theo số nào?",
+   "options": [
+    "Dòng định mức trên nhãn động cơ",
+    "Dòng của máy cắt tổng",
+    "Điện áp lưới",
+    "Tốc độ quay"
+   ],
+   "answer": 0,
+   "explain": "Phải đúng với dòng định mức ở cách đấu đang dùng thì mới bảo vệ được động cơ."
+  },
+  {
+   "q": "Rơ-le nhiệt vừa nhảy. Việc nên làm trước là gì?",
+   "options": [
+    "Tìm nguyên nhân dòng cao",
+    "Nhấn Reset và chạy tiếp",
+    "Vặn núm dòng lên cao",
+    "Nối tắt 95-96"
+   ],
+   "answer": 0,
+   "explain": "Nối tắt hay vặn cao là bỏ bảo vệ. Reset mà chưa sửa thì sẽ nhảy lại."
+  },
+  {
+   "q": "Tiếp điểm 97-98 thường dùng làm gì?",
+   "options": [
+    "Bật đèn báo quá tải",
+    "Cấp nguồn động cơ",
+    "Tự giữ",
+    "Nối đất"
+   ],
+   "answer": 0,
+   "explain": "Đó là tiếp điểm thường mở, đóng lại khi nhảy nên hợp để báo động."
+  }
+ ],
+ "symbols": [
+  "role-nhiet",
+  "contactor",
+  "cb",
+  "nc",
+  "no"
+ ],
+ "sources": [
+  {
+   "title": "NHP Motor Control Pocket Book: đánh số chân, khởi động và bảo vệ động cơ",
+   "url": "https://nhp.com.au/public/assets/pim/Original/10027/NHP-Motor-Control-Pocket-Book.pdf"
+  },
+  {
+   "title": "ABB: hướng dẫn khởi động từ và rơ-le quá tải",
+   "url": "https://library.e.abb.com/public/1543b8e463a746f695a95bd331e7781f/1SAC200017M0002_B_contactor%20and%20Overload%20realy_guide_2022.pdf"
+  },
+  {
+   "title": "Industrial Monitor Direct: chân 95-96 và 97-98 của rơ-le quá tải",
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/iec-contactor-terminal-numbering-convention-explained"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

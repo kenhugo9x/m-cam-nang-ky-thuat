@@ -1,0 +1,466 @@
+{
+ "id": "HP05-05",
+ "title": "Các cách khởi động động cơ",
+ "structure": {
+  "diagram": "assets/diagrams/hp05-05-cau-tao.svg",
+  "caption": "Tủ khởi động sao - tam giác",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Máy cắt Q1",
+    "desc": "Cấp điện và cắt khi ngắn mạch."
+   },
+   {
+    "n": 2,
+    "vi": "Rơ-le thời gian KT1",
+    "desc": "Đếm thời gian chạy sao trước khi đổi sang tam giác."
+   },
+   {
+    "n": 3,
+    "vi": "Khởi động từ chính KM1",
+    "desc": "Đóng suốt thời gian chạy."
+   },
+   {
+    "n": 4,
+    "vi": "Khởi động từ tam giác KM2",
+    "desc": "Đóng khi đã chạy nhanh."
+   },
+   {
+    "n": 5,
+    "vi": "Khởi động từ sao KM3",
+    "desc": "Chỉ đóng lúc mới khởi động."
+   },
+   {
+    "n": 6,
+    "vi": "Rơ-le nhiệt F2",
+    "desc": "Canh quá tải."
+   },
+   {
+    "n": 7,
+    "vi": "Động cơ M1",
+    "desc": "Phải là loại chạy tam giác được ở điện áp lưới."
+   },
+   {
+    "n": 8,
+    "vi": "Sáu dây tới động cơ",
+    "desc": "Vì phải đổi cách nối cả hai đầu của ba cuộn dây."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp05-05-so-do.svg",
+  "caption": "Dòng điện lúc khởi động của ba cách",
+  "blocks": [
+   "Trục đứng là dòng điện so với định mức. Trục ngang là thời gian.",
+   {
+    "type": "list",
+    "items": [
+     "Đường đỏ: vọt lên cao ngay.",
+     "Đường xanh dương: thấp hơn, có một gai nhỏ lúc đổi sang tam giác.",
+     "Đường xanh lá: tăng từ từ và bị giữ ở mức cài đặt."
+    ]
+   }
+  ]
+ },
+ "photos": [],
+ "minutes": 22,
+ "summary": "Lúc khởi động, động cơ ăn dòng gấp nhiều lần bình thường. Có bốn cách hay dùng để xử lý.",
+ "keywords": [
+  "khởi động",
+  "DOL",
+  "sao tam giác",
+  "star delta",
+  "khởi động mềm",
+  "soft starter",
+  "biến tần",
+  "dòng khởi động"
+ ],
+ "goals": [
+  "Biết vì sao dòng khởi động lớn.",
+  "Phân biệt khởi động trực tiếp, sao - tam giác, khởi động mềm và biến tần.",
+  "Hiểu trình tự của mạch sao - tam giác."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đẩy xe hàng nặng đang đứng yên phải ráng hết sức. Xe lăn rồi thì đẩy nhẹ. Động cơ cũng cần sức lớn nhất lúc bắt đầu."
+  },
+  "Đóng điện thẳng vào lưới, dòng khởi động thường bằng **6 đến 8 lần** dòng định mức. Điện áp trong xưởng có thể sụt, đèn chớp tối, dây đai bị giật mạnh.",
+  {
+   "type": "table",
+   "head": [
+    "Cách",
+    "Làm thế nào",
+    "Hợp với"
+   ],
+   "rows": [
+    [
+     "**Trực tiếp** (DOL)",
+     "Đóng thẳng vào lưới",
+     "Động cơ nhỏ, lưới đủ khoẻ"
+    ],
+    [
+     "**Sao - tam giác** (Y-Δ)",
+     "Chạy sao trước, đổi sang tam giác sau",
+     "Động cơ vừa, khởi động nhẹ tải"
+    ],
+    [
+     "**Khởi động mềm** (Soft starter)",
+     "Tăng điện áp từ từ",
+     "Bơm, băng tải cần êm"
+    ],
+    [
+     "**Biến tần** (VFD)",
+     "Tăng cả tần số và điện áp",
+     "Cần đổi tốc độ khi chạy"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Tủ khởi động có điện 3 pha. Bài này chỉ để hiểu trình tự. Không tự đấu, không tự đổi thời gian trên rơ-le."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Starting current",
+   "say": "xta-tinh ca-rần",
+   "vi": "Dòng khởi động"
+  },
+  {
+   "en": "Direct on line (DOL)",
+   "say": "đai-réc on lai-n",
+   "vi": "Khởi động trực tiếp"
+  },
+  {
+   "en": "Star-delta starter",
+   "say": "xta đen-tờ xta-tờ",
+   "vi": "Bộ khởi động sao - tam giác"
+  },
+  {
+   "en": "Soft starter",
+   "say": "xóp-t xta-tờ",
+   "vi": "Bộ khởi động mềm"
+  },
+  {
+   "en": "VFD (Variable frequency drive)",
+   "say": "vi-ép-đi",
+   "vi": "Biến tần"
+  },
+  {
+   "en": "Interlock",
+   "say": "in-tờ-lóc",
+   "vi": "Khoá liên động"
+  }
+ ],
+ "principle": [
+  "**Vì sao lúc đầu dòng lớn?** Rô-to đang đứng yên, từ trường quét qua nó rất nhanh nên sinh dòng rất lớn. Rô-to quay nhanh dần thì dòng giảm dần.",
+  "**Sao - tam giác** làm theo trình tự:",
+  {
+   "type": "list",
+   "items": [
+    "Nhấn chạy: KM1 và KM3 (sao) đóng. Mỗi cuộn chỉ nhận khoảng 58 % điện áp.",
+    "Động cơ tăng tốc, KT1 đếm vài giây.",
+    "Đủ giờ: KM3 nhả **trước**.",
+    "Sau đó KM2 (tam giác) đóng. Động cơ nhận đủ điện áp."
+   ],
+   "ordered": true
+  },
+  "Khi đấu sao, dòng lấy từ lưới và mô-men khởi động đều còn khoảng **một phần ba** so với khởi động trực tiếp.",
+  {
+   "type": "note",
+   "text": "Được bớt dòng nhưng cũng mất sức kéo. Tải nặng ngay từ đầu thì sao - tam giác có thể không kéo nổi."
+  },
+  {
+   "type": "warn",
+   "text": "KM2 và KM3 **không bao giờ** được đóng cùng lúc, vì sẽ gây ngắn mạch. Vì vậy có khoá liên động điện và cơ khí. Không được bỏ khoá này."
+  }
+ ],
+ "example": [
+  "Động cơ có dòng định mức 30 A, dòng khởi động trực tiếp bằng 7 lần:",
+  {
+   "type": "list",
+   "items": [
+    "Trực tiếp: 30 × 7 = **210 A**.",
+    "Sao - tam giác: 210 : 3 = **70 A** lúc bắt đầu."
+   ]
+  },
+  "Lưu ý: động cơ ghi 230/400 V **không** dùng được sao - tam giác ở lưới 400 V, vì chạy tam giác thì mỗi cuộn chịu 400 V, quá mức 230 V. Phải là loại 400/690 V."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: khởi động sao - tam giác, thời gian 4 giây",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng",
+     "kind": "push",
+     "color": "red"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "KM1"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "KM1"
+     ],
+     "out": {
+      "id": "KT1",
+      "type": "ton",
+      "ms": 4000
+     }
+    },
+    {
+     "in": [
+      "KM1",
+      "!KT1",
+      "!KM2"
+     ],
+     "out": {
+      "id": "KM3",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "KM1",
+      "KT1",
+      "!KM3"
+     ],
+     "out": {
+      "id": "KM2",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "KM1",
+    "KM3",
+    "KT1",
+    "KM2"
+   ],
+   "labels": {
+    "KM1": {
+     "text": "Chính",
+     "on": "ĐÓNG",
+     "off": "NHẢ"
+    },
+    "KM3": {
+     "text": "Sao",
+     "on": "ĐÓNG",
+     "off": "NHẢ"
+    },
+    "KT1": {
+     "text": "Thời gian",
+     "on": "ĐỦ GIỜ",
+     "off": "CHƯA"
+    },
+    "KM2": {
+     "text": "Tam giác",
+     "on": "ĐÓNG",
+     "off": "NHẢ"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Giữ S1. KM1 và KM3 (sao) đóng.",
+     "state": {
+      "S1": true,
+      "KM1": true,
+      "KM3": true
+     }
+    },
+    {
+     "text": "Thả S1 ngay rồi chờ 4 giây. KM3 nhả, KM2 (tam giác) đóng.",
+     "state": {
+      "S1": false,
+      "KM1": true,
+      "KM3": false,
+      "KM2": true
+     }
+    },
+    {
+     "text": "Nhấn S0. Tất cả nhả.",
+     "state": {
+      "S0": true,
+      "KM1": false,
+      "KM2": false,
+      "KM3": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Bắt đầu chạy sao",
+    "look": "Bốn dòng trạng thái KM1, KM3, KT1, KM2.",
+    "choose": "Chọn nút S1.",
+    "press": "Nhấn S1 rồi thả ngay.",
+    "input": "Thời gian đã đặt sẵn 4 giây.",
+    "expect": "KM1 ĐÓNG, KM3 ĐÓNG, KM2 NHẢ.",
+    "ifWrong": "Không có gì đóng thì bạn đang chạm S0."
+   },
+   {
+    "do": "Chờ đổi sang tam giác",
+    "look": "Dòng KM3 và KM2.",
+    "choose": "Không chọn nút nào.",
+    "press": "Chờ khoảng 4 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "KT1 báo ĐỦ GIỜ, KM3 NHẢ, KM2 ĐÓNG.",
+    "ifWrong": "Quá 6 giây chưa đổi thì nhấn S0 rồi làm lại."
+   },
+   {
+    "do": "Tìm khoá liên động",
+    "look": "Đường ngang 3 có tiếp điểm KM2 thường đóng, đường 4 có KM3 thường đóng.",
+    "choose": "Chỉ nhìn sơ đồ.",
+    "press": "Không cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Hiểu rằng cái này đóng thì chặn cái kia.",
+    "ifWrong": "Tiếp điểm thường đóng có gạch chéo. Tìm dấu đó."
+   },
+   {
+    "do": "Dừng",
+    "look": "Cả bốn dòng.",
+    "choose": "Chọn nút S0.",
+    "press": "Nhấn S0.",
+    "input": "Không cần nhập số.",
+    "expect": "Tất cả NHẢ.",
+    "ifWrong": "Còn cái nào đóng thì giữ S0 lâu hơn một chút."
+   }
+  ]
+ },
+ "expected": [
+  "Ba việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Kể được thứ tự: sao đóng, sao nhả, tam giác đóng."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Áp tô mát nhảy lúc khởi động thì cho là hỏng",
+   "why": "Không biết dòng khởi động lớn.",
+   "fix": "Có thể do chọn sai loại, tải nặng hoặc kẹt. Báo người phụ trách kiểm tra."
+  },
+  {
+   "wrong": "Khởi động dừng liên tục",
+   "why": "Muốn thử nhiều lần.",
+   "fix": "Mỗi lần khởi động là một lần nóng mạnh. Chạy dừng dồn dập làm cháy dây quấn."
+  },
+  {
+   "wrong": "Nghĩ sao - tam giác luôn tốt hơn",
+   "why": "Thấy dòng nhỏ hơn.",
+   "fix": "Mô-men cũng còn một phần ba. Tải nặng thì không phù hợp."
+  }
+ ],
+ "check": [
+  "Che phần nguyên lý, kể lại 4 bước sao - tam giác.",
+  "Tính: dòng định mức 10 A, gấp 6 lần. Trực tiếp và sao là bao nhiêu? Đáp án: 60 A và 20 A."
+ ],
+ "mnemonic": "**Sao trước cho nhẹ, tam giác sau cho khoẻ.** Hai anh không bao giờ gặp nhau.",
+ "remember": "Sao - tam giác: dòng khởi động còn một phần ba, mô-men cũng còn một phần ba.",
+ "quiz": [
+  {
+   "q": "Dòng khởi động trực tiếp thường bằng bao nhiêu dòng định mức?",
+   "options": [
+    "6 đến 8 lần",
+    "Bằng đúng 1 lần",
+    "Một nửa",
+    "100 lần"
+   ],
+   "answer": 0,
+   "explain": "Vì rô-to đứng yên nên từ trường sinh dòng rất lớn trong rô-to."
+  },
+  {
+   "q": "Khi khởi động sao, dòng lấy từ lưới so với trực tiếp thế nào?",
+   "options": [
+    "Còn khoảng một phần ba",
+    "Tăng gấp ba",
+    "Không đổi",
+    "Bằng 0"
+   ],
+   "answer": 0,
+   "explain": "Mô-men khởi động cũng giảm còn khoảng một phần ba."
+  },
+  {
+   "q": "Vì sao KM2 và KM3 phải khoá liên động?",
+   "options": [
+    "Đóng cùng lúc sẽ gây ngắn mạch",
+    "Để tiết kiệm điện",
+    "Để đèn sáng",
+    "Để động cơ quay ngược"
+   ],
+   "answer": 0,
+   "explain": "Hai kiểu nối cùng lúc làm các pha chạm nhau."
+  },
+  {
+   "q": "Cần thay đổi tốc độ động cơ trong lúc chạy. Dùng gì?",
+   "options": [
+    "Biến tần",
+    "Khởi động trực tiếp",
+    "Sao - tam giác",
+    "Cầu chì"
+   ],
+   "answer": 0,
+   "explain": "Biến tần thay đổi tần số nên đổi được tốc độ. Các cách kia chỉ dùng để khởi động."
+  },
+  {
+   "q": "Trình tự đúng của sao - tam giác là?",
+   "options": [
+    "Sao đóng, chờ, sao nhả, tam giác đóng",
+    "Tam giác đóng trước, sao đóng sau",
+    "Cả hai đóng cùng lúc",
+    "Tam giác nhả, sao đóng, chạy mãi ở sao"
+   ],
+   "answer": 0,
+   "explain": "Sao phải nhả xong thì tam giác mới được đóng."
+  }
+ ],
+ "symbols": [
+  "contactor",
+  "cuon-on",
+  "role-nhiet",
+  "cb",
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "NHP Motor Control Pocket Book: đánh số chân, khởi động và bảo vệ động cơ",
+   "url": "https://nhp.com.au/public/assets/pim/Original/10027/NHP-Motor-Control-Pocket-Book.pdf"
+  },
+  {
+   "title": "Tutorialspoint: khởi động sao - tam giác",
+   "url": "https://www.tutorialspoint.com/electrical_machines/electrical_machines_star_delta_starter.htm"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

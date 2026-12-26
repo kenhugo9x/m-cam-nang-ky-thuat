@@ -1,0 +1,349 @@
+{
+ "id": "HP05-01",
+ "title": "Động cơ là gì? Cấu tạo bên trong",
+ "structure": {
+  "diagram": "assets/diagrams/hp05-01-cau-tao.svg",
+  "caption": "Động cơ không đồng bộ 3 pha cắt dọc",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Vỏ có cánh tản nhiệt",
+    "desc": "Các gân giúp toả nhiệt ra ngoài."
+   },
+   {
+    "n": 2,
+    "vi": "Lõi thép stato",
+    "desc": "Phần đứng yên, dẫn từ trường."
+   },
+   {
+    "n": 3,
+    "vi": "Dây quấn stato",
+    "desc": "Dây đồng có điện chạy qua, tạo từ trường quay."
+   },
+   {
+    "n": 4,
+    "vi": "Rô-to",
+    "desc": "Phần quay, nằm trong lòng stato."
+   },
+   {
+    "n": 5,
+    "vi": "Trục",
+    "desc": "Gắn liền với rô-to, đưa sức quay ra ngoài."
+   },
+   {
+    "n": 6,
+    "vi": "Vòng bi (bạc đạn)",
+    "desc": "Đỡ trục quay êm ở hai đầu."
+   },
+   {
+    "n": 7,
+    "vi": "Quạt làm mát",
+    "desc": "Gắn ở đuôi trục, thổi gió dọc vỏ."
+   },
+   {
+    "n": 8,
+    "vi": "Nắp che quạt",
+    "desc": "Che cánh quạt, có lỗ hút gió."
+   },
+   {
+    "n": 9,
+    "vi": "Hộp đấu dây",
+    "desc": "Nơi dây điện nối vào động cơ."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp05-01-so-do.svg",
+  "caption": "Từ điện thành chuyển động quay",
+  "blocks": [
+   "Đi theo mũi tên từ ô xanh dương. Đây là chuỗi nguyên nhân và kết quả.",
+   "Trên sơ đồ điện, động cơ 3 pha là vòng tròn có chữ M: [[kh:dong-co-3pha|xem ký hiệu]]."
+  ]
+ },
+ "photos": [],
+ "minutes": 18,
+ "summary": "Động cơ biến điện thành chuyển động quay nhờ từ trường. Phần đứng yên là stato, phần quay là rô-to.",
+ "keywords": [
+  "động cơ",
+  "motor",
+  "stato",
+  "rô-to",
+  "cuộn dây",
+  "vòng bi",
+  "từ trường quay",
+  "cấu tạo"
+ ],
+ "goals": [
+  "Nói được động cơ dùng để làm gì.",
+  "Chỉ được stato, rô-to, vòng bi, quạt và hộp đấu dây.",
+  "Hiểu vì sao rô-to quay dù không có dây điện nối vào."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đặt một cái kim la bàn lên bàn rồi cầm nam châm đi vòng quanh. Kim quay theo nam châm dù hai thứ không chạm nhau. Động cơ cũng vậy: từ trường chạy vòng, rô-to quay theo."
+  },
+  "**Động cơ** (Motor) là máy nhận điện và cho ra **chuyển động quay**. Nó kéo băng tải, bơm, quạt, máy nén khí.",
+  "Động cơ có hai phần chính:",
+  {
+   "type": "list",
+   "items": [
+    "**Stato** (Stator): đứng yên, có dây quấn bằng đồng.",
+    "**Rô-to** (Rotor): quay ở giữa, gắn liền với trục."
+   ]
+  },
+  "Giữa stato và rô-to có một khe hở rất nhỏ. Hai phần không chạm nhau. Chỗ chịu mài mòn nhiều nhất là **vòng bi**.",
+  {
+   "type": "warn",
+   "text": "Động cơ đang chạy: không đưa tay, găng, tóc, tay áo gần trục và khớp nối. Động cơ vừa dừng vỏ vẫn có thể rất nóng."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Motor",
+   "say": "mâu-tờ",
+   "vi": "Động cơ"
+  },
+  {
+   "en": "Stator",
+   "say": "xtây-tờ",
+   "vi": "Stato, phần đứng yên"
+  },
+  {
+   "en": "Rotor",
+   "say": "râu-tờ",
+   "vi": "Rô-to, phần quay"
+  },
+  {
+   "en": "Winding",
+   "say": "oai-đinh",
+   "vi": "Dây quấn"
+  },
+  {
+   "en": "Bearing",
+   "say": "be-rinh",
+   "vi": "Vòng bi, ổ bi"
+  },
+  {
+   "en": "Shaft",
+   "say": "sáp-t",
+   "vi": "Trục"
+  },
+  {
+   "en": "Cooling fan",
+   "say": "cu-linh phen",
+   "vi": "Quạt làm mát"
+  },
+  {
+   "en": "Terminal box",
+   "say": "thơ-mi-nồ bóc-x",
+   "vi": "Hộp đấu dây"
+  }
+ ],
+ "principle": [
+  "Điện 3 pha có ba dòng điện mạnh lên rồi yếu đi **lần lượt**. Ba nhóm dây quấn đặt lệch nhau trong stato, nên chỗ từ trường mạnh nhất cứ chạy vòng quanh. Đó là **từ trường quay**.",
+  "Rô-to của loại phổ biến nhất là các thanh kim loại nối kín hai đầu, trông như lồng nuôi sóc. Từ trường quét qua làm sinh ra dòng điện trong các thanh đó. Dòng điện nằm trong từ trường thì bị đẩy, nên rô-to quay theo.",
+  {
+   "type": "note",
+   "text": "Rô-to phải quay **chậm hơn** từ trường một chút. Nếu quay bằng nhau thì từ trường không còn quét qua thanh, dòng điện mất và lực cũng mất. Phần chậm hơn gọi là **độ trượt**. Vì vậy nó mang tên động cơ **không đồng bộ**."
+  }
+ ],
+ "example": [
+  "Băng tải đưa sản phẩm vào máy bắt vít:",
+  {
+   "type": "list",
+   "items": [
+    "Động cơ quay nhanh, khoảng 1400 vòng mỗi phút.",
+    "Hộp số giảm tốc độ, tăng sức kéo.",
+    "Con lăn quay chậm, băng tải đi êm."
+   ],
+   "ordered": true
+  },
+  "Khi băng tải kêu to, người kỹ thuật nghe ở **hai đầu động cơ** trước, vì vòng bi nằm ở đó."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: từ trường quay kéo rô-to",
+   "diagram": "assets/diagrams/hp05-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chưa có điện",
+     "text": "Không có từ trường. Rô-to đứng yên.",
+     "on": [],
+     "show": [
+      "show-0"
+     ]
+    },
+    {
+     "title": "Cặp L1 mạnh nhất",
+     "text": "Từ trường (mũi tên đỏ) hướng về cặp cuộn dây L1. Rô-to bị kéo theo, hơi chậm hơn.",
+     "on": [
+      "A1",
+      "A2"
+     ],
+     "show": [
+      "show-1"
+     ]
+    },
+    {
+     "title": "Cặp L3 mạnh nhất",
+     "text": "Dòng điện đã đổi. Từ trường xoay sang cặp L3. Rô-to đuổi theo.",
+     "on": [
+      "B1",
+      "B2"
+     ],
+     "show": [
+      "show-2"
+     ]
+    },
+    {
+     "title": "Cặp L2 mạnh nhất",
+     "text": "Từ trường xoay tiếp sang cặp L2. Rô-to vẫn đuổi phía sau.",
+     "on": [
+      "C1",
+      "C2"
+     ],
+     "show": [
+      "show-3"
+     ]
+    },
+    {
+     "title": "Lại tới cặp L1",
+     "text": "Từ trường đã đi nửa vòng, giờ hướng ngược với lúc đầu. Cứ thế quay tiếp, với lưới 50 Hz là 50 vòng mỗi giây ở động cơ 2 cực.",
+     "on": [
+      "A1",
+      "A2"
+     ],
+     "show": [
+      "show-4"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Nhìn lúc chưa có điện",
+    "look": "Mũi tên đen ở giữa là rô-to.",
+    "choose": "Khung mô phỏng, \"Bước 1/5\".",
+    "press": "Chưa cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Chỉ có mũi tên đen, không có mũi tên đỏ.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Cho từ trường quay",
+    "look": "Mũi tên đỏ và các cuộn dây màu vàng.",
+    "choose": "Xem bước 2 tới bước 5.",
+    "press": "Bấm **Bước tiếp** từng lần một.",
+    "input": "Không cần nhập số.",
+    "expect": "Mũi tên đỏ xoay theo chiều kim đồng hồ, mũi tên đen luôn đi sau một chút.",
+    "ifWrong": "Không thấy khác thì bấm chậm lại và so hai mũi tên."
+   },
+   {
+    "do": "Xem liên tục",
+    "look": "Cả hình.",
+    "choose": "Chọn chế độ chạy liên tục.",
+    "press": "Bấm **Tự chạy**, sau đó bấm **Dừng**.",
+    "input": "Không cần nhập số.",
+    "expect": "Từ trường và rô-to cùng quay một chiều.",
+    "ifWrong": "Muốn xem lại từng bước thì bấm **Lùi**."
+   }
+  ]
+ },
+ "expected": [
+  "Che bảng chú thích và gọi đúng tên ít nhất 6 trong 9 bộ phận.",
+  "Nói được vì sao rô-to quay chậm hơn từ trường."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ có dây điện nối vào rô-to",
+   "why": "Thấy rô-to quay nên tưởng phải cấp điện.",
+   "fix": "Loại lồng sóc không có dây nối vào rô-to. Dòng điện trong rô-to do từ trường sinh ra."
+  },
+  {
+   "wrong": "Che kín động cơ cho khỏi bụi",
+   "why": "Muốn giữ sạch.",
+   "fix": "Động cơ cần gió để làm mát. Không phủ bạt, không chặn nắp quạt khi đang chạy."
+  }
+ ],
+ "check": [
+  "Đứng ngoài vùng nguy hiểm, nhìn một động cơ trong xưởng và chỉ ra hộp đấu dây, nắp quạt, trục.",
+  "Trả lời: bộ phận nào đỡ trục? Đáp án: vòng bi."
+ ],
+ "mnemonic": "**Sta-to đứng, Rô-to rong chơi.** Stato đứng yên, rô-to quay.",
+ "remember": "Từ trường quay trong stato kéo rô-to quay theo.",
+ "quiz": [
+  {
+   "q": "Phần đứng yên có dây quấn của động cơ 3 pha gọi là gì?",
+   "options": [
+    "Stato",
+    "Rô-to",
+    "Trục",
+    "Vòng bi"
+   ],
+   "answer": 0,
+   "explain": "Stato gắn chặt vào vỏ và có dây quấn nối với điện."
+  },
+  {
+   "q": "Rô-to lồng sóc quay được nhờ đâu?",
+   "options": [
+    "Từ trường quay sinh dòng điện trong nó và kéo nó theo",
+    "Có dây điện nối thẳng vào rô-to",
+    "Quạt thổi",
+    "Khí nén đẩy"
+   ],
+   "answer": 0,
+   "explain": "Từ trường quét qua các thanh kim loại, sinh ra dòng điện, rồi đẩy rô-to quay."
+  },
+  {
+   "q": "Bộ phận nào đỡ trục quay êm?",
+   "options": [
+    "Vòng bi",
+    "Cánh tản nhiệt",
+    "Hộp đấu dây",
+    "Nắp quạt"
+   ],
+   "answer": 0,
+   "explain": "Hai vòng bi nằm ở hai đầu động cơ. Hỏng thì kêu và rung."
+  },
+  {
+   "q": "Vì sao không được phủ kín động cơ đang chạy?",
+   "options": [
+    "Động cơ mất đường gió làm mát, bị quá nóng",
+    "Động cơ sẽ chạy ngược",
+    "Điện áp sẽ tăng",
+    "Rô-to bị ướt"
+   ],
+   "answer": 0,
+   "explain": "Quạt ở đuôi thổi gió dọc vỏ. Chặn gió thì nhiệt không thoát ra."
+  },
+  {
+   "q": "Vì sao gọi là động cơ \"không đồng bộ\"?",
+   "options": [
+    "Rô-to quay chậm hơn từ trường một chút",
+    "Rô-to quay nhanh hơn từ trường",
+    "Ba pha khác điện áp",
+    "Hai vòng bi khác nhau"
+   ],
+   "answer": 0,
+   "explain": "Phần chậm hơn gọi là độ trượt. Nhờ có nó mới sinh ra lực kéo."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "Nguyên lý động cơ không đồng bộ: kiến thức máy điện cơ bản"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

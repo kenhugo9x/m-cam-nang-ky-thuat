@@ -1,0 +1,407 @@
+{
+ "id": "HP05-06",
+ "title": "Lỗi động cơ thường gặp",
+ "structure": {
+  "diagram": "assets/diagrams/hp05-06-cau-tao.svg",
+  "caption": "Tám chỗ cần quan sát trên động cơ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Hộp đấu dây",
+    "desc": "Dây lỏng hoặc cháy đầu cực gây mất pha."
+   },
+   {
+    "n": 2,
+    "vi": "Cánh tản nhiệt",
+    "desc": "Bám bụi dày thì động cơ nóng."
+   },
+   {
+    "n": 3,
+    "vi": "Quạt và nắp quạt",
+    "desc": "Gãy cánh, bít lỗ gió thì động cơ nóng."
+   },
+   {
+    "n": 4,
+    "vi": "Vòng bi đầu trục",
+    "desc": "Khô mỡ, mòn thì kêu và nóng tại chỗ."
+   },
+   {
+    "n": 5,
+    "vi": "Khớp nối",
+    "desc": "Lệch tâm thì rung, mau hỏng vòng bi."
+   },
+   {
+    "n": 6,
+    "vi": "Bu lông chân đế",
+    "desc": "Lỏng thì rung và ồn."
+   },
+   {
+    "n": 7,
+    "vi": "Nhãn động cơ",
+    "desc": "Cho biết dòng định mức để so sánh."
+   },
+   {
+    "n": 8,
+    "vi": "Dây tiếp địa",
+    "desc": "Bảo vệ người khi vỏ bị rò điện. Không được đứt hay tháo."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp05-06-so-do.svg",
+  "caption": "Khoanh vùng lỗi theo triệu chứng",
+  "blocks": [
+   "Bắt đầu từ ô vàng. Đúng thì rẽ phải, không đúng thì đi xuống.",
+   "Sơ đồ giúp **khoanh vùng** để báo cáo rõ ràng. Việc đo và sửa do người có thẩm quyền làm."
+  ]
+ },
+ "photos": [],
+ "minutes": 20,
+ "summary": "Nhìn, nghe, ngửi và so dòng điện để khoanh vùng: lỗi điện, lỗi cơ khí hay lỗi làm mát.",
+ "keywords": [
+  "lỗi động cơ",
+  "mất pha",
+  "quá nhiệt",
+  "vòng bi",
+  "rung",
+  "kêu",
+  "cháy cuộn dây",
+  "quá tải",
+  "rò điện"
+ ],
+ "goals": [
+  "Nhận ra 6 triệu chứng thường gặp.",
+  "Hiểu vì sao **mất pha** làm cháy động cơ.",
+  "Biết báo lỗi đủ thông tin cho kỹ thuật."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đi khám bệnh, bác sĩ hỏi: đau chỗ nào, từ khi nào, có sốt không. Động cơ cũng cho ta dấu hiệu: tiếng kêu, độ nóng, mùi khét, độ rung."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Triệu chứng",
+    "Hay gặp do",
+    "Nhìn vào đâu"
+   ],
+   "rows": [
+    [
+     "Kêu ù ù, không quay",
+     "Mất một pha, kẹt cơ khí",
+     "Nguồn, khởi động từ, tải"
+    ],
+    [
+     "Nóng hơn bình thường",
+     "Quá tải, bụi bẩn, quạt hỏng",
+     "Dòng điện, cánh tản nhiệt"
+    ],
+    [
+     "Tiếng rít, lạo xạo",
+     "Vòng bi khô hoặc mòn",
+     "Hai đầu trục"
+    ],
+    [
+     "Rung mạnh",
+     "Lệch trục, lỏng chân đế",
+     "Khớp nối, bu lông"
+    ],
+    [
+     "Mùi khét",
+     "Dây quấn quá nóng, cháy",
+     "Dừng ngay, báo kỹ thuật"
+    ],
+    [
+     "Chạm vỏ thấy tê",
+     "Rò điện ra vỏ",
+     "Tránh xa, báo ngay"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Chạm vỏ thấy tê là rất nguy hiểm. Không chạm lại để thử. Báo ngay để cắt điện tại nguồn, cảnh báo người khác tránh xa."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Overheating",
+   "say": "âu-vờ-hi-tinh",
+   "vi": "Quá nhiệt"
+  },
+  {
+   "en": "Phase loss",
+   "say": "phây-z lót",
+   "vi": "Mất pha"
+  },
+  {
+   "en": "Vibration",
+   "say": "vai-brây-sần",
+   "vi": "Rung"
+  },
+  {
+   "en": "Misalignment",
+   "say": "mít-xờ-lai-mần",
+   "vi": "Lệch tâm trục"
+  },
+  {
+   "en": "Burnt winding",
+   "say": "bơn-t oai-đinh",
+   "vi": "Cháy dây quấn"
+  },
+  {
+   "en": "Earth fault",
+   "say": "ớt pho-t",
+   "vi": "Chạm đất, rò ra vỏ"
+  },
+  {
+   "en": "Noise",
+   "say": "noi-z",
+   "vi": "Tiếng ồn"
+  }
+ ],
+ "principle": [
+  "**Vì sao mất pha làm cháy động cơ?** Động cơ đang kéo tải bằng ba pha. Mất một pha, hai pha còn lại phải gánh thay nên dòng tăng cao. Dây quấn nóng nhanh.",
+  {
+   "type": "list",
+   "items": [
+    "Đang chạy mà mất pha: vẫn quay nhưng yếu, ồn và nóng.",
+    "Đứng yên mà mất pha: chỉ kêu ù ù, không quay được. Dòng rất lớn."
+   ]
+  },
+  "**Nhiệt là kẻ thù số một.** Lớp cách điện quá nóng sẽ giòn, nứt rồi chập. Theo kinh nghiệm, nóng thêm khoảng 10 °C kéo dài thì tuổi thọ cách điện giảm còn khoảng một nửa.",
+  "**Lỗi này kéo lỗi kia:** khớp nối lệch làm rung, rung làm hỏng vòng bi, vòng bi kẹt làm dòng tăng, dòng tăng làm cháy dây quấn. Bắt được từ đầu thì sửa rẻ.",
+  {
+   "type": "note",
+   "text": "Dòng điện là \"nhịp tim\" của động cơ. So dòng đo được với dòng trên nhãn là cách nhanh để biết có quá tải hay không."
+  }
+ ],
+ "example": [
+  "Băng tải dừng, đèn quá tải sáng. Nhãn ghi 3,2 A. Kỹ thuật viên đo ba pha: 5,5 A, 5,4 A và 0 A.",
+  {
+   "type": "list",
+   "items": [
+    "Một pha bằng 0: **mất pha**.",
+    "Hai pha kia cao hơn 3,2 A: rơ-le nhiệt nhảy là đúng.",
+    "Tìm trên đường L3: cầu chì, tiếp điểm khởi động từ, đầu dây.",
+    "Thấy một tiếp điểm chính bị cháy. Thay khởi động từ, đo lại ba pha đều khoảng 3 A."
+   ],
+   "ordered": true
+  },
+  "Nếu ba pha **đều** cao thì nghĩ tới tải nặng hoặc kẹt cơ khí. Nếu một pha lệch hẳn thì nghĩ tới lỗi điện."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Phần này chỉ làm trên mô phỏng. Đo dòng trên máy thật do người có thẩm quyền làm.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: động cơ đang chạy thì mất pha L3",
+   "diagram": "assets/diagrams/hp05-06-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chạy bình thường",
+     "text": "Ba pha đủ, dòng ba dây bằng nhau và bằng định mức 3,2 A.",
+     "on": [
+      "m"
+     ],
+     "show": [
+      "show-L1",
+      "show-L2",
+      "show-L3",
+      "show-quay",
+      "show-b"
+     ]
+    },
+    {
+     "title": "Đứt pha L3",
+     "text": "Dòng L3 về 0. Hai pha còn lại tăng cao để gánh tải. Động cơ vẫn quay nhưng ồn.",
+     "on": [
+      "m"
+     ],
+     "show": [
+      "show-L1",
+      "show-L2",
+      "show-dut",
+      "show-quay",
+      "show-u"
+     ]
+    },
+    {
+     "title": "Dây quấn nóng lên",
+     "text": "Dòng cao kéo dài, động cơ nóng nhanh. Không có bảo vệ thì sẽ cháy.",
+     "on": [
+      "m"
+     ],
+     "show": [
+      "show-L1",
+      "show-L2",
+      "show-dut",
+      "show-quay",
+      "show-u",
+      "show-nong"
+     ]
+    },
+    {
+     "title": "Rơ-le nhiệt F2 nhảy",
+     "text": "F2 mở mạch điều khiển, khởi động từ nhả, động cơ dừng. Phải tìm chỗ đứt trước khi chạy lại.",
+     "on": [
+      "f2"
+     ],
+     "show": [
+      "show-L1",
+      "show-L2",
+      "show-dut",
+      "show-ngat",
+      "show-z"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Ghi dòng lúc bình thường",
+    "look": "Ba con số dưới hình.",
+    "choose": "Khung mô phỏng, \"Bước 1/4\".",
+    "press": "Chưa cần bấm.",
+    "input": "Ghi ra giấy ba số.",
+    "expect": "Cả ba là 3,2 A.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Quan sát lúc mất pha",
+    "look": "Dấu X đỏ trên dây L3 và ba con số.",
+    "choose": "Xem bước 2 và 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Ghi ra giấy ba số mới.",
+    "expect": "L1 và L2 là 5,5 A, L3 là 0 A.",
+    "ifWrong": "Ba số vẫn bằng nhau thì bạn còn ở bước 1."
+   },
+   {
+    "do": "Xem bảo vệ làm việc",
+    "look": "Ô F2.",
+    "choose": "Xem bước 4.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "F2 báo NGẮT, cả ba dòng về 0.",
+    "ifWrong": "Hình quay lại bước 1 thì bạn đã bấm quá. Bấm **Lùi**."
+   },
+   {
+    "do": "Tập báo lỗi",
+    "look": "Ba con số đã ghi.",
+    "choose": "Viết một câu báo lỗi.",
+    "press": "Không cần bấm.",
+    "input": "Gồm: máy nào, lúc nào, hiện tượng, đèn hoặc mã lỗi.",
+    "expect": "Ví dụ: \"Băng tải 2, 9 giờ 15, đang chạy thì kêu to rồi dừng, đèn quá tải sáng\".",
+    "ifWrong": "Câu chỉ có \"máy hỏng\" là chưa đủ. Thêm hiện tượng đã thấy và nghe."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được dấu hiệu của mất pha: một dòng về 0, hai dòng kia tăng.",
+  "Viết được một câu báo lỗi đủ bốn ý."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy nóng là đổ nước hoặc lau ướt",
+   "why": "Muốn làm mát nhanh.",
+   "fix": "Không làm. Dừng máy, để nguội tự nhiên và báo kỹ thuật. Nước và điện là nguy hiểm chết người."
+  },
+  {
+   "wrong": "Thay động cơ mới mà không tìm nguyên nhân",
+   "why": "Cho rằng động cơ kém.",
+   "fix": "Nếu do mất pha hoặc kẹt tải thì động cơ mới cũng sẽ cháy."
+  },
+  {
+   "wrong": "Bơm thật nhiều mỡ cho hết kêu",
+   "why": "Nghĩ càng nhiều mỡ càng tốt.",
+   "fix": "Quá nhiều mỡ làm vòng bi nóng thêm. Bơm đúng loại, đúng lượng theo tài liệu. Nhiều động cơ nhỏ dùng vòng bi kín, không bơm được."
+  }
+ ],
+ "check": [
+  "Đọc ba số 3,1 A, 3,2 A, 3,1 A với nhãn 3,2 A. Đáp án: bình thường.",
+  "Đọc ba số 4,6 A, 4,5 A, 4,6 A với nhãn 3,2 A. Đáp án: quá tải đều cả ba pha, nghi tải nặng hoặc kẹt."
+ ],
+ "mnemonic": "**Ù là pha, rít là bi, rung là lệch, khét là dừng.**",
+ "remember": "Một pha về 0, hai pha tăng cao: động cơ mất pha, dừng ngay.",
+ "quiz": [
+  {
+   "q": "Động cơ 3 pha kêu ù ù mà không quay. Nghi điều gì trước?",
+   "options": [
+    "Mất một pha hoặc kẹt cơ khí",
+    "Thừa mỡ bôi trơn",
+    "Nhãn bị mờ",
+    "Tốc độ quá cao"
+   ],
+   "answer": 0,
+   "explain": "Chỉ còn hai pha thì không tự khởi động được, nên động cơ chỉ kêu và nóng."
+  },
+  {
+   "q": "Dòng ba pha đo được: 5,5 A, 5,4 A, 0 A. Kết luận?",
+   "options": [
+    "Mất một pha",
+    "Bình thường",
+    "Vòng bi khô",
+    "Động cơ quay ngược"
+   ],
+   "answer": 0,
+   "explain": "Một pha bằng 0, hai pha còn lại phải gánh thay."
+  },
+  {
+   "q": "Tiếng rít, lạo xạo ở đầu trục thường do đâu?",
+   "options": [
+    "Vòng bi khô hoặc mòn",
+    "Cầu chì đứt",
+    "Đèn báo hỏng",
+    "Điện áp thấp"
+   ],
+   "answer": 0,
+   "explain": "Vòng bi nằm ở hai đầu trục. Hỏng thì kêu và nóng tại đó."
+  },
+  {
+   "q": "Chạm vỏ động cơ thấy tê tay. Phải làm gì?",
+   "options": [
+    "Tránh xa, báo ngay để cắt điện tại nguồn",
+    "Chạm lại cho chắc",
+    "Đeo găng vải rồi làm tiếp",
+    "Lau khô vỏ rồi chạy tiếp"
+   ],
+   "answer": 0,
+   "explain": "Đó là dấu hiệu rò điện ra vỏ, có thể gây chết người."
+  },
+  {
+   "q": "Thay động cơ cháy bằng động cơ mới, một tuần sau lại cháy. Sai ở đâu?",
+   "options": [
+    "Chưa tìm nguyên nhân gốc",
+    "Động cơ mới luôn kém",
+    "Thay quá nhanh",
+    "Chưa sơn vỏ"
+   ],
+   "answer": 0,
+   "explain": "Mất pha, kẹt tải hay chỉnh sai bảo vệ còn đó thì động cơ nào cũng cháy."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha",
+  "role-nhiet",
+  "pe",
+  "w-dien",
+  "w-nong"
+ ],
+ "sources": [
+  {
+   "title": "Fluke: các nguyên nhân thường gặp làm hỏng động cơ",
+   "url": "https://fluke.com/en/learn/blog/motors-drives-pumps-compressors/13-causes-of-motor-failure"
+  },
+  {
+   "title": "NHP Motor Control Pocket Book: đánh số chân, khởi động và bảo vệ động cơ",
+   "url": "https://nhp.com.au/public/assets/pim/Original/10027/NHP-Motor-Control-Pocket-Book.pdf"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

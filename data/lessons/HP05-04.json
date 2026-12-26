@@ -1,0 +1,332 @@
+{
+ "id": "HP05-04",
+ "title": "Tốc độ quay và mô-men xoắn",
+ "structure": {
+  "diagram": "assets/diagrams/hp05-04-cau-tao.svg",
+  "caption": "Lực, cánh tay đòn và mô-men",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Động cơ",
+    "desc": "Nguồn sinh ra sức quay."
+   },
+   {
+    "n": 2,
+    "vi": "Trục",
+    "desc": "Đưa sức quay từ động cơ ra ngoài."
+   },
+   {
+    "n": 3,
+    "vi": "Đĩa (bánh đai)",
+    "desc": "Gắn vào trục và quay cùng trục."
+   },
+   {
+    "n": 4,
+    "vi": "Cánh tay đòn r",
+    "desc": "Khoảng cách từ tâm trục tới chỗ đặt lực, tính bằng mét."
+   },
+   {
+    "n": 5,
+    "vi": "Lực F",
+    "desc": "Lực kéo ở mép đĩa, tính bằng niu-tơn (N)."
+   },
+   {
+    "n": 6,
+    "vi": "Chiều quay",
+    "desc": "Nhìn thẳng vào đầu trục."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp05-04-so-do.svg",
+  "caption": "Hộp số đổi tốc độ thành mô-men",
+  "blocks": [
+   "Cột cao là số lớn. Tốc độ giảm 10 lần thì mô-men tăng gần 10 lần. Số thật nhỏ hơn một ít vì hộp số có hao phí.",
+   "Hộp số không tạo thêm công suất. Nó chỉ **đổi** nhanh lấy khoẻ. Xem ký hiệu [[kh:banh-rang|bánh răng]]."
+  ]
+ },
+ "photos": [],
+ "minutes": 20,
+ "summary": "Tốc độ là quay nhanh bao nhiêu. Mô-men là vặn khoẻ bao nhiêu. Giảm tốc thì được thêm mô-men.",
+ "keywords": [
+  "tốc độ",
+  "vòng/phút",
+  "rpm",
+  "mô-men",
+  "momen xoắn",
+  "torque",
+  "N.m",
+  "hộp số",
+  "số cực"
+ ],
+ "goals": [
+  "Phân biệt tốc độ quay và mô-men xoắn.",
+  "Tính được tốc độ từ trường từ tần số và số cặp cực.",
+  "Tính được mô-men từ công suất và tốc độ."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Vặn bu lông bằng cờ-lê ngắn thì nặng tay, cờ-lê dài thì nhẹ. Cùng một lực tay, cờ-lê dài cho **mô-men** lớn hơn."
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Tốc độ quay** (Speed): mỗi phút quay được bao nhiêu vòng. Đơn vị vòng/phút, viết tắt rpm.",
+    "**Mô-men xoắn** (Torque): sức vặn của trục. Đơn vị niu-tơn mét, viết N·m."
+   ]
+  },
+  {
+   "type": "formula",
+   "formula": "M = F × r",
+   "where": [
+    "**M** là mô-men, đơn vị N·m.",
+    "**F** là lực, đơn vị niu-tơn (N). Vật nặng 1 kg ấn xuống khoảng 9,81 N.",
+    "**r** là cánh tay đòn, đơn vị mét (m)."
+   ],
+   "calc": "Kéo 100 N ở đầu cờ-lê dài 0,2 m: M = 100 × 0,2 = 20 N·m."
+  },
+  {
+   "type": "like",
+   "text": "Xe máy leo dốc thì về số nhỏ: đi chậm nhưng khoẻ. Đường bằng thì lên số lớn: đi nhanh nhưng yếu hơn. Hộp số của máy cũng vậy."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Speed",
+   "say": "xpíd",
+   "vi": "Tốc độ"
+  },
+  {
+   "en": "Torque",
+   "say": "to-k",
+   "vi": "Mô-men xoắn"
+  },
+  {
+   "en": "Force",
+   "say": "pho-x",
+   "vi": "Lực"
+  },
+  {
+   "en": "Pole",
+   "say": "pâu",
+   "vi": "Cực từ"
+  },
+  {
+   "en": "Slip",
+   "say": "xlịp",
+   "vi": "Độ trượt"
+  },
+  {
+   "en": "Gear ratio",
+   "say": "gia rây-si-âu",
+   "vi": "Tỉ số truyền"
+  },
+  {
+   "en": "Load",
+   "say": "lâuđ",
+   "vi": "Tải"
+  }
+ ],
+ "principle": [
+  "**Tốc độ từ trường** phụ thuộc tần số và số cặp cực của dây quấn:",
+  {
+   "type": "formula",
+   "formula": "n = 60 × f : p",
+   "where": [
+    "**n** là tốc độ từ trường, vòng/phút.",
+    "**60** là số giây trong một phút.",
+    "**f** là tần số lưới, héc (Hz). Ở Việt Nam là 50 Hz.",
+    "**p** là số **cặp** cực. Động cơ 4 cực thì p = 2."
+   ],
+   "calc": "60 × 50 : 2 = 1500 vòng/phút."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Số cực",
+    "Cặp cực p",
+    "Từ trường",
+    "Thực tế khi đầy tải, khoảng"
+   ],
+   "rows": [
+    [
+     "2",
+     "1",
+     "3000",
+     "2800 đến 2950"
+    ],
+    [
+     "4",
+     "2",
+     "1500",
+     "1400 đến 1480"
+    ],
+    [
+     "6",
+     "3",
+     "1000",
+     "930 đến 980"
+    ]
+   ]
+  },
+  "**Mô-men định mức** tính từ công suất và tốc độ:",
+  {
+   "type": "formula",
+   "formula": "M = 9550 × P : n",
+   "where": [
+    "**M** là mô-men, N·m.",
+    "**9550** là số dùng để đổi đơn vị.",
+    "**P** là công suất ở trục, **kW**.",
+    "**n** là tốc độ trên nhãn, vòng/phút."
+   ],
+   "calc": "9550 × 1,5 : 1445 ≈ 9,9 N·m."
+  },
+  {
+   "type": "note",
+   "text": "Cùng công suất, quay càng chậm thì mô-men càng lớn. Muốn đổi tốc độ khi đang chạy thì dùng biến tần, thứ thay đổi tần số f. Học ở học phần 10."
+  }
+ ],
+ "example": [
+  "Động cơ 1,5 kW, 1445 vòng/phút gắn hộp số tỉ số 10:",
+  {
+   "type": "list",
+   "items": [
+    "Tốc độ trục ra: 1445 : 10 = **144,5 vòng/phút**.",
+    "Mô-men trục ra nếu không hao: 9,9 × 10 = 99 N·m.",
+    "Hộp số hiệu suất 0,9 thì còn 99 × 0,9 ≈ **89 N·m**."
+   ]
+  },
+  "Trong máy bắt vít, mô-men gọi là **lực siết**. Siết thiếu thì lỏng, siết quá thì hỏng ren."
+ ],
+ "practice": {
+  "mode": "theory",
+  "tools": [
+   "máy tính trên điện thoại",
+   "giấy, bút"
+  ],
+  "steps": [
+   {
+    "do": "Tính tốc độ từ trường",
+    "look": "Đề bài: động cơ 6 cực, lưới 50 Hz.",
+    "choose": "Công thức n = 60 × f : p. 6 cực là 3 cặp cực.",
+    "press": "Bấm máy tính 60 × 50 ÷ 3 =",
+    "input": "f = 50, p = 3.",
+    "expect": "Ra 1000 vòng/phút.",
+    "ifWrong": "Ra 500 là bạn đã chia cho 6. Phải dùng số **cặp** cực."
+   },
+   {
+    "do": "Tính mô-men",
+    "look": "Đề bài: P = 2,2 kW, n = 1430 vòng/phút.",
+    "choose": "Công thức M = 9550 × P : n.",
+    "press": "Bấm máy tính 9550 × 2.2 ÷ 1430 =",
+    "input": "P = 2,2 và n = 1430.",
+    "expect": "Ra khoảng 14,7 N·m.",
+    "ifWrong": "Ra số rất lớn thì bạn đã đưa 2200 W vào. Phải dùng kW."
+   },
+   {
+    "do": "Tính sau hộp số",
+    "look": "Kết quả 14,7 N·m, hộp số tỉ số 20, bỏ qua hao phí.",
+    "choose": "Tốc độ thì chia, mô-men thì nhân.",
+    "press": "Bấm 1430 ÷ 20 = rồi 14.7 × 20 =",
+    "input": "Tỉ số 20.",
+    "expect": "Tốc độ 71,5 vòng/phút, mô-men 294 N·m.",
+    "ifWrong": "Tốc độ tăng lên là bạn đã nhân nhầm."
+   }
+  ]
+ },
+ "expected": [
+  "Tự tính ra 1000 vòng/phút, 14,7 N·m và 71,5 vòng/phút.",
+  "Nói được: qua hộp giảm tốc thì chậm đi nhưng khoẻ lên."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dùng số cực thay cho số cặp cực",
+   "why": "Đọc \"4 cực\" rồi thay p = 4.",
+   "fix": "Chia đôi số cực: 4 cực thì p = 2."
+  },
+  {
+   "wrong": "Nghĩ động cơ to thì quay nhanh",
+   "why": "Nhầm công suất với tốc độ.",
+   "fix": "Tốc độ do tần số và số cực quyết định. Đọc trên nhãn."
+  },
+  {
+   "wrong": "Nhầm N·m với kg",
+   "why": "Trên cờ-lê cũ ghi kgf·m.",
+   "fix": "1 kgf·m ≈ 9,81 N·m. Đọc đúng đơn vị trước khi so."
+  }
+ ],
+ "check": [
+  "Thấy nhãn 2880 vòng/phút. Mấy cực? Đáp án: 2 cực, vì gần 3000.",
+  "Tính nhanh: lực 50 N, cánh tay đòn 0,3 m. Đáp án: 15 N·m."
+ ],
+ "mnemonic": "**Chậm thì khoẻ, nhanh thì yếu.** Giảm tốc bao nhiêu lần, mô-men tăng gần bấy nhiêu lần.",
+ "remember": "Mô-men = lực × cánh tay đòn. Giảm tốc thì tăng mô-men.",
+ "quiz": [
+  {
+   "q": "Mô-men xoắn cho biết điều gì?",
+   "options": [
+    "Sức vặn của trục",
+    "Số vòng mỗi phút",
+    "Điện áp cấp vào",
+    "Nhiệt độ động cơ"
+   ],
+   "answer": 0,
+   "explain": "Tốc độ là quay nhanh bao nhiêu, mô-men là vặn khoẻ bao nhiêu."
+  },
+  {
+   "q": "Động cơ 4 cực, 50 Hz. Tốc độ từ trường là?",
+   "options": [
+    "1500 vòng/phút",
+    "750 vòng/phút",
+    "3000 vòng/phút",
+    "200 vòng/phút"
+   ],
+   "answer": 0,
+   "explain": "4 cực là 2 cặp cực. 60 × 50 : 2 = 1500."
+  },
+  {
+   "q": "Lực 200 N đặt cách tâm trục 0,1 m. Mô-men là?",
+   "options": [
+    "20 N·m",
+    "2000 N·m",
+    "200,1 N·m",
+    "2 N·m"
+   ],
+   "answer": 0,
+   "explain": "M = F × r = 200 × 0,1 = 20 N·m."
+  },
+  {
+   "q": "Hộp số giảm tốc 10 lần, bỏ qua hao phí. Mô-men trục ra thế nào?",
+   "options": [
+    "Tăng 10 lần",
+    "Giảm 10 lần",
+    "Không đổi",
+    "Bằng 0"
+   ],
+   "answer": 0,
+   "explain": "Công suất giữ nguyên, tốc độ giảm bao nhiêu thì mô-men tăng bấy nhiêu."
+  },
+  {
+   "q": "Nhãn ghi 1445 vòng/phút dù từ trường 1500. Vì sao?",
+   "options": [
+    "Có độ trượt",
+    "Nhãn in sai",
+    "Động cơ hỏng",
+    "Thiếu một pha"
+   ],
+   "answer": 0,
+   "explain": "Động cơ không đồng bộ luôn quay chậm hơn từ trường một chút."
+  }
+ ],
+ "symbols": [
+  "banh-rang",
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "Công thức cơ học và máy điện: M = F × r; n = 60f/p; M = 9550 P/n. Số trong bài đã được tính lại"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -4,7 +4,7 @@
  *   mcn-data        : bài học, ký hiệu, hình. Đổi theo phiên bản nội dung, do js/data.js quản lý.
  * Tiến độ, ghi chú, bài đã lưu nằm trong IndexedDB. Tệp này không bao giờ đụng tới chúng.
  * BUILD do tools/build.mjs tự điền, không sửa tay. */
-const BUILD = '1.0.0-6627a94632';
+const BUILD = '1.0.0-af7ff00bcd';
 const APP_CACHE = 'mcn-app-' + BUILD;
 const DATA_CACHE = 'mcn-data';
 const SHELL = [

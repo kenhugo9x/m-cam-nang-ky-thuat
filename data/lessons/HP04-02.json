@@ -1,0 +1,461 @@
+{
+ "id": "HP04-02",
+ "title": "Nút nhấn, công tắc và đèn báo",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-02-cau-tao.svg",
+  "caption": "Nút nhấn cắt đôi, công tắc xoay và đèn báo",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Mũ nút",
+    "desc": "Chỗ tay nhấn. Màu của mũ cho biết công dụng."
+   },
+   {
+    "n": 2,
+    "vi": "Thân nút",
+    "desc": "Lắp xuyên qua lỗ trên mặt tủ, có đai ốc siết giữ."
+   },
+   {
+    "n": 3,
+    "vi": "Lò xo",
+    "desc": "Đẩy nút trở về khi thả tay."
+   },
+   {
+    "n": 4,
+    "vi": "Cầu tiếp điểm",
+    "desc": "Thanh đồng đi lên đi xuống theo nút."
+   },
+   {
+    "n": 5,
+    "vi": "Cặp tiếp điểm thường đóng (NC)",
+    "desc": "Ghi số 21-22. Thả tay thì nối, nhấn thì hở."
+   },
+   {
+    "n": 6,
+    "vi": "Cặp tiếp điểm thường mở (NO)",
+    "desc": "Ghi số 13-14. Thả tay thì hở, nhấn thì nối."
+   },
+   {
+    "n": 7,
+    "vi": "Công tắc xoay",
+    "desc": "Gạt sang bên nào thì ở yên bên đó."
+   },
+   {
+    "n": 8,
+    "vi": "Đèn báo",
+    "desc": "Sáng để báo trạng thái máy."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-02-so-do.svg",
+  "caption": "Ba mạch 24 V: nút thường mở, nút thường đóng và công tắc",
+  "blocks": [
+   "Đọc từ đường 24 V ở trên xuống đường 0 V ở dưới. Sơ đồ luôn vẽ lúc **chưa ai chạm vào**.",
+   {
+    "type": "list",
+    "items": [
+     "**S1** ([[kh:nut-nhan|nút thường mở]]): đang hở, đèn P1 tắt.",
+     "**S2** (nút thường đóng): đang nối, đèn P2 sáng sẵn.",
+     "**S3** ([[kh:cong-tac|công tắc]]): gạt một lần là giữ nguyên."
+    ]
+   },
+   "Đuôi hình chữ E bên trái là dấu của nút **nhấn**. Nét thẳng đứng là dấu chung của thiết bị **tác động bằng tay**. Bản vẽ cũ hay ghi nút là SB, đèn là H hoặc HL."
+  ]
+ },
+ "photos": [],
+ "minutes": 16,
+ "summary": "Người ra lệnh cho máy bằng nút nhấn và công tắc. Máy trả lời bằng đèn báo.",
+ "keywords": [
+  "nút nhấn",
+  "công tắc xoay",
+  "đèn báo",
+  "NO",
+  "NC",
+  "thường mở",
+  "thường đóng",
+  "màu nút",
+  "start",
+  "stop"
+ ],
+ "goals": [
+  "Phân biệt nút nhấn (tự trả về) và công tắc (giữ nguyên vị trí).",
+  "Hiểu **NO** là thường mở, **NC** là thường đóng.",
+  "Biết ý nghĩa màu nút và đèn thường gặp."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Chuông cửa: nhấn thì kêu, thả thì im. Công tắc đèn trong nhà: bật một cái là sáng mãi tới khi tắt. Nút nhấn trên máy giống chuông cửa. Công tắc xoay giống công tắc đèn."
+  },
+  "Bên trong nút có các **tiếp điểm**, là hai mẩu kim loại chạm vào nhau hoặc rời nhau ra.",
+  {
+   "type": "list",
+   "items": [
+    "**NO = Normally Open = thường mở**: chưa nhấn thì hở, nhấn mới nối. Hay dùng cho nút **chạy**.",
+    "**NC = Normally Closed = thường đóng**: chưa nhấn thì nối, nhấn thì hở. Hay dùng cho nút **dừng**."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Chữ \"thường\" nghĩa là **lúc không ai chạm vào**."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Màu nút",
+    "Công dụng thường gặp"
+   ],
+   "rows": [
+    [
+     "Xanh lá (hoặc trắng)",
+     "Chạy, bật"
+    ],
+    [
+     "Đỏ (hoặc đen)",
+     "Dừng, tắt"
+    ],
+    [
+     "Đỏ hình nấm trên nền vàng",
+     "Dừng khẩn cấp"
+    ],
+    [
+     "Xanh dương",
+     "Đặt lại sau lỗi (Reset)"
+    ],
+    [
+     "Vàng",
+     "Xử lý tình trạng bất thường"
+    ]
+   ]
+  },
+  "Màu nút trong bảng theo IEC 60204-1. Máy đời cũ có thể khác, nên luôn **đọc chữ ghi cạnh nút**."
+ ],
+ "vocab": [
+  {
+   "en": "Push button",
+   "say": "pút bất-tần",
+   "vi": "Nút nhấn"
+  },
+  {
+   "en": "Selector switch",
+   "say": "xi-lếch-tờ xuýt-ch",
+   "vi": "Công tắc xoay chọn chế độ"
+  },
+  {
+   "en": "Pilot light",
+   "say": "pai-lợt lai-t",
+   "vi": "Đèn báo"
+  },
+  {
+   "en": "Normally open (NO)",
+   "say": "no-mờ-li âu-pần",
+   "vi": "Thường mở"
+  },
+  {
+   "en": "Normally closed (NC)",
+   "say": "no-mờ-li clâuz-đ",
+   "vi": "Thường đóng"
+  },
+  {
+   "en": "Start / Stop",
+   "say": "xta-t / xtóp",
+   "vi": "Chạy / Dừng"
+  },
+  {
+   "en": "Emergency stop",
+   "say": "i-mơ-chần-xi xtóp",
+   "vi": "Dừng khẩn cấp"
+  }
+ ],
+ "principle": [
+  "Nhấn mũ nút, trục đẩy cầu tiếp điểm đi xuống. Cầu rời cặp trên nên cặp **NC hở ra**. Đi tiếp thì chạm cặp dưới nên cặp **NO nối lại**. Thả tay, lò xo đẩy tất cả về chỗ cũ.",
+  "**Số ghi trên tiếp điểm** giúp nhận ra loại. Nhìn chữ số cuối:",
+  {
+   "type": "list",
+   "items": [
+    "Tận cùng **3-4** là NO, ví dụ 13-14.",
+    "Tận cùng **1-2** là NC, ví dụ 21-22."
+   ]
+  },
+  "Vì sao nút dừng dùng **NC**? Nếu dây tới nút bị đứt, mạch cũng hở, máy dừng. Hỏng thì ngả về phía an toàn. Nếu dùng NO, dây đứt rồi thì nhấn dừng không còn tác dụng.",
+  {
+   "type": "warn",
+   "text": "Nút dừng khẩn cấp là để cứu người. Không tháo, không nối tắt, không để vật gì che nút."
+  }
+ ],
+ "example": [
+  "Trên mặt tủ một máy bắt vít có:",
+  {
+   "type": "table",
+   "head": [
+    "Vật",
+    "Loại",
+    "Khi dùng"
+   ],
+   "rows": [
+    [
+     "Nút xanh START",
+     "Nút nhấn, NO",
+     "Nhấn rồi thả, máy chạy"
+    ],
+    [
+     "Nút đỏ STOP",
+     "Nút nhấn, NC",
+     "Nhấn rồi thả, máy dừng"
+    ],
+    [
+     "Núm MANUAL / AUTO",
+     "Công tắc xoay 2 vị trí",
+     "Chọn chạy tay hoặc tự động"
+    ],
+    [
+     "Đèn đỏ",
+     "Đèn báo",
+     "Sáng khi có lỗi"
+    ]
+   ]
+  },
+  "Người vận hành thấy đèn đỏ sáng. Việc đầu tiên là **đọc màn hình hoặc nhãn cạnh đèn**, không phải nhấn START."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: ba kiểu tiếp điểm, ba đèn",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút thường mở",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S2",
+     "label": "Nút thường đóng",
+     "kind": "push",
+     "color": "red"
+    },
+    {
+     "id": "S3",
+     "label": "Công tắc xoay",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "S1"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "!S2"
+     ],
+     "out": {
+      "id": "P2",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "S3"
+     ],
+     "out": {
+      "id": "P3",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "labels": {
+    "P1": {
+     "text": "Đèn",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "P2": {
+     "text": "Đèn",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "P3": {
+     "text": "Đèn",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Giữ S1. Đèn P1 sáng.",
+     "state": {
+      "S1": true,
+      "P1": true
+     }
+    },
+    {
+     "text": "Giữ S2. Đèn P2 đang sáng phải **tắt**.",
+     "state": {
+      "S2": true,
+      "P2": false
+     }
+    },
+    {
+     "text": "Gạt S3 rồi bỏ tay ra. Đèn P3 vẫn sáng.",
+     "state": {
+      "S3": true,
+      "P3": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Thử nút thường mở",
+    "look": "Dòng \"P1: Đèn\" dưới sơ đồ.",
+    "choose": "Chọn nút S1 màu xanh.",
+    "press": "Giữ S1, sau đó thả ra.",
+    "input": "Không cần nhập số.",
+    "expect": "Giữ thì P1 SÁNG, thả thì P1 TẮT.",
+    "ifWrong": "P1 không đổi thì bạn chạm quá nhanh. Hãy giữ khoảng 1 giây."
+   },
+   {
+    "do": "Thử nút thường đóng",
+    "look": "Dòng \"P2: Đèn\". Lúc chưa nhấn nó đã SÁNG.",
+    "choose": "Chọn nút S2 màu đỏ.",
+    "press": "Giữ S2, sau đó thả ra.",
+    "input": "Không cần nhập số.",
+    "expect": "Giữ thì P2 TẮT, thả thì P2 SÁNG lại.",
+    "ifWrong": "Thấy ngược lại thì bạn đang bấm S1."
+   },
+   {
+    "do": "Thử công tắc",
+    "look": "Dòng \"P3: Đèn\".",
+    "choose": "Chọn S3.",
+    "press": "Bấm S3 một lần rồi bỏ tay ra. Bấm thêm lần nữa để tắt.",
+    "input": "Không cần nhập số.",
+    "expect": "Lần đầu P3 SÁNG và giữ nguyên. Lần sau P3 TẮT.",
+    "ifWrong": "P3 sáng rồi tắt ngay thì bạn đã bấm hai lần."
+   }
+  ]
+ },
+ "expected": [
+  "Cả ba việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nhìn số 13-14 nói ngay là NO, nhìn 21-22 nói ngay là NC."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Hiểu \"thường mở\" là \"thường cho điện đi qua\"",
+   "why": "Nhầm mở cửa với mở mạch.",
+   "fix": "Trong điện, **mở là hở**, điện không qua. **Đóng là nối**, điện đi qua."
+  },
+  {
+   "wrong": "Chỉ nhìn màu nút mà không đọc chữ",
+   "why": "Tưởng máy nào cũng giống nhau.",
+   "fix": "Đọc nhãn cạnh nút trước khi nhấn, nhất là máy đời cũ."
+  },
+  {
+   "wrong": "Đèn báo tắt là máy không có điện",
+   "why": "Quên rằng đèn có thể hỏng.",
+   "fix": "Không dùng đèn báo để kết luận an toàn. Người có thẩm quyền phải đo kiểm tra."
+  }
+ ],
+ "check": [
+  "Nhìn sơ đồ ở mục 8, che chữ phía dưới và nói đèn nào sáng sẵn. Đáp án: P2.",
+  "Nghĩ xem: dây tới nút dừng NC bị đứt thì máy thế nào? Đáp án: máy dừng."
+ ],
+ "mnemonic": "**3-4 là Mở, 1-2 là Đóng.** Nút chạy dùng Mở, nút dừng dùng Đóng.",
+ "remember": "Thường mở (NO): chưa nhấn thì hở. Thường đóng (NC): chưa nhấn thì nối.",
+ "quiz": [
+  {
+   "q": "NO nghĩa là gì?",
+   "options": [
+    "Thường mở, chưa tác động thì hở mạch",
+    "Không được nhấn",
+    "Luôn có điện",
+    "Thường đóng"
+   ],
+   "answer": 0,
+   "explain": "NO là Normally Open. Khi chưa tác động, hai mẩu tiếp điểm rời nhau."
+  },
+  {
+   "q": "Tiếp điểm ghi 21-22 là loại nào?",
+   "options": [
+    "Thường đóng (NC)",
+    "Thường mở (NO)",
+    "Cuộn dây",
+    "Chân đèn"
+   ],
+   "answer": 0,
+   "explain": "Tận cùng 1-2 là NC. Tận cùng 3-4 là NO."
+  },
+  {
+   "q": "Vì sao nút dừng thường dùng tiếp điểm NC?",
+   "options": [
+    "Dây bị đứt thì máy cũng dừng",
+    "Vì NC rẻ hơn",
+    "Vì NC có màu đỏ",
+    "Để máy chạy nhanh hơn"
+   ],
+   "answer": 0,
+   "explain": "Dây đứt cũng giống như nhấn nút: mạch hở và máy dừng. Đó là hỏng về phía an toàn."
+  },
+  {
+   "q": "Nút hình nấm đỏ trên nền vàng dùng để làm gì?",
+   "options": [
+    "Dừng khẩn cấp",
+    "Khởi động máy",
+    "Bật đèn chiếu sáng",
+    "Chọn chế độ"
+   ],
+   "answer": 0,
+   "explain": "Đỏ trên nền vàng dành riêng cho dừng khẩn cấp theo IEC 60204-1."
+  },
+  {
+   "q": "Công tắc xoay khác nút nhấn ở điểm nào?",
+   "options": [
+    "Gạt rồi thì giữ nguyên vị trí",
+    "Chỉ dùng cho đèn",
+    "Không có tiếp điểm",
+    "Phải giữ tay liên tục"
+   ],
+   "answer": 0,
+   "explain": "Nút nhấn có lò xo tự trả về. Công tắc xoay loại thường thì ở yên chỗ đã gạt."
+  }
+ ],
+ "symbols": [
+  "nut-nhan",
+  "cong-tac",
+  "no",
+  "nc",
+  "den-bao",
+  "dung-khan",
+  "nut-nhan-nc",
+  "co-giua"
+ ],
+ "sources": [
+  {
+   "title": "Schneider Electric: màu nút nhấn theo IEC 60204-1",
+   "url": "https://www.se.com/uk/en/faqs/FAQ000283554/"
+  },
+  {
+   "title": "NHP Motor Control Pocket Book: đánh số chân, khởi động và bảo vệ động cơ",
+   "url": "https://nhp.com.au/public/assets/pim/Original/10027/NHP-Motor-Control-Pocket-Book.pdf"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

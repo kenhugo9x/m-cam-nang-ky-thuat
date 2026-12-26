@@ -1,0 +1,373 @@
+{
+ "id": "HP04-05",
+ "title": "Rơ-le thời gian (Timer)",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-05-cau-tao.svg",
+  "caption": "Mặt trước của một rơ-le thời gian",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đèn nguồn (U)",
+    "desc": "Sáng khi rơ-le được cấp điện."
+   },
+   {
+    "n": 2,
+    "vi": "Núm chọn thang thời gian",
+    "desc": "Chọn mức lớn nhất, ví dụ 1 s, 10 s, 1 phút, 10 phút."
+   },
+   {
+    "n": 3,
+    "vi": "Núm chỉnh thời gian",
+    "desc": "Chỉnh trong khoảng của thang đã chọn."
+   },
+   {
+    "n": 4,
+    "vi": "Núm chọn chức năng",
+    "desc": "Loại nhiều chức năng mới có. Chữ E thường là đóng trễ."
+   },
+   {
+    "n": 5,
+    "vi": "Đèn ngõ ra (R)",
+    "desc": "Sáng khi tiếp điểm đã chuyển."
+   },
+   {
+    "n": 6,
+    "vi": "Chân nguồn A1, A2",
+    "desc": "Cấp điện cho rơ-le."
+   },
+   {
+    "n": 7,
+    "vi": "Chân tiếp điểm 15, 16, 18",
+    "desc": "15 là chân chung, 16 thường đóng, 18 thường mở."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-05-so-do.svg",
+  "caption": "Biểu đồ thời gian: đường xanh là lệnh, đường cam là tiếp điểm",
+  "blocks": [
+   "Cách đọc: đi từ trái sang phải. Đường nhảy lên cao là bắt đầu có điện hoặc bắt đầu đóng.",
+   {
+    "type": "list",
+    "items": [
+     "**Đóng trễ**: có lệnh, chờ 5 giây, tiếp điểm mới đóng. Mất lệnh thì mở ngay.",
+     "**Ngắt trễ**: có lệnh thì đóng ngay. Mất lệnh, chờ 5 giây mới mở."
+    ]
+   },
+   "Trên sơ đồ điện, xem [[kh:tiep-diem-on|tiếp điểm đóng trễ]] và [[kh:tiep-diem-off|tiếp điểm mở trễ]]. Bản vẽ hay đặt tên là KT."
+  ]
+ },
+ "photos": [],
+ "minutes": 16,
+ "summary": "Rơ-le thời gian chờ đủ số giây đã chỉnh rồi mới đóng hoặc mở tiếp điểm.",
+ "keywords": [
+  "timer",
+  "rơ-le thời gian",
+  "đóng trễ",
+  "ngắt trễ",
+  "on delay",
+  "off delay",
+  "KT1",
+  "15 16 18"
+ ],
+ "goals": [
+  "Phân biệt **đóng trễ** và **ngắt trễ**.",
+  "Đọc được biểu đồ thời gian đơn giản.",
+  "Tính được thời gian từ hai núm chỉnh."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Nồi cơm điện hẹn giờ: cắm điện, chờ đủ giờ rồi mới nấu. Đó là **đóng trễ**. Đèn trần ô tô: đóng cửa rồi, vài giây sau mới tắt. Đó là **ngắt trễ**."
+  },
+  {
+   "type": "list",
+   "items": [
+    "**Đóng trễ** (On-delay): bật rồi chờ.",
+    "**Ngắt trễ** (Off-delay): tắt rồi chờ."
+   ]
+  },
+  "Máy cần chờ trong nhiều việc: giữ lực ép thêm 2 giây, cho quạt chạy thêm sau khi tắt máy, đổi từ sao sang tam giác khi khởi động động cơ.",
+  "Ngày nay nhiều máy dùng bộ định thời nằm trong PLC. Cách nghĩ thì giống hệt."
+ ],
+ "vocab": [
+  {
+   "en": "Timer",
+   "say": "thai-mờ",
+   "vi": "Rơ-le thời gian, bộ định thời"
+  },
+  {
+   "en": "On-delay",
+   "say": "on đi-lây",
+   "vi": "Đóng trễ"
+  },
+  {
+   "en": "Off-delay",
+   "say": "óp đi-lây",
+   "vi": "Ngắt trễ"
+  },
+  {
+   "en": "Time range",
+   "say": "thai-m rên-ch",
+   "vi": "Thang thời gian"
+  },
+  {
+   "en": "Setting",
+   "say": "xét-tinh",
+   "vi": "Giá trị cài đặt"
+  },
+  {
+   "en": "Function",
+   "say": "phâng-sần",
+   "vi": "Chức năng"
+  }
+ ],
+ "principle": [
+  "Loại đóng trễ làm việc như sau:",
+  {
+   "type": "list",
+   "items": [
+    "A1-A2 có điện, đèn U sáng, bộ đếm bắt đầu chạy.",
+    "Đủ giờ, tiếp điểm chuyển từ 16 sang 18, đèn R sáng.",
+    "A1-A2 mất điện, tiếp điểm về lại ngay. Lần sau đếm lại **từ đầu**."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Đóng trễ: nếu lệnh tắt trước khi đủ giờ, tiếp điểm **không bao giờ đóng**."
+  },
+  "Hai núm chỉnh kết hợp với nhau. Thang cho biết mức lớn nhất, núm chỉnh lấy một phần của thang đó.",
+  "Một số loại ngắt trễ cần nguồn A1-A2 luôn có điện và nhận lệnh ở chân riêng, hay ghi là S hoặc B1. Phải xem hình vẽ in trên thân rơ-le."
+ ],
+ "example": [
+  "Thang đặt **10 s**, núm chỉnh có vạch từ 0 đến 10, đang chỉ số **5**. Thời gian chờ là bao nhiêu?",
+  {
+   "type": "formula",
+   "formula": "t = thang × (số trên núm : 10)",
+   "where": [
+    "**t** là thời gian chờ, tính bằng giây.",
+    "**Thang** là mức lớn nhất, ở đây 10 giây.",
+    "**Số trên núm** là vạch kim chỉ, ở đây 5.",
+    "**10** là số lớn nhất trên núm."
+   ],
+   "calc": "10 × (5 : 10) = 10 × 0,5 = 5 giây."
+  },
+  "Nếu đổi thang sang 1 phút (60 giây) mà quên chỉnh núm: 60 × 0,5 = 30 giây. Máy chờ lâu gấp 6 lần. Vì vậy phải nhìn **cả hai núm**. Có loại núm chia theo cách khác, hãy xem tài liệu của loại đang dùng."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "đồng hồ hoặc đếm nhẩm"
+  ],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: rơ-le đóng trễ 3 giây",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Công tắc lệnh",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "S1"
+     ],
+     "out": {
+      "id": "KT1",
+      "type": "ton",
+      "ms": 3000
+     }
+    },
+    {
+     "in": [
+      "KT1"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "S1",
+    "KT1",
+    "P1"
+   ],
+   "labels": {
+    "S1": {
+     "text": "Lệnh",
+     "on": "CÓ",
+     "off": "KHÔNG"
+    },
+    "KT1": {
+     "text": "Rơ-le thời gian",
+     "on": "ĐỦ GIỜ",
+     "off": "CHƯA"
+    },
+    "P1": {
+     "text": "Đèn",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Gạt S1. Đèn **chưa** sáng ngay.",
+     "state": {
+      "S1": true,
+      "P1": false
+     }
+    },
+    {
+     "text": "Gạt S1 về **trước** 3 giây. Đèn không sáng lần nào.",
+     "state": {
+      "S1": false,
+      "P1": false
+     }
+    },
+    {
+     "text": "Gạt S1 lần nữa và chờ đủ 3 giây. Đèn sáng.",
+     "state": {
+      "S1": true,
+      "KT1": true,
+      "P1": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Ra lệnh rồi rút lại sớm",
+    "look": "Dòng \"KT1\" và \"P1\".",
+    "choose": "Chọn S1.",
+    "press": "Bấm S1, đếm \"một, hai\", rồi bấm S1 lần nữa.",
+    "input": "Không cần nhập số.",
+    "expect": "KT1 vẫn CHƯA, P1 vẫn TẮT.",
+    "ifWrong": "P1 sáng thì bạn đã để quá 3 giây. Tắt rồi làm lại."
+   },
+   {
+    "do": "Ra lệnh và chờ đủ",
+    "look": "Dòng \"P1: Đèn\".",
+    "choose": "Chọn S1.",
+    "press": "Bấm S1 một lần rồi bỏ tay ra, đếm tới ba.",
+    "input": "Thời gian đã đặt sẵn là 3 giây.",
+    "expect": "Khoảng 3 giây sau KT1 báo ĐỦ GIỜ và P1 SÁNG.",
+    "ifWrong": "Chờ 5 giây không sáng thì xem dòng S1 có ghi CÓ không."
+   },
+   {
+    "do": "Tắt lệnh",
+    "look": "Dòng \"P1: Đèn\".",
+    "choose": "Chọn S1.",
+    "press": "Bấm S1 một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "P1 TẮT **ngay**, không chờ. Đó là đặc điểm của đóng trễ.",
+    "ifWrong": "P1 còn sáng thì S1 vẫn đang bật."
+   }
+  ]
+ },
+ "expected": [
+  "Ba việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nhìn biểu đồ nói được loại nào chờ lúc bật, loại nào chờ lúc tắt."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Chỉ nhìn núm số, quên núm thang",
+   "why": "Hai núm nằm gần nhau.",
+   "fix": "Đọc thang trước, đọc số sau, rồi mới tính."
+  },
+  {
+   "wrong": "Tự vặn núm cho máy chạy nhanh hơn",
+   "why": "Muốn tăng sản lượng.",
+   "fix": "Không tự chỉnh. Thời gian giữ lực hay chờ dừng có thể liên quan an toàn và chất lượng. Phải được phép và ghi lại số cũ."
+  },
+  {
+   "wrong": "Đèn U sáng mà tiếp điểm chưa chuyển thì cho là hỏng",
+   "why": "Quên rằng nó đang đếm.",
+   "fix": "Chờ đủ thời gian cài đặt rồi mới kết luận."
+  }
+ ],
+ "check": [
+  "Thang 1 phút, núm chỉ 2 trên 10. Tính thời gian. Đáp án: 60 × 0,2 = 12 giây.",
+  "Nhìn biểu đồ ở mục 8, chỉ vào đoạn chờ của từng loại."
+ ],
+ "mnemonic": "**On-delay: bật rồi chờ. Off-delay: tắt rồi chờ.**",
+ "remember": "Đóng trễ thì chờ lúc bật. Ngắt trễ thì chờ lúc tắt.",
+ "quiz": [
+  {
+   "q": "Rơ-le đóng trễ 5 giây. Vừa cấp điện thì tiếp điểm thế nào?",
+   "options": [
+    "Chờ 5 giây rồi mới chuyển",
+    "Chuyển ngay",
+    "Không bao giờ chuyển",
+    "Chuyển rồi về sau 5 giây"
+   ],
+   "answer": 0,
+   "explain": "Đóng trễ nghĩa là có lệnh rồi phải chờ đủ giờ."
+  },
+  {
+   "q": "Lệnh chỉ có trong 2 giây, đóng trễ đặt 5 giây. Tiếp điểm sẽ thế nào?",
+   "options": [
+    "Không chuyển lần nào",
+    "Chuyển sau 2 giây",
+    "Chuyển sau 5 giây",
+    "Chuyển ngay"
+   ],
+   "answer": 0,
+   "explain": "Chưa đủ 5 giây đã mất lệnh, bộ đếm trở về 0."
+  },
+  {
+   "q": "Muốn quạt chạy thêm 30 giây sau khi tắt máy thì dùng loại nào?",
+   "options": [
+    "Ngắt trễ",
+    "Đóng trễ",
+    "Cầu chì",
+    "Nút nhấn NC"
+   ],
+   "answer": 0,
+   "explain": "Chờ xảy ra lúc tắt nên là ngắt trễ (Off-delay)."
+  },
+  {
+   "q": "Thang 10 s, núm chỉ 3 trên 10. Thời gian là bao nhiêu?",
+   "options": [
+    "3 giây",
+    "10 giây",
+    "30 giây",
+    "0,3 giây"
+   ],
+   "answer": 0,
+   "explain": "10 × (3 : 10) = 3 giây."
+  },
+  {
+   "q": "Chân 15, 16, 18 là gì?",
+   "options": [
+    "Tiếp điểm chuyển đổi của rơ-le thời gian",
+    "Chân cấp nguồn",
+    "Ba pha của động cơ",
+    "Số thứ tự rơ-le"
+   ],
+   "answer": 0,
+   "explain": "15 là chân chung, 16 là thường đóng, 18 là thường mở. Nguồn cấp ở A1-A2."
+  }
+ ],
+ "symbols": [
+  "cuon-on",
+  "tiep-diem-on",
+  "cuon-off",
+  "tiep-diem-off"
+ ],
+ "sources": [
+  {
+   "title": "VIOX: rơ-le thời gian, chân 15-16-18",
+   "url": "https://viox.com/el/time-delay-relay-wiring-diagram-guide-1/"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

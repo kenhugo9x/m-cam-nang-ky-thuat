@@ -1,0 +1,394 @@
+{
+ "id": "HP04-03",
+ "title": "Rơ-le (Relay)",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-03-cau-tao.svg",
+  "caption": "Bên trong rơ-le, lúc chưa có điện",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cuộn dây (Coil)",
+    "desc": "Có điện thì thành nam châm."
+   },
+   {
+    "n": 2,
+    "vi": "Lõi sắt",
+    "desc": "Làm nam châm mạnh hơn."
+   },
+   {
+    "n": 3,
+    "vi": "Miếng sắt động",
+    "desc": "Bị nam châm hút xuống khi cuộn dây có điện."
+   },
+   {
+    "n": 4,
+    "vi": "Lò xo",
+    "desc": "Kéo miếng sắt về khi mất điện."
+   },
+   {
+    "n": 5,
+    "vi": "Chân chung 11 (COM)",
+    "desc": "Nối với thanh đồng di chuyển."
+   },
+   {
+    "n": 6,
+    "vi": "Chân thường đóng 12 (NC)",
+    "desc": "Nối với 11 khi cuộn dây chưa có điện."
+   },
+   {
+    "n": 7,
+    "vi": "Chân thường mở 14 (NO)",
+    "desc": "Nối với 11 khi cuộn dây có điện."
+   },
+   {
+    "n": 8,
+    "vi": "Hai chân cuộn dây A1, A2",
+    "desc": "Chỗ đưa điện điều khiển vào."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-03-so-do.svg",
+  "caption": "Mạch ra lệnh ở bên trái, mạch được đóng cắt ở bên phải",
+  "blocks": [
+   "Hai phần cùng ghi **K1** vì chúng nằm trong **một** rơ-le, dù vẽ cách xa nhau.",
+   {
+    "type": "list",
+    "items": [
+     "Hình chữ nhật là [[kh:cuon-day|cuộn dây]] A1-A2.",
+     "Tiếp điểm 11-12-14 là [[kh:co|tiếp điểm chuyển đổi]]."
+    ]
+   },
+   "Trên sơ đồ đang vẽ lúc không có điện, nên 11 nối với 12: đèn P2 sáng, P1 tắt. Nhấn S1 thì K1 hút, 11 chuyển sang 14: P1 sáng, P2 tắt.",
+   "Bản vẽ cũ hay ghi rơ-le là KA, bản vẽ Mỹ ghi CR."
+  ]
+ },
+ "photos": [],
+ "minutes": 16,
+ "summary": "Rơ-le là công tắc do điện bấm thay cho tay: một dòng nhỏ điều khiển mạch khác.",
+ "keywords": [
+  "rơ-le",
+  "relay",
+  "rơ le trung gian",
+  "cuộn dây",
+  "tiếp điểm",
+  "COM",
+  "11 12 14"
+ ],
+ "goals": [
+  "Giải thích được rơ-le là công tắc điều khiển bằng điện.",
+  "Chỉ được cuộn dây A1-A2 và tiếp điểm 11-12-14.",
+  "Tìm được hai phần của cùng một rơ-le trên sơ đồ."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn ngồi trên xe, bấm nút trên chìa khoá, cánh cổng nặng tự mở. Ngón tay chỉ dùng chút sức, phần việc nặng do thứ khác làm. Rơ-le cũng vậy: điện nhỏ bấm giúp một công tắc khác."
+  },
+  "Rơ-le có hai phần **không nối điện với nhau**:",
+  {
+   "type": "list",
+   "items": [
+    "**Cuộn dây**: nhận lệnh, thường là 24 V.",
+    "**Tiếp điểm**: đóng cắt mạch khác, có thể khác điện áp."
+   ]
+  },
+  "Nó dùng để làm gì?",
+  {
+   "type": "list",
+   "items": [
+    "Cho tín hiệu yếu điều khiển mạch lớn hơn.",
+    "Ngăn cách mạch 24 V với mạch điện áp khác.",
+    "Một lệnh, đóng cắt nhiều mạch cùng lúc."
+   ]
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Relay",
+   "say": "ri-lây",
+   "vi": "Rơ-le"
+  },
+  {
+   "en": "Coil",
+   "say": "coi-l",
+   "vi": "Cuộn dây"
+  },
+  {
+   "en": "Contact",
+   "say": "con-tắc",
+   "vi": "Tiếp điểm"
+  },
+  {
+   "en": "Common (COM)",
+   "say": "com-mần",
+   "vi": "Chân chung"
+  },
+  {
+   "en": "Changeover contact",
+   "say": "chên-giờ-âu-vờ con-tắc",
+   "vi": "Tiếp điểm chuyển đổi"
+  },
+  {
+   "en": "Socket",
+   "say": "xóc-kịt",
+   "vi": "Đế cắm rơ-le"
+  },
+  {
+   "en": "Magnet",
+   "say": "mác-nịt",
+   "vi": "Nam châm"
+  }
+ ],
+ "principle": [
+  {
+   "type": "list",
+   "items": [
+    "Đưa điện vào A1-A2, cuộn dây thành nam châm.",
+    "Nam châm hút miếng sắt xuống.",
+    "Miếng sắt đẩy thanh đồng: rời chân 12, chạm chân 14.",
+    "Cắt điện, nam châm mất, lò xo kéo tất cả về chỗ cũ."
+   ],
+   "ordered": true
+  },
+  "Lúc hút bạn nghe tiếng **\"tách\"**. Nhiều rơ-le có đèn nhỏ sáng khi cuộn dây có điện.",
+  {
+   "type": "note",
+   "text": "Đèn trên rơ-le sáng chỉ chứng tỏ **cuộn dây có điện**. Nó không chứng tỏ tiếp điểm còn tốt. Tiếp điểm có thể đã cháy hoặc dính."
+  },
+  "Cuộn dây một chiều khi tắt sẽ sinh ra xung điện áp ngược. Vì vậy người thiết kế gắn thêm một đi-ốt song song với cuộn dây để bảo vệ ngõ ra PLC. Loại này A1 phải là cực dương."
+ ],
+ "example": [
+  "Cuộn dây rơ-le 24 V DC có điện trở 576 Ω. Dòng qua cuộn dây là bao nhiêu? Dùng [[bai:HP02-03|định luật Ohm]]:",
+  {
+   "type": "formula",
+   "formula": "I = U : R",
+   "where": [
+    "**I** là dòng qua cuộn dây, ampe (A).",
+    "**U** là điện áp đặt vào A1-A2, ở đây 24 V.",
+    "**R** là điện trở cuộn dây, ở đây 576 Ω."
+   ],
+   "calc": "24 : 576 ≈ 0,042 A, tức khoảng 42 mA."
+  },
+  "Chỉ 42 mA mà tiếp điểm có thể đóng cắt dòng vài ampe. Con số tiếp điểm chịu được luôn in trên vỏ rơ-le, phải đọc đúng loại đang dùng."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: một rơ-le, hai đèn",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút ra lệnh",
+     "kind": "push",
+     "color": "green"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "S1"
+     ],
+     "out": {
+      "id": "K1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "K1"
+     ],
+     "out": {
+      "id": "P1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "!K1"
+     ],
+     "out": {
+      "id": "P2",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "K1",
+    "P1",
+    "P2"
+   ],
+   "labels": {
+    "K1": {
+     "text": "Rơ-le",
+     "on": "HÚT",
+     "off": "NHẢ"
+    },
+    "P1": {
+     "text": "Đèn chân 14",
+     "on": "SÁNG",
+     "off": "TẮT"
+    },
+    "P2": {
+     "text": "Đèn chân 12",
+     "on": "SÁNG",
+     "off": "TẮT"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Giữ S1. Rơ-le hút, P1 sáng và P2 tắt.",
+     "state": {
+      "S1": true,
+      "K1": true,
+      "P1": true,
+      "P2": false
+     }
+    },
+    {
+     "text": "Thả S1. Rơ-le nhả, P1 tắt và P2 sáng lại.",
+     "state": {
+      "S1": false,
+      "K1": false,
+      "P1": false,
+      "P2": true
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Nhìn lúc chưa nhấn",
+    "look": "Ba dòng trạng thái K1, P1, P2.",
+    "choose": "Không chọn gì.",
+    "press": "Chưa bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 NHẢ, P1 TẮT, P2 SÁNG.",
+    "ifWrong": "Khác thế này thì tay bạn đang chạm vào S1."
+   },
+   {
+    "do": "Ra lệnh cho rơ-le",
+    "look": "Vòng tròn K1 ở đường ngang thứ nhất, rồi nhìn xuống hai đường dưới.",
+    "choose": "Chọn nút S1.",
+    "press": "Giữ S1.",
+    "input": "Không cần nhập số.",
+    "expect": "K1 HÚT. Tiếp điểm K1 ở đường 2 nối, ở đường 3 hở. P1 SÁNG, P2 TẮT.",
+    "ifWrong": "P1 không sáng thì xem K1 đã đổi màu chưa. Chưa đổi là bạn chưa giữ nút."
+   },
+   {
+    "do": "Bỏ lệnh",
+    "look": "Cả ba dòng trạng thái.",
+    "choose": "Giữ mắt ở K1.",
+    "press": "Thả S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Tất cả trở về như ban đầu.",
+    "ifWrong": "Chưa về thì tay còn chạm nút."
+   }
+  ]
+ },
+ "expected": [
+  "Hai việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Nói được: 11-12 nối khi không có điện, 11-14 nối khi có điện."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tưởng K1 vẽ ở ba chỗ là ba rơ-le",
+   "why": "Sơ đồ vẽ cuộn dây và tiếp điểm tách rời.",
+   "fix": "Cùng tên là cùng một thiết bị. Tìm hết các chỗ ghi K1 trên bản vẽ."
+  },
+  {
+   "wrong": "Nhầm 24 V DC với 24 V AC",
+   "why": "Hai loại nhìn giống nhau.",
+   "fix": "Đọc chữ in trên rơ-le: DC hay AC, bao nhiêu vôn. Thay phải đúng cả hai."
+  },
+  {
+   "wrong": "Đèn rơ-le sáng là kết luận rơ-le tốt",
+   "why": "Đèn chỉ báo cuộn dây.",
+   "fix": "Còn phải xét tiếp điểm. Cách nhanh trên máy cho phép là đổi chéo với rơ-le cùng loại, do kỹ thuật viên làm khi đã cắt điện."
+  }
+ ],
+ "check": [
+  "Vẽ lại hình 11-12-14 ra giấy và nói chân nào nối khi có điện.",
+  "Tự hỏi: cuộn dây đứt thì đèn P2 thế nào khi nhấn S1? Đáp án: vẫn sáng, vì rơ-le không hút."
+ ],
+ "mnemonic": "**11 là gốc, 12 lúc nghỉ, 14 lúc làm.**",
+ "remember": "Rơ-le: điện vào cuộn dây A1-A2 thì tiếp điểm đổi chỗ.",
+ "quiz": [
+  {
+   "q": "Rơ-le là gì?",
+   "options": [
+    "Công tắc được đóng cắt bằng điện",
+    "Bộ nguồn 24 V",
+    "Loại động cơ nhỏ",
+    "Cầu chì tự phục hồi"
+   ],
+   "answer": 0,
+   "explain": "Cuộn dây có điện thì hút tiếp điểm, thay cho tay người bấm."
+  },
+  {
+   "q": "Hai chân A1 và A2 là chân của gì?",
+   "options": [
+    "Cuộn dây",
+    "Tiếp điểm thường mở",
+    "Tiếp điểm thường đóng",
+    "Dây tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "A1-A2 là nơi đưa điện điều khiển vào cuộn dây."
+  },
+  {
+   "q": "Cuộn dây chưa có điện. Chân 11 đang nối với chân nào?",
+   "options": [
+    "12",
+    "14",
+    "A1",
+    "Không nối với chân nào"
+   ],
+   "answer": 0,
+   "explain": "12 là chân thường đóng, nối với 11 khi rơ-le nghỉ."
+  },
+  {
+   "q": "Trên sơ đồ thấy K1 ở hai chỗ khác nhau. Nghĩa là gì?",
+   "options": [
+    "Cùng một rơ-le, vẽ cuộn dây và tiếp điểm riêng",
+    "Hai rơ-le khác nhau",
+    "Bản vẽ bị sai",
+    "K1 là tên dây điện"
+   ],
+   "answer": 0,
+   "explain": "Sơ đồ nguyên lý vẽ tách các phần để dễ đọc. Tên giống nhau cho biết chúng là một thiết bị."
+  },
+  {
+   "q": "Đèn trên rơ-le sáng nhưng tải không chạy. Có thể là gì?",
+   "options": [
+    "Tiếp điểm bị cháy hoặc bẩn",
+    "Cuộn dây bị đứt",
+    "Chưa có lệnh",
+    "Rơ-le chưa được cấp điện"
+   ],
+   "answer": 0,
+   "explain": "Đèn sáng cho biết cuộn dây có điện. Vậy phải xét tiếp điểm và mạch phía sau."
+  }
+ ],
+ "symbols": [
+  "cuon-day",
+  "no",
+  "nc",
+  "co",
+  "nema-coil"
+ ],
+ "sources": [
+  {
+   "title": "NHP Motor Control Pocket Book: đánh số chân, khởi động và bảo vệ động cơ",
+   "url": "https://nhp.com.au/public/assets/pim/Original/10027/NHP-Motor-Control-Pocket-Book.pdf"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

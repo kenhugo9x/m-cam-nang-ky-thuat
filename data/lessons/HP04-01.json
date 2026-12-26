@@ -1,0 +1,430 @@
+{
+ "id": "HP04-01",
+ "title": "Cầu chì, MCB và MCCB",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-01-cau-tao.svg",
+  "caption": "Bên trong một MCB và một ống cầu chì",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cần gạt",
+    "desc": "Gạt lên là đóng, gạt xuống là cắt. Khi tự nhảy, cần rời khỏi vị trí đóng."
+   },
+   {
+    "n": 2,
+    "vi": "Cực đấu dây vào",
+    "desc": "Dây từ nguồn bắt vào đây."
+   },
+   {
+    "n": 3,
+    "vi": "Thanh lưỡng kim",
+    "desc": "Hai lá kim loại ghép lại. Nóng lâu thì cong, làm nhả tiếp điểm. Lo việc **quá tải**."
+   },
+   {
+    "n": 4,
+    "vi": "Cuộn từ",
+    "desc": "Dòng tăng vọt thì thành nam châm mạnh, giật nhả ngay. Lo việc **ngắn mạch**."
+   },
+   {
+    "n": 5,
+    "vi": "Tiếp điểm",
+    "desc": "Chỗ đóng và cắt dòng điện."
+   },
+   {
+    "n": 6,
+    "vi": "Buồng dập hồ quang",
+    "desc": "Các lá thép chia nhỏ và làm nguội tia lửa khi cắt."
+   },
+   {
+    "n": 7,
+    "vi": "Cực đấu dây ra",
+    "desc": "Dây đi tới tải."
+   },
+   {
+    "n": 8,
+    "vi": "Dây chảy của cầu chì",
+    "desc": "Sợi kim loại nhỏ nằm trong ống. Dòng quá lớn thì chảy đứt."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-01-so-do.svg",
+  "caption": "Ký hiệu theo IEC 60617, kèm tên thiết bị F1, Q1, Q2",
+  "blocks": [
+   "Trên bản vẽ, **F** thường là cầu chì hoặc bộ bảo vệ, **Q** là máy cắt. Bản vẽ cũ hay ghi QF.",
+   {
+    "type": "list",
+    "items": [
+     "[[kh:cau-chi|Cầu chì]]: hình chữ nhật có đường dây đi xuyên qua.",
+     "[[kh:cb|MCB và MCCB]]: tiếp điểm mở có dấu X ở đầu. Hai loại dùng chung ký hiệu. Muốn biết loại nào thì đọc chữ ghi bên cạnh.",
+     "Ba cực thì vẽ ba tiếp điểm, nối nhau bằng nét đứt vì chúng đóng cắt cùng lúc."
+    ]
+   }
+  ]
+ },
+ "photos": [],
+ "minutes": 18,
+ "summary": "Ba thiết bị cắt điện khi dòng quá lớn: cầu chì đứt một lần, MCB và MCCB gạt lại được.",
+ "keywords": [
+  "cầu chì",
+  "áp tô mát",
+  "aptomat",
+  "MCB",
+  "MCCB",
+  "CB",
+  "quá tải",
+  "ngắn mạch"
+ ],
+ "goals": [
+  "Nhìn hình phân biệt được cầu chì, MCB và MCCB.",
+  "Phân biệt **quá tải** và **ngắn mạch**.",
+  "Đọc được chữ C10 trên MCB.",
+  "Biết việc phải làm khi áp tô mát nhảy."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Cửa cống trong ruộng: nước lên quá cao thì cửa tự sập để ruộng không vỡ bờ. Cầu chì và áp tô mát là cửa cống của điện. Dòng điện lớn quá thì chúng tự cắt."
+  },
+  "Dòng điện lớn bất thường có hai kiểu:",
+  {
+   "type": "list",
+   "items": [
+    "**Quá tải** (Overload): máy phải làm quá sức. Dòng cao hơn bình thường một ít nhưng kéo dài, dây nóng dần.",
+    "**Ngắn mạch** (Short circuit): hai dây chạm nhau, còn gọi là chập điện. Dòng tăng vọt gấp nhiều lần trong nháy mắt."
+   ]
+  },
+  "Ba thiết bị dùng để cắt:",
+  {
+   "type": "table",
+   "head": [
+    "Thiết bị",
+    "Dùng lại được không",
+    "Thường gặp ở đâu"
+   ],
+   "rows": [
+    [
+     "**Cầu chì** (Fuse)",
+     "Không. Đứt rồi phải thay",
+     "Bảo vệ mạch điều khiển, thiết bị điện tử"
+    ],
+    [
+     "**MCB**, áp tô mát tép",
+     "Có. Gạt lại được",
+     "Tủ điện nhỏ, từng nhánh, gắn trên ray"
+    ],
+    [
+     "**MCCB**, áp tô mát khối",
+     "Có. Gạt lại được",
+     "Đầu tủ điện máy lớn, dòng lớn hơn MCB"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Áp tô mát nhảy là có lý do. **Không gạt lên nhiều lần** để thử. Báo người phụ trách điện tìm nguyên nhân trước."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Fuse",
+   "say": "phiu-z",
+   "vi": "Cầu chì"
+  },
+  {
+   "en": "Circuit breaker",
+   "say": "xơ-kịt brây-cờ",
+   "vi": "Máy cắt, áp tô mát"
+  },
+  {
+   "en": "MCB (Miniature circuit breaker)",
+   "say": "em-xi-bi",
+   "vi": "Áp tô mát tép"
+  },
+  {
+   "en": "MCCB (Moulded case circuit breaker)",
+   "say": "em-xi-xi-bi",
+   "vi": "Áp tô mát khối"
+  },
+  {
+   "en": "Overload",
+   "say": "âu-vờ-lâuđ",
+   "vi": "Quá tải"
+  },
+  {
+   "en": "Short circuit",
+   "say": "so-t xơ-kịt",
+   "vi": "Ngắn mạch, chập điện"
+  },
+  {
+   "en": "Trip",
+   "say": "trịp",
+   "vi": "Nhảy, tự cắt"
+  },
+  {
+   "en": "Rated current",
+   "say": "rây-tịt ca-rần",
+   "vi": "Dòng định mức"
+  }
+ ],
+ "principle": [
+  "**Cầu chì**: dòng quá lớn làm sợi dây chảy nóng và đứt. Đứt là hở mạch.",
+  "**MCB** có hai bộ phận canh gác:",
+  {
+   "type": "list",
+   "items": [
+    "**Thanh lưỡng kim** canh quá tải. Nó cần thời gian để nóng lên, nên quá tải ít thì cắt chậm, quá tải nhiều thì cắt nhanh hơn.",
+    "**Cuộn từ** canh ngắn mạch. Nó cắt gần như ngay lập tức."
+   ]
+  },
+  "Trên mặt MCB có ghi ví dụ **C10**:",
+  {
+   "type": "list",
+   "items": [
+    "**10** là dòng định mức: 10 ampe. MCB cho 10 A đi qua lâu dài.",
+    "**C** là kiểu nhạy của cuộn từ."
+   ]
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chữ",
+    "Cuộn từ nhả ngay trong khoảng",
+    "Dùng cho"
+   ],
+   "rows": [
+    [
+     "B",
+     "3 đến 5 lần dòng định mức",
+     "Tải ít có dòng vọt"
+    ],
+    [
+     "C",
+     "5 đến 10 lần",
+     "Tải thông thường, động cơ nhỏ"
+    ],
+    [
+     "D",
+     "10 đến 20 lần",
+     "Tải có dòng lúc bật rất lớn"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Trong hình 4, dòng đi qua **cả** cuộn từ và thanh lưỡng kim. Chỉ cần một trong hai phát hiện là MCB cắt."
+  }
+ ],
+ "example": [
+  "MCB ghi **C10** bảo vệ một nhánh. Cuộn từ nhả ngay ở khoảng nào?",
+  {
+   "type": "formula",
+   "formula": "I nhả = số lần × I định mức",
+   "where": [
+    "**I nhả** là dòng làm cuộn từ cắt ngay, đơn vị ampe (A).",
+    "**Số lần** của kiểu C là từ 5 đến 10.",
+    "**I định mức** là con số ghi sau chữ C, ở đây là 10 A."
+   ],
+   "calc": "5 × 10 = 50 A và 10 × 10 = 100 A. Vậy dưới 50 A thì cuộn từ không cắt ngay, trên 100 A thì chắc chắn cắt ngay."
+  },
+  "Nếu dòng chỉ là 15 A thì sao? Cuộn từ không cắt, nhưng thanh lưỡng kim nóng dần rồi cũng cắt, chậm hơn."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: MCB làm gì khi quá tải và khi chập",
+   "diagram": "assets/diagrams/hp04-01-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chạy bình thường",
+     "text": "Dòng điện đi từ nguồn, qua tiếp điểm, cuộn từ, thanh lưỡng kim, tới tải rồi về nguồn. Không có gì nóng quá.",
+     "on": [
+      "tai"
+     ],
+     "show": [
+      "show-dong",
+      "show-chay"
+     ]
+    },
+    {
+     "title": "Quá tải",
+     "text": "Tải làm quá sức nên dòng cao hơn định mức. Thanh lưỡng kim nóng dần. MCB **chưa** cắt ngay.",
+     "on": [
+      "luongkim",
+      "tai"
+     ],
+     "show": [
+      "show-dong",
+      "show-chay",
+      "show-nong"
+     ]
+    },
+    {
+     "title": "Cắt vì quá tải",
+     "text": "Thanh lưỡng kim cong đủ mức, đẩy chốt nhả. Tiếp điểm mở ra, tải mất điện.",
+     "on": [
+      "luongkim"
+     ],
+     "show": [
+      "show-mo"
+     ]
+    },
+    {
+     "title": "Ngắn mạch",
+     "text": "Hai dây chạm nhau, điện đi tắt không qua tải. Dòng tăng vọt. Cuộn từ hút mạnh ngay.",
+     "on": [
+      "cuon"
+     ],
+     "show": [
+      "show-dong",
+      "show-lon",
+      "show-chap"
+     ]
+    },
+    {
+     "title": "Cắt vì ngắn mạch",
+     "text": "Cuộn từ giật tiếp điểm mở ra gần như tức thì. Chỗ chập **vẫn còn đó**, nên gạt lại là nhảy tiếp.",
+     "on": [
+      "cuon"
+     ],
+     "show": [
+      "show-mo",
+      "show-chap"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lúc bình thường",
+    "look": "Các chấm vàng trong khung mô phỏng. Đó là dòng điện.",
+    "choose": "Khung mô phỏng phía trên, đang ở \"Bước 1/5\".",
+    "press": "Chưa cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Tiếp điểm trên cùng nằm ngang, tức là đang đóng. TẢI có màu vàng.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây."
+   },
+   {
+    "do": "Xem quá tải",
+    "look": "Thanh lưỡng kim màu cam ở giữa hình.",
+    "choose": "Xem bước 2 rồi bước 3.",
+    "press": "Bấm **Bước tiếp** hai lần, dừng lại đọc chữ mỗi lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 2 thanh sáng lên và có dấu nóng, mạch vẫn đóng. Bước 3 tiếp điểm nghiêng lên, hết chấm vàng.",
+    "ifWrong": "Bấm quá thì dùng nút **Lùi**."
+   },
+   {
+    "do": "Xem ngắn mạch",
+    "look": "Cuộn từ bên phải và đường đỏ phía dưới.",
+    "choose": "Xem bước 4 rồi bước 5.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 4 chấm đỏ to, cuộn từ sáng. Bước 5 tiếp điểm mở nhưng đường đỏ vẫn còn.",
+    "ifWrong": "Không thấy đường đỏ thì bạn đang ở bước 3. Bấm **Bước tiếp**."
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ được bộ phận lo quá tải và bộ phận lo ngắn mạch.",
+  "Giải thích được vì sao gạt lại MCB khi còn chập thì nó nhảy tiếp."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Áp tô mát hay nhảy thì thay loại lớn hơn",
+   "why": "Nghĩ rằng áp tô mát yếu.",
+   "fix": "Không tự thay. Dây điện chỉ chịu được một mức dòng. Áp tô mát lớn hơn sẽ không cắt kịp, dây có thể cháy. Báo người phụ trách điện."
+  },
+  {
+   "wrong": "Quấn sợi dây đồng thay cầu chì",
+   "why": "Muốn máy chạy lại nhanh.",
+   "fix": "Tuyệt đối không làm. Phải dùng cầu chì đúng loại, đúng dòng, do người có thẩm quyền thay sau khi đã cắt điện."
+  },
+  {
+   "wrong": "Nghĩ MCB chống được điện giật",
+   "why": "Nhầm với thiết bị chống dòng rò (RCD).",
+   "fix": "MCB và cầu chì bảo vệ dây và máy. Dòng qua người đủ gây chết vẫn nhỏ hơn nhiều mức làm MCB nhảy."
+  }
+ ],
+ "check": [
+  "Đứng ngoài tủ, nhìn ảnh ở mục 3 và chỉ ra cần gạt của MCB.",
+  "Tự hỏi: C16 thì cuộn từ nhả ngay từ bao nhiêu tới bao nhiêu? Đáp án: 5 × 16 = 80 A tới 10 × 16 = 160 A."
+ ],
+ "mnemonic": "**Nóng thì cong, vọt thì giật.** Quá tải làm thanh lưỡng kim cong. Ngắn mạch làm cuộn từ giật.",
+ "remember": "Áp tô mát nhảy là lời báo có lỗi. Tìm nguyên nhân trước, gạt lại sau.",
+ "quiz": [
+  {
+   "q": "Bộ phận nào trong MCB cắt gần như ngay khi chập điện?",
+   "options": [
+    "Cuộn từ",
+    "Thanh lưỡng kim",
+    "Buồng dập hồ quang",
+    "Cần gạt"
+   ],
+   "answer": 0,
+   "explain": "Dòng tăng vọt biến cuộn từ thành nam châm mạnh, giật nhả tiếp điểm. Thanh lưỡng kim cần thời gian để nóng."
+  },
+  {
+   "q": "Trên MCB ghi C10. Số 10 là gì?",
+   "options": [
+    "Dòng định mức 10 A",
+    "Điện áp 10 V",
+    "Cắt sau 10 giây",
+    "Dùng được 10 lần"
+   ],
+   "answer": 0,
+   "explain": "Số đứng sau chữ B, C, D là dòng định mức, tính bằng ampe."
+  },
+  {
+   "q": "Cầu chì khác MCB ở điểm nào?",
+   "options": [
+    "Cầu chì cắt xong phải thay, MCB gạt lại được",
+    "Cầu chì không cắt được điện",
+    "MCB chỉ dùng cho pin",
+    "Cầu chì luôn to hơn MCB"
+   ],
+   "answer": 0,
+   "explain": "Dây chảy trong cầu chì đã đứt thì không nối lại. MCB dùng cơ cấu cơ khí nên đóng lại được."
+  },
+  {
+   "q": "Áp tô mát vừa nhảy, gạt lên lại nhảy ngay. Nên làm gì?",
+   "options": [
+    "Để yên và báo người phụ trách điện",
+    "Gạt liên tục cho tới khi được",
+    "Giữ chặt cần gạt",
+    "Thay loại lớn hơn"
+   ],
+   "answer": 0,
+   "explain": "Nhảy ngay lập tức thường là còn chập. Đóng lại nhiều lần rất nguy hiểm."
+  },
+  {
+   "q": "Ký hiệu nào là máy cắt (MCB, MCCB) theo IEC?",
+   "options": [
+    "Tiếp điểm mở có dấu X",
+    "Hình chữ nhật có dây xuyên qua",
+    "Vòng tròn có dấu X",
+    "Vòng tròn có chữ M"
+   ],
+   "answer": 0,
+   "explain": "Hình chữ nhật có dây xuyên qua là cầu chì. Vòng tròn có dấu X là đèn báo. Chữ M trong vòng tròn là động cơ."
+  }
+ ],
+ "symbols": [
+  "cau-chi",
+  "cb",
+  "dao-cach-ly"
+ ],
+ "sources": [
+  {
+   "title": "Gewiss: đường cong nhả B, C, D của áp tô mát",
+   "url": "https://www.gewiss.com/ww/en/gwmag/innovation/thermal-magnetic-circuit-breaker-curves"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

@@ -1,0 +1,359 @@
+{
+ "id": "HP04-06",
+ "title": "Cầu đấu dây và máy biến áp",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-06-cau-tao.svg",
+  "caption": "Dãy cầu đấu dây (trên) và máy biến áp (dưới)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Ray gắn thiết bị (DIN rail)",
+    "desc": "Thanh kim loại để gài thiết bị vào."
+   },
+   {
+    "n": 2,
+    "vi": "Cầu đấu dây",
+    "desc": "Mỗi miếng nối dây phía trên với dây phía dưới."
+   },
+   {
+    "n": 3,
+    "vi": "Số cực",
+    "desc": "Dùng để tìm đúng chỗ theo bản vẽ."
+   },
+   {
+    "n": 4,
+    "vi": "Vít kẹp dây",
+    "desc": "Siết chặt đầu dây. Lỏng thì nóng và chập chờn."
+   },
+   {
+    "n": 5,
+    "vi": "Cầu nối",
+    "desc": "Nối nhiều cực cạnh nhau thành một điểm điện."
+   },
+   {
+    "n": 6,
+    "vi": "Lõi thép máy biến áp",
+    "desc": "Dẫn từ trường từ cuộn này sang cuộn kia."
+   },
+   {
+    "n": 7,
+    "vi": "Cuộn sơ cấp",
+    "desc": "Phía điện vào."
+   },
+   {
+    "n": 8,
+    "vi": "Cuộn thứ cấp",
+    "desc": "Phía điện ra."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-06-so-do.svg",
+  "caption": "Nguồn điều khiển: máy biến áp T1 hạ áp rồi ra cầu đấu X1",
+  "blocks": [
+   "Đi từ trên xuống: L1, L2 qua cầu chì F1, vào cuộn sơ cấp. Cuộn thứ cấp cho 24 V, qua F2 rồi ra cực X1:1 và X1:2.",
+   {
+    "type": "list",
+    "items": [
+     "Hai cuộn dây vẽ đối diện nhau là một kiểu ký hiệu [[kh:bien-ap|máy biến áp]]. Kiểu kia là hai vòng tròn chồng nhau. Cả hai đều có trong IEC 60617.",
+     "Chấm đen là [[kh:cau-dau|điểm đấu dây]]."
+    ]
+   }
+  ]
+ },
+ "photos": [],
+ "minutes": 18,
+ "summary": "Cầu đấu là nơi các dây gặp nhau theo số. Máy biến áp đổi điện áp xoay chiều cao thành thấp.",
+ "keywords": [
+  "cầu đấu",
+  "domino",
+  "terminal",
+  "X1",
+  "máy biến áp",
+  "biến áp",
+  "transformer",
+  "hạ áp",
+  "sơ cấp",
+  "thứ cấp"
+ ],
+ "goals": [
+  "Đọc được địa chỉ dây như **X1:5**.",
+  "Lần theo một tín hiệu từ tủ ra máy trên hình.",
+  "Hiểu máy biến áp đổi điện áp bằng số vòng dây."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Dãy tủ thư ở chung cư: mỗi ô có một số, người đưa thư cứ theo số mà bỏ. **Cầu đấu dây** là dãy tủ thư cho dây điện. Bản vẽ ghi X1:5 thì tới dãy X1, tìm ô số 5."
+  },
+  "Nhờ cầu đấu, dây trong tủ và dây ngoài máy tách riêng. Tháo máy ra chỉ cần tháo dây ở cầu đấu, không đụng tới bên trong.",
+  {
+   "type": "like",
+   "text": "Xe đạp có đĩa to và líp nhỏ, đổi vòng quay chậm thành nhanh. **Máy biến áp** cũng có hai \"bánh răng\" là hai cuộn dây, đổi điện áp cao thành thấp hoặc ngược lại."
+  },
+  "Trong tủ điện, máy biến áp nhỏ thường hạ 380 hoặc 400 V xuống mức thấp hơn cho mạch điều khiển.",
+  {
+   "type": "warn",
+   "text": "Phía sơ cấp là điện áp nguy hiểm. Máy biến áp 24 V vẫn có đầu vào 400 V nằm ngay bên cạnh."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Terminal block",
+   "say": "thơ-mi-nồ blóc",
+   "vi": "Cầu đấu dây"
+  },
+  {
+   "en": "Terminal",
+   "say": "thơ-mi-nồ",
+   "vi": "Cực, điểm đấu dây"
+  },
+  {
+   "en": "DIN rail",
+   "say": "đin rêu",
+   "vi": "Ray gắn thiết bị"
+  },
+  {
+   "en": "Transformer",
+   "say": "trans-pho-mờ",
+   "vi": "Máy biến áp"
+  },
+  {
+   "en": "Primary winding",
+   "say": "prai-mơ-ri oai-đinh",
+   "vi": "Cuộn sơ cấp"
+  },
+  {
+   "en": "Secondary winding",
+   "say": "xe-cần-đơ-ri oai-đinh",
+   "vi": "Cuộn thứ cấp"
+  },
+  {
+   "en": "Wire number",
+   "say": "oai-ờ năm-bờ",
+   "vi": "Số dây"
+  }
+ ],
+ "principle": [
+  "**Cầu đấu dây**: bên trong là một thanh dẫn điện. Hai đầu dây kẹp vào cùng một miếng thì nối với nhau. Miếng số 4 và số 5 nằm cạnh nhau nhưng **không** nối, trừ khi có cầu nối.",
+  "**Máy biến áp**: điện xoay chiều chạy trong cuộn sơ cấp làm từ trường trong lõi thép đổi chiều liên tục. Từ trường đổi chiều sinh ra điện ở cuộn thứ cấp.",
+  {
+   "type": "formula",
+   "formula": "U1 : U2 = N1 : N2",
+   "where": [
+    "**U1** là điện áp cuộn sơ cấp, vôn (V).",
+    "**U2** là điện áp cuộn thứ cấp, vôn (V).",
+    "**N1** là số vòng dây cuộn sơ cấp.",
+    "**N2** là số vòng dây cuộn thứ cấp."
+   ],
+   "calc": "Số vòng giảm bao nhiêu lần thì điện áp giảm bấy nhiêu lần."
+  },
+  {
+   "type": "note",
+   "text": "Máy biến áp chỉ làm việc với điện **xoay chiều**. Đưa điện một chiều vào thì không đổi được điện áp, cuộn dây còn có thể cháy."
+  }
+ ],
+ "example": [
+  "Máy biến áp có sơ cấp 1000 vòng nối 400 V, thứ cấp 60 vòng. Điện áp ra là bao nhiêu?",
+  {
+   "type": "list",
+   "items": [
+    "Số vòng giảm: 1000 : 60 ≈ 16,67 lần.",
+    "Điện áp ra: 400 : 16,67 ≈ **24 V**."
+   ]
+  },
+  "Đây là 24 V **xoay chiều**. PLC và cảm biến thường cần 24 V **một chiều**, nên còn phải qua bộ nguồn chỉnh lưu, hoặc dùng luôn bộ nguồn chuyển đổi."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: lần theo dây từ PLC tới van",
+   "diagram": "assets/diagrams/hp04-06-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Bắt đầu ở PLC",
+     "text": "Ngõ ra Q0.0 của PLC bật 24 V. Dây mang **số 105** rời PLC.",
+     "on": [
+      "plc"
+     ],
+     "show": [
+      "show-a"
+     ]
+    },
+    {
+     "title": "Tới cầu đấu X1:5",
+     "text": "Dây 105 vào cực số 5 của dãy X1. Đây là cửa ra khỏi tủ.",
+     "on": [
+      "x5"
+     ],
+     "show": [
+      "show-a"
+     ]
+    },
+    {
+     "title": "Ra máy, tới van Y1",
+     "text": "Từ X1:5, cáp đi ra ngoài tới van Y1. **Số dây vẫn là 105**, vì vẫn cùng một điểm điện.",
+     "on": [
+      "y1"
+     ],
+     "show": [
+      "show-b"
+     ]
+    },
+    {
+     "title": "Về tủ qua X1:6",
+     "text": "Qua cuộn dây của van, điện đã sang điểm khác nên dây đổi số thành **106**, về cực X1:6.",
+     "on": [
+      "x6"
+     ],
+     "show": [
+      "show-c"
+     ]
+    },
+    {
+     "title": "Về 0 V",
+     "text": "Từ X1:6 về 0 V của bộ nguồn. Mạch khép kín, van làm việc.",
+     "on": [
+      "zero"
+     ],
+     "show": [
+      "show-d"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm điểm xuất phát",
+    "look": "Ô PLC bên trái.",
+    "choose": "Khung mô phỏng, \"Bước 1/5\".",
+    "press": "Chưa cần bấm.",
+    "input": "Không cần nhập số.",
+    "expect": "Ô PLC màu vàng, mũi tên đỏ chỉ sang phải.",
+    "ifWrong": "Không thấy hình thì chờ vài giây."
+   },
+   {
+    "do": "Đi tới van",
+    "look": "Ô X1 số 5, rồi ô Y1.",
+    "choose": "Xem bước 2 và 3.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Dây trước và sau X1:5 đều ghi 105.",
+    "ifWrong": "Lẫn thì bấm **Lùi** và đọc lại số trên dây."
+   },
+   {
+    "do": "Đi về nguồn",
+    "look": "Ô X1 số 6 và ô 0 V.",
+    "choose": "Xem bước 4 và 5.",
+    "press": "Bấm **Bước tiếp** hai lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Sau khi qua van, số dây là 106.",
+    "ifWrong": "Vẫn thấy 105 thì bạn đang nhìn đường phía trên."
+   }
+  ]
+ },
+ "expected": [
+  "Nói lại được đường đi: PLC, X1:5, Y1, X1:6, 0 V.",
+  "Giải thích được vì sao qua cầu đấu thì số dây không đổi, qua van thì đổi."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tưởng hai cực cạnh nhau tự nối với nhau",
+   "why": "Chúng ép sát nhau trên ray.",
+   "fix": "Mỗi miếng có vỏ nhựa cách điện. Chỉ nối khi có cầu nối."
+  },
+  {
+   "wrong": "Tìm dây theo màu",
+   "why": "Nhiều dây cùng màu trong tủ.",
+   "fix": "Tìm theo **số dây** và **số cực** trên bản vẽ."
+  },
+  {
+   "wrong": "Nghĩ máy biến áp cho ra điện một chiều",
+   "why": "Thấy ghi 24 V.",
+   "fix": "Máy biến áp cho điện xoay chiều. Muốn có một chiều phải có bộ chỉnh lưu."
+  }
+ ],
+ "check": [
+  "Bản vẽ ghi X2:12. Đọc ra lời. Đáp án: dãy cầu đấu X2, cực số 12.",
+  "Tính: 230 V vào, số vòng giảm 10 lần. Đáp án: ra 23 V."
+ ],
+ "mnemonic": "**X là dãy, sau hai chấm là số ô.** Nhiều vòng thì áp cao, ít vòng thì áp thấp.",
+ "remember": "X1:5 nghĩa là dãy cầu đấu X1, cực số 5.",
+ "quiz": [
+  {
+   "q": "X1:5 nghĩa là gì?",
+   "options": [
+    "Dãy cầu đấu X1, cực số 5",
+    "Dây dài 5 mét",
+    "5 dây ở tủ X1",
+    "Điện áp 5 V"
+   ],
+   "answer": 0,
+   "explain": "Trước dấu hai chấm là tên dãy, sau dấu hai chấm là số cực."
+  },
+  {
+   "q": "Hai cực số 4 và số 5 nằm cạnh nhau, không có cầu nối. Chúng thế nào?",
+   "options": [
+    "Không nối điện với nhau",
+    "Luôn nối với nhau",
+    "Cùng số dây",
+    "Cùng là tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Vỏ nhựa cách điện từng cực. Muốn nối phải gắn cầu nối."
+  },
+  {
+   "q": "Máy biến áp làm việc với loại điện nào?",
+   "options": [
+    "Xoay chiều (AC)",
+    "Một chiều (DC)",
+    "Cả hai như nhau",
+    "Chỉ điện từ pin"
+   ],
+   "answer": 0,
+   "explain": "Cần từ trường thay đổi liên tục mới sinh ra điện ở cuộn thứ cấp."
+  },
+  {
+   "q": "Số vòng cuộn thứ cấp ít hơn cuộn sơ cấp. Điện áp ra thế nào?",
+   "options": [
+    "Thấp hơn điện áp vào",
+    "Cao hơn điện áp vào",
+    "Bằng điện áp vào",
+    "Bằng 0"
+   ],
+   "answer": 0,
+   "explain": "Điện áp tỉ lệ với số vòng. Ít vòng hơn thì điện áp thấp hơn."
+  },
+  {
+   "q": "Một dây đi qua cầu đấu rồi ra máy. Số dây thế nào?",
+   "options": [
+    "Giữ nguyên",
+    "Tăng thêm 1",
+    "Đổi thành chữ",
+    "Mất số"
+   ],
+   "answer": 0,
+   "explain": "Hai bên cầu đấu là cùng một điểm điện nên cùng số. Qua thiết bị như cuộn van thì mới đổi số."
+  }
+ ],
+ "symbols": [
+  "cau-dau",
+  "bien-ap",
+  "cau-chi",
+  "moi-noi",
+  "bien-ap-2"
+ ],
+ "sources": [
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  },
+  {
+   "title": "Kiến thức điện cơ bản: tỉ số vòng dây máy biến áp lý tưởng, U1 : U2 = N1 : N2"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

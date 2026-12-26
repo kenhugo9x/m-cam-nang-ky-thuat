@@ -401,6 +401,76 @@
     "mot chieu",
     "24V"
    ]
+  },
+  {
+   "id": "dong-co-1pha",
+   "code": "M",
+   "en": "Induction motor, single-phase, squirrel-cage",
+   "vi": "Động cơ không đồng bộ 1 pha",
+   "standard": "IEC 60617 (số hiệu cũ 06-08-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dong-co-1pha.svg",
+   "function": "Biến điện xoay chiều 1 pha thành chuyển động quay.",
+   "principle": "Cuộn phụ, thường đi cùng tụ điện, tạo cú hích để động cơ tự khởi động.",
+   "example": "Quạt, bơm nhỏ dùng điện 220 V.",
+   "recognize": "Vòng tròn có **M** và **1~**, có hai đầu dây của cuộn phụ đưa ra bên hông.",
+   "distinguish": "Động cơ 3 pha ghi 3~ và có ba dây vào.",
+   "similar": [
+    "dong-co-3pha",
+    "dong-co-dc"
+   ],
+   "keywords": [
+    "1 pha",
+    "single phase"
+   ]
+  },
+  {
+   "id": "dong-co-dc",
+   "code": "M",
+   "en": "DC motor",
+   "vi": "Động cơ một chiều",
+   "standard": "Ghép theo quy ước IEC 60617: máy điện quay (06-04-01) thay dấu * bằng chữ M, thêm dấu một chiều (02-02-03)",
+   "verify": "web",
+   "source": "Vẽ theo quy ước của hai ký hiệu trên. Chưa so với bản gốc của tiêu chuẩn.",
+   "svg": "assets/symbols/dong-co-dc.svg",
+   "function": "Biến điện một chiều thành chuyển động quay.",
+   "principle": "Đảo hai cực thì động cơ nam châm vĩnh cửu đổi chiều quay.",
+   "example": "Động cơ nhỏ 24 V DC của cơ cấu cấp vít.",
+   "recognize": "Vòng tròn có **M** và dấu một chiều: nét liền trên nét đứt.",
+   "distinguish": "Có dấu ~ là động cơ xoay chiều.",
+   "similar": [
+    "dong-co-3pha",
+    "dong-co-1pha",
+    "dong-co-buoc"
+   ],
+   "keywords": [
+    "dc motor",
+    "24V"
+   ]
+  },
+  {
+   "id": "bien-ap-2",
+   "code": "T",
+   "en": "Transformer with two windings (form 2)",
+   "vi": "Máy biến áp (kiểu vẽ hai cuộn dây)",
+   "standard": "IEC 60617 (số hiệu cũ 06-09-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ. Bỏ dòng chữ \"Form 2\".",
+   "svg": "assets/symbols/bien-ap-2.svg",
+   "function": "Đổi điện áp xoay chiều cao thành thấp hoặc ngược lại.",
+   "principle": "Hai cuộn dây không nối điện, truyền năng lượng qua từ trường.",
+   "example": "Máy biến áp 400 V xuống 24 V cấp cho mạch điều khiển.",
+   "recognize": "Hai dãy nửa vòng tròn quay lưng vào nhau.",
+   "distinguish": "Kiểu 1 vẽ hai vòng tròn chồng nhau. Cả hai cùng nghĩa.",
+   "similar": [
+    "bien-ap",
+    "cuon-cam"
+   ],
+   "keywords": [
+    "transformer",
+    "bien the"
+   ]
   }
  ]
 }

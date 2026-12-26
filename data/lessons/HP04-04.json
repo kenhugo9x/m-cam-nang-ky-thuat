@@ -1,0 +1,442 @@
+{
+ "id": "HP04-04",
+ "title": "Khởi động từ (Contactor)",
+ "structure": {
+  "diagram": "assets/diagrams/hp04-04-cau-tao.svg",
+  "caption": "Khởi động từ cắt dọc, vẽ một cực",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cực vào",
+    "desc": "Điện vào. Ba cực đánh số lẻ 1, 3, 5 hoặc 1/L1, 3/L2, 5/L3."
+   },
+   {
+    "n": 2,
+    "vi": "Tiếp điểm đứng yên",
+    "desc": "Gắn chặt vào vỏ."
+   },
+   {
+    "n": 3,
+    "vi": "Cầu tiếp điểm động",
+    "desc": "Đi xuống chạm vào tiếp điểm đứng yên để nối mạch."
+   },
+   {
+    "n": 4,
+    "vi": "Lõi sắt động",
+    "desc": "Bị hút xuống, kéo theo cầu tiếp điểm."
+   },
+   {
+    "n": 5,
+    "vi": "Lò xo",
+    "desc": "Đẩy lõi động lên khi mất điện."
+   },
+   {
+    "n": 6,
+    "vi": "Cuộn dây A1-A2",
+    "desc": "Có điện thì sinh lực hút."
+   },
+   {
+    "n": 7,
+    "vi": "Lõi sắt đứng yên",
+    "desc": "Nằm ở đáy, dẫn từ cho cuộn dây."
+   },
+   {
+    "n": 8,
+    "vi": "Cực ra",
+    "desc": "Điện ra động cơ. Đánh số chẵn 2, 4, 6 hoặc 2/T1, 4/T2, 6/T3."
+   }
+  ]
+ },
+ "schematic": {
+  "diagram": "assets/diagrams/hp04-04-so-do.svg",
+  "caption": "Mạch động cơ dùng một khởi động từ, có nút chạy, nút dừng và tự giữ",
+  "blocks": [
+   "Bên trái là **mạch động lực**: dòng lớn, đi tới động cơ M1. Bên phải là **mạch điều khiển**: dòng nhỏ 24 V.",
+   {
+    "type": "list",
+    "items": [
+     "**Q1** là máy cắt, **KM1** là [[kh:contactor|tiếp điểm chính]], **F2** là rơ-le nhiệt (học ở [[bai:HP04-07|bài 04-07]]).",
+     "**S0** là nút dừng NC, **S1** là nút chạy NO.",
+     "**KM1 13-14** là tiếp điểm phụ, mắc song song với S1 để tự giữ."
+    ]
+   },
+   "Đây là hình để **đọc hiểu**, không phải hướng dẫn đấu dây."
+  ]
+ },
+ "photos": [],
+ "minutes": 20,
+ "summary": "Khởi động từ là công tắc lớn điều khiển bằng điện, dùng để chạy và dừng động cơ.",
+ "keywords": [
+  "khởi động từ",
+  "contactor",
+  "KM1",
+  "tự giữ",
+  "mạch động lực",
+  "mạch điều khiển",
+  "A1 A2"
+ ],
+ "goals": [
+  "Biết khởi động từ khác rơ-le ở chỗ nào.",
+  "Phân biệt mạch động lực và mạch điều khiển.",
+  "Hiểu **tự giữ**: nhấn một cái rồi thả tay, máy vẫn chạy."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Người đẩy cánh cửa kho nặng rồi cài một que gỗ để cửa không sập lại. Rút que thì cửa đóng. Nút chạy là cú đẩy, tiếp điểm tự giữ là que gỗ, nút dừng là rút que."
+  },
+  "Khởi động từ làm việc giống [[bai:HP04-03|rơ-le]] nhưng to và khoẻ hơn:",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Rơ-le",
+    "Khởi động từ"
+   ],
+   "rows": [
+    [
+     "Đóng cắt",
+     "Tín hiệu, tải nhỏ",
+     "Động cơ, bộ sấy, tải lớn"
+    ],
+    [
+     "Tiếp điểm chính",
+     "Thường không có",
+     "3 cực cho 3 pha"
+    ],
+    [
+     "Tiếp điểm phụ",
+     "Có",
+     "Có, ghi 13-14, 21-22"
+    ],
+    [
+     "Dập tia lửa",
+     "Đơn giản",
+     "Có buồng dập hồ quang"
+    ]
+   ]
+  },
+  "**Tiếp điểm chính** cho dòng lớn đi qua. **Tiếp điểm phụ** chỉ dùng cho mạch điều khiển.",
+  {
+   "type": "warn",
+   "text": "Mạch động lực thường là điện 3 pha 380 đến 400 V, chạm vào có thể chết người. Tuyệt đối không ấn tay vào nút cơ trên mặt khởi động từ để thử máy."
+  }
+ ],
+ "vocab": [
+  {
+   "en": "Contactor",
+   "say": "con-tắc-tờ",
+   "vi": "Khởi động từ"
+  },
+  {
+   "en": "Main contact",
+   "say": "mên con-tắc",
+   "vi": "Tiếp điểm chính"
+  },
+  {
+   "en": "Auxiliary contact",
+   "say": "óc-di-li-ơ-ri con-tắc",
+   "vi": "Tiếp điểm phụ"
+  },
+  {
+   "en": "Latching circuit",
+   "say": "lát-chinh xơ-kịt",
+   "vi": "Mạch tự giữ"
+  },
+  {
+   "en": "Power circuit",
+   "say": "pao-ờ xơ-kịt",
+   "vi": "Mạch động lực"
+  },
+  {
+   "en": "Control circuit",
+   "say": "cần-trâu xơ-kịt",
+   "vi": "Mạch điều khiển"
+  },
+  {
+   "en": "Interlock",
+   "say": "in-tờ-lóc",
+   "vi": "Khoá liên động"
+  }
+ ],
+ "principle": [
+  "**Khi nhấn S1:**",
+  {
+   "type": "list",
+   "items": [
+    "Điện 24 V đi qua F2, S0, S1 tới cuộn dây KM1.",
+    "Lõi động bị hút xuống, ba tiếp điểm chính đóng, động cơ chạy.",
+    "Tiếp điểm phụ KM1 13-14 cũng đóng, tạo đường thứ hai song song với S1.",
+    "Thả S1, điện vẫn đi qua đường thứ hai. Đó là **tự giữ**."
+   ],
+   "ordered": true
+  },
+  "**Khi nhấn S0:** đường điện bị cắt, cuộn dây mất điện, lò xo đẩy tất cả lên. Động cơ dừng. Thả S0 thì máy **không** tự chạy lại, vì tiếp điểm 13-14 đã hở.",
+  {
+   "type": "note",
+   "text": "Mất điện rồi có lại, máy cũng không tự chạy. Đây là một lợi ích an toàn của mạch tự giữ."
+  },
+  "Trên nhãn hay có chữ **AC-3**: là mức dòng dành cho việc đóng cắt động cơ rô-to lồng sóc, loại phổ biến nhất trong nhà máy."
+ ],
+ "example": [
+  "Nhấn nút chạy thì động cơ chạy, thả tay thì dừng ngay. Kỹ thuật viên suy luận:",
+  {
+   "type": "table",
+   "head": [
+    "Thấy gì",
+    "Kết luận"
+   ],
+   "rows": [
+    [
+     "Nhấn thì chạy",
+     "Nguồn, S0, S1, cuộn dây, tiếp điểm chính đều tốt"
+    ],
+    [
+     "Thả thì dừng",
+     "Đường tự giữ không hoạt động"
+    ],
+    [
+     "Nghi chỗ nào",
+     "Tiếp điểm phụ 13-14 hoặc dây nối tới nó"
+    ]
+   ]
+  },
+  "Chỉ cần nhìn hiện tượng và đọc sơ đồ là đã khoanh được một chỗ, chưa cần tháo gì."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "safety": "Không mở tủ điện, không chạm vào thiết bị đang có điện. Chỉ làm trên màn hình.",
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: chạy, dừng và tự giữ",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "S0",
+     "label": "Nút dừng",
+     "kind": "push",
+     "color": "red"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "!S0",
+      {
+       "or": [
+        [
+         "S1"
+        ],
+        [
+         "KM1"
+        ]
+       ]
+      }
+     ],
+     "out": {
+      "id": "KM1",
+      "type": "coil"
+     }
+    },
+    {
+     "in": [
+      "KM1"
+     ],
+     "out": {
+      "id": "M1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "KM1",
+    "M1"
+   ],
+   "labels": {
+    "KM1": {
+     "text": "Khởi động từ",
+     "on": "HÚT",
+     "off": "NHẢ"
+    },
+    "M1": {
+     "text": "Động cơ",
+     "on": "CHẠY",
+     "off": "DỪNG"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Giữ S1. Động cơ chạy.",
+     "state": {
+      "S1": true,
+      "M1": true
+     }
+    },
+    {
+     "text": "Thả S1. Động cơ **vẫn chạy**.",
+     "state": {
+      "S1": false,
+      "S0": false,
+      "M1": true
+     }
+    },
+    {
+     "text": "Nhấn S0. Động cơ dừng.",
+     "state": {
+      "S0": true,
+      "M1": false
+     }
+    },
+    {
+     "text": "Thả S0. Động cơ **vẫn dừng**.",
+     "state": {
+      "S0": false,
+      "S1": false,
+      "M1": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Cho chạy",
+    "look": "Đường cam trong sơ đồ và dòng \"M1: Động cơ\".",
+    "choose": "Chọn nút S1 màu xanh.",
+    "press": "Giữ S1 khoảng 1 giây.",
+    "input": "Không cần nhập số.",
+    "expect": "KM1 HÚT, M1 CHẠY.",
+    "ifWrong": "Không chạy thì xem đường cam dừng ở đâu. Có thể bạn đang chạm S0."
+   },
+   {
+    "do": "Thả tay",
+    "look": "Tiếp điểm KM1 nằm ngay dưới S1.",
+    "choose": "Không chọn nút nào.",
+    "press": "Thả S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Đường cam đi vòng qua tiếp điểm KM1. M1 vẫn CHẠY.",
+    "ifWrong": "M1 dừng thì ngón tay vừa chạm S0. Làm lại từ đầu."
+   },
+   {
+    "do": "Dừng máy",
+    "look": "Dòng \"M1: Động cơ\".",
+    "choose": "Chọn nút S0 màu đỏ.",
+    "press": "Giữ S0, rồi thả ra.",
+    "input": "Không cần nhập số.",
+    "expect": "M1 DỪNG và vẫn DỪNG sau khi thả S0.",
+    "ifWrong": "M1 chạy lại thì bạn đã chạm S1."
+   }
+  ]
+ },
+ "expected": [
+  "Bốn việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Giải thích được đường điện khi đã thả nút chạy."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tìm công tắc gạt để dừng máy",
+   "why": "Không hiểu tự giữ.",
+   "fix": "Nút chạy và nút dừng chỉ cần nhấn rồi thả. Mạch tự nhớ trạng thái."
+  },
+  {
+   "wrong": "Lẫn mạch động lực với mạch điều khiển",
+   "why": "Cả hai đều ghi KM1.",
+   "fix": "Tiếp điểm chính có 3 cực, vẽ có nửa vòng tròn nhỏ. Cuộn dây và 13-14 nằm bên mạch điều khiển."
+  },
+  {
+   "wrong": "Khởi động từ kêu rè rè là chuyện bình thường",
+   "why": "Nghe lâu thành quen.",
+   "fix": "Kêu to bất thường có thể do mặt lõi bẩn, điện áp cuộn dây thấp hoặc lõi kẹt. Báo kỹ thuật."
+  }
+ ],
+ "check": [
+  "Trên mô phỏng, giữ cả S1 và S0 cùng lúc. Máy phải dừng, vì nút dừng nằm trước.",
+  "Trả lời: 13-14 không đóng được thì sao? Đáp án: thả nút chạy là máy dừng."
+ ],
+ "mnemonic": "**Nhấn để đẩy, 13-14 để giữ, S0 để buông.**",
+ "remember": "Tự giữ: tiếp điểm phụ của khởi động từ thay ngón tay giữ nút chạy.",
+ "quiz": [
+  {
+   "q": "Khởi động từ dùng chủ yếu để làm gì?",
+   "options": [
+    "Đóng cắt điện cho động cơ và tải lớn",
+    "Đo dòng điện",
+    "Hạ điện áp",
+    "Đếm sản phẩm"
+   ],
+   "answer": 0,
+   "explain": "Tiếp điểm chính của nó lớn và có buồng dập hồ quang nên chịu được dòng của động cơ."
+  },
+  {
+   "q": "Tiếp điểm phụ 13-14 mắc song song với nút chạy để làm gì?",
+   "options": [
+    "Tự giữ, thả nút máy vẫn chạy",
+    "Tăng tốc động cơ",
+    "Báo cháy",
+    "Đổi chiều quay"
+   ],
+   "answer": 0,
+   "explain": "Khi khởi động từ hút, 13-14 đóng lại, tạo đường điện thay cho nút đã thả."
+  },
+  {
+   "q": "Các số 1/L1, 3/L2, 5/L3 ghi ở đâu?",
+   "options": [
+    "Ba cực vào của tiếp điểm chính",
+    "Hai đầu cuộn dây",
+    "Nút dừng",
+    "Đèn báo"
+   ],
+   "answer": 0,
+   "explain": "Số lẻ là phía vào, số chẵn 2, 4, 6 là phía ra. Cuộn dây ghi A1, A2."
+  },
+  {
+   "q": "Máy đang chạy tự giữ thì mất điện cả xưởng, sau đó có điện lại. Máy sẽ thế nào?",
+   "options": [
+    "Đứng yên cho tới khi nhấn nút chạy",
+    "Tự chạy lại ngay",
+    "Chạy ngược",
+    "Chạy nhanh gấp đôi"
+   ],
+   "answer": 0,
+   "explain": "Mất điện thì tiếp điểm tự giữ hở ra. Phải có người nhấn S1 mới chạy lại."
+  },
+  {
+   "q": "Nhấn thì chạy, thả thì dừng. Nghi chỗ nào trước?",
+   "options": [
+    "Tiếp điểm tự giữ 13-14",
+    "Động cơ cháy",
+    "Mất một pha",
+    "Cầu chì đứt"
+   ],
+   "answer": 0,
+   "explain": "Nhấn vẫn chạy nên phần còn lại đều tốt. Chỉ đường tự giữ là không làm việc."
+  }
+ ],
+ "symbols": [
+  "contactor",
+  "cuon-day",
+  "no",
+  "cb",
+  "dong-co-3pha"
+ ],
+ "sources": [
+  {
+   "title": "ABB: hướng dẫn khởi động từ và rơ-le quá tải",
+   "url": "https://library.e.abb.com/public/1543b8e463a746f695a95bd331e7781f/1SAC200017M0002_B_contactor%20and%20Overload%20realy_guide_2022.pdf"
+  },
+  {
+   "title": "NHP Motor Control Pocket Book: đánh số chân, khởi động và bảo vệ động cơ",
+   "url": "https://nhp.com.au/public/assets/pim/Original/10027/NHP-Motor-Control-Pocket-Book.pdf"
+  },
+  {
+   "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
+   "url": "https://qelectrotech.org/"
+  }
+ ],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

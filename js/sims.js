@@ -58,11 +58,16 @@ async function steps(root, d) {
 
 /* rungs: [{in:[phần tử...], out:{id,type,label,ms}}]
  * phần tử: "S1" (thường mở), "!S1" (thường đóng) hoặc {or:[[...],[...]]} (các nhánh song song)
- * out.type: coil | set | reset | ton (đóng trễ ms) | lamp | motor */
+ * out.type: coil | set | reset | ton (đóng trễ ms) | lamp | motor
+ * Tuỳ chọn, để máy trong hình chạy theo mạch:
+ *   rung.hidden : bậc thang tính ngầm, không vẽ (giả lập máy: xi lanh đi tới đâu, cảm biến nào sáng)
+ *   diagram     : hình SVG đặt trên sơ đồ
+ *   bind        : {hot:{id:[điều kiện]}, show:{"show-x":[điều kiện]}, move:{"mv-x":[{when:[điều kiện], to:[x,y]}]}}
+ *                 điều kiện viết như rung.in; move lấy dòng đầu tiên đúng, không dòng nào đúng thì về chỗ cũ */
 function ladder(root, d) {
   const st = {}, tmr = {}; d.inputs.forEach(i => st[i.id] = !!i.init); d.rungs.forEach(r => st[r.out.id] ??= false);
-  const names = d.labels || {};
-  root.innerHTML = `<h3>${esc(d.title)}</h3><div class="lad"></div><div class="outs"></div>
+  const names = d.labels || {}, seen = d.rungs.filter(r => !r.hidden), B = d.bind || {};
+  root.innerHTML = `<h3>${esc(d.title)}</h3>${d.diagram ? figure(d.diagram, '') : ''}<div class="lad"></div><div class="outs"></div>
     <div class="ins">${d.inputs.map(i => `<button type="button" class="pb ${i.color || ''}" data-in="${i.id}" data-kind="${i.kind}"><b>${esc(i.id)}</b> ${esc(i.label)}<small>${i.kind === 'push' ? 'Giữ để nhấn' : 'Bấm để gạt'}</small></button>`).join('')}</div>
     ${d.tasks ? `<ol class="tasks">${d.tasks.map(t => `<li>${md(t.text)}</li>`).join('')}</ol>` : ''}`;
   const val = e => typeof e === 'string' ? (e[0] === '!' ? !st[e.slice(1)] : st[e]) : e.or.some(b => b.every(val));
@@ -104,10 +109,16 @@ function ladder(root, d) {
     if (pad) o += line(cx, y, cx + pad, y, live);
     return o;
   }
+  const paint = () => d.diagram && root.querySelectorAll('.svg [data-id]').forEach(x => {
+    const k = x.dataset.id;
+    if (B.hot?.[k]) x.classList.toggle('hot', B.hot[k].every(val));
+    if (B.show?.[k]) x.style.visibility = B.show[k].every(val) ? 'visible' : 'hidden';
+    if (B.move?.[k]) { const m = B.move[k].find(m => m.when.every(val)); x.style.transform = m ? `translate(${m.to[0]}px,${m.to[1]}px)` : ''; }
+  });
   const draw = () => {
-    scan();
-    const W = Math.max(...d.rungs.map(r => size(r.in)[0])) * CW + 100; let y = 34, o = '';
-    for (const r of d.rungs) {
+    scan(); paint();
+    const W = Math.max(...seen.map(r => size(r.in)[0])) * CW + 100; let y = 34, o = '';
+    for (const r of seen) {
       const on = r.in.every(val), [, h] = size(r.in), xe = W - 88, t = { set: 'S', reset: 'R', ton: 'T' }[r.out.type] || '';
       o += ser(r.in, 12, y, xe - 12, true) + line(xe, y, W - 58, y, on) + line(W - 26, y, W - 12, y, on) +
         `<g class="coil${st[r.out.id] ? ' on' : ''}"><circle cx="${W - 42}" cy="${y}" r="16"/><text x="${W - 42}" y="${y + 5}">${t}</text><text x="${W - 42}" y="${y - 21}">${r.out.id}</text></g>`;
@@ -115,7 +126,7 @@ function ladder(root, d) {
     }
     const H = y - 26;
     root.querySelector('.lad').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W * 1.5}px" role="img" aria-label="Sơ đồ bậc thang"><path class="rail" d="M12 8V${H - 6}M${W - 12} 8V${H - 6}"/>${o}</svg>`;
-    root.querySelector('.outs').innerHTML = (d.show || d.rungs.map(r => r.out.id)).map(id => `<span class="out${st[id] ? ' on' : ''} ${esc(names[id]?.kind || '')}"><i></i>${esc(id)}: ${esc(names[id]?.text || '')} <b>${st[id] ? (names[id]?.on || 'BẬT') : (names[id]?.off || 'TẮT')}</b></span>`).join('');
+    root.querySelector('.outs').innerHTML = (d.show || seen.map(r => r.out.id)).map(id => `<span class="out${st[id] ? ' on' : ''} ${esc(names[id]?.kind || '')}"><i></i>${esc(id)}: ${esc(names[id]?.text || '')} <b>${st[id] ? (names[id]?.on || 'BẬT') : (names[id]?.off || 'TẮT')}</b></span>`).join('');
     root.querySelectorAll('[data-in]').forEach(b => { b.classList.toggle('down', st[b.dataset.in]); b.setAttribute('aria-pressed', st[b.dataset.in]); });
     root.querySelectorAll('.tasks li').forEach((li, i, all) => {
       if ((i === 0 || all[i - 1].classList.contains('done')) && Object.entries(d.tasks[i].state).every(([k, v]) => st[k] === v) && !li.classList.contains('done') && draw.user) { li.classList.add('done'); draw.user = false; }
@@ -131,5 +142,6 @@ function ladder(root, d) {
     b.onkeyup = () => set(id, false);
     b.oncontextmenu = e => e.preventDefault();
   });
+  if (d.diagram) { root.addEventListener('svgready', paint); hydrate(root); }
   draw();
 }
