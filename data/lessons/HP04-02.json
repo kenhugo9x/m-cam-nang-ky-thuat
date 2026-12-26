@@ -63,7 +63,30 @@
    "Đuôi hình chữ E bên trái là dấu của nút **nhấn**. Nét thẳng đứng là dấu chung của thiết bị **tác động bằng tay**. Bản vẽ cũ hay ghi nút là SB, đèn là H hoặc HL."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/bang-nut-bam.webp",
+   "alt": "Tủ điều khiển màu xám, mặt cửa có hai đồng hồ kim, nhiều nút, đèn và một nút dừng khẩn cấp",
+   "caption": "**Bảng nút thật** với nhiều nút nhấn, đèn báo và một nút dừng khẩn cấp ở phía dưới.",
+   "credit": "Elmschrat",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:00-bma-automation-operator-panel-with-pushbuttons.JPG",
+   "w": 800,
+   "h": 800
+  },
+  {
+   "src": "assets/photos/nut-dung-khan-cap.webp",
+   "alt": "Nút dừng khẩn cấp màu đỏ hình nấm trên nền vàng, cạnh hai nút JOG và công tắc nguồn",
+   "caption": "**Nút dừng khẩn cấp** hình nấm đỏ trên nền vàng.",
+   "credit": "Cjp24",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emergency_stop_button.jpg",
+   "w": 800,
+   "h": 504
+  }
+ ],
  "minutes": 16,
  "summary": "Người ra lệnh cho máy bằng nút nhấn và công tắc. Máy trả lời bằng đèn báo.",
  "keywords": [
@@ -456,6 +479,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

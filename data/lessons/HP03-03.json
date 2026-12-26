@@ -396,6 +396,17 @@
    "url": "https://www.meanwell.com/Upload/PDF/EDR-240/EDR-240-SPEC.PDF"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/nguon-24v.webp",
+   "alt": "Bộ nguồn 24 V màu trắng, một đầu ghi L, N và tiếp địa, đầu kia ghi +V, -V",
+   "caption": "**Bộ nguồn chuyển đổi 24 V.** Lỗ tròn cạnh chữ +V ADJ là núm chỉnh điện áp ra. Người mới không tự vặn.",
+   "credit": "Mithilrkadam",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:24V_DC_power_supply_din_mount_2.5A.jpg",
+   "w": 675,
+   "h": 900
+  }
+ ]
 }

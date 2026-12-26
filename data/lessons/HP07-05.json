@@ -467,6 +467,17 @@
    "url": "https://eng.libretexts.org/Courses/Northeast_Wisconsin_Technical_College/Fluids_2%3A_Basic_Hydraulics_(NWTC)/13%3A_Relief_Valves/13.02%3A_Operation_of_a_Direct-Acting_Relief_Valve_and_Its_Schematic_Symbol"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/bo-nguon-thuy-luc.webp",
+   "alt": "Bộ nguồn thủy lực lớn gồm nhiều động cơ, ống dầu và đồng hồ áp suất",
+   "caption": "**Bộ nguồn thủy lực** cỡ rất lớn trong nhà máy: động cơ, bơm, ống dầu, đồng hồ áp suất. Máy ép trong xưởng có bộ nguồn nhỏ hơn.",
+   "credit": "PEO ACWA",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pueblo_Chemical_Agent-Destruction_Pilot_Plant_Hydraulic_Power_Unit_(8454071290).jpg",
+   "w": 800,
+   "h": 533
+  }
+ ]
 }

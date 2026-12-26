@@ -494,8 +494,19 @@
   "nut-nhan",
   "dong-co-3pha"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/contactor.webp",
+   "alt": "Khởi động từ màu xám đen gắn trên một đoạn thanh ray",
+   "caption": "**Khởi động từ**, thiết bị KM1 trong sơ đồ.",
+   "credit": "Kae",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contactor_DIN_IEK.jpg",
+   "w": 759,
+   "h": 900
+  }
+ ],
  "sources": [
   {
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",

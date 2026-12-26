@@ -348,6 +348,28 @@
    "url": "https://library.e.abb.com/public/694c70d390bf18b2c1257490004d95b0/03_TEMP-EN-B-04_2011_secure.pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/cap-nhiet.webp",
+   "alt": "Cặp nhiệt là ống thép mảnh uốn cong, đầu trên nối với dây dẫn màu xanh tím",
+   "caption": "**Cặp nhiệt** vỏ thép mảnh, uốn cong được. Đầu nhọn là chỗ đo nhiệt độ.",
+   "credit": "Saure",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mantelthermoelement.jpg",
+   "w": 800,
+   "h": 819
+  },
+  {
+   "src": "assets/photos/load-cell.webp",
+   "alt": "Cảm biến lực bằng thép không gỉ, giữa thân có nhiều vòng gấp, một đầu ra dây cáp",
+   "caption": "**Cảm biến lực** (load cell) loại 50 kg.",
+   "credit": "Daraceleste",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HBBG-50KG_load_cell.jpg",
+   "w": 800,
+   "h": 461
+  }
+ ]
 }

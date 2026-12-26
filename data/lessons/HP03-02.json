@@ -491,6 +491,17 @@
    "url": "https://industrialmonitordirect.com/blogs/knowledgebase/iec-60204-1-wire-color-codes-for-industrial-automation-panels"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dau-cos.webp",
+   "alt": "Kìm bấm cốt, các đầu cốt rời và sợi cáp ba lõi nâu, vàng xanh, xanh dương",
+   "caption": "Nhìn sợi cáp bên phải: **nâu** là dây pha, **xanh dương** là trung tính, **vàng sọc xanh lá** là tiếp địa, theo quy ước IEC.",
+   "credit": "Simon A. Eugster",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wire_ferrules_with_and_without_insulation.jpg",
+   "w": 800,
+   "h": 399
+  }
+ ]
 }

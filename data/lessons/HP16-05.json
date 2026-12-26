@@ -594,8 +594,30 @@
   "xl-tac-dong-kep",
   "cuon-on"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/plc-s7-1200.webp",
+   "alt": "PLC Siemens S7-1200 màu xám, bên phải gắn thêm hai khối mở rộng",
+   "caption": "**PLC** Siemens S7-1200.",
+   "credit": "UlrichAAB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+   "w": 800,
+   "h": 570
+  },
+  {
+   "src": "assets/photos/xi-lanh.webp",
+   "alt": "Hai xi lanh khí nén màu bạc, cần ở bên trái, xi lanh trên có hai đầu cắm ống khí",
+   "caption": "**Xi lanh khí nén** có hai đầu cắm ống khí, loại hai tác động.",
+   "credit": "Grummelbacke",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumatic_cylinder.jpg",
+   "w": 800,
+   "h": 336
+  }
+ ],
  "sources": [
   {
    "title": "Control.com: đọc đèn trạng thái trên PLC",

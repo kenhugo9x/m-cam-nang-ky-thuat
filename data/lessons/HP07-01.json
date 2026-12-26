@@ -399,6 +399,16 @@
    "url": "https://www.hse.gov.uk/PUBNS/books/hsg39.htm"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/may-nen-khi.webp",
+   "alt": "Máy nén khí nhỏ màu trắng bạc có hai bình chứa, đồng hồ áp suất và ống xoắn màu cam",
+   "caption": "**Máy nén khí nhỏ.** Hai bình trắng bạc chứa khí, có đồng hồ áp suất và ống xoắn dẫn khí ra.",
+   "credit": "Yalaman2002",
+   "license": "Phạm vi công cộng",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Air_compressor_small_2009.6.15.JPG",
+   "w": 711,
+   "h": 900
+  }
+ ]
 }

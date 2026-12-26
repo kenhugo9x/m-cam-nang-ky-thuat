@@ -63,7 +63,19 @@
    "Đây là hình để **đọc hiểu**, không phải hướng dẫn đấu dây."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/contactor.webp",
+   "alt": "Khởi động từ màu xám đen gắn trên một đoạn thanh ray",
+   "caption": "**Khởi động từ** gắn trên thanh ray. Các ốc phía trên là nơi bắt dây.",
+   "credit": "Kae",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contactor_DIN_IEK.jpg",
+   "w": 759,
+   "h": 900
+  }
+ ],
  "minutes": 20,
  "summary": "Khởi động từ là công tắc lớn điều khiển bằng điện, dùng để chạy và dừng động cơ.",
  "keywords": [
@@ -437,6 +449,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

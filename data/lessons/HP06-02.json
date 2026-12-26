@@ -418,6 +418,17 @@
    "url": "https://www.ia.omron.com/support/guide/43/classifications.html"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/cam-bien-quang.webp",
+   "alt": "Cảm biến quang hình trụ gắn trên miếng gá, mặt trước có hai mắt tròn",
+   "caption": "**Cảm biến quang hình trụ.** Mặt trước có hai mắt: một mắt phát sáng, một mắt thu.",
+   "credit": "Honmingjun",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photoelectric_sensor.jpg",
+   "w": 508,
+   "h": 900
+  }
+ ]
 }

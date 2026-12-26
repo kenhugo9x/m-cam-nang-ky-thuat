@@ -894,8 +894,19 @@
   "den-bao",
   "w-tu-chay"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/bang-tai.webp",
+   "alt": "Băng tải màu xanh dương uốn cong trong nhà xưởng, có đoạn dùng con lăn và đoạn dùng dây băng",
+   "caption": "**Băng tải** thật trong nhà xưởng.",
+   "credit": "falco (Pixabay)",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conveyor_system_in_a_factory.jpg",
+   "w": 800,
+   "h": 600
+  }
+ ],
  "sources": [
   {
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",

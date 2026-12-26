@@ -57,7 +57,19 @@
    "Trên sơ đồ điện, xem [[kh:tiep-diem-on|tiếp điểm đóng trễ]] và [[kh:tiep-diem-off|tiếp điểm mở trễ]]. Bản vẽ hay đặt tên là KT."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/timer-nho.webp",
+   "alt": "Rơ-le thời gian nhỏ màu trắng có bốn dây, và mạch điện tử bên trong",
+   "caption": "**Rơ-le thời gian loại rất nhỏ** đặt trong hộp công tắc. Hình dưới là mạch bên trong. Loại trong tủ điện máy to hơn và có núm chỉnh ở mặt trước.",
+   "credit": "Dmitry G",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ZAMEL_ASP-02.JPG",
+   "w": 800,
+   "h": 756
+  }
+ ],
  "minutes": 16,
  "summary": "Rơ-le thời gian chờ đủ số giây đã chỉnh rồi mới đóng hoặc mở tiếp điểm.",
  "keywords": [
@@ -368,6 +380,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

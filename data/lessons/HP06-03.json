@@ -381,6 +381,28 @@
    "url": "https://www.ia.omron.com/data_pdf/guide/41/proximity_tg_e_5_1_5(engineering).pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/reed.webp",
+   "alt": "Công tắc lưỡi gà là ống thuỷ tinh xanh lá, hai đầu có chân kim loại",
+   "caption": "**Công tắc lưỡi gà** (reed) nhìn gần. Nam châm lại gần thì hai lá kim loại bên trong chạm nhau.",
+   "credit": "André Karwath",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reed_switch_(aka).jpg",
+   "w": 800,
+   "h": 186
+  },
+  {
+   "src": "assets/photos/cong-tac-hanh-trinh.webp",
+   "alt": "Hai công tắc hành trình màu xanh gắn trên khung máy có sàn kim loại",
+   "caption": "**Công tắc hành trình** (khối xanh) gắn trên khung máy.",
+   "credit": "Mixabest",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Limit_Switches.JPG",
+   "w": 800,
+   "h": 536
+  }
+ ]
 }

@@ -357,6 +357,17 @@
    "url": "https://www.baumer.com/dk/en/service-support/function-principle/working-principle-and-technology-of-inductive-sensors/a/Know-how_Function_Inductive-sensors"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/cam-bien-m18.webp",
+   "alt": "Cảm biến tiệm cận thân ren kim loại, mặt trước màu xanh lá, đuôi có đầu cắm ren",
+   "caption": "Đuôi cảm biến này là **đầu cắm có ren**, dùng dây có giắc, thay dây không phải tháo cảm biến.",
+   "credit": "Lucasbosch",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pepperl+Fuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg",
+   "w": 800,
+   "h": 533
+  }
+ ]
 }

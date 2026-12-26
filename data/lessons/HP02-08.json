@@ -403,6 +403,17 @@
    "url": "https://cache.industry.siemens.com/dl/files/696/106223696/att_106779/v1/the_nameplate_and_connections_of_siemens_ac_motor.pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/nhan-abb.webp",
+   "alt": "Nhãn động cơ ABB ghi 5000 kW, 1480 vòng/phút, 10000 V, 335 A, 50 Hz, cos phi 0,89, IP 54",
+   "caption": "**Nhãn thật của một động cơ rất lớn.** Tập tìm: P (công suất), n (tốc độ), U₁ (điện áp), I₁ (dòng điện), f (tần số), IP (độ kín).",
+   "credit": "Denis Apel",
+   "license": "CC BY-SA 2.0 DE",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Typenschild-Drehstrom-Asynchronmaschine_apel.jpg",
+   "w": 800,
+   "h": 413
+  }
+ ]
 }

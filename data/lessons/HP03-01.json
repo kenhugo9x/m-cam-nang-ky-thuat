@@ -347,6 +347,28 @@
    "url": "https://thuvienphapluat.vn/TCVN/Dien-dien-tu/TCVN-9207-2012-Dat-duong-dan-dien-trong-nha-o-va-cong-trinh-cong-cong-907332.aspx?tab=2"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dau-cos.webp",
+   "alt": "Kìm bấm cốt, các đầu cốt rời và sợi cáp ba lõi nâu, vàng xanh, xanh dương",
+   "caption": "**Đầu cốt** bấm vào đầu dây nhiều sợi để sợi không xoè ra. Bên trái là kìm bấm cốt.",
+   "credit": "Simon A. Eugster",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wire_ferrules_with_and_without_insulation.jpg",
+   "w": 800,
+   "h": 399
+  },
+  {
+   "src": "assets/photos/dau-cos-chay.webp",
+   "alt": "Đầu cốt dây điện cháy đen, vỏ nhựa đã chảy mất",
+   "caption": "**Đầu cốt bị cháy.** Chỗ nối tiếp xúc kém thì nóng lên, nhựa chảy và dây cháy đen.",
+   "credit": "Phiarc",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burnt_wire_ferrule.jpg",
+   "w": 800,
+   "h": 398
+  }
+ ]
 }

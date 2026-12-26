@@ -63,7 +63,19 @@
    "Bản vẽ cũ hay ghi rơ-le nhiệt là FR hoặc OL."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/ro-le-nhiet.webp",
+   "alt": "Rơ-le nhiệt màu đen, một phía có ba chân đồng",
+   "caption": "**Rơ-le nhiệt.** Ba chân đồng cắm thẳng vào phía dưới khởi động từ.",
+   "credit": "Dmitry G",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MAXGE_SGR2-D1321.JPG",
+   "w": 800,
+   "h": 600
+  }
+ ],
  "minutes": 20,
  "summary": "Rơ-le nhiệt và máy cắt bảo vệ động cơ canh dòng điện, dừng động cơ trước khi nó cháy.",
  "keywords": [
@@ -426,6 +438,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

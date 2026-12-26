@@ -60,7 +60,30 @@
    "Trên sơ đồ điện, động cơ 3 pha là vòng tròn có chữ M: [[kh:dong-co-3pha|xem ký hiệu]]."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/dong-co-cat.webp",
+   "alt": "Động cơ điện được cắt vỏ, thấy trục, rô-to, cuộn dây màu đồng và quạt",
+   "caption": "**Động cơ được cắt vỏ để dạy học.** Trục ở bên trái, rô-to nằm giữa, cuộn dây màu đồng của stato bao quanh, quạt ở đuôi.",
+   "credit": "S.J. de Waard",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cut-away_version_of_an_electric_motor_(1).JPG",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "assets/photos/stato-roto.webp",
+   "alt": "Động cơ ba pha tháo rời, rô-to có trục nằm bên trái, stato có cuộn dây nằm bên phải",
+   "caption": "**Rô-to** (trái) và **stato** (phải) của động cơ 3 pha 0,75 kW khi tháo rời.",
+   "credit": "Zureks",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stator_and_rotor_by_Zureks.JPG",
+   "w": 800,
+   "h": 567
+  }
+ ],
  "minutes": 18,
  "summary": "Động cơ biến điện thành chuyển động quay nhờ từ trường. Phần đứng yên là stato, phần quay là rô-to.",
  "keywords": [
@@ -344,6 +367,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

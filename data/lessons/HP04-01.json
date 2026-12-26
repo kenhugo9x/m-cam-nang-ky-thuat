@@ -62,7 +62,41 @@
    }
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/cau-chi.webp",
+   "alt": "Cầu chì ống thuỷ tinh, bên trong có một sợi dây rất mảnh",
+   "caption": "**Cầu chì ống.** Sợi dây mảnh ở giữa sẽ đứt khi dòng quá lớn.",
+   "credit": "André Karwath",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrical_Fuse_(aka).jpg",
+   "w": 356,
+   "h": 900
+  },
+  {
+   "src": "assets/photos/mcb.webp",
+   "alt": "Một hàng áp tô mát nhỏ màu trắng, cần gạt màu đen, gắn sát nhau trong tủ điện",
+   "caption": "**MCB** gắn thành hàng trong tủ điện. Mỗi cái bảo vệ một nhánh.",
+   "credit": "Santeri Viinamäki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MCB_Circuit_breakers_for_DIN_rail.jpg",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "assets/photos/mccb.webp",
+   "alt": "Áp tô mát khối màu xám, ở giữa có cần gạt lớn màu đen",
+   "caption": "**MCCB** to hơn, chịu dòng lớn hơn, dùng cho đường cấp chính của máy.",
+   "credit": "Pui108108",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MCCB_Merlin_Gerin_compact_NS100N_(front_side).jpg",
+   "w": 753,
+   "h": 900
+  }
+ ],
  "minutes": 18,
  "summary": "Ba thiết bị cắt điện khi dòng quá lớn: cầu chì đứt một lần, MCB và MCCB gạt lại được.",
  "keywords": [
@@ -425,6 +459,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

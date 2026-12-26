@@ -480,6 +480,17 @@
    "url": "https://www.assemblymag.com/articles/93295-how-to-select-the-right-electromechanical-servo-press-for-your-assembly-operation"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/load-cell.webp",
+   "alt": "Cảm biến lực bằng thép không gỉ, giữa thân có nhiều vòng gấp, một đầu ra dây cáp",
+   "caption": "**Cảm biến lực** (load cell). Loại này dùng trong cân. Loại gắn trên máy ép có hình dáng khác nhưng cùng nguyên lý.",
+   "credit": "Daraceleste",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HBBG-50KG_load_cell.jpg",
+   "w": 800,
+   "h": 461
+  }
+ ]
 }

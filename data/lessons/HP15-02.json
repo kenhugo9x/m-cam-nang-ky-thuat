@@ -407,8 +407,19 @@
   "w-dien",
   "m-doc"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/dong-ho-do-dong.webp",
+   "alt": "Đồng hồ vạn năng Fluke 179 màu vàng, màn hình hiện 4,572 A DC",
+   "caption": "**Đồng hồ vạn năng đang đo dòng điện.** Chú ý que đỏ đang ở lỗ 10 A. Muốn đo điện áp phải chuyển que đỏ về lỗ VΩ.",
+   "credit": "wdwd",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Multimeter_Strommessung.JPG",
+   "w": 374,
+   "h": 900
+  }
+ ],
  "sources": [
   {
    "title": "Fluke: an toàn khi dùng đồng hồ vạn năng",

@@ -419,8 +419,19 @@
   "w-tu-chay",
   "m-ngat-dien"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/xi-lanh-tren-may.webp",
+   "alt": "Xi lanh khí nén lắp đứng trên máy, có cảm biến và nhiều ống, dây xung quanh",
+   "caption": "**Một trạm xi lanh thật.** Dây điện, ống khí và chi tiết cơ khí nằm sát nhau, vì vậy phải khoanh nhóm lỗi trước.",
+   "credit": "Mixabest",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumatic_cylinder_2172.jpg",
+   "w": 675,
+   "h": 900
+  }
+ ],
  "sources": [
   {
    "title": "Control.com: đọc đèn trạng thái trên PLC",

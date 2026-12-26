@@ -410,8 +410,19 @@
   "m-ngat-dien",
   "m-doc"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/nut-dung-khan-cap.webp",
+   "alt": "Nút dừng khẩn cấp màu đỏ hình nấm trên nền vàng, cạnh hai nút JOG và công tắc nguồn",
+   "caption": "**Nút dừng khẩn cấp** phải luôn trống trải, với tay tới được.",
+   "credit": "Cjp24",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emergency_stop_button.jpg",
+   "w": 800,
+   "h": 504
+  }
+ ],
  "sources": [
   {
    "title": "OSHA: các bước khoá nguồn và kiểm tra không còn năng lượng",

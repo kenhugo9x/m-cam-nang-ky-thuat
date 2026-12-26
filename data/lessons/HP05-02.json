@@ -58,7 +58,30 @@
    "Chữ M có thể mang nghĩa khác tuỳ vị trí. Trong PLC, M thường là ô nhớ. Trên bản vẽ Mỹ, M cạnh cuộn dây là khởi động từ của động cơ."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/dong-co-dc-thao.webp",
+   "alt": "Động cơ một chiều nhỏ đã tháo rời thành rô-to, vỏ có nam châm và nắp sau",
+   "caption": "**Động cơ một chiều nhỏ** đã tháo rời. Phía trên là rô-to có cổ góp.",
+   "credit": "Jfer91",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motor_disassembeled.JPG",
+   "w": 800,
+   "h": 647
+  },
+  {
+   "src": "assets/photos/dong-co-3pha.webp",
+   "alt": "Động cơ ba pha dùng trong trường học, mặt trước có sáu cọc đấu dây",
+   "caption": "**Động cơ 3 pha** dùng để dạy học, có sáu cọc đấu dây.",
+   "credit": "S.J. de Waard",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electric_motor_3-phase.JPG",
+   "w": 800,
+   "h": 601
+  }
+ ],
  "minutes": 20,
  "summary": "Động cơ DC dùng điện một chiều, động cơ AC dùng điện xoay chiều. Nhà máy dùng nhiều nhất loại AC 3 pha.",
  "keywords": [
@@ -369,6 +392,5 @@
   {
    "title": "Kiến thức máy điện cơ bản về động cơ DC, 1 pha và 3 pha"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

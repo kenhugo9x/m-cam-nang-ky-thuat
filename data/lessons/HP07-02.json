@@ -389,6 +389,17 @@
    "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dieu-ap.webp",
+   "alt": "Bộ điều áp có núm xoay màu xanh và đồng hồ kim, nối với các ống kim loại",
+   "caption": "**Bộ điều áp** là phần có núm xoay xanh và đồng hồ kim. Đây là loại công nghiệp cho đường khí áp cao, bộ trên máy xưởng thường nhỏ hơn.",
+   "credit": "Alnitak3",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Industrial_pressure_regulator.jpg",
+   "w": 800,
+   "h": 600
+  }
+ ]
 }

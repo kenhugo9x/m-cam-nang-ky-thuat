@@ -538,8 +538,30 @@
   "ld-out",
   "w-tu-chay"
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn.",
+ "photos": [
+  {
+   "src": "assets/photos/cam-bien-tu-cam.webp",
+   "alt": "Cảm biến hình trụ bằng kim loại có ren, hai đai ốc và dây cáp ở đuôi",
+   "caption": "**Cảm biến tiệm cận điện cảm**, mắt xích đầu tiên cần nhìn.",
+   "credit": "Ekbsensor",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inductive_proximity_sensor.jpg",
+   "w": 557,
+   "h": 900
+  },
+  {
+   "src": "assets/photos/plc-s7-1200.webp",
+   "alt": "PLC Siemens S7-1200 màu xám, bên phải gắn thêm hai khối mở rộng",
+   "caption": "**PLC** có hàng đèn nhỏ cho từng ngõ vào và ngõ ra.",
+   "credit": "UlrichAAB",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simatic_S7-1200.JPG",
+   "w": 800,
+   "h": 570
+  }
+ ],
  "sources": [
   {
    "title": "Control.com: đọc đèn trạng thái trên PLC",

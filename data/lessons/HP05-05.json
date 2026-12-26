@@ -62,7 +62,19 @@
    }
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/hai-dong-co.webp",
+   "alt": "Hai động cơ ba pha màu xám đã mở hộp đấu dây, một chiếc để lộ cánh quạt",
+   "caption": "**Hộp đấu dây đã mở nắp** của hai động cơ 3 pha. Các thanh nối giữa sáu cọc quyết định đấu sao hay đấu tam giác. Chỉ thợ điện mở hộp này, khi đã khoá nguồn.",
+   "credit": "Zureks",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silniki_by_Zureks.jpg",
+   "w": 800,
+   "h": 510
+  }
+ ],
  "minutes": 22,
  "summary": "Lúc khởi động, động cơ ăn dòng gấp nhiều lần bình thường. Có bốn cách hay dùng để xử lý.",
  "keywords": [
@@ -461,6 +473,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

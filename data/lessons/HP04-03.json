@@ -63,7 +63,19 @@
    "Bản vẽ cũ hay ghi rơ-le là KA, bản vẽ Mỹ ghi CR."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/ro-le.webp",
+   "alt": "Hai rơ-le cắm trên đế màu xanh, gắn trên thanh ray kim loại",
+   "caption": "**Hai rơ-le cắm trên đế xanh.** Trên đế có ghi COIL (cuộn dây A1, A2), COM (chân chung), NO và NC. Cuộn dây của hai rơ-le này dùng 230 V, luôn đọc nhãn trước.",
+   "credit": "Dmitry G",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Finder_low-power_relays.JPG",
+   "w": 800,
+   "h": 451
+  }
+ ],
  "minutes": 16,
  "summary": "Rơ-le là công tắc do điện bấm thay cho tay: một dòng nhỏ điều khiển mạch khác.",
  "keywords": [
@@ -389,6 +401,5 @@
    "title": "Ký hiệu: thư viện QElectroTech, bộ đánh số theo EN 60617 (CC BY 3.0)",
    "url": "https://qelectrotech.org/"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

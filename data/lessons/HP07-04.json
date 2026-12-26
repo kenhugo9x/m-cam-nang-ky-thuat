@@ -446,6 +446,17 @@
    "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/cuon-van.webp",
+   "alt": "Cuộn điện màu đen của van khí, trên thân ghi DC24V, 3W, IP 65",
+   "caption": "**Cuộn điện của van khí.** Trên thân ghi DC24V, 3W. Khối trong suốt bên phải là giắc cắm có đèn báo.",
+   "credit": "Sarah Adrita",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solenoid_coil_of_a_pneumatic_valve.jpg",
+   "w": 800,
+   "h": 598
+  }
+ ]
 }

@@ -386,6 +386,17 @@
    "url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/dien-ap-he-thong-dien-phan-phoi-311895.html"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/dong-co-3pha.webp",
+   "alt": "Động cơ ba pha dùng trong trường học, mặt trước có sáu cọc đấu dây",
+   "caption": "**Động cơ 3 pha** dùng để dạy học. Ba pha nối vào U1, V1, W1. Đây là mô hình để cọc lộ ra ngoài, máy trong xưởng luôn có nắp đậy.",
+   "credit": "S.J. de Waard",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electric_motor_3-phase.JPG",
+   "w": 800,
+   "h": 601
+  }
+ ]
 }

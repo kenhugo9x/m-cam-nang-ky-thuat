@@ -375,6 +375,28 @@
    "url": "https://maredu.hcg.gr/modules/document/file.php/ASP335/SIMBOLOGIA-PNEUMATICA-ISO-1219-1.pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/xi-lanh.webp",
+   "alt": "Hai xi lanh khí nén màu bạc, cần ở bên trái, xi lanh trên có hai đầu cắm ống khí",
+   "caption": "**Hai xi lanh khí nén.** Cần ở bên trái. Xi lanh phía trên đã gắn hai đầu cắm ống khí.",
+   "credit": "Grummelbacke",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumatic_cylinder.jpg",
+   "w": 800,
+   "h": 336
+  },
+  {
+   "src": "assets/photos/xi-lanh-tren-may.webp",
+   "alt": "Xi lanh khí nén lắp đứng trên máy, có cảm biến và nhiều ống, dây xung quanh",
+   "caption": "**Xi lanh lắp trên máy thật**, có gắn cảm biến vị trí.",
+   "credit": "Mixabest",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumatic_cylinder_2172.jpg",
+   "w": 675,
+   "h": 900
+  }
+ ]
 }

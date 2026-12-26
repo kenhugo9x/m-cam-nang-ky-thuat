@@ -72,7 +72,19 @@
    "Tên cực U1, V1, W1, U2, V2, W2 theo tiêu chuẩn IEC 60034-8."
   ]
  },
- "photos": [],
+ "photos": [
+  {
+   "src": "assets/photos/nhan-abb.webp",
+   "alt": "Nhãn động cơ ABB ghi 5000 kW, 1480 vòng/phút, 10000 V, 335 A, 50 Hz, cos phi 0,89, IP 54",
+   "caption": "**Nhãn động cơ thật:** 5000 kW, 1480 vòng/phút, 10 000 V, 335 A, 50 Hz, cos φ 0,89, IP 54. Động cơ trong xưởng nhỏ hơn nhiều nhưng nhãn đọc giống hệt.",
+   "credit": "Denis Apel",
+   "license": "CC BY-SA 2.0 DE",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Typenschild-Drehstrom-Asynchronmaschine_apel.jpg",
+   "w": 800,
+   "h": 413
+  }
+ ],
  "minutes": 20,
  "summary": "Nhãn cho biết động cơ cần điện gì, ăn bao nhiêu ampe, quay nhanh bao nhiêu.",
  "keywords": [
@@ -340,6 +352,5 @@
   {
    "title": "IEC 60034-1 (chế độ làm việc), IEC 60034-5 (cấp IP), IEC 60034-8 (tên cực): nêu theo kiến thức phổ thông, chưa so bản gốc"
   }
- ],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ ]
 }

@@ -377,6 +377,17 @@
    "url": "https://www.ia.omron.com/data_pdf/guide/41/proximity_tg_e_5_1_5(engineering).pdf"
   }
  ],
- "photos": [],
- "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+ "photos": [
+  {
+   "src": "assets/photos/cam-bien-m18.webp",
+   "alt": "Cảm biến tiệm cận thân ren kim loại, mặt trước màu xanh lá, đuôi có đầu cắm ren",
+   "caption": "**Cảm biến tiệm cận điện cảm.** Mặt xanh lá là mặt cảm nhận, thân ren để vặn vào giá đỡ.",
+   "credit": "Lucasbosch",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pepperl+Fuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg",
+   "w": 800,
+   "h": 533
+  }
+ ]
 }
