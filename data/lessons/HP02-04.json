@@ -1,0 +1,358 @@
+{
+ "id": "HP02-04",
+ "title": "Công suất điện",
+ "minutes": 18,
+ "summary": "Công suất cho biết thiết bị dùng điện mạnh tới mức nào: điện áp nhân với dòng điện.",
+ "keywords": [
+  "oát",
+  "watt",
+  "W",
+  "kW",
+  "kWh",
+  "P=UI",
+  "power",
+  "công suất",
+  "tiền điện"
+ ],
+ "goals": [
+  "Hiểu công suất là gì và đọc được số oát trên nhãn.",
+  "Tính được công suất, dòng điện bằng phép nhân và phép chia.",
+  "Phân biệt **kW** (mạnh cỡ nào) với **kWh** (đã dùng bao nhiêu)."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Hai người múc nước. Một người dùng gáo to, múc nhanh. Người kia dùng gáo nhỏ, múc chậm. Cả hai đều đổ đầy bồn được, nhưng người thứ nhất làm xong sớm hơn. \"Làm việc nhanh cỡ nào\" chính là **công suất**."
+  },
+  "**Công suất** (Power) là lượng điện năng thiết bị dùng trong mỗi giây. Ký hiệu là chữ **P**. Đơn vị là **oát**, viết là **W**.",
+  {
+   "type": "formula",
+   "formula": "P = U × I",
+   "where": [
+    "**P** là công suất, tính bằng oát (W).",
+    "**U** là điện áp, tính bằng vôn (V).",
+    "**I** là dòng điện, tính bằng ampe (A).",
+    "Dấu **×** là phép nhân."
+   ],
+   "calc": "Ví dụ: U = 24 V, I = 0,5 A. Vậy P = 24 × 0,5 = 12 W."
+  },
+  "Số lớn thì dùng **kilôoát (kW)**: 1 kW = 1000 W. Đổi W sang kW thì chia 1000. Ví dụ 1500 : 1000 = 1,5, vậy 1500 W = 1,5 kW.",
+  "**Điện năng** là tổng lượng điện đã dùng. Đơn vị là **kilôoát giờ (kWh)**, người ta quen gọi là một \"số điện\".",
+  {
+   "type": "formula",
+   "formula": "Điện năng = P × thời gian",
+   "where": [
+    "**P** tính bằng kW.",
+    "**Thời gian** tính bằng giờ (h).",
+    "Kết quả tính bằng kWh."
+   ],
+   "calc": "Ví dụ: ấm 1,5 kW đun trong nửa giờ, tức 0,5 h. Điện năng = 1,5 × 0,5 = 0,75 kWh."
+  },
+  {
+   "type": "note",
+   "text": "Công thức P = U × I dùng thẳng cho **điện một chiều** và cho thứ chỉ sinh nhiệt như ấm, bếp, thanh sưởi. Động cơ dùng điện xoay chiều phải nhân thêm một con số nữa, học ở [[bai:HP02-08|bài đọc nhãn máy]]."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-04-cau-tao.svg",
+  "caption": "Ấm điện, một thiết bị đổi điện thành nhiệt",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Dây và phích cắm",
+    "desc": "Đưa điện 220 V vào ấm."
+   },
+   {
+    "n": 2,
+    "vi": "Đế ấm",
+    "desc": "Nơi nối điện sang thân ấm. Phải luôn khô."
+   },
+   {
+    "n": 3,
+    "vi": "Thanh đốt",
+    "desc": "Dây có điện trở, dòng điện chạy qua thì nóng lên và làm sôi nước."
+   },
+   {
+    "n": 4,
+    "vi": "Công tắc",
+    "desc": "Đóng cho điện vào, tự nhả khi nước sôi."
+   },
+   {
+    "n": 5,
+    "vi": "Nhãn thông số",
+    "desc": "Ghi 220V ~ 50Hz và 1500 W. Số có chữ W là công suất."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Power",
+   "say": "pao-ờ",
+   "vi": "Công suất"
+  },
+  {
+   "en": "Watt (W)",
+   "say": "oát",
+   "vi": "Oát, đơn vị công suất"
+  },
+  {
+   "en": "Kilowatt (kW)",
+   "say": "ki-lô-oát",
+   "vi": "Kilôoát, bằng 1000 oát"
+  },
+  {
+   "en": "Energy",
+   "say": "en-nơ-chi",
+   "vi": "Năng lượng, điện năng"
+  },
+  {
+   "en": "Kilowatt-hour (kWh)",
+   "say": "ki-lô-oát ao-ờ",
+   "vi": "Kilôoát giờ, một số điện"
+  },
+  {
+   "en": "Heater",
+   "say": "hít-tờ",
+   "vi": "Bộ gia nhiệt, thanh đốt"
+  }
+ ],
+ "principle": [
+  "Dòng điện chạy qua thanh đốt bị cản lại và sinh nhiệt. Điện áp càng cao, dòng càng lớn thì mỗi giây sinh ra càng nhiều nhiệt.",
+  "Có một điều dễ bất ngờ: với cùng một thanh đốt, giảm điện áp còn **một nửa** thì công suất không còn một nửa, mà chỉ còn **một phần tư**.",
+  {
+   "type": "table",
+   "head": [
+    "Điện áp U",
+    "Điện trở R",
+    "Dòng điện I = U : R",
+    "Công suất P = U × I"
+   ],
+   "rows": [
+    [
+     "24 V",
+     "240 Ω",
+     "0,1 A",
+     "2,4 W"
+    ],
+    [
+     "12 V",
+     "240 Ω",
+     "0,05 A",
+     "0,6 W"
+    ]
+   ]
+  },
+  "Lý do: U giảm một nửa làm I cũng giảm một nửa. P là hai số đó nhân với nhau nên giảm hai lần: 2,4 : 4 = 0,6.",
+  {
+   "type": "warn",
+   "text": "Cắm quá nhiều thiết bị công suất lớn vào một ổ thì dòng điện cộng dồn, dây nóng lên và có thể cháy. Dây nóng, ổ cắm đổi màu hoặc có mùi khét thì ngừng dùng và báo thợ điện."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-04-so-do.svg",
+  "caption": "Tam giác P, U, I",
+  "blocks": [
+   "Cách dùng giống tam giác ở [[bai:HP02-03|bài định luật Ohm]]. Lấy ngón tay che chữ cần tìm:",
+   {
+    "type": "list",
+    "items": [
+     "Che **P**: còn U và I nằm cạnh nhau, nên **U nhân I**.",
+     "Che **I**: còn P nằm trên U, nên **P chia U**.",
+     "Che **U**: còn P nằm trên I, nên **P chia I**."
+    ]
+   }
+  ]
+ },
+ "example": [
+  "Một thanh sưởi khuôn trên máy ghi **220 V, 880 W**. Khi chạy bình thường nó dùng bao nhiêu ampe?",
+  "I = P : U = 880 : 220 = **4 A**.",
+  "Kỹ thuật viên kẹp đồng hồ thấy 4 A là thanh sưởi khoẻ. Thấy 0 A trong khi điện vẫn vào là thanh sưởi đã **đứt**. Vì vậy biết tính công suất giúp biết con số nào là bình thường.",
+  {
+   "type": "table",
+   "head": [
+    "Thiết bị",
+    "Công suất thường gặp"
+   ],
+   "rows": [
+    [
+     "Đèn báo LED trên tủ",
+     "Dưới 1 W"
+    ],
+    [
+     "Cảm biến 24 V",
+     "Khoảng 0,5 W trở xuống"
+    ],
+    [
+     "Van điện từ 24 V",
+     "Vài oát"
+    ],
+    [
+     "Ấm điện",
+     "1500 tới 2000 W"
+    ]
+   ]
+  },
+  "Các mức này để hình dung. Làm việc thật phải đọc nhãn của đúng thiết bị."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "ohm",
+   "title": "Mô phỏng công suất",
+   "power": true,
+   "u": [
+    0,
+    24,
+    1,
+    12
+   ],
+   "r": [
+    10,
+    500,
+    10,
+    100
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đặt điện áp 24 V, điện trở 240 Ω",
+    "look": "Hai thanh trượt trong khung mô phỏng.",
+    "choose": "Thanh trên là U, thanh dưới là R.",
+    "press": "Kéo thanh U hết sang phải, rồi kéo thanh R tới 240.",
+    "input": "U = 24, R = 240.",
+    "expect": "Hiện I = 0,1 A và P = 2,4 W.",
+    "ifWrong": "Số R chưa đúng 240 thì kéo nhẹ từng chút. Trên máy tính dùng phím mũi tên."
+   },
+   {
+    "do": "Giảm điện áp còn một nửa",
+    "look": "Dòng chữ P.",
+    "choose": "Chọn thanh U, giữ nguyên R.",
+    "press": "Kéo thanh U về 12.",
+    "input": "U = 12, R = 240.",
+    "expect": "P = 0,6 W, chỉ bằng một phần tư lúc đầu.",
+    "ifWrong": "Khác số này thì xem lại R có còn là 240 không."
+   },
+   {
+    "do": "Giảm điện trở còn một nửa",
+    "look": "Dòng chữ I và P.",
+    "choose": "Chọn cả hai thanh.",
+    "press": "Kéo U về lại 24, rồi kéo R về 120.",
+    "input": "U = 24, R = 120.",
+    "expect": "I = 0,2 A, P = 4,8 W. Gấp đôi so với bước 1.",
+    "ifWrong": "P giảm đi thì bạn đã kéo R về phía lớn hơn."
+   },
+   {
+    "do": "Tính dòng điện của ấm 1500 W",
+    "look": "Nhãn ấm trong hình ở mục 4: 220 V, 1500 W.",
+    "choose": "Che chữ I trong tam giác, còn lại P chia U.",
+    "press": "Bấm máy tính 1500 ÷ 220 =",
+    "input": "1500 và 220.",
+    "expect": "Khoảng 6,8 A.",
+    "ifWrong": "Ra 0,14 là bạn đã lấy 220 chia 1500."
+   },
+   {
+    "do": "Tính số điện đã dùng",
+    "look": "Ấm 1500 W, dùng tổng cộng 2 giờ.",
+    "choose": "Đổi W sang kW trước, rồi nhân với số giờ.",
+    "press": "Bấm 1500 ÷ 1000 =, rồi × 2 =",
+    "input": "1500, 1000, 2.",
+    "expect": "3 kWh, tức 3 số điện.",
+    "ifWrong": "Ra 3000 là bạn quên đổi W sang kW."
+   }
+  ]
+ },
+ "expected": [
+  "Mô phỏng cho P = 2,4 W ở bước 1 và 0,6 W ở bước 2.",
+  "Tính ra ấm 1500 W dùng khoảng 6,8 A ở 220 V."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nhầm kW với kWh",
+   "why": "Hai chữ gần giống nhau.",
+   "fix": "kW là mạnh cỡ nào **ngay lúc này**. kWh là **tổng** đã dùng, luôn có thời gian."
+  },
+  {
+   "wrong": "Quên đổi mA sang A trước khi nhân",
+   "why": "Trộn đơn vị.",
+   "fix": "Đổi về ampe trước. Ví dụ 24 V × 200 mA phải tính là 24 × 0,2 = 4,8 W."
+  },
+  {
+   "wrong": "Nghĩ giảm nửa điện áp thì công suất giảm nửa",
+   "why": "Quên rằng dòng điện cũng giảm theo.",
+   "fix": "Với thứ sinh nhiệt, công suất còn một phần tư."
+  }
+ ],
+ "check": [
+  "Tính xong P, lấy P : U. Ra lại đúng I là tính đúng.",
+  "Bài tập: van 24 V có dòng 0,25 A. Tìm P. Đáp án: 24 × 0,25 = 6 W."
+ ],
+ "mnemonic": "**P bằng U nhân I.** Đẩy mạnh nhân chạy nhiều thì ra sức mạnh.",
+ "remember": "P = U × I. Đơn vị là oát (W). 1 kW = 1000 W.",
+ "quiz": [
+  {
+   "q": "U = 24 V, I = 2 A. P bằng bao nhiêu?",
+   "options": [
+    "48 W",
+    "12 W",
+    "26 W",
+    "22 W"
+   ],
+   "answer": 0,
+   "explain": "P = U × I = 24 × 2 = 48 W."
+  },
+  {
+   "q": "Thanh sưởi 220 V, 1100 W dùng dòng điện bao nhiêu?",
+   "options": [
+    "5 A",
+    "0,2 A",
+    "242 A",
+    "880 A"
+   ],
+   "answer": 0,
+   "explain": "I = P : U = 1100 : 220 = 5 A."
+  },
+  {
+   "q": "Máy 2 kW chạy 3 giờ thì dùng bao nhiêu điện năng?",
+   "options": [
+    "6 kWh",
+    "1,5 kWh",
+    "5 kWh",
+    "6000 kWh"
+   ],
+   "answer": 0,
+   "explain": "Lấy kW nhân với giờ: 2 × 3 = 6 kWh."
+  },
+  {
+   "q": "Cùng một thanh đốt, giảm điện áp còn một nửa thì công suất thế nào?",
+   "options": [
+    "Còn một phần tư",
+    "Còn một nửa",
+    "Không đổi",
+    "Tăng gấp đôi"
+   ],
+   "answer": 0,
+   "explain": "U giảm một nửa làm I cũng giảm một nửa. Nhân lại còn một phần tư."
+  },
+  {
+   "q": "Trên nhãn, số nào là công suất?",
+   "options": [
+    "Số đứng trước chữ W hoặc kW",
+    "Số đứng trước chữ V",
+    "Số đứng trước chữ Hz",
+    "Số đứng trước chữ A"
+   ],
+   "answer": 0,
+   "explain": "V là điện áp, A là dòng điện, Hz là tần số."
+  }
+ ],
+ "symbols": [
+  "dien-tro",
+  "von-ke",
+  "cau-chi"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

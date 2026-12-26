@@ -1,0 +1,496 @@
+{
+ "id": "HP03-02",
+ "title": "Dây pha, trung tính, tiếp địa và màu dây",
+ "minutes": 22,
+ "summary": "Mỗi dây có một nhiệm vụ. Màu giúp đoán, nhưng quy ước màu mỗi nơi mỗi khác nên không được tin màu thay cho đo kiểm.",
+ "keywords": [
+  "màu dây",
+  "PE",
+  "N",
+  "trung tính",
+  "tiếp địa",
+  "vàng xanh",
+  "dây nóng",
+  "dây nguội",
+  "dây mát",
+  "IEC 60445",
+  "TCVN 9207"
+ ],
+ "goals": [
+  "Nói được nhiệm vụ của dây pha, trung tính và tiếp địa.",
+  "Đọc được hai bộ màu dây hay gặp ở Việt Nam.",
+  "Hiểu vì sao **không bao giờ** kết luận dây hết điện chỉ bằng màu."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Áo đồng phục giúp đoán ai là bảo vệ. Nhưng mỗi công ty may một màu áo, và có người mượn áo người khác. Muốn chắc phải xem thẻ. **Màu dây là áo đồng phục. Nhãn dây và bản vẽ là tấm thẻ. Đo kiểm là gọi hỏi tận nơi.**"
+  },
+  "Ba loại dây trong hệ thống điện lưới:",
+  {
+   "type": "table",
+   "head": [
+    "Dây",
+    "Ký hiệu",
+    "Nhiệm vụ"
+   ],
+   "rows": [
+    [
+     "Dây pha (dây nóng)",
+     "L, hoặc L1 L2 L3",
+     "Mang điện áp tới thiết bị. **Chạm vào là nguy hiểm**"
+    ],
+    [
+     "Trung tính (dây nguội)",
+     "N",
+     "Đường về của dòng điện 1 pha. Có dòng điện chạy khi máy chạy"
+    ],
+    [
+     "Tiếp địa bảo vệ",
+     "PE",
+     "Nối vỏ kim loại với đất. Bình thường không có dòng"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "\"Dây nguội\" là tên gọi dễ gây hại. Khi dây trung tính bị đứt ở phía trên, đoạn phía dưới có thể mang đủ **220 V**. Luôn coi dây N là đang có điện."
+  },
+  "Màu dây có nhiều bộ quy ước. Hai bộ hay gặp ở Việt Nam:",
+  {
+   "type": "table",
+   "head": [
+    "Dây",
+    "IEC 60445 (nhiều máy mới)",
+    "TCVN 9207:2012 (kiểu vàng-xanh-đỏ)"
+   ],
+   "rows": [
+    [
+     "Pha",
+     "Nên dùng đen, nâu, xám",
+     "Pha A vàng, pha B xanh lá, pha C đỏ"
+    ],
+    [
+     "Trung tính",
+     "Xanh dương",
+     "Đen (trung tính nối đất) hoặc trắng (trung tính cách ly)"
+    ],
+    [
+     "Tiếp địa",
+     "Vàng sọc xanh lá",
+     "Vàng sọc xanh lá"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "IEC không quy định đen, nâu hay xám là pha số mấy. Muốn biết L1, L2, L3 phải đọc nhãn."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp03-02-cau-tao.svg",
+  "caption": "Cáp 5 lõi cho máy 3 pha, một ví dụ theo màu IEC",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Lõi L1",
+    "desc": "Dây pha. Trong ví dụ này là màu nâu."
+   },
+   {
+    "n": 2,
+    "vi": "Lõi L2",
+    "desc": "Dây pha. Trong ví dụ này là màu đen."
+   },
+   {
+    "n": 3,
+    "vi": "Lõi L3",
+    "desc": "Dây pha. Trong ví dụ này là màu xám."
+   },
+   {
+    "n": 4,
+    "vi": "Lõi N",
+    "desc": "Trung tính, màu xanh dương."
+   },
+   {
+    "n": 5,
+    "vi": "Lõi PE",
+    "desc": "Tiếp địa, vàng sọc xanh lá. Hai màu này đi chung thì **chỉ dành cho tiếp địa**."
+   },
+   {
+    "n": 6,
+    "vi": "Vỏ cáp",
+    "desc": "Bọc chung cả 5 lõi."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Line conductor (L)",
+   "say": "lai cần-đắc-tờ",
+   "vi": "Dây pha"
+  },
+  {
+   "en": "Neutral (N)",
+   "say": "niu-trồ",
+   "vi": "Trung tính"
+  },
+  {
+   "en": "Protective earth (PE)",
+   "say": "prơ-téc-tiv ớt",
+   "vi": "Tiếp địa bảo vệ"
+  },
+  {
+   "en": "Colour code",
+   "say": "câ-lờ câu-đ",
+   "vi": "Quy ước màu"
+  },
+  {
+   "en": "Light blue",
+   "say": "lai blu",
+   "vi": "Xanh dương nhạt"
+  },
+  {
+   "en": "Green-and-yellow",
+   "say": "grin en de-lâu",
+   "vi": "Vàng sọc xanh lá"
+  },
+  {
+   "en": "Wire marker",
+   "say": "oai-ờ mác-cờ",
+   "vi": "Nhãn đánh số dây"
+  }
+ ],
+ "principle": [
+  "**Dây PE cứu người như thế nào?** Khi dây pha bên trong bị tróc và chạm vỏ máy, vỏ máy có điện. Nếu có PE, dòng rất lớn chạy qua PE làm [[kh:cb|áp tô mát]] ngắt ngay, hoặc thiết bị chống giật ngắt. Nếu không có PE, vỏ máy cứ mang điện **chờ người chạm vào**.",
+  "**N và PE khác nhau ở đâu?** N làm việc hằng ngày, có dòng chạy. PE chỉ làm việc khi có sự cố. Vì vậy không được dùng PE làm đường về thay cho N, cũng không được cắt bỏ PE.",
+  "**Bên trong tủ máy còn một bộ màu nữa.** Theo khuyến nghị thường được dẫn từ IEC 60204-1:",
+  {
+   "type": "table",
+   "head": [
+    "Màu",
+    "Thường là mạch gì trong tủ máy"
+   ],
+   "rows": [
+    [
+     "Đen",
+     "Mạch động lực AC hoặc DC"
+    ],
+    [
+     "Đỏ",
+     "Mạch điều khiển AC"
+    ],
+    [
+     "Xanh dương",
+     "Mạch điều khiển DC, ví dụ 24 V"
+    ],
+    [
+     "Cam",
+     "Mạch **vẫn còn điện sau khi tắt công tắc chính**"
+    ],
+    [
+     "Vàng sọc xanh lá",
+     "Tiếp địa bảo vệ"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Thấy dây **màu cam** trong tủ thì phải nghĩ ngay: tắt công tắc chính rồi dây này vẫn có thể có điện, vì nó lấy nguồn từ nơi khác."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp03-02-so-do.svg",
+  "caption": "Cùng một dây đen, hai nhiệm vụ trái ngược",
+  "blocks": [
+   "Theo cột trái, dây đen là **dây pha**. Theo cột phải, dây đen là **trung tính**. Người quen bộ này mà gặp tủ dùng bộ kia sẽ đoán sai.",
+   {
+    "type": "list",
+    "items": [
+     "Dây **xanh lá trơn** ở kiểu cũ có thể là **pha B**, không phải tiếp địa.",
+     "Dây **xanh dương** trong tủ máy có thể là 24 V DC chứ không phải trung tính.",
+     "Máy nhập từ nước khác có thể dùng bộ màu khác nữa."
+    ]
+   }
+  ]
+ },
+ "example": [
+  "Một xưởng mua thêm máy mới. Tủ nguồn của xưởng làm từ lâu: vàng, xanh lá, đỏ, đen. Cáp của máy mới: nâu, đen, xám, xanh dương, vàng-xanh lá.",
+  "Nếu nối \"đen với đen\" thì dây **trung tính** của tủ sẽ vào dây **pha** của máy. Bộ nguồn 220 V trong máy có thể nhận 380 V và cháy.",
+  "Vì vậy thợ điện không nối theo màu. Họ làm theo thứ tự: đọc bản vẽ, đọc nhãn cọc, cắt và khoá nguồn, đo kiểm từng dây, rồi mới nối."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đoán dây ở ba tủ khác nhau",
+   "diagram": "assets/diagrams/hp03-02-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Tủ A: đoán xem",
+     "text": "Nâu, đen, xám, xanh dương, vàng-xanh lá. Bạn đoán dây nào là trung tính?",
+     "on": [
+      "tua"
+     ]
+    },
+    {
+     "title": "Tủ A: xem nhãn",
+     "text": "Theo màu IEC. Ba dây đầu là pha, xanh dương là N, vàng-xanh lá là PE.",
+     "on": [
+      "tua"
+     ],
+     "show": [
+      "show-tua1",
+      "show-tua2",
+      "show-tua3",
+      "show-tua4",
+      "show-tua5"
+     ]
+    },
+    {
+     "title": "Tủ B: đoán xem",
+     "text": "Vàng, xanh lá, đỏ, đen, vàng-xanh lá. Dây đen ở đây là gì?",
+     "on": [
+      "tub"
+     ],
+     "show": [
+      "show-tua1",
+      "show-tua2",
+      "show-tua3",
+      "show-tua4",
+      "show-tua5"
+     ]
+    },
+    {
+     "title": "Tủ B: xem nhãn",
+     "text": "Kiểu vàng-xanh-đỏ. Dây đen là **trung tính**. Xanh lá trơn là pha L2, **không phải** tiếp địa.",
+     "on": [
+      "tub"
+     ],
+     "show": [
+      "show-tua1",
+      "show-tua2",
+      "show-tua3",
+      "show-tua4",
+      "show-tua5",
+      "show-tub1",
+      "show-tub2",
+      "show-tub3",
+      "show-tub4",
+      "show-tub5"
+     ]
+    },
+    {
+     "title": "Cái bẫy màu đen",
+     "text": "Đen ở tủ A là pha, đen ở tủ B là trung tính. Cùng màu, khác việc.",
+     "show": [
+      "show-den",
+      "show-tua1",
+      "show-tua2",
+      "show-tua3",
+      "show-tua4",
+      "show-tua5",
+      "show-tub1",
+      "show-tub2",
+      "show-tub3",
+      "show-tub4",
+      "show-tub5"
+     ]
+    },
+    {
+     "title": "Tủ C: mạch điều khiển",
+     "text": "Ba dây xanh dương ở đây là +24 V, 0 V và tín hiệu I0.0 của PLC. Dây đỏ là mạch điều khiển AC (ĐK).",
+     "on": [
+      "tuc"
+     ],
+     "show": [
+      "show-tua1",
+      "show-tua2",
+      "show-tua3",
+      "show-tua4",
+      "show-tua5",
+      "show-tub1",
+      "show-tub2",
+      "show-tub3",
+      "show-tub4",
+      "show-tub5",
+      "show-tuc1",
+      "show-tuc2",
+      "show-tuc3",
+      "show-tuc4",
+      "show-tuc5"
+     ]
+    },
+    {
+     "title": "Cái bẫy màu xanh dương",
+     "text": "Ở tủ A là trung tính của điện lưới. Ở tủ C là 24 V DC. Chỉ có **nhãn, bản vẽ và đo kiểm** mới cho câu trả lời chắc chắn.",
+     "show": [
+      "show-duong",
+      "show-tua1",
+      "show-tua2",
+      "show-tua3",
+      "show-tua4",
+      "show-tua5",
+      "show-tub1",
+      "show-tub2",
+      "show-tub3",
+      "show-tub4",
+      "show-tub5",
+      "show-tuc1",
+      "show-tuc2",
+      "show-tuc3",
+      "show-tuc4",
+      "show-tuc5"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đoán tủ A rồi kiểm tra",
+    "look": "Hàng TỦ A trong khung mô phỏng.",
+    "choose": "Viết ra giấy: dây nào là pha, N, PE.",
+    "press": "Bấm **Bước tiếp** để hiện nhãn.",
+    "input": "Không cần nhập số.",
+    "expect": "Hiện \"Bước 2/7\", nhãn L1 L2 L3 N PE nằm dưới từng dây.",
+    "ifWrong": "Nhãn chưa hiện thì bạn còn ở bước 1."
+   },
+   {
+    "do": "Đoán tủ B rồi kiểm tra",
+    "look": "Hàng TỦ B.",
+    "choose": "Chú ý dây xanh lá trơn và dây đen.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 4/7\".",
+    "input": "Không cần nhập số.",
+    "expect": "Xanh lá trơn là L2, đen là N.",
+    "ifWrong": "Đoán xanh lá là tiếp địa thì xem lại: tiếp địa phải có **sọc vàng**."
+   },
+   {
+    "do": "Xem hai cái bẫy",
+    "look": "Các vòng tròn đỏ.",
+    "choose": "So sánh bước 5 và bước 7.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 7/7\". Bấm **Lùi** để xem lại.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 5 khoanh hai dây đen. Bước 7 khoanh hai dây xanh dương.",
+    "ifWrong": "Không thấy vòng đỏ thì bạn đang ở bước 6."
+   },
+   {
+    "do": "Viết câu trả lời của bạn",
+    "look": "Tờ giấy.",
+    "choose": "Trả lời: muốn biết chắc một dây là gì, cần những gì?",
+    "press": "Không có nút.",
+    "input": "Viết ba thứ theo thứ tự.",
+    "expect": "Bản vẽ, nhãn dây, và người có thẩm quyền đo kiểm sau khi cắt, khoá nguồn.",
+    "ifWrong": "Viết \"nhìn màu\" thì làm lại từ bước 1."
+   }
+  ]
+ },
+ "expected": [
+  "Nói được hai trường hợp cùng màu mà khác nhiệm vụ.",
+  "Trả lời được: màu để đoán, nhãn và bản vẽ để xác định, đo kiểm để chắc chắn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tưởng dây xanh nào cũng là tiếp địa",
+   "why": "Nhớ lơ mơ chữ \"xanh\".",
+   "fix": "Tiếp địa phải là **hai màu vàng và xanh lá đi chung**. Xanh lá trơn có thể là pha."
+  },
+  {
+   "wrong": "Chạm dây trung tính vì nghĩ nó không có điện",
+   "why": "Nghe gọi là dây nguội.",
+   "fix": "Coi mọi dây là có điện cho tới khi được cắt, khoá và đo kiểm."
+  },
+  {
+   "wrong": "Dùng dây vàng-xanh lá làm dây pha vì hết dây",
+   "why": "Tiện tay.",
+   "fix": "Không bao giờ. Người sau sẽ chạm vào vì tin đó là tiếp địa."
+  }
+ ],
+ "check": [
+  "Che bảng, đọc lại màu trung tính ở cả hai cột.",
+  "Trả lời: tủ có dây cam, công tắc chính đã tắt. Có chạm được không? Đáp án: không, dây cam có thể vẫn còn điện."
+ ],
+ "mnemonic": "**Màu để đoán. Nhãn để biết. Đo mới chắc.**",
+ "remember": "Vàng sọc xanh lá là tiếp địa. Các màu khác phải xem nhãn, bản vẽ và đo kiểm.",
+ "quiz": [
+  {
+   "q": "Dây vàng sọc xanh lá là dây gì?",
+   "options": [
+    "Tiếp địa bảo vệ PE",
+    "Dây pha",
+    "Trung tính",
+    "Dây 24 V"
+   ],
+   "answer": 0,
+   "explain": "Cả hai bộ quy ước trong bài đều dành hai màu đi chung này cho tiếp địa."
+  },
+  {
+   "q": "Mở tủ cũ thấy một dây đen. Kết luận nào đúng?",
+   "options": [
+    "Chưa biết, phải xem nhãn, bản vẽ và đo kiểm",
+    "Chắc chắn là trung tính",
+    "Chắc chắn là dây pha",
+    "Chắc chắn hết điện"
+   ],
+   "answer": 0,
+   "explain": "Đen là pha theo IEC nhưng là trung tính theo kiểu vàng-xanh-đỏ."
+  },
+  {
+   "q": "Vì sao dây trung tính vẫn nguy hiểm?",
+   "options": [
+    "Khi bị đứt phía trên, nó có thể mang đủ 220 V",
+    "Vì nó luôn có 380 V",
+    "Vì nó nối với PLC",
+    "Vì nó màu đen"
+   ],
+   "answer": 0,
+   "explain": "Luôn coi N là có điện cho tới khi đo kiểm xong."
+  },
+  {
+   "q": "Dây PE làm việc khi nào?",
+   "options": [
+    "Khi có rò điện hoặc chạm vỏ",
+    "Mỗi khi máy chạy",
+    "Khi máy tắt",
+    "Khi trời mưa"
+   ],
+   "answer": 0,
+   "explain": "Bình thường PE không có dòng. Có sự cố, nó dẫn dòng lớn để thiết bị bảo vệ ngắt điện."
+  },
+  {
+   "q": "Trong tủ máy, dây màu cam thường nhắc điều gì?",
+   "options": [
+    "Có thể còn điện dù đã tắt công tắc chính",
+    "Dây dự phòng, không có điện",
+    "Dây tiếp địa",
+    "Dây ăng-ten"
+   ],
+   "answer": 0,
+   "explain": "Mạch này lấy nguồn từ nơi khác nên không bị công tắc chính cắt."
+  }
+ ],
+ "symbols": [
+  "pe",
+  "noi-dat",
+  "noi-vo",
+  "w-dien"
+ ],
+ "sources": [
+  {
+   "title": "IEC 60445:2021, phần xem trước (màu dây pha, trung tính, tiếp địa)",
+   "url": "https://cdn.standards.iteh.ai/samples/104151/3ed43237dea640b3bde4c5343880117d/IEC-60445-2021.pdf"
+  },
+  {
+   "title": "TCVN 9207:2012, mục 4.2 (nhận biết dây theo màu) và mục 4.3 (tiết diện nhỏ nhất)",
+   "url": "https://thuvienphapluat.vn/TCVN/Dien-dien-tu/TCVN-9207-2012-Dat-duong-dan-dien-trong-nha-o-va-cong-trinh-cong-cong-907332.aspx?tab=2"
+  },
+  {
+   "title": "Tóm tắt màu dây trong tủ máy theo IEC 60204-1 (bài kỹ thuật, không phải bản gốc tiêu chuẩn)",
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/iec-60204-1-wire-color-codes-for-industrial-automation-panels"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

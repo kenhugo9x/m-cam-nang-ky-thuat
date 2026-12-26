@@ -1,0 +1,401 @@
+{
+ "id": "HP03-03",
+ "title": "Nguồn cấp và bộ nguồn chuyển đổi",
+ "minutes": 20,
+ "summary": "Điện đi từ trạm biến áp qua các tủ tới máy, rồi bộ nguồn xung đổi 220 V AC thành 24 V DC.",
+ "keywords": [
+  "nguồn xung",
+  "SMPS",
+  "bộ nguồn tổ ong",
+  "chỉnh lưu",
+  "trạm biến áp",
+  "tủ phân phối",
+  "hiệu suất",
+  "switching"
+ ],
+ "goals": [
+  "Kể được đường đi của điện từ trạm biến áp tới máy.",
+  "Hiểu 5 công đoạn bên trong một bộ nguồn chuyển đổi.",
+  "Đọc được nhãn INPUT và OUTPUT của bộ nguồn."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Nước từ nhà máy nước đi qua ống lớn ngoài đường, ống vừa vào khu phố, ống nhỏ vào nhà, cuối cùng tới bình lọc trên bếp. Điện cũng đi từ to tới nhỏ như vậy. **Bộ nguồn 24 V chính là cái bình lọc cuối cùng.**"
+  },
+  "**Nguồn cấp** (Power source) là nơi đưa điện tới cho máy. Trong nhà máy, điện đi theo thứ tự:",
+  {
+   "type": "diagram",
+   "src": "assets/diagrams/hp03-03-nguon-cap.svg",
+   "caption": "Đường đi của điện từ trạm tới mạch 24 V (ví dụ thường gặp)"
+  },
+  "Mỗi tủ có thiết bị đóng cắt riêng. Nhờ vậy hỏng một máy thì chỉ cắt máy đó, cả xưởng vẫn chạy.",
+  "**Bộ nguồn chuyển đổi** (Switched-Mode Power Supply, viết tắt **SMPS**), còn gọi là **nguồn xung**, đổi 220 V AC thành 24 V DC. Gọi là \"xung\" vì bên trong nó đóng cắt điện hàng chục nghìn lần mỗi giây.",
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Nguồn biến áp kiểu cũ",
+    "Nguồn xung"
+   ],
+   "rows": [
+    [
+     "Kích thước",
+     "To, nặng",
+     "Nhỏ, nhẹ"
+    ],
+    [
+     "Nóng",
+     "Nhiều hơn",
+     "Ít hơn"
+    ],
+    [
+     "Điện áp ra",
+     "Dễ thay đổi theo điện lưới nếu không có mạch ổn áp",
+     "Ổn định"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Bên trong nguồn xung có tụ điện tích khoảng **310 V DC**, còn giữ điện một lúc **sau khi đã rút dây**. Không bao giờ mở vỏ bộ nguồn."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp03-03-cau-tao.svg",
+  "caption": "Các bộ phận bên trong bộ nguồn xung",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cọc vào",
+    "desc": "Nơi nhận L, N và tiếp địa."
+   },
+   {
+    "n": 2,
+    "vi": "Cầu chì",
+    "desc": "Đứt khi bên trong bị chập."
+   },
+   {
+    "n": 3,
+    "vi": "Tụ điện lớn",
+    "desc": "Chứa điện áp khoảng 310 V DC. **Nguy hiểm cả khi đã tắt.**"
+   },
+   {
+    "n": 4,
+    "vi": "Cầu chỉnh lưu",
+    "desc": "Đổi AC thành DC."
+   },
+   {
+    "n": 5,
+    "vi": "Khối đóng cắt và tản nhiệt",
+    "desc": "Linh kiện đóng cắt rất nhanh, gắn vào lá nhôm cho mát."
+   },
+   {
+    "n": 6,
+    "vi": "Biến áp nhỏ",
+    "desc": "Hạ điện áp và cách ly phía 220 V với phía 24 V."
+   },
+   {
+    "n": 7,
+    "vi": "Tụ lọc đầu ra",
+    "desc": "Làm phẳng điện áp 24 V."
+   },
+   {
+    "n": 8,
+    "vi": "Mạch hồi tiếp",
+    "desc": "Theo dõi điện áp ra để chỉnh lại."
+   },
+   {
+    "n": 9,
+    "vi": "Núm V ADJ",
+    "desc": "Chỉnh nhẹ điện áp ra. Người mới không vặn."
+   },
+   {
+    "n": 10,
+    "vi": "Cọc ra",
+    "desc": "Nơi lấy +24 V và 0 V."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Switched-mode power supply",
+   "say": "xuýt-ch mâu-đ pao-ờ xập-plai",
+   "vi": "Bộ nguồn chuyển đổi, nguồn xung"
+  },
+  {
+   "en": "Rectifier",
+   "say": "réc-ti-phai-ờ",
+   "vi": "Bộ chỉnh lưu"
+  },
+  {
+   "en": "Capacitor",
+   "say": "cờ-pa-xi-tờ",
+   "vi": "Tụ điện"
+  },
+  {
+   "en": "Transformer",
+   "say": "tran-pho-mờ",
+   "vi": "Máy biến áp"
+  },
+  {
+   "en": "Isolation",
+   "say": "ai-xờ-lây-sần",
+   "vi": "Cách ly"
+  },
+  {
+   "en": "Distribution board",
+   "say": "đít-tri-biu-sần bo-đ",
+   "vi": "Tủ phân phối"
+  },
+  {
+   "en": "Efficiency",
+   "say": "i-phi-sần-xi",
+   "vi": "Hiệu suất"
+  }
+ ],
+ "principle": [
+  "Vì sao phải đóng cắt nhanh? Biến áp chạy ở 50 Hz phải to mới tải được nhiều điện. Chạy ở tần số hàng chục nghìn héc thì **biến áp nhỏ xíu cũng đủ**. Đó là lý do nguồn xung nhẹ.",
+  "Bộ nguồn không đổi được hết điện vào thành điện ra. Phần mất đi thành **nhiệt**. **Hiệu suất** cho biết phần dùng được:",
+  {
+   "type": "formula",
+   "formula": "P vào = P ra : hiệu suất",
+   "where": [
+    "**P vào** là công suất lấy từ điện lưới, tính bằng oát.",
+    "**P ra** là công suất cấp cho 24 V.",
+    "**Hiệu suất** đổi ra số thập phân: 84 % = 84 : 100 = 0,84."
+   ],
+   "calc": "Ví dụ bộ nguồn 24 V 10 A: P ra = 24 × 10 = 240 W. P vào = 240 : 0,84 = khoảng 286 W. Phần nóng = 286 − 240 = 46 W."
+  },
+  "Vì vậy bộ nguồn cần chỗ thoáng. Bụi bám kín khe gió làm nó nóng và mau hỏng.",
+  {
+   "type": "note",
+   "text": "**Tự bảo vệ:** khi quá tải hoặc chập, nhiều bộ nguồn tự giảm điện áp ra hoặc tắt rồi thử lại. Hết chập thì nó chạy lại. Nên DC OK tắt chưa chắc là bộ nguồn hỏng."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp03-03-so-do.svg",
+  "caption": "Năm công đoạn đổi điện, và đường hồi tiếp",
+  "blocks": [
+   "Bên trái là công đoạn, bên phải là hình dạng điện áp sau công đoạn đó. Nhìn từ trên xuống: lượn sóng, phẳng ở mức cao, răng cưa vuông, thấp xuống, rồi phẳng ở 24 V.",
+   "Trên bản vẽ tủ điện, cả bộ nguồn chỉ vẽ bằng một ô vuông: [[kh:chinh-luu|ký hiệu bộ nguồn AC sang DC]]."
+  ]
+ },
+ "example": [
+  "Nhãn một bộ nguồn 24 V ghi:",
+  {
+   "type": "table",
+   "head": [
+    "Dòng trên nhãn",
+    "Nghĩa"
+   ],
+   "rows": [
+    [
+     "INPUT: 100-240V~ 50/60Hz",
+     "Cắm được điện AC từ 100 tới 240 V, cả 50 Hz lẫn 60 Hz"
+    ],
+    [
+     "OUTPUT: 24V ⎓ 10A",
+     "Ra 24 V DC, tối đa 10 A"
+    ],
+    [
+     "240W",
+     "Công suất ra tối đa: 24 × 10"
+    ]
+   ]
+  },
+  "Một số bộ nguồn đời cũ chỉ ghi **115/230V** và có công tắc gạt chọn điện áp. Gạt sang 115 mà cắm 220 V thì hỏng ngay. Khi thay bộ nguồn, kỹ thuật viên kiểm tra công tắc này **trước** khi cấp điện."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: từ 220 V AC thành 24 V DC",
+   "diagram": "assets/diagrams/hp03-03-so-do.svg",
+   "steps": [
+    {
+     "title": "Lọc và cầu chì",
+     "text": "220 V AC đi vào. Cầu chì canh chừng chập, bộ lọc chặn nhiễu.",
+     "on": [
+      "b1"
+     ]
+    },
+    {
+     "title": "Chỉnh lưu",
+     "text": "AC thành DC. Tụ điện lớn giữ ở mức khoảng 310 V. Đây là chỗ nguy hiểm nhất.",
+     "on": [
+      "b2"
+     ]
+    },
+    {
+     "title": "Đóng cắt nhanh",
+     "text": "Điện 310 V bị băm thành xung, hàng chục nghìn lần mỗi giây.",
+     "on": [
+      "b3"
+     ]
+    },
+    {
+     "title": "Biến áp nhỏ",
+     "text": "Xung cao áp thành xung thấp áp. Hai phía **không nối điện trực tiếp** với nhau.",
+     "on": [
+      "b4"
+     ]
+    },
+    {
+     "title": "Nắn và lọc ra",
+     "text": "Xung thấp được nắn lại và làm phẳng thành 24 V DC.",
+     "on": [
+      "b5"
+     ]
+    },
+    {
+     "title": "Hồi tiếp",
+     "text": "Đo điện áp ra. Thấp hơn 24 V thì báo khối 3 đóng lâu hơn, cao hơn thì đóng ngắn lại.",
+     "on": [
+      "b6",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đi qua 5 công đoạn",
+    "look": "Ô bên trái và hình sóng bên phải.",
+    "choose": "Chọn khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** từng lần tới \"Bước 5/6\".",
+    "input": "Không cần nhập số.",
+    "expect": "Ô đang làm việc có màu vàng. Hình sóng cuối cùng là đường phẳng 24 V DC.",
+    "ifWrong": "Chưa thấy hình thì chờ vài giây cho hình tải xong."
+   },
+   {
+    "do": "Tìm chỗ nguy hiểm nhất",
+    "look": "Hình sóng của khối 2.",
+    "choose": "Dừng ở bước 2.",
+    "press": "Bấm **Lùi** tới \"Bước 2/6\".",
+    "input": "Không cần nhập số.",
+    "expect": "Thấy chữ \"khoảng 310 V DC\".",
+    "ifWrong": "Thấy 24 V là bạn đang ở bước 5."
+   },
+   {
+    "do": "Tính công suất lấy từ lưới",
+    "look": "Đề bài: nguồn 24 V 5 A, hiệu suất 88 %.",
+    "choose": "Tính P ra trước, rồi chia cho hiệu suất.",
+    "press": "Bấm 24 × 5 =, rồi ÷ 0,88 =",
+    "input": "24; 5; 0,88.",
+    "expect": "P ra 120 W. P vào khoảng 136 W.",
+    "ifWrong": "Ra 105,6 là bạn đã nhân thay vì chia. Điện vào phải **lớn hơn** điện ra."
+   },
+   {
+    "do": "Đọc nhãn sạc laptop hoặc điện thoại",
+    "look": "Nhãn cục sạc **đã rút khỏi ổ điện**.",
+    "choose": "Tìm dòng INPUT và OUTPUT.",
+    "press": "Không có nút. Không tháo vỏ.",
+    "input": "Ghi lại vôn và ampe của cả hai dòng.",
+    "expect": "Đây cũng là một bộ nguồn xung: INPUT là AC, OUTPUT là DC.",
+    "ifWrong": "Có nhiều dòng OUTPUT nghĩa là sạc tự chọn được nhiều mức điện áp."
+   }
+  ]
+ },
+ "expected": [
+  "Kể lại được 5 công đoạn theo thứ tự.",
+  "Tính ra P vào khoảng 136 W."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Rút điện rồi mở vỏ bộ nguồn ra xem",
+   "why": "Nghĩ rút điện là hết điện.",
+   "fix": "Tụ còn giữ khoảng 310 V. Không mở. Hỏng thì thay cả bộ."
+  },
+  {
+   "wrong": "Thay nguồn 10 A bằng nguồn 5 A vì cùng 24 V",
+   "why": "Chỉ nhìn số vôn.",
+   "fix": "Số vôn phải **bằng**, số ampe phải **bằng hoặc lớn hơn**."
+  },
+  {
+   "wrong": "Xếp bộ nguồn sát nhau, bít khe gió",
+   "why": "Muốn gọn tủ.",
+   "fix": "Giữ khoảng trống đúng như tài liệu của hãng yêu cầu."
+  }
+ ],
+ "check": [
+  "Che hình, đọc lại: lọc, chỉnh lưu, đóng cắt, biến áp, nắn và lọc.",
+  "Trả lời: thay nguồn 24 V 5 A bằng 24 V 10 A được không? Đáp án: về điện thì được, thiết bị chỉ lấy đúng dòng nó cần. Vẫn phải xem kích thước, cầu chì và cỡ dây."
+ ],
+ "mnemonic": "**Lọc – Nắn – Băm – Hạ – Nắn lại.** Năm việc của nguồn xung.",
+ "remember": "Nguồn xung đổi 220 V AC thành 24 V DC. Bên trong có 310 V, không mở vỏ.",
+ "quiz": [
+  {
+   "q": "Trong nguồn xung, việc nào làm trước?",
+   "options": [
+    "Chỉnh lưu AC thành DC",
+    "Hạ áp bằng biến áp nhỏ",
+    "Lọc phẳng 24 V",
+    "Hồi tiếp"
+   ],
+   "answer": 0,
+   "explain": "Phải có DC trước rồi mới đóng cắt thành xung và hạ áp."
+  },
+  {
+   "q": "Vì sao không được mở vỏ bộ nguồn dù đã rút điện?",
+   "options": [
+    "Tụ bên trong còn giữ điện áp cao",
+    "Vì mất đẹp",
+    "Vì ốc quá nhỏ",
+    "Vì 24 V rất nguy hiểm"
+   ],
+   "answer": 0,
+   "explain": "Tụ có thể còn khoảng 310 V DC."
+  },
+  {
+   "q": "Nguồn ghi OUTPUT 24V 5A. Công suất ra tối đa là bao nhiêu?",
+   "options": [
+    "120 W",
+    "29 W",
+    "4,8 W",
+    "240 W"
+   ],
+   "answer": 0,
+   "explain": "P = U × I = 24 × 5 = 120 W."
+  },
+  {
+   "q": "Thay bộ nguồn 24 V 5 A bị hỏng, chọn cái nào?",
+   "options": [
+    "24 V DC, 5 A hoặc lớn hơn",
+    "12 V DC, 10 A",
+    "24 V AC, 5 A",
+    "48 V DC, 5 A"
+   ],
+   "answer": 0,
+   "explain": "Vôn và loại điện phải đúng. Ampe bằng hoặc lớn hơn."
+  },
+  {
+   "q": "Điện thường đi tới máy theo thứ tự nào?",
+   "options": [
+    "Trạm biến áp, tủ tổng, tủ phân phối, tủ máy",
+    "Tủ máy, trạm biến áp, tủ tổng, tủ phân phối",
+    "Bộ nguồn 24 V, tủ tổng, trạm biến áp",
+    "Tủ phân phối, tủ máy, trạm biến áp, tủ tổng"
+   ],
+   "answer": 0,
+   "explain": "Từ lớn tới nhỏ, giống đường ống nước."
+  }
+ ],
+ "symbols": [
+  "chinh-luu",
+  "bien-ap",
+  "tu-hoa",
+  "cau-chi"
+ ],
+ "sources": [
+  {
+   "title": "MEAN WELL EDR-240, bảng thông số bộ nguồn 24 V",
+   "url": "https://www.meanwell.com/Upload/PDF/EDR-240/EDR-240-SPEC.PDF"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

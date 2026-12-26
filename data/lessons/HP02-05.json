@@ -1,0 +1,356 @@
+{
+ "id": "HP02-05",
+ "title": "Điện một chiều DC và điện xoay chiều AC",
+ "minutes": 18,
+ "summary": "DC chạy một hướng, có cực dương và cực âm. AC đổi hướng liên tục, lặp lại 50 vòng mỗi giây.",
+ "keywords": [
+  "AC",
+  "DC",
+  "tần số",
+  "hertz",
+  "Hz",
+  "50Hz",
+  "chỉnh lưu",
+  "VAC",
+  "VDC"
+ ],
+ "goals": [
+  "Phân biệt điện DC và AC bằng lời và bằng hình.",
+  "Hiểu số 50 Hz trên nhãn nghĩa là gì.",
+  "Nhận ra ký hiệu DC, AC để không cắm nhầm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "**DC** giống dòng sông, nước luôn chảy một hướng. **AC** giống cưa gỗ bằng tay, lưỡi cưa kéo ra rồi đẩy vào liên tục. Lưỡi cưa không đi đâu xa, nhưng gỗ vẫn đứt, tức là vẫn làm được việc."
+  },
+  "**Điện một chiều** (Direct Current, viết tắt **DC**): dòng điện luôn chạy một hướng, từ cực dương (+) qua thiết bị rồi về cực âm (–). Pin, ắc quy, bộ nguồn 24 V cho ra điện DC.",
+  "**Điện xoay chiều** (Alternating Current, viết tắt **AC**): dòng điện đổi hướng liên tục. Ổ điện trong nhà và điện trong xưởng là điện AC.",
+  "**Tần số** (Frequency) là số vòng lặp trong một giây. Đơn vị là **héc**, viết là **Hz**. Điện lưới Việt Nam là **50 Hz**, nghĩa là mỗi giây lặp lại 50 lần.",
+  {
+   "type": "formula",
+   "formula": "T = 1 : f",
+   "where": [
+    "**T** là thời gian của một vòng, gọi là chu kỳ, tính bằng giây (s).",
+    "**f** là tần số, tính bằng héc (Hz)."
+   ],
+   "calc": "Ví dụ: f = 50 Hz. T = 1 : 50 = 0,02 giây. Nhân 1000 để đổi sang mili giây: 0,02 × 1000 = 20 ms."
+  },
+  {
+   "type": "table",
+   "head": [
+    "",
+    "DC",
+    "AC"
+   ],
+   "rows": [
+    [
+     "Chữ trên nhãn",
+     "DC, VDC, dấu ⎓",
+     "AC, VAC, dấu ~"
+    ],
+    [
+     "Có cực + và –",
+     "Có, cắm ngược có thể hỏng",
+     "Không, có dây pha và dây trung tính"
+    ],
+    [
+     "Nơi gặp",
+     "PLC, cảm biến, van 24 V",
+     "Ổ điện, động cơ, máy nén khí"
+    ]
+   ]
+  },
+  {
+   "type": "warn",
+   "text": "Cả hai loại đều nguy hiểm khi điện áp cao. Không có chuyện \"DC thì an toàn\". Bên trong biến tần và bộ nguồn có điện DC hàng trăm vôn, còn giữ lại một lúc sau khi tắt máy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-05-cau-tao.svg",
+  "caption": "Điện áp thay đổi theo thời gian: DC ở trên, AC ở dưới",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Đường điện DC",
+    "desc": "Nằm ngang, lúc nào cũng 24 V. Không đổi hướng."
+   },
+   {
+    "n": 2,
+    "vi": "Đỉnh dương",
+    "desc": "Lúc AC đẩy mạnh nhất theo một hướng, khoảng +311 V."
+   },
+   {
+    "n": 3,
+    "vi": "Đỉnh âm",
+    "desc": "Lúc AC đẩy mạnh nhất theo hướng ngược lại, khoảng −311 V."
+   },
+   {
+    "n": 4,
+    "vi": "Điểm 0",
+    "desc": "Lúc AC đang đổi hướng, điện áp bằng 0 trong chớp mắt."
+   },
+   {
+    "n": 5,
+    "vi": "Một chu kỳ",
+    "desc": "Một vòng lặp đầy đủ, dài 20 ms."
+   },
+   {
+    "n": 6,
+    "vi": "Mức 220 V",
+    "desc": "Giá trị hiệu dụng, là con số ghi trên nhãn."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Direct current (DC)",
+   "say": "đi-réc cơ-rần",
+   "vi": "Điện một chiều"
+  },
+  {
+   "en": "Alternating current (AC)",
+   "say": "on-tơ-nây-tinh cơ-rần",
+   "vi": "Điện xoay chiều"
+  },
+  {
+   "en": "Frequency",
+   "say": "phri-quần-xi",
+   "vi": "Tần số"
+  },
+  {
+   "en": "Hertz (Hz)",
+   "say": "hớt",
+   "vi": "Héc, đơn vị tần số"
+  },
+  {
+   "en": "Polarity",
+   "say": "pô-la-ri-ti",
+   "vi": "Cực tính, chiều + và –"
+  },
+  {
+   "en": "Rectifier",
+   "say": "réc-ti-phai-ờ",
+   "vi": "Bộ chỉnh lưu, đổi AC thành DC"
+  }
+ ],
+ "principle": [
+  "Vì sao trên hình đỉnh là 311 V mà nhãn ghi 220 V? Vì AC lúc mạnh lúc yếu. Người ta chọn một con số \"ngang sức\" với điện DC, gọi là **giá trị hiệu dụng**. Điện AC 220 V làm nóng thanh đốt bằng đúng điện DC 220 V.",
+  {
+   "type": "formula",
+   "formula": "U đỉnh = U hiệu dụng × 1,41",
+   "where": [
+    "**U đỉnh** là điện áp lúc cao nhất.",
+    "**U hiệu dụng** là số ghi trên nhãn.",
+    "**1,41** là hệ số của dạng sóng này, lấy gần đúng."
+   ],
+   "calc": "Ví dụ: 220 × 1,41 = 310 V. Tính chính xác hơn thì ra 311 V."
+  },
+  "Vì sao phải có cả hai loại?",
+  {
+   "type": "list",
+   "items": [
+    "**AC** dễ tăng, giảm điện áp bằng [[kh:bien-ap|máy biến áp]] nên hợp để truyền đi xa và chạy động cơ lớn.",
+    "**DC** ổn định, không có lúc về 0, nên hợp với mạch điện tử như PLC và cảm biến."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Mỗi giây AC lặp lại 50 vòng, mỗi vòng đổi hướng 2 lần. Vậy mỗi giây dòng điện đổi hướng 50 × 2 = 100 lần."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-05-so-do.svg",
+  "caption": "Điện AC từ lưới được đổi thành DC cho mạch điều khiển",
+  "blocks": [
+   "Ô ở giữa là [[kh:chinh-luu|ký hiệu bộ chỉnh lưu]]: góc trên có dấu lượn sóng là AC đi vào, góc dưới có vạch thẳng là DC đi ra.",
+   "Trên bản vẽ, [[kh:ac|dấu lượn sóng]] chỉ AC, [[kh:dc|vạch thẳng kèm vạch đứt]] chỉ DC."
+  ]
+ },
+ "example": [
+  "Trong kho có hai van điện từ nhìn giống hệt nhau. Một cái ghi **24V DC**, một cái ghi **24V AC**. Lắp nhầm cái AC vào mạch DC có thể làm cuộn dây quá nóng và cháy, vì với điện DC cuộn dây đó cản dòng ít hơn nhiều.",
+  "Kỹ thuật viên luôn đọc đủ ba thứ trước khi thay: **số vôn**, **chữ AC hay DC**, **số Hz** nếu là AC."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một vòng của điện 50 Hz",
+   "diagram": "assets/diagrams/hp02-05-mo-phong.svg",
+   "steps": [
+    {
+     "title": "0 ms: chưa có dòng",
+     "text": "Điện áp đang bằng 0. Đèn không nhận được dòng điện trong chớp mắt này.",
+     "show": [
+      "show-d1",
+      "show-khong"
+     ]
+    },
+    {
+     "title": "5 ms: đỉnh dương",
+     "text": "Điện áp cao nhất. Dòng chạy mạnh theo chiều mũi tên đỏ.",
+     "on": [
+      "tai"
+     ],
+     "show": [
+      "show-d2",
+      "show-phai"
+     ]
+    },
+    {
+     "title": "10 ms: về 0",
+     "text": "Dòng điện yếu dần rồi về 0 để chuẩn bị đổi hướng.",
+     "show": [
+      "show-d3",
+      "show-khong"
+     ]
+    },
+    {
+     "title": "15 ms: đỉnh âm",
+     "text": "Dòng chạy mạnh theo chiều **ngược lại**. Đèn vẫn sáng vì dòng chạy chiều nào cũng làm nóng dây tóc.",
+     "on": [
+      "tai"
+     ],
+     "show": [
+      "show-d4",
+      "show-trai"
+     ]
+    },
+    {
+     "title": "20 ms: hết một vòng",
+     "text": "Về 0 và lặp lại từ đầu. Mỗi giây có 50 vòng như vậy.",
+     "show": [
+      "show-d5",
+      "show-khong"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đi tới đỉnh dương",
+    "look": "Chấm vàng trên đường lượn sóng.",
+    "choose": "Chọn khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Hiện \"Bước 2/5\", chấm vàng ở đỉnh, mũi tên màu đỏ, ô Đèn sáng vàng.",
+    "ifWrong": "Chưa thấy hình thì chờ vài giây cho hình tải xong."
+   },
+   {
+    "do": "Tìm lúc dòng điện đổi chiều",
+    "look": "Mũi tên trên hai dây giữa nguồn và đèn.",
+    "choose": "So sánh bước 2 với bước 4.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 4/5\". Bấm **Lùi** để xem lại.",
+    "input": "Không cần nhập số.",
+    "expect": "Ở bước 4, mũi tên màu xanh và chỉ ngược lại so với bước 2.",
+    "ifWrong": "Không thấy mũi tên thì bạn đang ở bước 1, 3 hoặc 5, lúc dòng bằng 0."
+   },
+   {
+    "do": "Tính thời gian một vòng",
+    "look": "Các số 0, 5, 10, 15, 20 dưới đường lượn sóng.",
+    "choose": "Lấy 1 giây chia cho 50 vòng.",
+    "press": "Bấm máy tính 1 ÷ 50 =, rồi × 1000 =",
+    "input": "1, 50, 1000.",
+    "expect": "20 ms, đúng với số cuối cùng trên hình.",
+    "ifWrong": "Ra 50 là bạn quên phép chia đầu tiên."
+   },
+   {
+    "do": "Đọc chữ AC và DC trên cục sạc",
+    "look": "Nhãn cục sạc điện thoại đã rút khỏi ổ điện.",
+    "choose": "Tìm dòng INPUT và dòng OUTPUT.",
+    "press": "Không có nút. Không tháo sạc.",
+    "input": "Ghi lại hai dòng đó.",
+    "expect": "INPUT có dấu ~ hoặc chữ AC. OUTPUT có dấu ⎓ hoặc chữ DC.",
+    "ifWrong": "Chữ quá nhỏ thì chụp ảnh rồi phóng to."
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ được trên mô phỏng lúc nào dòng điện đổi chiều.",
+  "Giải thích được 50 Hz là 50 vòng mỗi giây, mỗi vòng 20 ms."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ AC về 0 thì đèn phải nhấp nháy thấy được",
+   "why": "Quên rằng nó xảy ra quá nhanh.",
+   "fix": "Mỗi giây có 100 lần về 0, dây tóc chưa kịp nguội nên mắt gần như không thấy."
+  },
+  {
+   "wrong": "Lắp thiết bị AC vào mạch DC vì cùng số vôn",
+   "why": "Chỉ nhìn con số 24.",
+   "fix": "Đọc cả chữ AC hoặc DC. Khác chữ thì không thay cho nhau."
+  }
+ ],
+ "check": [
+  "Che hình, tự vẽ lại đường DC và đường AC trên giấy.",
+  "Trả lời: điện 60 Hz thì mỗi vòng dài hơn hay ngắn hơn 20 ms? Đáp án: ngắn hơn, 1 : 60 = 0,0167 giây, tức khoảng 16,7 ms."
+ ],
+ "mnemonic": "**DC đi thẳng, AC đi về.** Vạch thẳng là DC, lượn sóng là AC.",
+ "remember": "DC chạy một chiều, có + và –. AC đổi chiều liên tục, 50 Hz là 50 vòng mỗi giây.",
+ "quiz": [
+  {
+   "q": "PLC và cảm biến trong máy thường dùng loại điện nào?",
+   "options": [
+    "24 V DC",
+    "220 V DC",
+    "380 V AC",
+    "1,5 V AC"
+   ],
+   "answer": 0,
+   "explain": "Mạch điều khiển thường dùng 24 V một chiều."
+  },
+  {
+   "q": "50 Hz nghĩa là gì?",
+   "options": [
+    "Mỗi giây lặp lại 50 vòng",
+    "Điện áp là 50 V",
+    "Dòng điện là 50 A",
+    "Mỗi vòng dài 50 giây"
+   ],
+   "answer": 0,
+   "explain": "Hz là số vòng lặp trong một giây."
+  },
+  {
+   "q": "Dấu ~ trên nhãn cho biết điều gì?",
+   "options": [
+    "Điện xoay chiều AC",
+    "Điện một chiều DC",
+    "Có nối đất",
+    "Chống nước"
+   ],
+   "answer": 0,
+   "explain": "Dấu lượn sóng là AC. Vạch thẳng là DC."
+  },
+  {
+   "q": "Với điện 50 Hz, một chu kỳ dài bao lâu?",
+   "options": [
+    "20 ms",
+    "50 ms",
+    "2 ms",
+    "100 ms"
+   ],
+   "answer": 0,
+   "explain": "1 : 50 = 0,02 giây, tức 20 ms."
+  },
+  {
+   "q": "Van cũ ghi 24V DC. Trong kho chỉ có van 24V AC. Nên làm gì?",
+   "options": [
+    "Không lắp, tìm đúng loại 24V DC",
+    "Lắp luôn vì cùng 24 V",
+    "Lắp ngược dây lại",
+    "Tăng điện áp lên"
+   ],
+   "answer": 0,
+   "explain": "Khác loại điện có thể làm cuộn dây cháy. Phải thay đúng loại."
+  }
+ ],
+ "symbols": [
+  "ac",
+  "dc",
+  "chinh-luu",
+  "bien-ap"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

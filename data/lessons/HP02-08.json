@@ -1,0 +1,408 @@
+{
+ "id": "HP02-08",
+ "title": "Cách đọc thông số điện trên nhãn máy",
+ "minutes": 20,
+ "summary": "Nhãn máy cho biết cần cấp điện gì, máy dùng bao nhiêu ampe và chịu được nước, bụi tới đâu.",
+ "keywords": [
+  "nhãn máy",
+  "nameplate",
+  "kW",
+  "cos phi",
+  "IP55",
+  "Δ/Y",
+  "sao tam giác",
+  "rpm",
+  "thông số",
+  "hiệu suất"
+ ],
+ "goals": [
+  "Đọc được từng dòng trên nhãn động cơ 3 pha.",
+  "Biết số nào phải so với nguồn điện trước khi thay thiết bị.",
+  "Tính kiểm tra được dòng điện từ số kW."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Mặt sau quần áo có mác: cỡ, chất vải, giặt nước mấy độ. Không đọc mác mà giặt bừa thì hỏng áo. **Nhãn máy** (Nameplate) cũng là cái mác đó, chỉ khác là đọc sai có thể cháy máy."
+  },
+  "Nhãn nào cũng trả lời ba câu hỏi:",
+  {
+   "type": "list",
+   "items": [
+    "**Cần cấp gì?** Số vôn, AC hay DC, mấy pha, bao nhiêu Hz.",
+    "**Dùng bao nhiêu?** Số ampe, số kW.",
+    "**Chịu được gì?** Cấp bảo vệ IP, cấp chịu nhiệt."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chữ trên nhãn",
+    "Nghĩa"
+   ],
+   "rows": [
+    [
+     "1~ hoặc 1PH",
+     "Điện 1 pha"
+    ],
+    [
+     "3~ hoặc 3PH",
+     "Điện 3 pha"
+    ],
+    [
+     "V",
+     "Điện áp phải cấp"
+    ],
+    [
+     "A",
+     "Dòng điện khi chạy đầy tải"
+    ],
+    [
+     "kW",
+     "Công suất"
+    ],
+    [
+     "Hz",
+     "Tần số"
+    ],
+    [
+     "cos φ",
+     "Hệ số công suất, đọc là cô-sin phi"
+    ],
+    [
+     "r/min, rpm",
+     "Số vòng quay mỗi phút"
+    ],
+    [
+     "IP",
+     "Mức chống bụi và nước"
+    ]
+   ]
+  },
+  "**cos φ** luôn nhỏ hơn hoặc bằng 1. Động cơ mượn thêm một phần dòng điện để tạo từ trường, phần đó không biến thành sức kéo. cos φ cho biết bao nhiêu phần dòng điện là có ích. Càng gần 1 càng tốt.",
+  {
+   "type": "warn",
+   "text": "Chỉ đọc nhãn khi máy đã dừng hẳn và ở chỗ không phải thò tay vào vùng chuyển động. Nhãn nằm khuất thì chụp ảnh từ xa rồi phóng to, hoặc hỏi tài liệu máy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-08-cau-tao.svg",
+  "caption": "Nhãn mẫu của một động cơ 3 pha",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "1,5 kW",
+    "desc": "Công suất cơ ở đầu trục, là phần sức kéo dùng được."
+   },
+   {
+    "n": 2,
+    "vi": "Δ/Y 220/380 V",
+    "desc": "Hai cách nối cuộn dây. Lưới 380 V thì nối kiểu Y (sao). Lưới 3 pha 220 V thì nối kiểu Δ (tam giác)."
+   },
+   {
+    "n": 3,
+    "vi": "5,8/3,4 A",
+    "desc": "Dòng điện tương ứng. Ở 380 V là 3,4 A, số đứng sau đi với số đứng sau."
+   },
+   {
+    "n": 4,
+    "vi": "1440 r/min",
+    "desc": "Tốc độ trục khi đầy tải: 1440 vòng mỗi phút."
+   },
+   {
+    "n": 5,
+    "vi": "IP55",
+    "desc": "Số 5 đầu: bụi khó lọt vào. Số 5 sau: chịu được tia nước phun."
+   },
+   {
+    "n": 6,
+    "vi": "S1",
+    "desc": "Chế độ làm việc: chạy liên tục được."
+   },
+   {
+    "n": 7,
+    "vi": "50 Hz",
+    "desc": "Tần số của điện lưới."
+   },
+   {
+    "n": 8,
+    "vi": "cos φ 0,82",
+    "desc": "Hệ số công suất."
+   },
+   {
+    "n": 9,
+    "vi": "η 82,8 %",
+    "desc": "Hiệu suất, đọc là ê-ta: phần điện biến thành sức kéo."
+   },
+   {
+    "n": 10,
+    "vi": "Th.Cl. F",
+    "desc": "Cấp chịu nhiệt của lớp cách điện. Cấp F chịu tới 155 °C bên trong cuộn dây."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Nameplate / Rating plate",
+   "say": "nêm-plết / rây-tinh plết",
+   "vi": "Nhãn máy"
+  },
+  {
+   "en": "Rated voltage",
+   "say": "rây-tịt vâu-tịch",
+   "vi": "Điện áp định mức"
+  },
+  {
+   "en": "Rated current",
+   "say": "rây-tịt cơ-rần",
+   "vi": "Dòng điện định mức"
+  },
+  {
+   "en": "Power factor",
+   "say": "pao-ờ phác-tờ",
+   "vi": "Hệ số công suất, cos φ"
+  },
+  {
+   "en": "Efficiency",
+   "say": "i-phi-sần-xi",
+   "vi": "Hiệu suất"
+  },
+  {
+   "en": "Speed (rpm)",
+   "say": "xpít",
+   "vi": "Tốc độ, vòng mỗi phút"
+  },
+  {
+   "en": "Ingress protection (IP)",
+   "say": "in-grét prơ-téc-sần",
+   "vi": "Cấp bảo vệ chống bụi, nước"
+  }
+ ],
+ "principle": [
+  "**Định mức** (Rated) là mức nhà sản xuất thiết kế cho máy chạy lâu dài. Vượt mức thì máy nóng và giảm tuổi thọ.",
+  "Với động cơ 3 pha, từ các số trên nhãn ta tính được dòng điện:",
+  {
+   "type": "formula",
+   "formula": "I = P : (1,73 × U × cos φ × η)",
+   "where": [
+    "**I** là dòng điện, tính bằng ampe (A).",
+    "**P** là công suất trên nhãn, đổi ra **oát**.",
+    "**1,73** là hệ số của điện 3 pha.",
+    "**U** là điện áp giữa hai pha, tính bằng vôn (V).",
+    "**cos φ** là hệ số công suất.",
+    "**η** là hiệu suất, đổi ra số thập phân: 82,8 % = 82,8 : 100 = 0,828.",
+    "Dấu ngoặc nghĩa là nhân hết các số trong ngoặc trước, rồi mới chia."
+   ],
+   "calc": "Trong ngoặc: 1,73 × 380 × 0,82 × 0,828 = 446. Sau đó 1500 : 446 = 3,4 A. Đúng với nhãn."
+  },
+  {
+   "type": "note",
+   "text": "Với động cơ 380 V thông dụng, có cách nhẩm nhanh: **mỗi kW khoảng 2 A**. Động cơ 1,5 kW thì nhẩm được 3 A, gần với 3,4 A. Chỉ dùng để đoán, không dùng để chọn thiết bị."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Cấp IP",
+    "Số thứ nhất: bụi, vật rắn",
+    "Số thứ hai: nước"
+   ],
+   "rows": [
+    [
+     "IP20",
+     "Chặn được ngón tay",
+     "Không chống nước"
+    ],
+    [
+     "IP54",
+     "Bụi khó lọt",
+     "Chịu nước bắn"
+    ],
+    [
+     "IP65",
+     "Kín bụi hoàn toàn",
+     "Chịu tia nước phun"
+    ],
+    [
+     "IP67",
+     "Kín bụi hoàn toàn",
+     "Ngâm nước nông trong thời gian ngắn"
+    ]
+   ]
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-08-so-do.svg",
+  "caption": "Điện vào nhiều hơn cơ ra, phần chênh là nhiệt",
+  "blocks": [
+   "Muốn biết điện vào, lấy cơ ra chia cho hiệu suất: 1500 : 0,828 = 1812 W, làm tròn 1810 W. Phần chênh 1810 − 1500 = 310 W làm nóng động cơ, vì vậy động cơ luôn có quạt và gân tản nhiệt."
+  ]
+ },
+ "example": [
+  "Động cơ cũ hỏng, nhãn ghi **3~ 380V, 1,5 kW, 1440 r/min**. Kho có ba cái:",
+  {
+   "type": "table",
+   "head": [
+    "Động cơ trong kho",
+    "Dùng được không?"
+   ],
+   "rows": [
+    [
+     "3~ 380V, 1,5 kW, 2880 r/min",
+     "Không. Quay nhanh gấp đôi, máy chạy sai tốc độ"
+    ],
+    [
+     "1~ 220V, 1,5 kW, 1440 r/min",
+     "Không. Khác loại điện"
+    ],
+    [
+     "3~ 380V, 1,5 kW, 1435 r/min",
+     "Được về điện và tốc độ. Còn phải so kích thước trục, chân đế"
+    ]
+   ]
+  },
+  "Trên tủ máy cũng có nhãn riêng, ví dụ **3~ 380V 50Hz, 12 A**. Đó là dòng của **cả máy**, không phải của một động cơ."
+ ],
+ "practice": {
+  "mode": "theory",
+  "tools": [
+   "giấy",
+   "bút",
+   "máy tính trên điện thoại"
+  ],
+  "steps": [
+   {
+    "do": "Tìm loại điện trên nhãn mẫu",
+    "look": "Hình nhãn ở mục 4, dòng đầu và dòng có chữ V.",
+    "choose": "Tìm dấu 3~ và số vôn.",
+    "press": "Bấm vào số **2** trên hình để xem chú thích.",
+    "input": "Ghi ra giấy: mấy pha, bao nhiêu vôn.",
+    "expect": "3 pha, 220 V khi nối Δ hoặc 380 V khi nối Y.",
+    "ifWrong": "Chỉ ghi một số vôn là thiếu. Nhãn động cơ này có hai số."
+   },
+   {
+    "do": "Ghép đúng ampe với vôn",
+    "look": "Hai dòng 220/380 V và 5,8/3,4 A.",
+    "choose": "Số trước đi với số trước, số sau đi với số sau.",
+    "press": "Bấm vào số **3** trên hình.",
+    "input": "Ghi: 380 V thì … A.",
+    "expect": "380 V đi với 3,4 A.",
+    "ifWrong": "Ghi 5,8 A là bạn ghép chéo."
+   },
+   {
+    "do": "Tính lại dòng điện",
+    "look": "Công thức ở mục 7.",
+    "choose": "Tính phần trong ngoặc trước.",
+    "press": "Bấm 1,73 × 380 × 0,82 × 0,828 =, ghi lại. Rồi bấm 1500 ÷ số vừa ghi =",
+    "input": "1,73; 380; 0,82; 0,828; 1500.",
+    "expect": "Trong ngoặc khoảng 446. Kết quả khoảng 3,4 A.",
+    "ifWrong": "Ra 0,0034 là bạn quên đổi 1,5 kW thành 1500 W. Ra số rất lớn thì bạn chưa đổi 82,8 % thành 0,828."
+   },
+   {
+    "do": "Đọc nhãn một thiết bị trong nhà",
+    "look": "Nhãn dưới đáy quạt hoặc ấm điện **đã rút phích cắm**.",
+    "choose": "Tìm bốn thứ: V, Hz, W, dấu ~.",
+    "press": "Không có nút. Không tháo vỏ.",
+    "input": "Ghi lại bốn thứ đó.",
+    "expect": "Ví dụ: 220V~ 50Hz 55W. Dấu ~ là AC.",
+    "ifWrong": "Không thấy số A thì tự tính gần đúng: lấy W chia cho V."
+   }
+  ]
+ },
+ "expected": [
+  "Đọc được đủ 10 mục trên nhãn mẫu.",
+  "Tính ra khoảng 3,4 A, khớp với nhãn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Tưởng số kW trên nhãn động cơ là điện tiêu thụ",
+   "why": "Với ấm điện thì đúng nên suy ra giống nhau.",
+   "fix": "Trên động cơ, kW là sức kéo ở trục. Điện vào luôn lớn hơn."
+  },
+  {
+   "wrong": "Đọc Δ/Y 220/380 V rồi nghĩ cắm điện nào cũng được",
+   "why": "Không để ý hai kiểu nối.",
+   "fix": "Mỗi điện áp đi với đúng một kiểu nối. Nối sai kiểu thì cháy hoặc yếu. Việc nối do thợ điện làm."
+  },
+  {
+   "wrong": "Thấy cùng số kW là thay",
+   "why": "Bỏ qua tốc độ và loại điện.",
+   "fix": "So đủ: số pha, V, Hz, kW, r/min, rồi tới kích thước."
+  }
+ ],
+ "check": [
+  "Che bảng chú thích, tự nói nghĩa của 10 số trên hình.",
+  "Trả lời: động cơ 3 kW, 380 V thì nhẩm khoảng mấy ampe? Đáp án: 3 × 2 = 6 A."
+ ],
+ "mnemonic": "**Cấp gì, dùng nhiêu, chịu sao.** Ba câu hỏi cho mọi cái nhãn.",
+ "remember": "Trước khi thay thiết bị, so đủ: số pha, V, Hz, A, kW và tốc độ.",
+ "quiz": [
+  {
+   "q": "Nhãn ghi 3~ 380V 50Hz. Dấu 3~ nghĩa là gì?",
+   "options": [
+    "Điện xoay chiều 3 pha",
+    "Ba động cơ",
+    "Điện một chiều",
+    "Ba cấp tốc độ"
+   ],
+   "answer": 0,
+   "explain": "Số 3 là ba pha, dấu ~ là xoay chiều."
+  },
+  {
+   "q": "Nhãn ghi Δ/Y 220/380 V, 5,8/3,4 A. Nối Y ở lưới 380 V thì dòng định mức là bao nhiêu?",
+   "options": [
+    "3,4 A",
+    "5,8 A",
+    "9,2 A",
+    "2,4 A"
+   ],
+   "answer": 0,
+   "explain": "Số sau đi với số sau: Y, 380 V, 3,4 A."
+  },
+  {
+   "q": "Số kW trên nhãn động cơ cho biết điều gì?",
+   "options": [
+    "Công suất cơ ở đầu trục",
+    "Điện năng đã dùng",
+    "Trọng lượng động cơ",
+    "Điện áp cần cấp"
+   ],
+   "answer": 0,
+   "explain": "Điện vào còn lớn hơn số này vì có hao phí thành nhiệt."
+  },
+  {
+   "q": "So với IP20, thiết bị IP65 khác ở điểm nào?",
+   "options": [
+    "Kín bụi và chịu được tia nước phun",
+    "Chạy nhanh hơn",
+    "Dùng ít điện hơn",
+    "Nhẹ hơn"
+   ],
+   "answer": 0,
+   "explain": "IP nói về chống bụi và nước, không nói về tốc độ hay công suất."
+  },
+  {
+   "q": "Thay động cơ 1440 r/min bằng loại 2880 r/min thì sao?",
+   "options": [
+    "Máy chạy nhanh gấp đôi, có thể nguy hiểm",
+    "Không khác gì",
+    "Máy chạy chậm lại",
+    "Động cơ tự giảm tốc"
+   ],
+   "answer": 0,
+   "explain": "r/min là tốc độ trục. Sai tốc độ thì cả máy chạy sai."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha",
+  "ac"
+ ],
+ "sources": [
+  {
+   "title": "Siemens: The nameplate and connections of Siemens AC motor",
+   "url": "https://cache.industry.siemens.com/dl/files/696/106223696/att_106779/v1/the_nameplate_and_connections_of_siemens_ac_motor.pdf"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

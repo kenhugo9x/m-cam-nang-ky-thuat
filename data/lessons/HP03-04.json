@@ -1,0 +1,484 @@
+{
+ "id": "HP03-04",
+ "title": "Cách đọc sơ đồ cấp nguồn",
+ "minutes": 25,
+ "summary": "Đọc từ trên xuống: điện vào, công tắc chính, bảo vệ, đóng cắt, rồi tới động cơ và bộ nguồn 24 V.",
+ "keywords": [
+  "bản vẽ điện",
+  "sơ đồ",
+  "mạch động lực",
+  "Q1",
+  "KM1",
+  "số dây",
+  "single line",
+  "khung tên",
+  "schematic"
+ ],
+ "goals": [
+  "Tìm được điểm vào của điện trên bản vẽ.",
+  "Lần theo hai nhánh: nhánh động cơ và nhánh 24 V.",
+  "Đọc được số dây, tên thiết bị và chỉ dẫn sang trang khác."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Đọc sơ đồ cấp nguồn giống xem bản đồ đường sông. Bắt đầu ở thượng nguồn, đi theo dòng, qua từng **cái cửa** có thể đóng mở, tới nơi dùng nước."
+  },
+  "**Sơ đồ cấp nguồn** cho biết điện vào từ đâu, qua những thiết bị nào, tới đâu. Phần có dây lớn, dòng lớn gọi là **mạch động lực**.",
+  "Bốn quy tắc khi đọc:",
+  {
+   "type": "list",
+   "items": [
+    "Đọc **từ trên xuống, từ trái qua phải**. Nguồn ở trên, tải ở dưới.",
+    "Đường liền là dây điện. **Chấm tròn đậm** là chỗ dây nối với nhau. Hai đường cắt nhau mà không có chấm thì không nối.",
+    "**Đường đứt nét** nối ngang các tiếp điểm nghĩa là chúng đóng mở **cùng lúc**.",
+    "Bản vẽ luôn vẽ lúc máy **không có điện, chưa ai nhấn gì**. Nên tiếp điểm nào cũng vẽ hở, không có nghĩa là nó đang hỏng."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chữ",
+    "Thiết bị",
+    "Việc của nó"
+   ],
+   "rows": [
+    [
+     "Q0",
+     "Công tắc chính",
+     "Cắt điện cả máy"
+    ],
+    [
+     "Q1, Q2",
+     "Áp tô mát",
+     "Tự ngắt khi quá dòng, chập"
+    ],
+    [
+     "KM1",
+     "Khởi động từ",
+     "Đóng cắt động cơ theo lệnh PLC"
+    ],
+    [
+     "F2",
+     "Rơ-le nhiệt",
+     "Báo ngắt khi động cơ quá tải"
+    ],
+    [
+     "M1",
+     "Động cơ",
+     "Tải, thứ dùng điện"
+    ],
+    [
+     "T1",
+     "Bộ nguồn",
+     "Đổi 220 V AC thành 24 V DC"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Mỗi hãng, mỗi thời có cách đặt tên khác nhau. Ví dụ bộ nguồn có nơi ghi T1, có nơi ghi G1, U1 hoặc PS1. Trang đầu của bộ bản vẽ thường có bảng giải thích."
+  },
+  {
+   "type": "warn",
+   "text": "**Q0 đã tắt thì dây phía trên Q0 vẫn còn điện.** Bản vẽ cho thấy rõ điều đó: phần trên Q0 nối thẳng ra lưới. Bài này chỉ đọc bản vẽ, không mở tủ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp03-04-cau-tao.svg",
+  "caption": "Một trang sơ đồ cấp nguồn đơn giản (bản vẽ mẫu để học)",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Nguồn vào L1 L2 L3, N, PE",
+    "desc": "Điện từ tủ phân phối của xưởng tới."
+   },
+   {
+    "n": 2,
+    "vi": "Q0 – công tắc chính",
+    "desc": "Ba tiếp điểm nối bằng đường đứt nét, đóng mở cùng lúc."
+   },
+   {
+    "n": 3,
+    "vi": "Q1 – áp tô mát nhánh động cơ",
+    "desc": "Dấu x nhỏ ở đầu tiếp điểm cho biết nó tự ngắt được khi quá dòng."
+   },
+   {
+    "n": 4,
+    "vi": "KM1 – tiếp điểm khởi động từ",
+    "desc": "Dấu nửa vòng tròn ở đầu tiếp điểm. PLC điều khiển nó."
+   },
+   {
+    "n": 5,
+    "vi": "F2 – rơ-le nhiệt",
+    "desc": "Theo dõi dòng của cả ba pha."
+   },
+   {
+    "n": 6,
+    "vi": "M1 – động cơ 3 pha",
+    "desc": "Vòng tròn chữ M và 3~."
+   },
+   {
+    "n": 7,
+    "vi": "T1 – bộ nguồn",
+    "desc": "Vào 220 V AC từ L1 và N, ra 24 V DC."
+   },
+   {
+    "n": 8,
+    "vi": "Q2 – áp tô mát nhánh 24 V",
+    "desc": "Bảo vệ riêng cho bộ nguồn."
+   },
+   {
+    "n": 9,
+    "vi": "Số dây 1L1, 1L2, 1L3",
+    "desc": "Cùng số là cùng một điểm điện. Trên dây thật có ống nhãn ghi đúng số này."
+   },
+   {
+    "n": 10,
+    "vi": "Chỉ dẫn sang trang khác",
+    "desc": "\"/5.1\" nghĩa là xem tiếp ở trang 5, cột 1."
+   },
+   {
+    "n": 11,
+    "vi": "Khung tên",
+    "desc": "Tên máy, tên mạch, số trang và bản sửa đổi. Luôn xem trước tiên."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Schematic diagram",
+   "say": "xki-ma-tíc đai-ờ-gram",
+   "vi": "Sơ đồ nguyên lý"
+  },
+  {
+   "en": "Single-line diagram",
+   "say": "xing-gồ lai đai-ờ-gram",
+   "vi": "Sơ đồ một đường (một sợi)"
+  },
+  {
+   "en": "Power circuit",
+   "say": "pao-ờ xơ-kịt",
+   "vi": "Mạch động lực"
+  },
+  {
+   "en": "Main switch",
+   "say": "mây xuýt-ch",
+   "vi": "Công tắc chính"
+  },
+  {
+   "en": "Wire number",
+   "say": "oai-ờ năm-bờ",
+   "vi": "Số dây"
+  },
+  {
+   "en": "Cross reference",
+   "say": "crót ré-phơ-rần",
+   "vi": "Chỉ dẫn sang trang khác"
+  },
+  {
+   "en": "Title block",
+   "say": "tai-tồ blóc",
+   "vi": "Khung tên"
+  }
+ ],
+ "principle": [
+  "Muốn động cơ M1 quay thì **mọi cái cửa trên đường đi đều phải đóng**: Q0, Q1, KM1. Chỉ cần một cái mở là dừng.",
+  "Muốn PLC sáng đèn thì cần: Q0 đóng, Q2 đóng, bộ nguồn T1 tốt. Nhánh này **không** đi qua Q1 hay KM1.",
+  {
+   "type": "note",
+   "text": "Hai nhánh chung nhau Q0 rồi tách ra. Biết chỗ tách giúp khoanh vùng lỗi rất nhanh."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Hiện tượng",
+    "Suy ra"
+   ],
+   "rows": [
+    [
+     "Động cơ không chạy, PLC vẫn sáng",
+     "Q0 và nhánh 24 V tốt. Nghi Q1, KM1, F2 hoặc M1"
+    ],
+    [
+     "Động cơ không chạy, PLC cũng tắt",
+     "Nghi phần chung: điện vào, Q0. Hoặc Q2, T1, vì mất 24 V thì KM1 cũng không đóng"
+    ],
+    [
+     "PLC tắt, đo thấy điện trước Q2 vẫn có",
+     "Nghi Q2 hoặc T1"
+    ]
+   ]
+  },
+  "Vì sao F2 không tự cắt dây động lực? Rơ-le nhiệt thường chỉ mở một tiếp điểm nhỏ trong mạch điều khiển. Tiếp điểm đó làm **KM1 nhả ra**, và KM1 mới cắt điện động cơ. Bạn sẽ học kỹ ở học phần 04."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp03-04-so-do.svg",
+  "caption": "Cùng một mạch, hai cách vẽ",
+  "blocks": [
+   "**Nhiều đường**: vẽ đủ từng dây. Dùng khi đấu nối và tìm lỗi.",
+   "**Một đường**: gộp ba dây thành một nét, có gạch chéo và số 3. Dùng để xem tổng thể cho nhanh. Hai hình trong bài đã bỏ bớt rơ-le nhiệt cho dễ nhìn."
+  ]
+ },
+ "example": [
+  "Máy ép đang chạy thì đứng. Màn hình vẫn sáng, báo \"Quá tải M1\". Kỹ thuật viên mở bản vẽ, trang mạch động lực:",
+  {
+   "type": "list",
+   "items": [
+    "Tìm vòng tròn **M1**, lần ngược lên trên.",
+    "Gặp **F2**: rơ-le nhiệt đã tác động, khớp với thông báo.",
+    "Phía trên F2 là KM1, đã nhả.",
+    "Kết luận: phần cấp điện vẫn tốt, động cơ bị quá tải. Phải tìm **vì sao quá tải**: kẹt cơ khí, khô dầu, mất pha."
+   ],
+   "ordered": true
+  },
+  "Bấm nút phục hồi F2 rồi chạy tiếp mà không tìm nguyên nhân thì có thể cháy động cơ."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đóng điện từng tầng",
+   "diagram": "assets/diagrams/hp03-04-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chưa đóng gì",
+     "text": "Mọi công tắc đều hở, nhưng dây phía trên Q0 **đã có điện** (màu đỏ). Màu xanh là trung tính.",
+     "on": [
+      "q0"
+     ],
+     "show": [
+      "show-in"
+     ]
+    },
+    {
+     "title": "Đóng Q0",
+     "text": "Điện xuống tới đầu Q1 và Q2 rồi dừng ở đó.",
+     "on": [
+      "q0"
+     ],
+     "show": [
+      "show-in",
+      "show-q0"
+     ]
+    },
+    {
+     "title": "Đóng Q2",
+     "text": "Bộ nguồn T1 có điện, tạo ra 24 V. PLC sáng đèn.",
+     "on": [
+      "q2",
+      "t1",
+      "plc"
+     ],
+     "show": [
+      "show-in",
+      "show-q0",
+      "show-q2",
+      "show-24"
+     ]
+    },
+    {
+     "title": "Đóng Q1",
+     "text": "Điện 380 V xuống tới KM1 và chờ ở đó. Động cơ **chưa** quay.",
+     "on": [
+      "q1",
+      "plc"
+     ],
+     "show": [
+      "show-in",
+      "show-q0",
+      "show-q2",
+      "show-24",
+      "show-q1"
+     ]
+    },
+    {
+     "title": "PLC ra lệnh, KM1 đóng",
+     "text": "Điện đi qua KM1, F2 rồi tới M1. Động cơ quay.",
+     "on": [
+      "km1",
+      "f2",
+      "m1",
+      "plc"
+     ],
+     "show": [
+      "show-in",
+      "show-q0",
+      "show-q2",
+      "show-24",
+      "show-q1",
+      "show-km"
+     ]
+    },
+    {
+     "title": "Động cơ quá tải",
+     "text": "F2 tác động, KM1 nhả, động cơ dừng. PLC vẫn sáng vì nhánh 24 V không liên quan.",
+     "on": [
+      "f2",
+      "plc"
+     ],
+     "show": [
+      "show-in",
+      "show-q0",
+      "show-q2",
+      "show-24",
+      "show-q1",
+      "show-qt"
+     ]
+    },
+    {
+     "title": "Bài toán: PLC tắt",
+     "text": "Q0 vẫn đóng nhưng PLC tắt, KM1 cũng nhả. Lần ngược từ PLC lên: T1, rồi Q2. Ở đây Q2 đã nhảy.",
+     "on": [
+      "q2"
+     ],
+     "show": [
+      "show-in",
+      "show-q0",
+      "show-hoi"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Tìm điểm vào của điện",
+    "look": "Góc trên bên trái sơ đồ, chữ L1 L2 L3.",
+    "choose": "Chọn khung mô phỏng phía trên.",
+    "press": "Ở \"Bước 1/7\", chưa cần bấm gì.",
+    "input": "Không cần nhập số.",
+    "expect": "Đoạn dây phía trên Q0 có màu đỏ dù Q0 đang hở.",
+    "ifWrong": "Không thấy màu đỏ thì chờ hình tải xong."
+   },
+   {
+    "do": "Đóng điện cho nhánh 24 V",
+    "look": "Nhánh bên phải: Q2, T1, PLC.",
+    "choose": "So sánh bước 2 với bước 3.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 3/7\".",
+    "input": "Không cần nhập số.",
+    "expect": "Q2, T1 và PLC có màu vàng. Nhánh động cơ bên trái vẫn dừng ở Q1.",
+    "ifWrong": "Động cơ đã có điện thì bạn đi quá, bấm **Lùi**."
+   },
+   {
+    "do": "Cho động cơ chạy",
+    "look": "Nhánh bên trái.",
+    "choose": "Dừng ở bước 5.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 5/7\".",
+    "input": "Ghi ra giấy thứ tự các thiết bị điện đi qua.",
+    "expect": "Q0, Q1, KM1, F2, M1.",
+    "ifWrong": "Ghi có Q2 là nhầm nhánh. Q2 thuộc nhánh 24 V."
+   },
+   {
+    "do": "Tìm lỗi bằng cách lần ngược",
+    "look": "Bước 7: PLC tắt.",
+    "choose": "Đi từ PLC **lên trên**, dừng ở thiết bị đầu tiên bị hở.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 7/7\".",
+    "input": "Ghi tên thiết bị nghi ngờ.",
+    "expect": "Q2.",
+    "ifWrong": "Ghi Q0 thì xem lại: phía dưới Q0 vẫn còn màu đỏ, tức Q0 đang đóng."
+   }
+  ]
+ },
+ "expected": [
+  "Kể được đường điện tới động cơ: Q0, Q1, KM1, F2, M1.",
+  "Kể được đường điện tới PLC: Q0, Q2, T1, PLC.",
+  "Chỉ ra Q2 là chỗ nghi ngờ ở bước 7."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy tiếp điểm vẽ hở nên tưởng máy hỏng",
+   "why": "Quên quy tắc vẽ lúc không có điện.",
+   "fix": "Bản vẽ là trạng thái nghỉ, không phải trạng thái đang chạy."
+  },
+  {
+   "wrong": "Tắt Q0 rồi cho rằng cả tủ hết điện",
+   "why": "Không nhìn phần trên Q0.",
+   "fix": "Phía trên Q0 luôn còn điện. Muốn hết phải cắt và khoá ở tủ phân phối."
+  },
+  {
+   "wrong": "Đọc bản vẽ của máy khác hoặc bản cũ",
+   "why": "Không xem khung tên.",
+   "fix": "Luôn so tên máy và chữ bản sửa đổi trước khi đọc."
+  }
+ ],
+ "check": [
+  "Che sơ đồ, vẽ lại nhánh động cơ bằng 5 ô vuông theo đúng thứ tự.",
+  "Trả lời: hai đường cắt nhau không có chấm tròn thì sao? Đáp án: không nối với nhau."
+ ],
+ "mnemonic": "**Vào – Cắt – Bảo vệ – Đóng – Tải.** Năm tầng từ trên xuống.",
+ "remember": "Đọc từ trên xuống. Tìm lỗi thì lần ngược từ tải lên nguồn.",
+ "quiz": [
+  {
+   "q": "Đọc sơ đồ cấp nguồn nên bắt đầu từ đâu?",
+   "options": [
+    "Khung tên, rồi điểm điện vào L1 L2 L3",
+    "Động cơ, đọc lung tung",
+    "Số trang cuối",
+    "Đường đứt nét"
+   ],
+   "answer": 0,
+   "explain": "Xem đúng bản vẽ trước, rồi đi từ nguồn xuống tải."
+  },
+  {
+   "q": "Đường đứt nét nối ngang ba tiếp điểm nghĩa là gì?",
+   "options": [
+    "Ba tiếp điểm đóng mở cùng lúc",
+    "Dây bị đứt",
+    "Dây tín hiệu",
+    "Dây tiếp địa"
+   ],
+   "answer": 0,
+   "explain": "Đó là liên kết cơ khí giữa các tiếp điểm của cùng một thiết bị."
+  },
+  {
+   "q": "Đã tắt công tắc chính Q0. Chỗ nào vẫn còn điện?",
+   "options": [
+    "Dây phía trên Q0",
+    "Động cơ M1",
+    "Đầu ra 24 V",
+    "Không chỗ nào"
+   ],
+   "answer": 0,
+   "explain": "Phần trên Q0 nối thẳng với tủ phân phối."
+  },
+  {
+   "q": "Động cơ không chạy, PLC vẫn sáng. Phần nào chắc còn tốt?",
+   "options": [
+    "Q0 và nhánh 24 V",
+    "Q1 và KM1",
+    "F2 và M1",
+    "Không biết được gì"
+   ],
+   "answer": 0,
+   "explain": "PLC sáng chứng tỏ điện đã qua Q0, Q2 và T1."
+  },
+  {
+   "q": "Trên bản vẽ ghi \"/5.1\" cạnh một đường dây. Nghĩa là gì?",
+   "options": [
+    "Xem tiếp ở trang 5, cột 1",
+    "Dây dài 5,1 m",
+    "Điện áp 5,1 V",
+    "Dây cỡ 5,1 mm²"
+   ],
+   "answer": 0,
+   "explain": "Đây là chỉ dẫn sang trang khác. Cách ghi có thể khác đôi chút tuỳ bản vẽ."
+  }
+ ],
+ "symbols": [
+  "dao-cach-ly",
+  "cb",
+  "contactor",
+  "role-nhiet",
+  "dong-co-3pha",
+  "chinh-luu",
+  "moi-noi",
+  "pe"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

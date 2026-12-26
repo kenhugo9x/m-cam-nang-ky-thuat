@@ -1,0 +1,352 @@
+{
+ "id": "HP03-01",
+ "title": "Dây dẫn điện và tiết diện dây",
+ "minutes": 20,
+ "summary": "Dây to hay nhỏ được đo bằng mm² của mặt cắt lõi đồng. Dây càng to càng chịu được dòng lớn.",
+ "keywords": [
+  "mm2",
+  "mm²",
+  "tiết diện",
+  "cáp",
+  "dây đồng",
+  "sụt áp",
+  "đầu cốt",
+  "lõi",
+  "cross-section"
+ ],
+ "goals": [
+  "Kể được các lớp của một sợi cáp.",
+  "Hiểu số **mm²** trên dây nghĩa là gì và tự tính được từ đường kính.",
+  "Biết hai hậu quả khi dùng dây quá nhỏ: nóng dây và sụt áp."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Ống nước to thì nhiều nước chảy qua dễ dàng. Ống nhỏ mà ép nhiều nước thì nước chảy khó, ống căng lên. Dây điện cũng vậy: dây to cho dòng lớn đi qua, dây nhỏ mà dòng lớn thì **nóng**."
+  },
+  "**Tiết diện** (Cross-section) là diện tích mặt cắt ngang của lõi đồng. Tưởng tượng cắt ngang sợi dây, nhìn vào đầu cắt thấy một hình tròn bằng đồng. Diện tích hình tròn đó là tiết diện, đơn vị là **mm²**, đọc là mi-li-mét vuông.",
+  {
+   "type": "formula",
+   "formula": "S = 3,14 × r × r",
+   "where": [
+    "**S** là tiết diện, tính bằng mm².",
+    "**r** là bán kính lõi đồng, bằng **một nửa** đường kính, tính bằng mm.",
+    "**3,14** là số pi, dùng cho mọi hình tròn."
+   ],
+   "calc": "Ví dụ: lõi đồng một sợi có đường kính 1,78 mm. r = 1,78 : 2 = 0,89. S = 3,14 × 0,89 × 0,89 = 2,49, tức là dây **2,5 mm²**."
+  },
+  {
+   "type": "note",
+   "text": "Tiết diện **không phải** đường kính. Đường kính tăng gấp đôi thì tiết diện tăng gấp **bốn**, vì r được nhân hai lần."
+  },
+  "Các cỡ hay gặp trong máy: 0,5 – 0,75 – 1 – 1,5 – 2,5 – 4 – 6 – 10 mm². Dây tín hiệu dùng cỡ nhỏ, dây động lực dùng cỡ lớn.",
+  {
+   "type": "warn",
+   "text": "Không tự thay dây điện lưới, không nối thêm dây vào tủ. Chọn cỡ dây là việc của người thiết kế, còn phải xét chiều dài, nhiệt độ, cách đi dây và thiết bị bảo vệ."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp03-01-cau-tao.svg",
+  "caption": "Các lớp của một sợi cáp 3 lõi, và ba thứ hay gặp khi nhìn đầu dây",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Lõi đồng",
+    "desc": "Phần dẫn điện. Tiết diện được tính ở đây."
+   },
+   {
+    "n": 2,
+    "vi": "Cách điện",
+    "desc": "Lớp nhựa bọc riêng từng lõi, có màu để nhận biết."
+   },
+   {
+    "n": 3,
+    "vi": "Vỏ ngoài",
+    "desc": "Bọc chung các lõi, chống trầy, chống ẩm."
+   },
+   {
+    "n": 4,
+    "vi": "Chữ in trên vỏ",
+    "desc": "Cho biết vật liệu, số lõi, tiết diện, điện áp chịu được."
+   },
+   {
+    "n": 5,
+    "vi": "Dây một sợi",
+    "desc": "Một thanh đồng cứng. Hay dùng đi cố định trong tường."
+   },
+   {
+    "n": 6,
+    "vi": "Dây nhiều sợi",
+    "desc": "Nhiều sợi nhỏ bện lại, mềm. Hay dùng trong tủ máy và chỗ chuyển động."
+   },
+   {
+    "n": 7,
+    "vi": "Đầu cốt",
+    "desc": "Ống kim loại bấm vào đầu dây nhiều sợi, giúp các sợi không tưa ra khi bắt vít."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Wire",
+   "say": "oai-ờ",
+   "vi": "Dây dẫn (một lõi)"
+  },
+  {
+   "en": "Cable",
+   "say": "cây-bồ",
+   "vi": "Cáp (nhiều lõi trong một vỏ)"
+  },
+  {
+   "en": "Conductor",
+   "say": "cần-đắc-tờ",
+   "vi": "Ruột dẫn, lõi dẫn điện"
+  },
+  {
+   "en": "Insulation",
+   "say": "in-xu-lây-sần",
+   "vi": "Lớp cách điện"
+  },
+  {
+   "en": "Cross-section",
+   "say": "crót xéc-sần",
+   "vi": "Tiết diện, mặt cắt ngang"
+  },
+  {
+   "en": "Stranded / Solid",
+   "say": "xtren-địt / xo-lít",
+   "vi": "Nhiều sợi / một sợi"
+  },
+  {
+   "en": "Ferrule",
+   "say": "phe-rồ",
+   "vi": "Đầu cốt ống"
+  }
+ ],
+ "principle": [
+  "Dây đồng vẫn có một chút điện trở. Dây dài hoặc dây nhỏ thì điện trở lớn hơn. Công thức tính:",
+  {
+   "type": "formula",
+   "formula": "R = 0,018 × L : S",
+   "where": [
+    "**R** là điện trở của dây, tính bằng ôm (Ω).",
+    "**0,018** là con số riêng của đồng ở khoảng nhiệt độ phòng, lấy gần đúng.",
+    "**L** là chiều dài dây, tính bằng mét (m). Phải tính **cả dây đi và dây về**.",
+    "**S** là tiết diện, tính bằng mm²."
+   ],
+   "calc": "Ví dụ: van đặt cách tủ 50 m, dây 1 mm². Đi và về là 50 × 2 = 100 m. R = 0,018 × 100 : 1 = 1,8 Ω."
+  },
+  "Điện trở này gây ra hai chuyện:",
+  {
+   "type": "list",
+   "items": [
+    "**Sụt áp**: van dùng 0,5 A thì dây ăn mất U = I × R = 0,5 × 1,8 = 0,9 V. Van chỉ còn nhận 24 − 0,9 = 23,1 V.",
+    "**Nóng dây**: dòng càng lớn, dây càng nóng. Nóng quá thì lớp nhựa chảy, hai lõi chạm nhau và chập."
+   ]
+  },
+  "Vì vậy mỗi cỡ dây có một **dòng điện cho phép**. Áp tô mát phía trước phải ngắt trước khi dây bị quá nóng."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp03-01-so-do.svg",
+  "caption": "So sánh cỡ lõi và dòng điện cho phép trong một điều kiện cụ thể",
+  "blocks": [
+   "Các số ampe trong hình chỉ đúng cho: dây đồng vỏ PVC, ba dây có tải, luồn trong ống gắn tường, không khí 30 °C.",
+   {
+    "type": "warn",
+    "text": "Không lấy các số này để tự chọn dây. Dây đi chung bó, đi chỗ nóng hoặc đi xa đều phải giảm xuống."
+   }
+  ]
+ },
+ "example": [
+  "Trên vỏ cáp in: **Cu/PVC/PVC 3G2,5 mm² 0,6/1 kV**. Đọc từng phần:",
+  {
+   "type": "table",
+   "head": [
+    "Chữ in",
+    "Nghĩa"
+   ],
+   "rows": [
+    [
+     "Cu",
+     "Lõi bằng đồng"
+    ],
+    [
+     "PVC/PVC",
+     "Cách điện bằng nhựa PVC, vỏ ngoài cũng PVC"
+    ],
+    [
+     "3G2,5",
+     "3 lõi, mỗi lõi 2,5 mm². Chữ **G**: trong đó có một lõi tiếp địa vàng-xanh lá"
+    ],
+    [
+     "3x2,5",
+     "Cũng 3 lõi 2,5 mm² nhưng dấu **x**: không có lõi vàng-xanh lá"
+    ],
+    [
+     "0,6/1 kV",
+     "Lớp cách điện dùng được cho lưới tới 0,6 kV giữa lõi với đất và 1 kV giữa hai lõi"
+    ]
+   ]
+  },
+  "Cách ghi G và x phổ biến ở cáp theo kiểu châu Âu. Nhà sản xuất khác có thể ghi khác, nên phải xem tài liệu của hãng."
+ ],
+ "practice": {
+  "mode": "lowvolt",
+  "safety": "Chỉ dùng **mẩu dây rời, không nối vào đâu cả**, ví dụ dây thừa mua ở tiệm điện. Không cắt, không tuốt dây đang gắn trong nhà hay trong máy. Kìm sắc, giữ ngón tay xa lưỡi cắt.",
+  "tools": [
+   "1 mẩu dây đồng một sợi, dài khoảng 40 cm",
+   "kìm tuốt dây",
+   "1 cây bút chì",
+   "thước kẻ có vạch mm",
+   "máy tính trên điện thoại"
+  ],
+  "steps": [
+   {
+    "do": "Đọc chữ trên vỏ dây",
+    "look": "Dòng chữ nhỏ in dọc vỏ nhựa.",
+    "choose": "Tìm con số đứng trước **mm²**.",
+    "press": "Không có nút.",
+    "input": "Ghi lại số đó, ví dụ 2,5.",
+    "expect": "Biết trước đáp án để so sánh ở bước cuối.",
+    "ifWrong": "Mẩu dây ngắn quá không có chữ thì hỏi người bán đó là cỡ mấy."
+   },
+   {
+    "do": "Tuốt vỏ khoảng 30 cm",
+    "look": "Đầu mẩu dây.",
+    "choose": "Chọn rãnh trên kìm vừa với cỡ dây.",
+    "press": "Kẹp nhẹ rồi kéo lớp nhựa ra, làm từng đoạn ngắn.",
+    "input": "Không cần nhập số.",
+    "expect": "Lõi đồng sáng bóng, không bị cắt khía.",
+    "ifWrong": "Lõi bị khía là chọn rãnh quá nhỏ. Cắt bỏ đoạn đó, làm lại với rãnh lớn hơn."
+   },
+   {
+    "do": "Quấn 10 vòng quanh bút chì",
+    "look": "Các vòng dây trên bút.",
+    "choose": "Quấn sát nhau, không để hở.",
+    "press": "Dùng tay ép các vòng khít lại.",
+    "input": "Đếm đủ 10 vòng.",
+    "expect": "Mười vòng nằm khít thành một ống.",
+    "ifWrong": "Có khe hở thì đẩy hai đầu lại cho khít."
+   },
+   {
+    "do": "Đo và tính đường kính",
+    "look": "Bề ngang của cả 10 vòng.",
+    "choose": "Đặt thước dọc theo bút.",
+    "press": "Đọc số mm rồi chia 10.",
+    "input": "Ví dụ đo được 18 mm: 18 ÷ 10 = 1,8 mm.",
+    "expect": "Đường kính một sợi khoảng 1,8 mm nếu là dây 2,5 mm².",
+    "ifWrong": "Ra 0,18 là bạn đọc theo cm. 1 cm = 10 mm."
+   },
+   {
+    "do": "Tính tiết diện",
+    "look": "Công thức ở mục 2.",
+    "choose": "Lấy nửa đường kính làm r.",
+    "press": "Bấm 1,8 ÷ 2 =, rồi 3,14 × 0,9 × 0,9 =",
+    "input": "1,8; 2; 3,14; 0,9.",
+    "expect": "2,54, gần với 2,5 mm² in trên vỏ.",
+    "ifWrong": "Ra khoảng 10 là bạn quên chia đôi đường kính."
+   }
+  ]
+ },
+ "expected": [
+  "Số tính được gần với số in trên vỏ, lệch một chút là bình thường.",
+  "Giải thích được vì sao dây dài phải chọn cỡ lớn hơn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lấy đường kính cả vỏ nhựa để tính",
+   "why": "Nhìn dây thấy to.",
+   "fix": "Chỉ tính lõi đồng. Vỏ dày không làm dây chịu dòng tốt hơn."
+  },
+  {
+   "wrong": "Nghĩ dây 2,5 có đường kính 2,5 mm",
+   "why": "Nhầm mm với mm².",
+   "fix": "2,5 là diện tích. Đường kính lõi chỉ khoảng 1,8 mm."
+  },
+  {
+   "wrong": "Tính sụt áp mà chỉ lấy một chiều dây",
+   "why": "Quên đường về.",
+   "fix": "Điện đi rồi phải về. Nhân đôi khoảng cách."
+  }
+ ],
+ "check": [
+  "Bài tập: lõi có đường kính 1,38 mm. Tiết diện bao nhiêu? Đáp án: r = 0,69; 3,14 × 0,69 × 0,69 = 1,5 mm².",
+  "Trả lời: thay dây 1 mm² bằng 2 mm² thì điện trở thế nào? Đáp án: còn một nửa, vì S nằm ở số chia."
+ ],
+ "mnemonic": "**Dây to đi khoẻ, dây nhỏ đi nóng, dây dài đi yếu.**",
+ "remember": "Cỡ dây tính bằng mm² lõi đồng. Dây nhỏ và dài thì nóng và sụt áp.",
+ "quiz": [
+  {
+   "q": "Dây 2,5 mm². Số 2,5 là gì?",
+   "options": [
+    "Diện tích mặt cắt lõi đồng",
+    "Đường kính lõi đồng",
+    "Độ dày vỏ nhựa",
+    "Chiều dài dây"
+   ],
+   "answer": 0,
+   "explain": "mm² là đơn vị diện tích, đo ở lõi đồng."
+  },
+  {
+   "q": "Vì sao dây quá nhỏ lại nguy hiểm khi dòng lớn?",
+   "options": [
+    "Dây nóng lên, chảy nhựa và chập",
+    "Dòng điện chạy quá nhanh",
+    "Dây tự dài ra",
+    "Điện áp tăng gấp đôi"
+   ],
+   "answer": 0,
+   "explain": "Dây nhỏ có điện trở lớn nên sinh nhiều nhiệt."
+  },
+  {
+   "q": "Đường kính lõi tăng gấp đôi thì tiết diện tăng mấy lần?",
+   "options": [
+    "4 lần",
+    "2 lần",
+    "8 lần",
+    "Không đổi"
+   ],
+   "answer": 0,
+   "explain": "S = 3,14 × r × r. r gấp đôi thì nhân 2 × 2 = 4."
+  },
+  {
+   "q": "Thiết bị cách tủ 30 m. Khi tính điện trở dây phải lấy chiều dài bao nhiêu?",
+   "options": [
+    "60 m",
+    "30 m",
+    "15 m",
+    "90 m"
+   ],
+   "answer": 0,
+   "explain": "Phải tính cả dây đi và dây về: 30 × 2 = 60 m."
+  },
+  {
+   "q": "Đầu cốt dùng để làm gì?",
+   "options": [
+    "Giữ các sợi đồng nhỏ không tưa khi bắt vít",
+    "Tăng điện áp",
+    "Làm dây dài hơn",
+    "Trang trí"
+   ],
+   "answer": 0,
+   "explain": "Sợi tưa ra có thể chạm cọc bên cạnh gây chập, hoặc tiếp xúc kém gây nóng."
+  }
+ ],
+ "symbols": [
+  "dien-tro",
+  "cb",
+  "cau-dau"
+ ],
+ "sources": [
+  {
+   "title": "Electrical Installation Guide: General method for cable sizing (bảng dòng điện cho phép)",
+   "url": "https://www.electrical-installation.org/enwiki/General_method_for_cable_sizing"
+  },
+  {
+   "title": "TCVN 9207:2012, mục 4.2 (nhận biết dây theo màu) và mục 4.3 (tiết diện nhỏ nhất)",
+   "url": "https://thuvienphapluat.vn/TCVN/Dien-dien-tu/TCVN-9207-2012-Dat-duong-dan-dien-trong-nha-o-va-cong-trinh-cong-cong-907332.aspx?tab=2"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

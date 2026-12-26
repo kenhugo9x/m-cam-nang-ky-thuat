@@ -952,6 +952,188 @@
    "say": "téc-ni-sần",
    "vi": "Kỹ thuật viên",
    "desc": "Người sửa và chỉnh máy."
+  },
+  {
+   "en": "Watt",
+   "abbr": "W",
+   "say": "oát",
+   "vi": "Oát",
+   "desc": "Đơn vị công suất. 1 W = 1 V × 1 A với điện một chiều."
+  },
+  {
+   "en": "Kilowatt-hour",
+   "abbr": "kWh",
+   "say": "ki-lô-oát ao-ờ",
+   "vi": "Kilôoát giờ",
+   "desc": "Đơn vị điện năng, quen gọi là một số điện."
+  },
+  {
+   "en": "Hertz",
+   "abbr": "Hz",
+   "say": "hớt",
+   "vi": "Héc",
+   "desc": "Đơn vị tần số, là số vòng lặp trong một giây."
+  },
+  {
+   "en": "Rectifier",
+   "say": "réc-ti-phai-ờ",
+   "vi": "Bộ chỉnh lưu",
+   "desc": "Đổi điện xoay chiều AC thành một chiều DC."
+  },
+  {
+   "en": "Single-phase",
+   "abbr": "1~",
+   "say": "xing-gồ phây",
+   "vi": "Một pha",
+   "desc": "Hệ điện có một dây pha và một dây trung tính."
+  },
+  {
+   "en": "Three-phase",
+   "abbr": "3~",
+   "say": "thri phây",
+   "vi": "Ba pha",
+   "desc": "Hệ điện có ba dây pha lệch nhịp nhau."
+  },
+  {
+   "en": "Phase loss",
+   "say": "phây lót",
+   "vi": "Mất pha",
+   "desc": "Một trong ba dây pha bị đứt. Động cơ dễ nóng và cháy."
+  },
+  {
+   "en": "Power factor",
+   "abbr": "cos φ",
+   "say": "pao-ờ phác-tờ",
+   "vi": "Hệ số công suất",
+   "desc": "Cho biết bao nhiêu phần dòng điện là có ích. Lớn nhất là 1."
+  },
+  {
+   "en": "Efficiency",
+   "abbr": "η",
+   "say": "i-phi-sần-xi",
+   "vi": "Hiệu suất",
+   "desc": "Phần năng lượng đưa vào biến thành việc có ích."
+  },
+  {
+   "en": "Rated current",
+   "abbr": "In",
+   "say": "rây-tịt cơ-rần",
+   "vi": "Dòng điện định mức",
+   "desc": "Dòng điện nhà sản xuất cho phép chạy lâu dài."
+  },
+  {
+   "en": "Rated voltage",
+   "abbr": "Un",
+   "say": "rây-tịt vâu-tịch",
+   "vi": "Điện áp định mức",
+   "desc": "Điện áp phải cấp đúng theo nhãn."
+  },
+  {
+   "en": "Ingress protection",
+   "abbr": "IP",
+   "say": "in-grét prơ-téc-sần",
+   "vi": "Cấp bảo vệ chống bụi, nước",
+   "desc": "Số đầu nói về bụi, số sau nói về nước. Ví dụ IP65."
+  },
+  {
+   "en": "Voltage drop",
+   "say": "vâu-tịch đrốp",
+   "vi": "Sụt áp",
+   "desc": "Phần điện áp bị mất dọc theo dây dẫn."
+  },
+  {
+   "en": "Conductor",
+   "say": "cần-đắc-tờ",
+   "vi": "Vật dẫn, ruột dẫn",
+   "desc": "Phần kim loại cho điện chạy qua."
+  },
+  {
+   "en": "Insulation",
+   "say": "in-xu-lây-sần",
+   "vi": "Lớp cách điện",
+   "desc": "Lớp nhựa bọc quanh lõi, không cho điện ra ngoài."
+  },
+  {
+   "en": "Cross-section",
+   "abbr": "mm²",
+   "say": "crót xéc-sần",
+   "vi": "Tiết diện",
+   "desc": "Diện tích mặt cắt ngang của lõi dây, tính bằng mm²."
+  },
+  {
+   "en": "Stranded wire",
+   "say": "xtren-địt oai-ờ",
+   "vi": "Dây nhiều sợi",
+   "desc": "Dây mềm gồm nhiều sợi đồng nhỏ bện lại."
+  },
+  {
+   "en": "Solid wire",
+   "say": "xo-lít oai-ờ",
+   "vi": "Dây một sợi",
+   "desc": "Dây cứng có lõi là một thanh đồng."
+  },
+  {
+   "en": "Ferrule",
+   "say": "phe-rồ",
+   "vi": "Đầu cốt ống",
+   "desc": "Ống kim loại bấm vào đầu dây nhiều sợi để bắt vít."
+  },
+  {
+   "en": "Wire marker",
+   "say": "oai-ờ mác-cờ",
+   "vi": "Nhãn đánh số dây",
+   "desc": "Ống hoặc nhãn ghi số dây đúng với bản vẽ."
+  },
+  {
+   "en": "Colour code",
+   "say": "câ-lờ câu-đ",
+   "vi": "Quy ước màu dây",
+   "desc": "Mỗi tiêu chuẩn một kiểu, chỉ dùng để đoán."
+  },
+  {
+   "en": "Switched-mode power supply",
+   "abbr": "SMPS",
+   "say": "xuýt-ch mâu-đ pao-ờ xập-plai",
+   "vi": "Bộ nguồn chuyển đổi, nguồn xung",
+   "desc": "Đổi AC thành DC bằng cách đóng cắt rất nhanh."
+  },
+  {
+   "en": "Capacitor",
+   "abbr": "C",
+   "say": "cờ-pa-xi-tờ",
+   "vi": "Tụ điện",
+   "desc": "Linh kiện tích điện. Có thể còn giữ điện sau khi tắt máy."
+  },
+  {
+   "en": "Distribution board",
+   "abbr": "DB",
+   "say": "đít-tri-biu-sần bo-đ",
+   "vi": "Tủ phân phối",
+   "desc": "Tủ chia điện tới từng khu hoặc từng máy."
+  },
+  {
+   "en": "Main switch",
+   "say": "mây xuýt-ch",
+   "vi": "Công tắc chính",
+   "desc": "Cắt điện cả máy. Dây phía trên nó vẫn còn điện."
+  },
+  {
+   "en": "Power circuit",
+   "say": "pao-ờ xơ-kịt",
+   "vi": "Mạch động lực",
+   "desc": "Phần mạch dòng lớn, nuôi động cơ và thanh nhiệt."
+  },
+  {
+   "en": "Single-line diagram",
+   "say": "xing-gồ lai đai-ờ-gram",
+   "vi": "Sơ đồ một đường",
+   "desc": "Vẽ gộp nhiều dây thành một nét để xem tổng thể."
+  },
+  {
+   "en": "Title block",
+   "say": "tai-tồ blóc",
+   "vi": "Khung tên",
+   "desc": "Ô ghi tên máy, số trang và bản sửa đổi của bản vẽ."
   }
  ]
 }

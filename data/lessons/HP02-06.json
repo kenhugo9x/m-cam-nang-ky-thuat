@@ -1,0 +1,416 @@
+{
+ "id": "HP02-06",
+ "title": "Nguồn 24VDC trong nhà máy",
+ "minutes": 18,
+ "summary": "Mạch điều khiển sống nhờ 24 V DC. Hai đường chính là +24 V và 0 V, mất một trong hai là máy im lặng.",
+ "keywords": [
+  "24V",
+  "24VDC",
+  "bộ nguồn",
+  "0V",
+  "M",
+  "L+",
+  "DC OK",
+  "sụt áp",
+  "power supply"
+ ],
+ "goals": [
+  "Giải thích vì sao máy dùng 24 V DC để điều khiển.",
+  "Chỉ được các cọc nối và đèn báo trên bộ nguồn 24 V.",
+  "Cộng dòng điện để biết bộ nguồn có đủ sức không."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Trong khu trọ có một bồn nước chung. Một ống lớn đưa nước tới từng phòng, một ống khác gom nước về. Bộ nguồn 24 V là cái bồn. Đường **+24 V** đưa điện đi. Đường **0 V** gom điện về."
+  },
+  "Trong tủ điện, bộ nguồn lấy điện lưới 220 V AC và cho ra **24 V DC**. PLC, cảm biến, van, đèn báo đều dùng chung nguồn này.",
+  "Vì sao là 24 V?",
+  {
+   "type": "list",
+   "items": [
+    "Thấp hơn nhiều so với 220 V nên **bớt nguy hiểm** cho người vận hành.",
+    "Đủ cao để tín hiệu đi xa vài chục mét mà vẫn rõ.",
+    "Các hãng đều làm thiết bị 24 V nên dễ mua, dễ thay."
+   ]
+  },
+  {
+   "type": "note",
+   "text": "**0 V không phải là \"dây không có gì\"**. Nó là đường về. Đứt dây 0 V thì mạch hở, thiết bị tắt, dù dây +24 V vẫn còn điện áp."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Chữ trên bản vẽ",
+    "Nghĩa"
+   ],
+   "rows": [
+    [
+     "+24V, +V, L+",
+     "Đường cấp, phía dương"
+    ],
+    [
+     "0V, −V, M",
+     "Đường về, phía âm"
+    ]
+   ]
+  },
+  "Chữ **M** ở đây là đường 0 V theo cách ghi của hãng Siemens, không phải động cơ (Motor). Phải nhìn vị trí trên bản vẽ mới biết.",
+  {
+   "type": "warn",
+   "text": "Phía ra 24 V thì ít nguy hiểm, nhưng **phía vào của chính bộ nguồn đó là 220 V**, có thể chết người. Hai phía chỉ cách nhau vài xăng-ti-mét. Người mới không đưa tay vào tủ đang có điện. 24 V bị chập vẫn gây bỏng và cháy."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-06-cau-tao.svg",
+  "caption": "Mặt trước một bộ nguồn 24 V",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cọc +V",
+    "desc": "Đầu ra dương. Có hai cọc nối sẵn với nhau bên trong để dễ chia dây."
+   },
+   {
+    "n": 2,
+    "vi": "Cọc −V",
+    "desc": "Đầu ra âm, tức đường 0 V. Cũng có hai cọc nối sẵn."
+   },
+   {
+    "n": 3,
+    "vi": "Đèn DC OK",
+    "desc": "Sáng là phía ra đang có điện áp."
+   },
+   {
+    "n": 4,
+    "vi": "Núm V ADJ",
+    "desc": "Chỉnh nhẹ điện áp ra. Người mới không vặn."
+   },
+   {
+    "n": 5,
+    "vi": "Cọc L",
+    "desc": "Dây pha 220 V đi vào. **Nguy hiểm.**"
+   },
+   {
+    "n": 6,
+    "vi": "Cọc N",
+    "desc": "Dây trung tính 220 V. **Cũng phải coi là có điện.**"
+   },
+   {
+    "n": 7,
+    "vi": "Cọc tiếp địa",
+    "desc": "Dây vàng sọc xanh lá, nối vỏ kim loại với đất để bảo vệ người."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Power supply (PSU)",
+   "say": "pao-ờ xập-plai",
+   "vi": "Bộ nguồn"
+  },
+  {
+   "en": "Output",
+   "say": "ao-pút",
+   "vi": "Đầu ra"
+  },
+  {
+   "en": "Input",
+   "say": "in-pút",
+   "vi": "Đầu vào"
+  },
+  {
+   "en": "Load current",
+   "say": "lâu-đ cơ-rần",
+   "vi": "Dòng điện tải"
+  },
+  {
+   "en": "Overload",
+   "say": "âu-vờ-lâu-đ",
+   "vi": "Quá tải"
+  },
+  {
+   "en": "Voltage drop",
+   "say": "vâu-tịch đrốp",
+   "vi": "Sụt áp"
+  },
+  {
+   "en": "Ground / Earth",
+   "say": "grao / ớt",
+   "vi": "Đất, nối đất"
+  }
+ ],
+ "principle": [
+  "Các thiết bị nối **song song**: mỗi cái đều có một chân lên +24 V và một chân về 0 V. Nhờ vậy cái nào cũng nhận đủ 24 V. Dòng điện của chúng thì **cộng lại**.",
+  {
+   "type": "formula",
+   "formula": "I tổng = I₁ + I₂ + I₃ + …",
+   "where": [
+    "**I tổng** là dòng bộ nguồn phải cấp.",
+    "**I₁, I₂, I₃** là dòng của từng thiết bị, đều tính bằng ampe."
+   ],
+   "calc": "Ví dụ: PLC 0,5 A, 10 cảm biến mỗi cái 0,02 A, 6 van mỗi cái 0,2 A. Tổng = 0,5 + 10 × 0,02 + 6 × 0,2 = 0,5 + 0,2 + 1,2 = 1,9 A."
+  },
+  "Người thiết kế luôn chọn bộ nguồn lớn hơn số đó. Ví dụ này có thể chọn loại 5 A để còn dư khi thêm thiết bị.",
+  "PLC hiểu tín hiệu bằng cách đo điện áp. Ví dụ với một loại PLC Siemens S7-1200: từ **15 V trở lên** là có tín hiệu, từ **5 V trở xuống** là không có tín hiệu. Khoảng ở giữa thì không chắc chắn. Vì vậy nguồn bị sụt áp làm máy chạy chập chờn. Loại khác có thể khác số, phải xem tài liệu."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-06-so-do.svg",
+  "caption": "Ba nhánh cùng lấy điện từ hai đường +24 V và 0 V",
+  "blocks": [
+   "Đi từ bộ nguồn lên đường đỏ, xuống qua [[kh:cau-chi|cầu chì]] F, qua thiết bị, về đường xanh. Mỗi nhánh là một vòng kín riêng.",
+   "Chia nhánh có cầu chì riêng giúp khoanh vùng lỗi: chập ở van thì cảm biến và PLC vẫn còn điện."
+  ]
+ },
+ "example": [
+  "Máy bắt vít bỗng tắt hết đèn cảm biến, nhưng quạt tủ (chạy 220 V) vẫn quay. Người kỹ thuật suy luận:",
+  {
+   "type": "list",
+   "items": [
+    "Quạt còn quay, vậy điện 220 V còn vào tủ.",
+    "Mọi cảm biến cùng tắt, khó có chuyện tất cả hỏng một lúc.",
+    "Vậy nghi thứ **chung** của chúng: bộ nguồn 24 V, cầu chì, hoặc dây 0 V."
+   ],
+   "ordered": true
+  },
+  "Nhìn đèn DC OK. Đèn tắt hoặc nhấp nháy thì bộ nguồn hỏng, hoặc đang tự bảo vệ vì có chỗ chập."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: đường đi của 24 V",
+   "diagram": "assets/diagrams/hp02-06-mo-phong.svg",
+   "steps": [
+    {
+     "title": "Chưa cấp điện",
+     "text": "Đèn DC OK tắt. Không thiết bị nào chạy."
+    },
+    {
+     "title": "Bộ nguồn có điện",
+     "text": "Đèn DC OK sáng xanh. Đường +24 V có điện áp.",
+     "on": [
+      "psu"
+     ],
+     "show": [
+      "show-24",
+      "show-dcok"
+     ]
+    },
+    {
+     "title": "Cảm biến và PLC sáng đèn",
+     "text": "Hai nhánh F1 và F2 khép kín về 0 V nên thiết bị hoạt động.",
+     "on": [
+      "b1",
+      "plc"
+     ],
+     "show": [
+      "show-24",
+      "show-dcok",
+      "show-b1",
+      "show-plc"
+     ]
+    },
+    {
+     "title": "Có vật tới cảm biến",
+     "text": "Cảm biến B1 gửi tín hiệu 24 V vào PLC.",
+     "on": [
+      "b1",
+      "plc"
+     ],
+     "show": [
+      "show-24",
+      "show-dcok",
+      "show-b1",
+      "show-plc",
+      "show-tin"
+     ]
+    },
+    {
+     "title": "PLC ra lệnh cho van",
+     "text": "PLC cấp 24 V cho van Y1. Van hoạt động.",
+     "on": [
+      "b1",
+      "plc",
+      "van"
+     ],
+     "show": [
+      "show-24",
+      "show-dcok",
+      "show-b1",
+      "show-plc",
+      "show-van",
+      "show-lenh"
+     ]
+    },
+    {
+     "title": "Chập ở nhánh van",
+     "text": "Dòng tăng vọt, cầu chì F3 đứt. Chỉ van mất điện, cảm biến và PLC **vẫn chạy**.",
+     "on": [
+      "b1",
+      "plc"
+     ],
+     "show": [
+      "show-24",
+      "show-dcok",
+      "show-b1",
+      "show-plc",
+      "show-chap",
+      "show-dut"
+     ]
+    },
+    {
+     "title": "Nếu không có cầu chì nhánh",
+     "text": "Chập kéo điện áp chung tụt xuống. Bộ nguồn tự bảo vệ, DC OK tắt, **cả ba thiết bị cùng tắt**. Rất khó tìm chỗ chập.",
+     "show": [
+      "show-chap",
+      "show-tat"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Cấp điện cho bộ nguồn",
+    "look": "Chấm xanh nhỏ ở góc hộp BỘ NGUỒN.",
+    "choose": "Chọn khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** một lần.",
+    "input": "Không cần nhập số.",
+    "expect": "Hiện \"Bước 2/7\", chấm xanh sáng và đường +24 V viền vàng.",
+    "ifWrong": "Chưa thấy hình thì chờ vài giây cho hình tải xong."
+   },
+   {
+    "do": "Theo tín hiệu từ cảm biến",
+    "look": "Mũi tên xanh lá giữa cảm biến và PLC.",
+    "choose": "Dừng ở bước 4 rồi bước 5.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 5/7\".",
+    "input": "Không cần nhập số.",
+    "expect": "Mũi tên đi từ cảm biến vào PLC, sau đó từ PLC sang van.",
+    "ifWrong": "Đi quá thì bấm **Lùi**."
+   },
+   {
+    "do": "So sánh hai kiểu chập",
+    "look": "Màu của ba ô thiết bị.",
+    "choose": "So sánh bước 6 với bước 7.",
+    "press": "Bấm **Bước tiếp** và **Lùi** để xem qua lại.",
+    "input": "Không cần nhập số.",
+    "expect": "Bước 6 chỉ mất van. Bước 7 mất cả ba.",
+    "ifWrong": "Không thấy khác nhau thì nhìn chấm DC OK: bước 7 chấm này tắt."
+   },
+   {
+    "do": "Tính dòng điện tổng",
+    "look": "Đề bài: PLC 0,4 A, 5 cảm biến mỗi cái 20 mA, 4 van mỗi cái 250 mA.",
+    "choose": "Đổi mA sang A trước: 20 mA = 0,02 A và 250 mA = 0,25 A.",
+    "press": "Bấm 0,4 + 5 × 0,02 + 4 × 0,25 =",
+    "input": "0,4; 5; 0,02; 4; 0,25.",
+    "expect": "1,5 A. Bộ nguồn 2 A thì sát quá, chọn loại lớn hơn như 5 A sẽ thoải mái hơn.",
+    "ifWrong": "Ra trên 1000 là bạn quên đổi mA sang A. Ra số lạ thì máy tính không tự nhân trước, hãy tính từng phần rồi cộng."
+   }
+  ]
+ },
+ "expected": [
+  "Kể được đường đi: +24 V, cầu chì, thiết bị, 0 V.",
+  "Tính đúng tổng 1,5 A."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Thấy có dây +24 V là kết luận có điện",
+   "why": "Quên đường về.",
+   "fix": "Phải có đủ +24 V **và** 0 V. Người đo phải đặt một que ở +24 V, một que ở 0 V."
+  },
+  {
+   "wrong": "Vặn núm V ADJ khi máy chập chờn",
+   "why": "Tưởng tăng điện áp sẽ khoẻ hơn.",
+   "fix": "Không vặn. Điện áp quá cao làm hỏng thiết bị. Phải tìm chỗ quá tải hoặc chập."
+  },
+  {
+   "wrong": "Thay bộ nguồn vì đèn DC OK tắt",
+   "why": "Chưa nghĩ tới chỗ chập bên ngoài.",
+   "fix": "Có thể bộ nguồn đang tự bảo vệ. Tách từng nhánh để tìm là việc của kỹ thuật viên."
+  }
+ ],
+ "check": [
+  "Che hình, vẽ lại một nhánh gồm +24 V, cầu chì, thiết bị, 0 V.",
+  "Trả lời: đứt dây 0 V chung thì sao? Đáp án: mọi thiết bị dùng chung dây đó đều tắt hoặc chập chờn, dù +24 V vẫn còn."
+ ],
+ "mnemonic": "**Đi đỏ, về xanh**, đúng với màu trong hình bài này. Ngoài thực tế phải theo nhãn và bản vẽ, không theo màu.",
+ "remember": "24 V DC cần đủ hai đường: +24 V để đi, 0 V để về.",
+ "quiz": [
+  {
+   "q": "Vì sao mạch điều khiển thường dùng 24 V thay vì 220 V?",
+   "options": [
+    "Bớt nguy hiểm mà vẫn đủ rõ tín hiệu",
+    "Vì 24 V mạnh hơn",
+    "Vì động cơ lớn chỉ chạy 24 V",
+    "Vì 24 V không cần dây"
+   ],
+   "answer": 0,
+   "explain": "24 V thấp nên an toàn hơn nhiều, và là mức các hãng dùng chung."
+  },
+  {
+   "q": "Dây 0 V bị đứt thì cảm biến thế nào?",
+   "options": [
+    "Tắt, vì mạch không khép kín",
+    "Vẫn chạy bình thường",
+    "Chạy nhanh hơn",
+    "Nhận 48 V"
+   ],
+   "answer": 0,
+   "explain": "0 V là đường về. Không có đường về thì điện không chạy."
+  },
+  {
+   "q": "Một nguồn nuôi 8 van, mỗi van 0,25 A. Tổng dòng là bao nhiêu?",
+   "options": [
+    "2 A",
+    "0,25 A",
+    "8,25 A",
+    "32 A"
+   ],
+   "answer": 0,
+   "explain": "8 × 0,25 = 2 A. Mắc song song thì dòng cộng lại."
+  },
+  {
+   "q": "Tất cả cảm biến trên máy cùng tắt một lúc. Nghi chỗ nào trước?",
+   "options": [
+    "Nguồn 24 V chung",
+    "Từng cảm biến cùng hỏng",
+    "Bàn ép bị kẹt",
+    "Dây đai bị chùng"
+   ],
+   "answer": 0,
+   "explain": "Nhiều thứ hỏng cùng lúc thì tìm phần chung của chúng."
+  },
+  {
+   "q": "Phía nào của bộ nguồn 24 V có thể gây chết người?",
+   "options": [
+    "Phía vào 220 V AC",
+    "Phía ra 24 V",
+    "Đèn DC OK",
+    "Không phía nào"
+   ],
+   "answer": 0,
+   "explain": "Cọc L và N mang điện lưới 220 V."
+  }
+ ],
+ "symbols": [
+  "chinh-luu",
+  "cau-chi",
+  "dc",
+  "pe"
+ ],
+ "sources": [
+  {
+   "title": "Siemens S7-1200 6ES7215-1AG40-0XB0, bảng thông số (mức tín hiệu 15 V và 5 V)",
+   "url": "https://cdn.shopify.com/s/files/1/0364/0505/1527/files/6ES72151AG400XB0_datasheet_en.pdf"
+  },
+  {
+   "title": "MEAN WELL EDR-240, bảng thông số bộ nguồn 24 V",
+   "url": "https://www.meanwell.com/Upload/PDF/EDR-240/EDR-240-SPEC.PDF"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

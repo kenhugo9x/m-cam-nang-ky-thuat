@@ -1,0 +1,391 @@
+{
+ "id": "HP02-07",
+ "title": "Điện 1 pha và điện 3 pha",
+ "minutes": 20,
+ "summary": "Điện 1 pha có một dây pha, 220 V. Điện 3 pha có ba dây pha lệch nhịp nhau, 380 V giữa hai pha.",
+ "keywords": [
+  "1 pha",
+  "3 pha",
+  "220V",
+  "380V",
+  "L1 L2 L3",
+  "RST",
+  "UVW",
+  "trung tính",
+  "mất pha",
+  "phase"
+ ],
+ "goals": [
+  "Phân biệt điện 1 pha và 3 pha qua số dây và điện áp.",
+  "Hiểu vì sao có cả số 220 V và 380 V.",
+  "Biết vì sao động cơ lớn dùng 3 pha và vì sao mất một pha lại nguy hiểm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Một người đạp xe một chân thì lúc mạnh lúc yếu, xe giật cục. Ba người thay nhau đạp, người này vừa nghỉ thì người kia đạp tiếp, xe chạy êm và khoẻ. Điện 3 pha là ba \"người đạp\" thay phiên nhau."
+  },
+  "**Điện 1 pha** (Single-phase): một dây **pha** mang điện áp và một dây **trung tính** làm đường về. Ở Việt Nam là **220 V**. Dùng trong nhà và cho máy nhỏ.",
+  "**Điện 3 pha** (Three-phase): ba dây pha, gọi là **L1, L2, L3**. Mỗi dây là một điện AC 50 Hz, nhưng **lệch nhịp** nhau một phần ba vòng. Có thể có thêm dây trung tính **N**. Dây tiếp địa bảo vệ **PE** là dây an toàn, không tính là pha.",
+  {
+   "type": "table",
+   "head": [
+    "Đo giữa",
+    "Điện áp"
+   ],
+   "rows": [
+    [
+     "Một pha và trung tính (L1 với N)",
+     "220 V"
+    ],
+    [
+     "Hai pha bất kỳ (L1 với L2)",
+     "380 V"
+    ]
+   ]
+  },
+  {
+   "type": "formula",
+   "formula": "U hai pha = U pha × 1,73",
+   "where": [
+    "**U hai pha** là điện áp giữa hai dây pha, còn gọi là điện áp dây.",
+    "**U pha** là điện áp giữa một dây pha và trung tính.",
+    "**1,73** là hệ số có được do ba pha lệch nhịp đều nhau."
+   ],
+   "calc": "Ví dụ: 220 × 1,73 = 380,6. Làm tròn là 380 V."
+  },
+  {
+   "type": "note",
+   "text": "Vì sao không phải 220 + 220 = 440? Vì hai pha **không cùng lên đỉnh một lúc**. Khi pha này ở đỉnh thì pha kia đang ở chỗ khác."
+  },
+  {
+   "type": "warn",
+   "text": "380 V giết người nhanh và khi chập sẽ tạo tia lửa hồ quang rất nóng. Bài này chỉ để hiểu và đọc bản vẽ. Không tự đấu, không tự đảo dây động cơ 3 pha."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-07-cau-tao.svg",
+  "caption": "Các dây của điện 1 pha và 3 pha",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Dây pha L",
+    "desc": "Dây mang điện áp 220 V so với trung tính. **Rất nguy hiểm.**"
+   },
+   {
+    "n": 2,
+    "vi": "Dây trung tính N",
+    "desc": "Đường về của dòng điện 1 pha. Vẫn phải coi là có điện."
+   },
+   {
+    "n": 3,
+    "vi": "Dây tiếp địa PE",
+    "desc": "Bảo vệ người khi vỏ máy bị rò điện. Bình thường không có dòng."
+   },
+   {
+    "n": 4,
+    "vi": "Ba dây pha L1, L2, L3",
+    "desc": "Ba nguồn điện lệch nhịp nhau."
+   },
+   {
+    "n": 5,
+    "vi": "Trung tính N của hệ 3 pha",
+    "desc": "Có hoặc không, tuỳ máy. Động cơ 3 pha thường không cần."
+   },
+   {
+    "n": 6,
+    "vi": "Chỗ đo 380 V",
+    "desc": "Giữa hai dây pha bất kỳ."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Single-phase",
+   "say": "xing-gồ phây",
+   "vi": "Một pha"
+  },
+  {
+   "en": "Three-phase",
+   "say": "thri phây",
+   "vi": "Ba pha"
+  },
+  {
+   "en": "Line / Phase",
+   "say": "lai / phây",
+   "vi": "Dây pha"
+  },
+  {
+   "en": "Neutral",
+   "say": "niu-trồ",
+   "vi": "Trung tính"
+  },
+  {
+   "en": "Line-to-line voltage",
+   "say": "lai tu lai vâu-tịch",
+   "vi": "Điện áp giữa hai pha"
+  },
+  {
+   "en": "Phase loss",
+   "say": "phây lót",
+   "vi": "Mất pha"
+  },
+  {
+   "en": "Phase sequence",
+   "say": "phây xi-quần",
+   "vi": "Thứ tự pha"
+  }
+ ],
+ "principle": [
+  "Trong động cơ có ba cuộn dây đặt lệch nhau quanh một vòng tròn. L1 lên đỉnh thì cuộn 1 hút mạnh nhất. Ngay sau đó tới L2, rồi L3. Lực hút **chạy vòng tròn** và kéo rô-to, là phần quay, xoay theo.",
+  "Vì vậy động cơ 3 pha tự quay được, êm và khoẻ. Đổi chỗ hai trong ba dây pha thì thứ tự đảo lại và động cơ quay ngược. Đây là kiến thức để hiểu, không phải việc người mới được làm.",
+  "**Mất pha** là khi một trong ba dây bị đứt. Động cơ đang đứng yên sẽ kêu ù mà không quay. Động cơ đang chạy có thể vẫn quay, nhưng hai pha còn lại phải gánh thêm nên nóng nhanh và cháy.",
+  {
+   "type": "table",
+   "head": [
+    "Cách ghi tên ba pha",
+    "Hay gặp ở đâu"
+   ],
+   "rows": [
+    [
+     "L1, L2, L3",
+     "Bản vẽ theo IEC, tủ điện"
+    ],
+    [
+     "R, S, T",
+     "Máy Nhật, đầu vào biến tần"
+    ],
+    [
+     "U, V, W",
+     "Đầu dây động cơ, đầu ra biến tần"
+    ],
+    [
+     "A, B, C",
+     "Tài liệu lưới điện Việt Nam"
+    ]
+   ]
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-07-so-do.svg",
+  "caption": "Bản đồ điện áp của hệ 3 pha 220/380 V",
+  "blocks": [
+   "Nét liền từ tâm N ra mỗi đỉnh là 220 V. Nét đứt nối hai đỉnh là 380 V. Vì vậy người ta ghi **220/380 V** hoặc **380/220 V** cho cùng một hệ thống.",
+   "Trên bản vẽ, động cơ 3 pha là [[kh:dong-co-3pha|vòng tròn có chữ M và 3~]]."
+  ]
+ },
+ "example": [
+  "Trong xưởng có tủ ghi **3~ 380V + N + PE**. Từ tủ đó lấy ra được cả hai loại điện:",
+  {
+   "type": "list",
+   "items": [
+    "Động cơ máy ép dùng L1, L2, L3: 380 V.",
+    "Bộ nguồn 24 V và đèn tủ dùng L1 và N: 220 V."
+   ]
+  },
+  "Một hôm động cơ kêu ù, không quay, nhưng đèn tủ vẫn sáng. Đèn sáng chỉ chứng tỏ **pha L1** còn. Rất có thể L2 hoặc L3 đã mất. Việc đúng là **dừng máy và báo thợ điện**, không nhấn chạy lại nhiều lần."
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: ba pha thay nhau kéo",
+   "diagram": "assets/diagrams/hp02-07-mo-phong.svg",
+   "steps": [
+    {
+     "title": "L1 lên đỉnh",
+     "text": "Cuộn dây số 1 hút mạnh nhất. Mũi tên chỉ về cuộn 1.",
+     "on": [
+      "p1"
+     ],
+     "show": [
+      "show-w1",
+      "show-w2",
+      "show-w3",
+      "show-c1",
+      "show-a1"
+     ]
+    },
+    {
+     "title": "L2 lên đỉnh",
+     "text": "Khoảng 6,7 ms sau, tới lượt cuộn 2. Lực hút đã xoay một phần ba vòng.",
+     "on": [
+      "p2"
+     ],
+     "show": [
+      "show-w1",
+      "show-w2",
+      "show-w3",
+      "show-c2",
+      "show-a2"
+     ]
+    },
+    {
+     "title": "L3 lên đỉnh",
+     "text": "Tới cuộn 3. Sau đó quay lại L1. Rô-to bị kéo xoay theo.",
+     "on": [
+      "p3"
+     ],
+     "show": [
+      "show-w1",
+      "show-w2",
+      "show-w3",
+      "show-c3",
+      "show-a3"
+     ]
+    },
+    {
+     "title": "Mất pha L3",
+     "text": "Chỉ còn hai đường lượn sóng. Lực hút không chạy đều quanh vòng tròn nữa. Động cơ đứng yên sẽ kêu ù, không khởi động được.",
+     "on": [
+      "p1",
+      "p2"
+     ],
+     "show": [
+      "show-w1",
+      "show-w2",
+      "show-mat"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Xem lực kéo xoay vòng",
+    "look": "Mũi tên đỏ trong vòng tròn.",
+    "choose": "Chọn khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp** hai lần, xem từ bước 1 tới bước 3.",
+    "input": "Không cần nhập số.",
+    "expect": "Mũi tên chỉ lần lượt vào L1, L2, L3, xoay theo một chiều.",
+    "ifWrong": "Mũi tên chỉ L1 mãi thì bạn chưa bấm **Bước tiếp**."
+   },
+   {
+    "do": "Xem khi mất một pha",
+    "look": "Ba đường lượn sóng ở phía trên.",
+    "choose": "Dừng ở bước 4.",
+    "press": "Bấm **Bước tiếp** tới \"Bước 4/4\".",
+    "input": "Không cần nhập số.",
+    "expect": "Chỉ còn hai đường lượn sóng và nhãn \"mất pha L3\".",
+    "ifWrong": "Vẫn thấy ba đường thì bạn đang ở bước 1 tới 3."
+   },
+   {
+    "do": "Tính điện áp giữa hai pha",
+    "look": "Số 220 V trên sơ đồ ở mục 8.",
+    "choose": "Nhân với hệ số 1,73.",
+    "press": "Bấm 220 × 1,73 =",
+    "input": "220 và 1,73.",
+    "expect": "380,6, tức khoảng 380 V.",
+    "ifWrong": "Ra 127 là bạn đã chia thay vì nhân."
+   },
+   {
+    "do": "Tính ngược lại",
+    "look": "Đề bài: máy nhập ghi 3~ 400 V. Tìm điện áp pha với trung tính.",
+    "choose": "Lần này dùng phép **chia**.",
+    "press": "Bấm 400 ÷ 1,73 =",
+    "input": "400 và 1,73.",
+    "expect": "Khoảng 231 V, người ta gọi là hệ 230/400 V.",
+    "ifWrong": "Ra 692 là bạn đã nhân."
+   }
+  ]
+ },
+ "expected": [
+  "Chỉ được chỗ nào là 220 V, chỗ nào là 380 V trên sơ đồ.",
+  "Nói được vì sao động cơ kêu ù khi mất pha."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ điện 3 pha là 3 × 220 = 660 V",
+   "why": "Cộng thẳng các con số.",
+   "fix": "Ba pha lệch nhịp nên chỉ nhân 1,73, ra 380 V."
+  },
+  {
+   "wrong": "Đèn tủ sáng là kết luận đủ ba pha",
+   "why": "Đèn thường chỉ dùng một pha.",
+   "fix": "Phải có người được giao việc đo cả ba cặp: L1-L2, L2-L3, L3-L1."
+  },
+  {
+   "wrong": "Cho rằng dây PE là pha thứ tư",
+   "why": "Đếm số dây rồi đoán.",
+   "fix": "Cáp 5 lõi là 3 pha, 1 trung tính, 1 tiếp địa."
+  }
+ ],
+ "check": [
+  "Vẽ lại hình tam giác có N ở giữa, ghi đủ 220 V và 380 V.",
+  "Trả lời: L2 với N là bao nhiêu? L3 với L1 là bao nhiêu? Đáp án: 220 V và 380 V."
+ ],
+ "mnemonic": "**Pha với N: hai hai mươi. Pha với pha: ba tám mươi.**",
+ "remember": "Pha với trung tính 220 V. Pha với pha 380 V. Mất một pha thì động cơ dễ cháy.",
+ "quiz": [
+  {
+   "q": "Ở lưới 220/380 V, điện áp giữa L1 và L3 là bao nhiêu?",
+   "options": [
+    "380 V",
+    "220 V",
+    "660 V",
+    "0 V"
+   ],
+   "answer": 0,
+   "explain": "Giữa hai pha bất kỳ là 380 V."
+  },
+  {
+   "q": "Cáp có L1, L2, L3, N, PE. Có mấy dây pha?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "N là trung tính, PE là tiếp địa. Chỉ ba dây L là pha."
+  },
+  {
+   "q": "Động cơ 3 pha kêu ù mà không quay. Nghi gì trước?",
+   "options": [
+    "Mất một pha hoặc trục bị kẹt",
+    "Dư một pha",
+    "Trục quay quá nhanh",
+    "Thiếu dây trung tính nên luôn như vậy"
+   ],
+   "answer": 0,
+   "explain": "Mất pha làm lực kéo không xoay đều. Trục kẹt cũng gây ù. Cả hai đều phải dừng máy và báo."
+  },
+  {
+   "q": "Vì sao giữa hai pha là 380 V chứ không phải 440 V?",
+   "options": [
+    "Vì hai pha không lên đỉnh cùng lúc",
+    "Vì dây bị hao",
+    "Vì có dây tiếp địa",
+    "Vì đồng hồ đo sai"
+   ],
+   "answer": 0,
+   "explain": "Ba pha lệch nhịp một phần ba vòng nên hệ số là 1,73, không phải 2."
+  },
+  {
+   "q": "Dây PE dùng để làm gì?",
+   "options": [
+    "Bảo vệ người khi vỏ máy rò điện",
+    "Làm pha thứ tư",
+    "Tăng tốc động cơ",
+    "Dẫn tín hiệu PLC"
+   ],
+   "answer": 0,
+   "explain": "Bình thường dây PE không có dòng. Nó chỉ làm việc khi có rò điện."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha",
+  "ac",
+  "pe"
+ ],
+ "sources": [
+  {
+   "title": "Thông tư 39/2015/TT-BCT, sửa đổi bởi 30/2019/TT-BCT: cấp 0,38 kV (đã có Thông tư 05/2025/TT-BCT mới hơn)",
+   "url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/dien-ap-he-thong-dien-phan-phoi-311895.html"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}
