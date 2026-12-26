@@ -1,0 +1,272 @@
+{
+ "group": "dientu",
+ "symbols": [
+  {
+   "id": "dien-tro",
+   "code": "R",
+   "en": "Resistor",
+   "vi": "Điện trở",
+   "standard": "IEC 60617 (số hiệu cũ 04-01-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dien-tro.svg",
+   "function": "Hạn chế dòng điện chạy qua.",
+   "principle": "Dòng điện đi qua bị cản lại, một phần năng lượng biến thành nhiệt.",
+   "example": "Mắc nối tiếp với đèn LED để đèn không cháy.",
+   "recognize": "**Hình chữ nhật trống**, hai đầu có dây.",
+   "distinguish": "Kiểu Mỹ (ANSI) vẽ điện trở bằng đường **gấp khúc răng cưa**. Cầu chì là hình chữ nhật có đường chạy xuyên.",
+   "similar": [
+    "cau-chi",
+    "cuon-day"
+   ],
+   "keywords": [
+    "resistor"
+   ]
+  },
+  {
+   "id": "tu-dien",
+   "code": "C",
+   "en": "Capacitor",
+   "vi": "Tụ điện",
+   "standard": "IEC 60617 (số hiệu cũ 04-02-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/tu-dien.svg",
+   "function": "Chứa điện trong thời gian ngắn, làm phẳng điện áp.",
+   "principle": "Hai bản kim loại đặt gần nhau tích điện khi được cấp điện và nhả ra khi cần.",
+   "example": "Trong bộ nguồn, biến tần. **Tụ có thể còn điện sau khi đã tắt máy.**",
+   "recognize": "**Hai vạch song song** bằng nhau, cách nhau một khe.",
+   "distinguish": "Tiếp điểm thường mở trong sơ đồ Ladder cũng là hai vạch song song. Hãy nhìn loại bản vẽ và chữ đi kèm.",
+   "similar": [
+    "tu-hoa",
+    "ld-no"
+   ],
+   "keywords": [
+    "capacitor"
+   ]
+  },
+  {
+   "id": "tu-hoa",
+   "code": "C",
+   "en": "Polarized capacitor",
+   "vi": "Tụ có cực (tụ hoá)",
+   "standard": "IEC 60617 (số hiệu cũ 04-02-05)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/tu-hoa.svg",
+   "function": "Chứa điện, có phân biệt đầu dương và đầu âm.",
+   "principle": "Giống tụ thường nhưng chỉ lắp được một chiều. Lắp ngược có thể nổ tụ.",
+   "example": "Tụ lớn trong bộ nguồn 24 V DC.",
+   "recognize": "Ký hiệu tụ điện có thêm **dấu cộng** ở một bên.",
+   "distinguish": "Không có dấu cộng là tụ không phân cực.",
+   "similar": [
+    "tu-dien"
+   ],
+   "keywords": [
+    "tu hoa",
+    "electrolytic"
+   ]
+  },
+  {
+   "id": "cuon-cam",
+   "code": "L",
+   "en": "Inductor, winding",
+   "vi": "Cuộn cảm, cuộn dây quấn",
+   "standard": "IEC 60617 (số hiệu cũ 04-03-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cuon-cam.svg",
+   "function": "Cản lại sự thay đổi đột ngột của dòng điện.",
+   "principle": "Dây quấn nhiều vòng tạo từ trường khi có dòng điện.",
+   "example": "Bộ lọc ở đầu vào biến tần, cuộn dây trong động cơ.",
+   "recognize": "Một dãy **vòng cung nối tiếp** như gợn sóng.",
+   "distinguish": "Cuộn dây rơ-le trong sơ đồ điều khiển vẽ bằng hình chữ nhật.",
+   "similar": [
+    "cuon-day"
+   ],
+   "keywords": [
+    "coil",
+    "choke"
+   ]
+  },
+  {
+   "id": "diode",
+   "code": "V (hoặc D)",
+   "en": "Diode",
+   "vi": "Đi-ốt",
+   "standard": "IEC 60617 (số hiệu cũ 05-03-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/diode.svg",
+   "function": "Cho dòng điện đi một chiều, chặn chiều ngược lại.",
+   "principle": "Giống van một chiều của ống nước. Điện đi theo chiều mũi tên tam giác thì qua được.",
+   "example": "Mắc song song ngược với cuộn dây 24 V DC để dập xung điện khi ngắt.",
+   "recognize": "**Tam giác chạm vào một vạch**. Vạch là đầu âm (K).",
+   "distinguish": "Có hai mũi tên bay ra ngoài là LED. Vạch bị gập góc là đi-ốt Zener.",
+   "similar": [
+    "led",
+    "zener",
+    "van-mot-chieu"
+   ],
+   "keywords": [
+    "diode"
+   ]
+  },
+  {
+   "id": "led",
+   "code": "P hoặc V",
+   "en": "Light emitting diode (LED)",
+   "vi": "Đi-ốt phát sáng, đèn LED",
+   "standard": "IEC 60617 (số hiệu cũ 05-03-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/led.svg",
+   "function": "Phát sáng khi có dòng điện chạy đúng chiều.",
+   "principle": "Là đi-ốt, nên lắp ngược cực thì không sáng. Cần điện trở hạn dòng.",
+   "example": "Đèn nhỏ báo trạng thái trên cảm biến và PLC.",
+   "recognize": "Đi-ốt có **hai mũi tên bay ra ngoài**.",
+   "distinguish": "Mũi tên bay **vào trong** là linh kiện nhận ánh sáng.",
+   "similar": [
+    "diode",
+    "den-bao"
+   ],
+   "keywords": [
+    "LED"
+   ]
+  },
+  {
+   "id": "zener",
+   "code": "V (hoặc D)",
+   "en": "Zener diode",
+   "vi": "Đi-ốt Zener",
+   "standard": "IEC 60617 (số hiệu cũ 05-03-06)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/zener.svg",
+   "function": "Giữ điện áp không vượt quá một mức định trước.",
+   "principle": "Khi điện áp ngược chạm mức thiết kế thì nó cho dòng chạy qua, giữ điện áp ở mức đó.",
+   "example": "Mạch bảo vệ ngõ vào điện tử.",
+   "recognize": "Đi-ốt có vạch bị **gập góc** ở một đầu.",
+   "distinguish": "Đi-ốt thường có vạch thẳng.",
+   "similar": [
+    "diode"
+   ],
+   "keywords": [
+    "zener"
+   ]
+  },
+  {
+   "id": "npn",
+   "code": "V (hoặc Q, T)",
+   "en": "NPN transistor",
+   "vi": "Tranzito NPN",
+   "standard": "Theo quy ước IEC 60617",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/npn.svg",
+   "function": "Công tắc điện tử, đóng ngắt bằng dòng điện nhỏ.",
+   "principle": "Có dòng nhỏ vào chân giữa (B) thì cho dòng lớn chạy từ chân C sang chân E.",
+   "example": "Ngõ ra cảm biến loại NPN: khi tác động thì nối dây tín hiệu **về 0 V**.",
+   "recognize": "Mũi tên ở chân E chỉ **ra ngoài**.",
+   "distinguish": "PNP có mũi tên chỉ **vào trong**.",
+   "similar": [
+    "pnp"
+   ],
+   "keywords": [
+    "transistor",
+    "NPN"
+   ]
+  },
+  {
+   "id": "pnp",
+   "code": "V (hoặc Q, T)",
+   "en": "PNP transistor",
+   "vi": "Tranzito PNP",
+   "standard": "IEC 60617 (số hiệu cũ 05-05-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/pnp.svg",
+   "function": "Công tắc điện tử, ngược chiều với loại NPN.",
+   "principle": "Kéo chân B xuống điện áp thấp hơn chân E thì cho dòng chạy từ E sang C.",
+   "example": "Ngõ ra cảm biến loại PNP: khi tác động thì đưa **+24 V** ra dây tín hiệu.",
+   "recognize": "Mũi tên ở chân E chỉ **vào trong**.",
+   "distinguish": "NPN có mũi tên chỉ **ra ngoài**.",
+   "similar": [
+    "npn"
+   ],
+   "keywords": [
+    "transistor",
+    "PNP"
+   ]
+  },
+  {
+   "id": "opto",
+   "code": "U hoặc K",
+   "en": "Optocoupler",
+   "vi": "Bộ cách ly quang",
+   "standard": "IEC 60617 (số hiệu cũ 05-06-08)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/opto.svg",
+   "function": "Truyền tín hiệu bằng ánh sáng, không nối điện giữa hai bên.",
+   "principle": "Bên trong có một LED và một linh kiện nhận sáng. LED sáng thì bên kia dẫn điện.",
+   "example": "Bên trong module ngõ vào của PLC, để điện nhiễu ngoài máy không vào bộ xử lý.",
+   "recognize": "Một ô vuông có LED bên trái, **hai mũi tên** và tranzito bên phải.",
+   "distinguish": "Đèn LED đứng một mình không có tranzito đi cùng.",
+   "similar": [
+    "led",
+    "npn"
+   ],
+   "keywords": [
+    "photocoupler",
+    "cach ly"
+   ]
+  },
+  {
+   "id": "chinh-luu",
+   "code": "T (bản vẽ cũ: U, G)",
+   "en": "Rectifier, AC/DC converter",
+   "vi": "Bộ chỉnh lưu, bộ nguồn AC sang DC",
+   "standard": "IEC 60617 (số hiệu cũ 06-14-03)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/chinh-luu.svg",
+   "function": "Đổi điện xoay chiều thành một chiều.",
+   "principle": "Điện vào có dạng sóng, mạch bên trong chỉ cho đi một chiều rồi làm phẳng.",
+   "example": "Bộ nguồn 220 V AC sang 24 V DC trong tủ điện.",
+   "recognize": "Ô vuông có **gạch chéo**, một góc có dấu sóng (AC), góc kia có vạch liền và đứt (DC).",
+   "distinguish": "Dấu DC ở phía vào và dấu sóng ở phía ra là bộ nghịch lưu, làm việc ngược lại.",
+   "similar": [
+    "nghich-luu",
+    "bien-ap"
+   ],
+   "keywords": [
+    "power supply",
+    "bo nguon",
+    "rectifier"
+   ]
+  },
+  {
+   "id": "nghich-luu",
+   "code": "T (bản vẽ cũ: U)",
+   "en": "Inverter, DC/AC converter",
+   "vi": "Bộ nghịch lưu DC sang AC",
+   "standard": "IEC 60617 (số hiệu cũ 06-14-05)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/nghich-luu.svg",
+   "function": "Đổi điện một chiều thành xoay chiều.",
+   "principle": "Các công tắc điện tử đóng cắt rất nhanh để tạo ra dạng sóng xoay chiều.",
+   "example": "Phần công suất bên trong biến tần.",
+   "recognize": "Ô vuông gạch chéo, bên vào là DC, bên ra là dấu sóng AC.",
+   "distinguish": "Bộ chỉnh lưu có dấu AC ở phía vào.",
+   "similar": [
+    "chinh-luu"
+   ],
+   "keywords": [
+    "inverter",
+    "bien tan"
+   ]
+  }
+ ]
+}

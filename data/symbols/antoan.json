@@ -1,0 +1,271 @@
+{
+ "group": "antoan",
+ "symbols": [
+  {
+   "id": "w-chung",
+   "code": "W001",
+   "en": "General warning sign",
+   "vi": "Cảnh báo chung",
+   "standard": "ISO 7010 – W001",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-chung.svg",
+   "function": "Báo có nguy hiểm, thường kèm chữ giải thích.",
+   "principle": "Biển tam giác vàng luôn có nghĩa là **coi chừng**.",
+   "example": "Dán ở nơi có nguy hiểm không có biển riêng.",
+   "recognize": "Tam giác vàng có **dấu chấm than**.",
+   "distinguish": "Phải đọc thêm chữ đi kèm để biết nguy hiểm gì.",
+   "similar": [
+    "w-dien"
+   ],
+   "keywords": [
+    "warning",
+    "canh bao"
+   ]
+  },
+  {
+   "id": "w-laser",
+   "code": "W004",
+   "en": "Warning: laser beam",
+   "vi": "Cảnh báo tia laser",
+   "standard": "ISO 7010 – W004",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-laser.svg",
+   "function": "Báo khu vực có tia laser.",
+   "principle": "Tia laser có thể làm hỏng mắt vĩnh viễn, kể cả tia phản xạ và tia không nhìn thấy.",
+   "example": "Cửa máy khắc laser, đầu laser.",
+   "recognize": "Tam giác vàng có **chùm tia toả ra** và một tia dài.",
+   "distinguish": "Đọc thêm cấp laser (Class) ghi trên nhãn. Cấp 4 là nguy hiểm nhất.",
+   "similar": [
+    "w-chung"
+   ],
+   "keywords": [
+    "laser"
+   ]
+  },
+  {
+   "id": "w-dien",
+   "code": "W012",
+   "en": "Warning: electricity",
+   "vi": "Cảnh báo có điện nguy hiểm",
+   "standard": "ISO 7010 – W012",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-dien.svg",
+   "function": "Báo bên trong có điện áp nguy hiểm.",
+   "principle": "Chạm vào có thể bị điện giật chết người.",
+   "example": "Cửa tủ điện, hộp đấu dây động cơ.",
+   "recognize": "Tam giác vàng có **tia sét**.",
+   "distinguish": "Tia sét chỉ điện. Chùm tia toả tròn là laser.",
+   "similar": [
+    "w-laser",
+    "m-ngat-dien"
+   ],
+   "keywords": [
+    "dien giat",
+    "high voltage"
+   ]
+  },
+  {
+   "id": "w-nong",
+   "code": "W017",
+   "en": "Warning: hot surface",
+   "vi": "Cảnh báo bề mặt nóng",
+   "standard": "ISO 7010 – W017",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-nong.svg",
+   "function": "Báo bề mặt có thể gây bỏng.",
+   "principle": "Nhìn bằng mắt không biết được vật có nóng hay không.",
+   "example": "Khuôn gia nhiệt, vỏ động cơ, máy nén khí.",
+   "recognize": "Tam giác vàng có **ba làn hơi** bốc lên.",
+   "distinguish": "Không nhầm với biển cảnh báo khí hay hoá chất.",
+   "similar": [
+    "w-chung"
+   ],
+   "keywords": [
+    "hot",
+    "bong"
+   ]
+  },
+  {
+   "id": "w-tu-chay",
+   "code": "W018",
+   "en": "Warning: automatic start-up",
+   "vi": "Cảnh báo máy tự khởi động",
+   "standard": "ISO 7010 – W018",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-tu-chay.svg",
+   "function": "Báo máy có thể tự chạy bất cứ lúc nào.",
+   "principle": "Máy đang chờ tín hiệu vẫn đứng yên. Có tín hiệu là chạy ngay.",
+   "example": "Băng tải, máy nén khí tự động.",
+   "recognize": "Tam giác vàng có **các vòng cung xoáy**.",
+   "distinguish": "Máy đứng yên không có nghĩa là an toàn.",
+   "similar": [
+    "w-cuon",
+    "m-ngat-dien"
+   ],
+   "keywords": [
+    "automatic start"
+   ]
+  },
+  {
+   "id": "w-nghien",
+   "code": "W019",
+   "en": "Warning: crushing",
+   "vi": "Cảnh báo kẹp, nghiền người",
+   "standard": "ISO 7010 – W019",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-nghien.svg",
+   "function": "Báo nguy cơ bị ép giữa hai bộ phận.",
+   "principle": "Bộ phận chuyển động có thể kẹp cả thân người.",
+   "example": "Khu vực robot, bàn nâng.",
+   "recognize": "Tam giác vàng có **người đứng giữa hai khối** ép vào.",
+   "distinguish": "Hình bàn tay bị ép là cảnh báo kẹp tay.",
+   "similar": [
+    "w-kep-tay"
+   ],
+   "keywords": [
+    "crushing"
+   ]
+  },
+  {
+   "id": "w-kep-tay",
+   "code": "W024",
+   "en": "Warning: crushing of hands",
+   "vi": "Cảnh báo kẹp tay",
+   "standard": "ISO 7010 – W024",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-kep-tay.svg",
+   "function": "Báo nguy cơ bị kẹp, dập tay.",
+   "principle": "Lực ép của máy lớn hơn nhiều so với sức chịu của xương.",
+   "example": "Máy ép, khuôn, cửa tự động.",
+   "recognize": "Tam giác vàng có **bàn tay bị ép từ trên xuống**.",
+   "distinguish": "Hình hai trục lăn là nguy cơ bị cuốn vào.",
+   "similar": [
+    "w-nghien",
+    "w-cuon"
+   ],
+   "keywords": [
+    "crush",
+    "dap tay"
+   ]
+  },
+  {
+   "id": "w-cuon",
+   "code": "W025",
+   "en": "Warning: counterrotating rollers",
+   "vi": "Cảnh báo trục cuốn",
+   "standard": "ISO 7010 – W025",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/w-cuon.svg",
+   "function": "Báo nguy cơ bị cuốn vào giữa hai trục quay.",
+   "principle": "Hai trục quay ngược chiều kéo mọi thứ vào giữa: tay, áo, tóc, găng.",
+   "example": "Băng tải, máy cán, dây đai.",
+   "recognize": "Tam giác vàng có **hai con lăn** với mũi tên quay.",
+   "distinguish": "Không đeo găng tay vải khi làm gần trục quay.",
+   "similar": [
+    "w-kep-tay"
+   ],
+   "keywords": [
+    "roller",
+    "cuon"
+   ]
+  },
+  {
+   "id": "m-doc",
+   "code": "M002",
+   "en": "Refer to instruction manual",
+   "vi": "Bắt buộc đọc tài liệu hướng dẫn",
+   "standard": "ISO 7010 – M002",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/m-doc.svg",
+   "function": "Yêu cầu đọc hướng dẫn trước khi làm.",
+   "principle": "Biển tròn xanh dương luôn có nghĩa là **bắt buộc phải làm**.",
+   "example": "Trên máy laser, máy ép.",
+   "recognize": "Vòng tròn xanh có **người đọc sách**.",
+   "distinguish": "Tam giác vàng là cảnh báo, tròn đỏ gạch chéo là cấm.",
+   "similar": [
+    "p-cam"
+   ],
+   "keywords": [
+    "manual",
+    "huong dan"
+   ]
+  },
+  {
+   "id": "m-kinh",
+   "code": "M004",
+   "en": "Wear eye protection",
+   "vi": "Bắt buộc đeo kính bảo hộ",
+   "standard": "ISO 7010 – M004",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/m-kinh.svg",
+   "function": "Yêu cầu bảo vệ mắt.",
+   "principle": "Mảnh văng, tia dầu, khí nén đều có thể làm hỏng mắt.",
+   "example": "Khu mài, cắt, dùng khí nén.",
+   "recognize": "Vòng tròn xanh có **mặt người đeo kính**.",
+   "distinguish": "Kính bảo hộ thường **không chặn được tia laser**. Laser cần kính đúng bước sóng.",
+   "similar": [
+    "w-laser"
+   ],
+   "keywords": [
+    "goggles",
+    "kinh"
+   ]
+  },
+  {
+   "id": "m-ngat-dien",
+   "code": "M021",
+   "en": "Disconnect before carrying out maintenance or repair",
+   "vi": "Bắt buộc ngắt nguồn trước khi bảo trì",
+   "standard": "ISO 7010 – M021",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/m-ngat-dien.svg",
+   "function": "Yêu cầu cắt nguồn trước khi sửa.",
+   "principle": "Phải ngắt, khoá và kiểm tra không còn năng lượng rồi mới làm.",
+   "example": "Cửa tủ điện, cầu dao chính.",
+   "recognize": "Vòng tròn xanh có **cầu dao đang mở**.",
+   "distinguish": "Nhấn dừng khẩn không phải là ngắt nguồn.",
+   "similar": [
+    "w-dien",
+    "w-tu-chay"
+   ],
+   "keywords": [
+    "LOTO",
+    "lockout",
+    "bao tri"
+   ]
+  },
+  {
+   "id": "p-cam",
+   "code": "P001",
+   "en": "General prohibition sign",
+   "vi": "Biển cấm chung",
+   "standard": "ISO 7010 – P001",
+   "verify": "sign",
+   "source": "Bộ iso-safety-signs (giấy phép MIT), hình theo ISO 7010.",
+   "svg": "assets/symbols/p-cam.svg",
+   "function": "Báo việc không được làm, kèm chữ hoặc hình giải thích.",
+   "principle": "Vòng tròn đỏ gạch chéo luôn có nghĩa là **cấm**.",
+   "example": "Cấm vào, cấm mở, cấm chạm.",
+   "recognize": "**Vòng tròn đỏ** có gạch chéo.",
+   "distinguish": "Vòng tròn xanh dương thì ngược lại, là bắt buộc làm.",
+   "similar": [
+    "m-doc"
+   ],
+   "keywords": [
+    "cam",
+    "prohibition"
+   ]
+  }
+ ]
+}

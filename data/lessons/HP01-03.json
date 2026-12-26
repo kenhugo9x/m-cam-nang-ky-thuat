@@ -1,0 +1,347 @@
+{
+ "id": "HP01-03",
+ "title": "Điện, cơ khí, khí nén và điều khiển liên kết ra sao?",
+ "minutes": 15,
+ "summary": "Đi theo một lần nhấn nút: tín hiệu điện mở van, khí đẩy xi lanh, cơ khí di chuyển, cảm biến báo về.",
+ "keywords": [
+  "van điện từ",
+  "khí nén",
+  "tín hiệu",
+  "24V",
+  "vòng kín"
+ ],
+ "goals": [
+  "Kể được thứ tự từ lúc nhấn nút tới lúc bàn ép di chuyển.",
+  "Phân biệt điện dùng để **ra lệnh** và khí nén dùng để **tạo lực**.",
+  "Bấm thử một mạch điều khiển đơn giản trên màn hình."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bạn vặn vòi nước tưới cây. Tay chỉ cần xoay nhẹ, còn sức nước mới làm vòi phun mạnh. Trong máy, điện là bàn tay xoay vòi, khí nén là dòng nước mạnh."
+  },
+  "Một chuyển động trong máy thường qua 4 chặng:",
+  {
+   "type": "list",
+   "items": [
+    "**Điều khiển**: PLC quyết định và phát tín hiệu 24 V.",
+    "**Điện**: tín hiệu chạy qua dây tới cuộn điện của van.",
+    "**Khí nén**: van mở, khí chạy vào xi lanh.",
+    "**Cơ khí**: cần xi lanh đẩy bàn ép đi."
+   ],
+   "ordered": true
+  },
+  "Sau đó **cảm biến** báo về PLC: đã tới nơi. PLC mới làm bước tiếp theo.",
+  {
+   "type": "warn",
+   "text": "Tắt điện rồi khí nén vẫn còn trong ống và trong xi lanh. Máy vẫn có thể cử động. Đây là lý do phải khoá và xả cả khí, không chỉ tắt điện."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp01-03-cau-tao.svg",
+  "caption": "Từ nguồn điện tới bàn ép",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Bộ nguồn 24 V DC",
+    "desc": "Cấp điện áp thấp cho PLC, cảm biến và van."
+   },
+   {
+    "n": 2,
+    "vi": "PLC",
+    "desc": "Nhận tín hiệu và ra lệnh."
+   },
+   {
+    "n": 3,
+    "vi": "Van điện từ",
+    "desc": "Khối màu xanh ở đầu là cuộn điện. Có điện thì van đổi đường khí."
+   },
+   {
+    "n": 4,
+    "vi": "Ống khí nén",
+    "desc": "Hai ống, một ống để đẩy ra, một ống để đẩy về."
+   },
+   {
+    "n": 5,
+    "vi": "Xi lanh",
+    "desc": "Biến áp suất khí thành lực đẩy thẳng."
+   },
+   {
+    "n": 6,
+    "vi": "Bàn ép",
+    "desc": "Phần cơ khí chạm vào sản phẩm."
+   },
+   {
+    "n": 7,
+    "vi": "Cảm biến vị trí",
+    "desc": "Gắn bên ngoài xi lanh, báo pít-tông đã tới chưa."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Signal",
+   "say": "xích-nồ",
+   "vi": "Tín hiệu"
+  },
+  {
+   "en": "Solenoid valve",
+   "say": "xô-lơ-noi-đ vanv",
+   "vi": "Van điện từ"
+  },
+  {
+   "en": "Compressed air",
+   "say": "cầm-prét e",
+   "vi": "Khí nén"
+  },
+  {
+   "en": "Pneumatic",
+   "say": "niu-ma-tíc",
+   "vi": "Thuộc về khí nén"
+  },
+  {
+   "en": "Feedback",
+   "say": "phít-bách",
+   "vi": "Tín hiệu báo về"
+  },
+  {
+   "en": "Relay",
+   "say": "ri-lây",
+   "vi": "Rơ-le"
+  }
+ ],
+ "principle": [
+  "Tín hiệu từ PLC rất nhỏ, thường chỉ vài phần mười ampe ở 24 V. Nó không đủ sức ép vật gì cả. Nó chỉ đủ hút một lõi sắt nhỏ trong van.",
+  "Van đổi đường khí. Khí ở áp suất khoảng 5 đến 6 bar tràn vào xi lanh và tạo ra lực lớn gấp nhiều lần.",
+  {
+   "type": "note",
+   "text": "**Điện nhỏ ra lệnh, khí nén hoặc điện lớn làm việc nặng.** Nguyên tắc này có ở mọi máy."
+  },
+  "Nếu không có cảm biến báo về, PLC không biết bàn ép đã tới hay bị kẹt. Vòng có báo về gọi là **vòng kín**."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp01-03-so-do.svg",
+  "caption": "Bốn loại đường nối: điện, khí nén, cơ khí, tín hiệu báo về",
+  "blocks": [
+   "Đi theo mũi tên từ nút nhấn. Màu của mũi tên cho biết đang đi qua chặng nào."
+  ]
+ },
+ "example": [
+  "Đầu bắt vít hạ xuống bằng xi lanh. Một hôm đầu vít không hạ. Người kỹ thuật nhìn theo từng chặng:",
+  {
+   "type": "table",
+   "head": [
+    "Chặng",
+    "Nhìn vào đâu",
+    "Kết luận"
+   ],
+   "rows": [
+    [
+     "Điều khiển",
+     "Đèn ngõ ra trên PLC có sáng không",
+     "Không sáng: PLC chưa ra lệnh"
+    ],
+    [
+     "Điện",
+     "Đèn nhỏ trên đầu van có sáng không",
+     "PLC sáng mà van tối: nghi dây hoặc giắc cắm"
+    ],
+    [
+     "Khí nén",
+     "Kim đồng hồ áp suất chỉ bao nhiêu",
+     "Gần 0: chưa có khí"
+    ],
+    [
+     "Cơ khí",
+     "Có vật gì chặn đường đi không",
+     "Có: báo người phụ trách khoá máy rồi mới lấy ra"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "ladder",
+   "title": "Mô phỏng: nhấn nút, van mở, xi lanh chạy",
+   "inputs": [
+    {
+     "id": "S1",
+     "label": "Nút chạy",
+     "kind": "push",
+     "color": "green"
+    },
+    {
+     "id": "B1",
+     "label": "Cửa che đã đóng",
+     "kind": "toggle"
+    }
+   ],
+   "rungs": [
+    {
+     "in": [
+      "S1",
+      "B1"
+     ],
+     "out": {
+      "id": "Y1",
+      "type": "coil"
+     }
+    }
+   ],
+   "show": [
+    "Y1"
+   ],
+   "labels": {
+    "Y1": {
+     "text": "Van khí",
+     "on": "MỞ, xi lanh đi ra",
+     "off": "ĐÓNG, xi lanh ở nhà"
+    }
+   },
+   "tasks": [
+    {
+     "text": "Nhấn S1 khi cửa **chưa** đóng. Van phải nằm yên.",
+     "state": {
+      "S1": true,
+      "B1": false,
+      "Y1": false
+     }
+    },
+    {
+     "text": "Đóng cửa B1, rồi giữ S1. Van phải mở.",
+     "state": {
+      "S1": true,
+      "B1": true,
+      "Y1": true
+     }
+    },
+    {
+     "text": "Thả S1 trong khi cửa vẫn đóng. Van phải đóng lại.",
+     "state": {
+      "S1": false,
+      "B1": true,
+      "Y1": false
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Thử khi cửa chưa đóng",
+    "look": "Đường kẻ trong khung mô phỏng phía trên. Đường màu cam là đang có tín hiệu.",
+    "choose": "Để nguyên nút B1, chưa bấm.",
+    "press": "Giữ nút S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Tiếp điểm S1 đổi màu nhưng Y1 vẫn báo ĐÓNG. Việc số 1 hiện \"đã làm được\".",
+    "ifWrong": "Nếu Y1 mở thì B1 đang bật. Bấm B1 một lần để tắt rồi thử lại."
+   },
+   {
+    "do": "Đóng cửa rồi chạy",
+    "look": "Vòng tròn Y1 bên phải sơ đồ.",
+    "choose": "Chọn nút B1.",
+    "press": "Bấm B1 một lần, sau đó giữ S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Cả đường ngang sáng cam, vòng Y1 thành màu vàng, dòng chữ báo van MỞ.",
+    "ifWrong": "Y1 không sáng thì xem đường cam dừng ở đâu. Nó dừng trước tiếp điểm nào thì tiếp điểm đó đang hở."
+   },
+   {
+    "do": "Thả nút",
+    "look": "Dòng chữ trạng thái dưới sơ đồ.",
+    "choose": "Giữ nguyên B1 đang bật.",
+    "press": "Nhấc tay khỏi S1.",
+    "input": "Không cần nhập số.",
+    "expect": "Van ĐÓNG ngay.",
+    "ifWrong": "Van vẫn mở thì tay bạn còn chạm vào nút."
+   }
+  ]
+ },
+ "expected": [
+  "Cả ba việc trong mô phỏng đều hiện \"đã làm được\".",
+  "Giải thích được vì sao cần đủ cả S1 và B1 thì van mới mở."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ rằng điện trực tiếp đẩy bàn ép",
+   "why": "Không để ý ống khí nối vào xi lanh.",
+   "fix": "Tìm ống nhựa màu nối vào thân xi lanh. Đó là đường khí tạo lực."
+  },
+  {
+   "wrong": "Tắt điện xong là đưa tay vào",
+   "why": "Quên khí còn trong xi lanh.",
+   "fix": "Phải để người có thẩm quyền khoá điện, khoá khí, xả khí và kiểm tra lại."
+  }
+ ],
+ "check": [
+  "Đọc lại 4 chặng theo thứ tự: điều khiển, điện, khí nén, cơ khí.",
+  "Trên mô phỏng, tắt B1 trong khi đang giữ S1. Van phải đóng ngay."
+ ],
+ "mnemonic": "**Não bảo – Dây truyền – Khí đẩy – Sắt đi – Mắt báo.**",
+ "remember": "Điện nhỏ ra lệnh, khí nén làm việc nặng.",
+ "quiz": [
+  {
+   "q": "Trong máy dùng khí nén, tín hiệu 24 V từ PLC làm việc gì?",
+   "options": [
+    "Điều khiển van để đổi đường khí",
+    "Trực tiếp đẩy bàn ép",
+    "Làm mát xi lanh",
+    "Nén không khí"
+   ],
+   "answer": 0,
+   "explain": "Tín hiệu điện chỉ hút lõi van. Lực đẩy là do khí nén tạo ra."
+  },
+  {
+   "q": "Thứ tự nào đúng?",
+   "options": [
+    "PLC, van, xi lanh, bàn ép",
+    "Xi lanh, PLC, van, bàn ép",
+    "Van, bàn ép, PLC, xi lanh",
+    "Bàn ép, xi lanh, van, PLC"
+   ],
+   "answer": 0,
+   "explain": "Điều khiển ra lệnh trước, van đổi đường khí, xi lanh tạo lực, cơ khí di chuyển."
+  },
+  {
+   "q": "Vì sao cần cảm biến báo về?",
+   "options": [
+    "Để PLC biết chuyển động đã xong chưa",
+    "Để xi lanh mạnh hơn",
+    "Để tiết kiệm khí",
+    "Để đèn sáng"
+   ],
+   "answer": 0,
+   "explain": "Không có báo về, PLC không biết bàn ép đã tới hay bị kẹt."
+  },
+  {
+   "q": "Tắt điện máy khí nén rồi thì sao?",
+   "options": [
+    "Vẫn có thể còn khí nén nguy hiểm",
+    "An toàn tuyệt đối",
+    "Khí tự biến mất ngay",
+    "Xi lanh không bao giờ cử động nữa"
+   ],
+   "answer": 0,
+   "explain": "Khí còn trong ống và xi lanh. Phải khoá và xả khí theo đúng quy trình."
+  },
+  {
+   "q": "Đèn ngõ ra PLC sáng nhưng đèn trên van tối. Nghi chỗ nào trước?",
+   "options": [
+    "Dây hoặc giắc cắm từ PLC tới van",
+    "Bàn ép bị kẹt",
+    "Máy nén khí",
+    "Nút nhấn"
+   ],
+   "answer": 0,
+   "explain": "PLC đã ra lệnh mà van chưa nhận được, nên nghi đoạn nối ở giữa."
+  }
+ ],
+ "symbols": [
+  "van-5-2",
+  "xl-tac-dong-kep",
+  "nut-nhan",
+  "cb-tu"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

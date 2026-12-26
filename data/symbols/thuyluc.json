@@ -1,0 +1,181 @@
+{
+ "group": "thuyluc",
+ "symbols": [
+  {
+   "id": "bom-dau",
+   "code": "P",
+   "en": "Hydraulic pump, fixed displacement",
+   "vi": "Bơm thủy lực, lưu lượng cố định",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/bom-dau.svg",
+   "function": "Đẩy dầu đi trong hệ thống.",
+   "principle": "Động cơ quay bơm, bơm hút dầu từ thùng và đẩy ra. Áp suất tăng khi dầu gặp vật cản.",
+   "example": "Bộ nguồn thủy lực của máy ép.",
+   "recognize": "Vòng tròn có **tam giác tô đen** chỉ ra ngoài.",
+   "distinguish": "Tam giác chỉ **vào trong** là mô tơ thủy lực. Tam giác **rỗng** là khí nén.",
+   "similar": [
+    "bom-dau-chinh",
+    "mo-to-dau",
+    "may-nen"
+   ],
+   "keywords": [
+    "pump",
+    "bom"
+   ]
+  },
+  {
+   "id": "bom-dau-chinh",
+   "code": "P",
+   "en": "Hydraulic pump, variable displacement",
+   "vi": "Bơm thủy lực, chỉnh được lưu lượng",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/bom-dau-chinh.svg",
+   "function": "Đẩy dầu với lượng thay đổi được.",
+   "principle": "Cơ cấu bên trong thay đổi lượng dầu mỗi vòng quay.",
+   "example": "Máy ép lớn cần tiết kiệm điện.",
+   "recognize": "Bơm thủy lực có thêm **mũi tên xiên** cắt qua vòng tròn.",
+   "distinguish": "Mũi tên xiên trên bất kỳ ký hiệu nào đều có nghĩa là **chỉnh được**.",
+   "similar": [
+    "bom-dau"
+   ],
+   "keywords": [
+    "pump",
+    "variable"
+   ]
+  },
+  {
+   "id": "mo-to-dau",
+   "code": "M",
+   "en": "Hydraulic motor, two directions",
+   "vi": "Mô tơ thủy lực, quay hai chiều",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/mo-to-dau.svg",
+   "function": "Dùng dầu áp suất cao để tạo chuyển động quay.",
+   "principle": "Dầu đẩy vào cửa nào thì trục quay theo chiều đó.",
+   "example": "Tời, máy ép nhựa.",
+   "recognize": "Vòng tròn có tam giác đen chỉ **vào trong**. Loại hai chiều có hai tam giác.",
+   "distinguish": "Bơm có tam giác chỉ ra ngoài.",
+   "similar": [
+    "bom-dau",
+    "dong-co-3pha"
+   ],
+   "keywords": [
+    "motor"
+   ]
+  },
+  {
+   "id": "thung-dau",
+   "code": "T",
+   "en": "Reservoir",
+   "vi": "Thùng dầu",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/thung-dau.svg",
+   "function": "Chứa dầu, nhận dầu hồi về.",
+   "principle": "Dầu về thùng để nguội, lắng cặn rồi được hút đi tiếp.",
+   "example": "Trên sơ đồ có thể vẽ nhiều thùng nhỏ, nhưng thật ra là cùng một thùng.",
+   "recognize": "Hình **chữ U vuông** hở phía trên, có đường ống đi vào.",
+   "distinguish": "Bình tích áp là hình kín.",
+   "similar": [
+    "binh-tich-ap"
+   ],
+   "keywords": [
+    "tank",
+    "T"
+   ]
+  },
+  {
+   "id": "bo-loc-dau",
+   "code": "không có chữ",
+   "en": "Filter",
+   "vi": "Bộ lọc",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/bo-loc-dau.svg",
+   "function": "Giữ lại cặn bẩn trong dầu hoặc khí.",
+   "principle": "Dầu đi qua lõi lọc, hạt bẩn bị giữ lại.",
+   "example": "Đường hồi về thùng.",
+   "recognize": "Hình thoi có **nét đứt** ở giữa.",
+   "distinguish": "Lọc khí tách nước có thêm vạch ngang phía dưới.",
+   "similar": [
+    "loc-khi"
+   ],
+   "keywords": [
+    "filter"
+   ]
+  },
+  {
+   "id": "xl-dau",
+   "code": "A, C hoặc CY",
+   "en": "Double-acting hydraulic cylinder",
+   "vi": "Xi lanh thủy lực hai tác động",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/xl-dau.svg",
+   "function": "Tạo lực ép lớn theo đường thẳng.",
+   "principle": "Dầu áp suất cao đẩy lên mặt pít-tông. Lực bằng áp suất nhân diện tích.",
+   "example": "Xi lanh chính của máy ép thủy lực.",
+   "recognize": "Hình chữ nhật có pít-tông, cần và hai đường ống.",
+   "distinguish": "Khí nén và thủy lực vẽ xi lanh gần giống nhau. Nhìn bơm có tam giác đen hay rỗng để biết hệ thống dùng gì.",
+   "similar": [
+    "xl-tac-dong-kep"
+   ],
+   "keywords": [
+    "cylinder",
+    "xi lanh"
+   ]
+  },
+  {
+   "id": "van-4-3",
+   "code": "Y, YV",
+   "en": "4/3-way valve, centre closed, lever",
+   "vi": "Van 4/3, giữa đóng, gạt tay",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/van-4-3.svg",
+   "function": "Đổi chiều xi lanh và dừng giữ vị trí.",
+   "principle": "**4 cửa (P, T, A, B), 3 vị trí.** Vị trí giữa chặn hết các cửa.",
+   "example": "Bộ gạt tay trên máy thủy lực.",
+   "recognize": "**Ba ô vuông**, mỗi ô 4 cửa, một đầu có cần gạt.",
+   "distinguish": "Van khí nén 5/3 có 5 cửa vì có hai cửa xả riêng.",
+   "similar": [
+    "van-5-3"
+   ],
+   "keywords": [
+    "directional valve"
+   ]
+  },
+  {
+   "id": "binh-tich-ap",
+   "code": "không có chữ",
+   "en": "Hydraulic accumulator, gas loaded",
+   "vi": "Bình tích áp",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/binh-tich-ap.svg",
+   "function": "Trữ dầu có áp suất.",
+   "principle": "Dầu nén lớp khí bên trong bình. Khi cần, khí đẩy dầu ra.",
+   "example": "Giữ lực ép ổn định. **Tắt máy rồi dầu trong bình vẫn còn áp suất rất cao.**",
+   "recognize": "Hình viên thuốc **đứng dọc**, có vạch ngăn và tam giác nhỏ.",
+   "distinguish": "Bình khí nén nằm ngang và không có vạch ngăn.",
+   "similar": [
+    "binh-khi",
+    "thung-dau"
+   ],
+   "keywords": [
+    "accumulator"
+   ]
+  }
+ ]
+}

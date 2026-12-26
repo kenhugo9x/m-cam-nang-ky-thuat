@@ -1,0 +1,167 @@
+{
+ "intro": [
+  {
+   "type": "warn",
+   "text": "Người mới học **không tự ý** đấu nối điện lưới, không sửa tủ điện đang có điện, không vô hiệu hoá nút dừng khẩn cấp, cửa bảo vệ hay khoá liên động. Không có ngoại lệ."
+  },
+  "Có người bị nạn: nhấn dừng khẩn cấp, gọi người giúp và gọi **115**. Nếu nạn nhân đang chạm điện, phải ngắt nguồn trước, không dùng tay kéo."
+ ],
+ "hazards": [
+  {
+   "title": "Điện áp cao",
+   "signs": [
+    "assets/symbols/w-dien.svg",
+    "assets/symbols/m-ngat-dien.svg"
+   ],
+   "see": [
+    "Biển tam giác vàng có tia sét.",
+    "Nhãn ghi 220 V, 380 V hoặc cao hơn."
+   ],
+   "why": [
+    "Dòng điện chạy qua người có thể làm tim ngừng đập. Tụ điện trong biến tần, bộ nguồn còn giữ điện sau khi tắt máy."
+   ],
+   "do": [
+    "Giữ khoảng cách, để cửa tủ luôn đóng.",
+    "Thấy dây hở, mùi khét, tủ nóng thì báo ngay."
+   ],
+   "dont": [
+    "Không mở tủ điện.",
+    "Không chạm vào thiết bị điện khi tay ướt."
+   ]
+  },
+  {
+   "title": "Điện 3 pha",
+   "signs": [
+    "assets/symbols/w-dien.svg"
+   ],
+   "see": [
+    "Dây lớn, có 3 hoặc 4 lõi cộng dây vàng sọc xanh lục.",
+    "Ghi 3~, L1 L2 L3, U V W."
+   ],
+   "why": [
+    "Điện áp giữa hai pha là 380 V, mạnh hơn ổ điện trong nhà. Chập giữa các pha tạo hồ quang, là tia lửa rất nóng gây bỏng nặng."
+   ],
+   "do": [
+    "Chỉ quan sát từ ngoài.",
+    "Để người được đào tạo và được giao việc xử lý."
+   ],
+   "dont": [
+    "Không tự đấu động cơ 3 pha.",
+    "Không tự đảo dây để đổi chiều quay."
+   ]
+  },
+  {
+   "title": "Máy đang chuyển động",
+   "signs": [
+    "assets/symbols/w-cuon.svg",
+    "assets/symbols/w-tu-chay.svg"
+   ],
+   "see": [
+    "Băng tải, trục quay, dây đai, bánh răng.",
+    "Máy đứng yên nhưng đèn vẫn sáng."
+   ],
+   "why": [
+    "Trục quay cuốn áo, tóc, găng tay rồi kéo cả tay vào. Máy tự động có thể chạy lại bất ngờ."
+   ],
+   "do": [
+    "Cột tóc, cài tay áo, tháo dây đeo.",
+    "Đứng ngoài rào chắn."
+   ],
+   "dont": [
+    "Không với tay lấy vật rơi khi máy còn điện.",
+    "Không đeo găng vải gần trục quay."
+   ]
+  },
+  {
+   "title": "Máy ép",
+   "signs": [
+    "assets/symbols/w-kep-tay.svg",
+    "assets/symbols/w-nghien.svg"
+   ],
+   "see": [
+    "Đầu ép, khuôn, hai nút nhấn đặt xa nhau, rèm quang."
+   ],
+   "why": [
+    "Lực ép có thể lên tới nhiều tấn và chạy nhanh hơn phản xạ của tay. Khi mất khí hoặc mất dầu, đầu ép có thể tụt xuống."
+   ],
+   "do": [
+    "Dùng dụng cụ để gắp chi tiết.",
+    "Vào vùng ép chỉ khi đã khoá nguồn và chèn đỡ, theo quy trình của nhà máy."
+   ],
+   "dont": [
+    "Không dùng vật chặn để giữ một nút của bộ nút hai tay.",
+    "Không che, tháo hay nối tắt rèm quang."
+   ]
+  },
+  {
+   "title": "Khí nén",
+   "signs": [
+    "assets/symbols/w-chung.svg",
+    "assets/symbols/m-kinh.svg"
+   ],
+   "see": [
+    "Ống nhựa màu, đồng hồ bar hoặc MPa, tiếng xì."
+   ],
+   "why": [
+    "Ống tuột ra sẽ quất rất mạnh. Luồng khí thổi vào da hoặc mắt có thể gây thương tích nặng. Tắt điện rồi vẫn còn khí trong ống."
+   ],
+   "do": [
+    "Đeo kính bảo hộ.",
+    "Khoá van khí tổng, xả hết và nhìn đồng hồ về 0 trước khi tháo ống."
+   ],
+   "dont": [
+    "Không thổi khí nén vào người, vào quần áo đang mặc.",
+    "Không tháo ống khi còn áp suất."
+   ]
+  },
+  {
+   "title": "Thủy lực áp suất cao",
+   "signs": [
+    "assets/symbols/w-chung.svg",
+    "assets/symbols/m-kinh.svg"
+   ],
+   "see": [
+    "Ống cao su dày, ống thép, thùng dầu, vết dầu trên sàn."
+   ],
+   "why": [
+    "Tia dầu rò rất nhỏ có thể xuyên qua da. Vết thương nhìn bé nhưng cần cấp cứu ngay."
+   ],
+   "do": [
+    "Tìm chỗ rò bằng miếng bìa cứng, đứng xa.",
+    "Bị dầu bắn xuyên da thì đi cấp cứu ngay, dù không đau."
+   ],
+   "dont": [
+    "Không dùng tay sờ tìm chỗ rò.",
+    "Không siết ống khi đang có áp suất."
+   ]
+  },
+  {
+   "title": "Laser công nghiệp",
+   "signs": [
+    "assets/symbols/w-laser.svg",
+    "assets/symbols/m-doc.svg"
+   ],
+   "see": [
+    "Biển tam giác vàng có chùm tia.",
+    "Nhãn ghi Class 1, 2, 3R, 3B, 4. Số càng lớn càng nguy hiểm."
+   ],
+   "why": [
+    "Tia laser công nghiệp làm hỏng mắt vĩnh viễn trong nháy mắt. Nhiều loại **không nhìn thấy được**. Tia phản xạ từ kim loại cũng nguy hiểm. Khói khi khắc có thể độc."
+   ],
+   "do": [
+    "Chỉ chạy khi cửa che đã đóng và máy hút khói đang bật.",
+    "Kính bảo vệ phải đúng loại cho bước sóng của máy, theo tài liệu máy."
+   ],
+   "dont": [
+    "Không vô hiệu hoá khoá liên động ở cửa.",
+    "Không nhìn vào đầu laser, kể cả khi thấy không sáng."
+   ]
+  }
+ ],
+ "outro": [
+  {
+   "type": "note",
+   "text": "Thấy nguy hiểm mà không chắc phải làm gì: **dừng lại, lùi ra, gọi người phụ trách.**"
+  }
+ ]
+}

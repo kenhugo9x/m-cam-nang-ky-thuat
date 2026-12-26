@@ -1,0 +1,295 @@
+{
+ "id": "HP01-02",
+ "title": "Một chiếc máy gồm những bộ phận nào?",
+ "minutes": 14,
+ "summary": "Bảy nhóm bộ phận có trong hầu hết máy tự động, so sánh với cơ thể người.",
+ "keywords": [
+  "cảm biến",
+  "PLC",
+  "cơ cấu chấp hành",
+  "truyền động",
+  "khung"
+ ],
+ "goals": [
+  "Kể tên 7 nhóm bộ phận của máy tự động.",
+  "Nói được mỗi nhóm giống phần nào trên cơ thể người.",
+  "Nhìn một chi tiết và xếp nó vào đúng nhóm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Muốn lấy ly nước, mắt bạn thấy ly, não ra lệnh, bắp thịt kéo tay, xương giữ tay cứng cáp. Máy cũng chia việc như vậy."
+  },
+  "Máy tự động dù to hay nhỏ thường có **7 nhóm**:",
+  {
+   "type": "list",
+   "items": [
+    "**Khung máy**: giữ mọi thứ chắc chắn.",
+    "**Nguồn**: cấp điện, khí nén hoặc dầu.",
+    "**Cơ cấu chấp hành**: phần tạo ra chuyển động, như động cơ và xi lanh.",
+    "**Truyền động**: đưa chuyển động tới nơi cần, như dây đai, bánh răng.",
+    "**Cảm biến**: nhận biết vị trí, có hàng hay không.",
+    "**Bộ điều khiển**: nhận tin từ cảm biến rồi ra lệnh.",
+    "**An toàn**: dừng máy khi có nguy hiểm."
+   ],
+   "ordered": true
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp01-02-cau-tao.svg",
+  "caption": "Bảy nhóm bộ phận trên máy ép có băng tải",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Khung máy",
+    "desc": "Các thanh thép đứng và ngang."
+   },
+   {
+    "n": 2,
+    "vi": "Nguồn điện trong tủ",
+    "desc": "Các khối trong tủ điện biến điện lưới thành loại điện máy cần."
+   },
+   {
+    "n": 3,
+    "vi": "Xi lanh (cơ cấu chấp hành)",
+    "desc": "Ống tròn có cần đẩy, chạy bằng khí nén."
+   },
+   {
+    "n": 4,
+    "vi": "Dây đai (truyền động)",
+    "desc": "Đưa chuyển động quay từ động cơ tới con lăn băng tải."
+   },
+   {
+    "n": 5,
+    "vi": "Cảm biến",
+    "desc": "Khối nhỏ cạnh băng tải, phát hiện sản phẩm đã tới."
+   },
+   {
+    "n": 6,
+    "vi": "PLC (bộ điều khiển)",
+    "desc": "Bộ não của máy, nằm trong tủ điện."
+   },
+   {
+    "n": 7,
+    "vi": "Nút dừng khẩn cấp (an toàn)",
+    "desc": "Nhấn là máy dừng."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Power supply",
+   "say": "pao-ờ xờ-plai",
+   "vi": "Bộ nguồn"
+  },
+  {
+   "en": "Actuator",
+   "say": "ác-chu-ây-tờ",
+   "vi": "Cơ cấu chấp hành"
+  },
+  {
+   "en": "Cylinder",
+   "say": "xi-lin-đờ",
+   "vi": "Xi lanh"
+  },
+  {
+   "en": "Transmission",
+   "say": "tranx-mi-sần",
+   "vi": "Truyền động"
+  },
+  {
+   "en": "Sensor",
+   "say": "xen-xờ",
+   "vi": "Cảm biến"
+  },
+  {
+   "en": "Controller",
+   "say": "cần-trâu-lờ",
+   "vi": "Bộ điều khiển"
+  },
+  {
+   "en": "Safety",
+   "say": "xây-phờ-ti",
+   "vi": "An toàn"
+  }
+ ],
+ "principle": [
+  "Các nhóm nối với nhau thành một vòng: **cảm biến báo, bộ điều khiển quyết định, cơ cấu chấp hành làm, rồi cảm biến lại báo**.",
+  "Vì vậy một lỗi có thể nằm xa chỗ bạn nhìn thấy. Xi lanh không chạy chưa chắc là xi lanh hỏng. Có thể cảm biến chưa báo nên bộ điều khiển không ra lệnh.",
+  {
+   "type": "note",
+   "text": "Lỗi thấy ở **chấp hành**, nhưng nguyên nhân có thể ở **cảm biến**, **điều khiển** hoặc **nguồn**."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp01-02-so-do.svg",
+  "caption": "So sánh cơ thể người và máy",
+  "blocks": [
+   "Che cột bên phải lại rồi đoán. Làm vài lần là nhớ."
+  ]
+ },
+ "example": [
+  "Máy bắt vít tự động có đủ 7 nhóm:",
+  {
+   "type": "table",
+   "head": [
+    "Nhóm",
+    "Trên máy bắt vít"
+   ],
+   "rows": [
+    [
+     "Khung",
+     "Bàn máy và trụ"
+    ],
+    [
+     "Nguồn",
+     "Bộ nguồn 24 V, đường khí nén"
+    ],
+    [
+     "Chấp hành",
+     "Motor vặn vít, xi lanh hạ đầu vít"
+    ],
+    [
+     "Truyền động",
+     "Trục, đầu bits"
+    ],
+    [
+     "Cảm biến",
+     "Báo có vít, báo sản phẩm đã vào chỗ"
+    ],
+    [
+     "Điều khiển",
+     "PLC, bộ điều khiển lực siết"
+    ],
+    [
+     "An toàn",
+     "Nút dừng khẩn, cửa che"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "theory",
+  "safety": "Chỉ quan sát từ ngoài. Không mở tủ điện, không mở cửa che.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "steps": [
+   {
+    "do": "Xếp 6 món vào đúng nhóm",
+    "look": "Danh sách: dây đai, nút dừng khẩn, động cơ, cảm biến quang, thanh thép khung, PLC.",
+    "choose": "Kẻ 7 ô, mỗi ô là tên một nhóm.",
+    "press": "Không cần nhấn nút.",
+    "input": "Viết mỗi món vào một ô.",
+    "expect": "Dây đai: truyền động. Nút dừng khẩn: an toàn. Động cơ: chấp hành. Cảm biến quang: cảm biến. Thanh thép: khung. PLC: điều khiển. Ô nguồn còn trống.",
+    "ifWrong": "Xếp sai thì hỏi lại: món này **tạo ra** chuyển động (chấp hành) hay chỉ **chuyển tiếp** nó (truyền động)?"
+   },
+   {
+    "do": "Tìm từng nhóm trên hình 4",
+    "look": "Hình cấu tạo ở mục 4.",
+    "choose": "Bắt đầu từ số 1.",
+    "press": "Bấm vào từng số tròn màu vàng trên hình.",
+    "input": "Không cần nhập gì.",
+    "expect": "Dòng chú thích của số đó sáng lên trong bảng mục 5.",
+    "ifWrong": "Dòng không sáng thì bấm lại ngay giữa vòng tròn số."
+   },
+   {
+    "do": "Tự giải thích một tình huống",
+    "look": "Câu hỏi: xi lanh không chạy xuống, có thể do những nhóm nào?",
+    "choose": "Chọn ít nhất 3 nhóm.",
+    "press": "Không cần nhấn nút.",
+    "input": "Viết ba nguyên nhân có thể.",
+    "expect": "Ví dụ: thiếu khí nén (nguồn), cảm biến chưa báo có hàng (cảm biến), cửa che đang mở (an toàn).",
+    "ifWrong": "Chỉ nghĩ ra \"xi lanh hỏng\" thì đọc lại mục 7 về vòng làm việc của máy."
+   }
+  ]
+ },
+ "expected": [
+  "Viết lại được 7 nhóm mà không nhìn bài.",
+  "Nêu được 3 nhóm có thể khiến xi lanh không chạy."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nhầm cảm biến với cơ cấu chấp hành",
+   "why": "Cả hai đều có dây điện và gắn gần chỗ làm việc.",
+   "fix": "Hỏi: nó **báo tin** hay nó **làm việc**? Báo tin là cảm biến. Làm việc là chấp hành."
+  },
+  {
+   "wrong": "Thấy cái gì không chạy thì thay ngay cái đó",
+   "why": "Bỏ qua các nhóm đứng trước nó trong vòng làm việc.",
+   "fix": "Đi ngược lại: có nguồn chưa, có lệnh chưa, cảm biến đã báo chưa."
+  }
+ ],
+ "check": [
+  "Viết 7 nhóm ra giấy, so với mục 2.",
+  "Chỉ vào một chi tiết bất kỳ quanh bạn, nói tên nhóm và lý do."
+ ],
+ "mnemonic": "**Xương – Tim – Thịt – Gân – Mắt – Não – Phản xạ** tương ứng với Khung – Nguồn – Chấp hành – Truyền động – Cảm biến – Điều khiển – An toàn.",
+ "remember": "Cảm biến là mắt, PLC là não, xi lanh và động cơ là bắp thịt.",
+ "quiz": [
+  {
+   "q": "Bộ phận nào giống bắp thịt của người?",
+   "options": [
+    "Động cơ và xi lanh",
+    "Cảm biến",
+    "PLC",
+    "Khung máy"
+   ],
+   "answer": 0,
+   "explain": "Chúng tạo ra chuyển động và lực, nên gọi là cơ cấu chấp hành."
+  },
+  {
+   "q": "Cảm biến làm nhiệm vụ gì?",
+   "options": [
+    "Nhận biết và báo tin cho bộ điều khiển",
+    "Đẩy sản phẩm đi",
+    "Cấp điện cho máy",
+    "Giữ máy đứng vững"
+   ],
+   "answer": 0,
+   "explain": "Cảm biến chỉ báo tin. Nó không tự làm máy chuyển động."
+  },
+  {
+   "q": "Dây đai nối động cơ với băng tải thuộc nhóm nào?",
+   "options": [
+    "Truyền động",
+    "Nguồn",
+    "Điều khiển",
+    "An toàn"
+   ],
+   "answer": 0,
+   "explain": "Dây đai không tạo ra chuyển động, nó chỉ đưa chuyển động đi."
+  },
+  {
+   "q": "Xi lanh không chạy. Suy nghĩ nào đúng nhất?",
+   "options": [
+    "Kiểm tra cả nguồn, lệnh và cảm biến",
+    "Chắc chắn xi lanh hỏng",
+    "Đập nhẹ vào xi lanh",
+    "Tháo tấm che để xem"
+   ],
+   "answer": 0,
+   "explain": "Xi lanh chỉ chạy khi có khí, có lệnh và đủ điều kiện từ cảm biến, an toàn."
+  },
+  {
+   "q": "PLC trong máy giống phần nào của người?",
+   "options": [
+    "Bộ não",
+    "Bộ xương",
+    "Tim",
+    "Da"
+   ],
+   "answer": 0,
+   "explain": "PLC nhận thông tin và quyết định phải làm gì."
+  }
+ ],
+ "symbols": [
+  "cuon-day",
+  "cb-tiem-can",
+  "xl-tac-dong-kep",
+  "dung-khan"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

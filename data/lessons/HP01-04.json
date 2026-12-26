@@ -1,0 +1,407 @@
+{
+ "id": "HP01-04",
+ "title": "Máy tự động hoạt động như thế nào?",
+ "minutes": 15,
+ "summary": "Máy tự động lặp lại một chu trình. Mỗi bước chỉ bắt đầu khi bước trước đã xong.",
+ "keywords": [
+  "chu trình",
+  "tuần tự",
+  "trạng thái gốc",
+  "cycle",
+  "sản xuất"
+ ],
+ "goals": [
+  "Giải thích được \"chu trình\" là gì.",
+  "Đi qua đủ 7 bước của một trạm ép tự động.",
+  "Biết vì sao máy hay dừng giữa chừng để chờ."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Nấu mì gói: đun nước, chờ sôi, bỏ mì, chờ 3 phút, ăn. Bạn không bỏ mì khi nước chưa sôi. Máy tự động cũng vậy, bước trước chưa xong thì chưa làm bước sau."
+  },
+  "**Chu trình** là một vòng các bước làm ra một sản phẩm. Xong một vòng, máy quay lại đầu và làm sản phẩm tiếp theo.",
+  "Máy chuyển bước dựa vào **điều kiện**. Điều kiện thường là:",
+  {
+   "type": "list",
+   "items": [
+    "**Cảm biến báo**: hàng đã tới, xi lanh đã xuống hết.",
+    "**Đủ thời gian**: đã giữ lực 2 giây.",
+    "**Người ra lệnh**: đã nhấn nút Start."
+   ]
+  },
+  "**Vị trí gốc** (Home) là tư thế ban đầu của máy: đầu ép ở trên, chốt mở. Máy phải ở vị trí gốc mới được bắt đầu."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp01-04-cau-tao.svg",
+  "caption": "Trạm ép tự động",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Băng tải",
+    "desc": "Đưa sản phẩm vào và ra."
+   },
+   {
+    "n": 2,
+    "vi": "Cảm biến có hàng",
+    "desc": "Báo sản phẩm đã tới dưới đầu ép."
+   },
+   {
+    "n": 3,
+    "vi": "Chốt chặn",
+    "desc": "Dừng sản phẩm đúng chỗ."
+   },
+   {
+    "n": 4,
+    "vi": "Xi lanh ép",
+    "desc": "Đẩy đầu ép xuống và kéo lên."
+   },
+   {
+    "n": 5,
+    "vi": "Cảm biến trên",
+    "desc": "Báo đầu ép đã lên hết."
+   },
+   {
+    "n": 6,
+    "vi": "Cảm biến dưới",
+    "desc": "Báo đầu ép đã xuống hết."
+   },
+   {
+    "n": 7,
+    "vi": "Nút Start và Stop",
+    "desc": "Người vận hành cho máy chạy hoặc dừng."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Cycle",
+   "say": "xai-cồ",
+   "vi": "Chu trình"
+  },
+  {
+   "en": "Sequence",
+   "say": "xi-quần",
+   "vi": "Trình tự"
+  },
+  {
+   "en": "Step",
+   "say": "xtép",
+   "vi": "Bước"
+  },
+  {
+   "en": "Home position",
+   "say": "hâum pờ-di-sần",
+   "vi": "Vị trí gốc"
+  },
+  {
+   "en": "Automatic",
+   "say": "o-tơ-ma-tíc",
+   "vi": "Tự động"
+  },
+  {
+   "en": "Manual",
+   "say": "ma-niu-ồ",
+   "vi": "Bằng tay"
+  },
+  {
+   "en": "Cycle time",
+   "say": "xai-cồ tham",
+   "vi": "Thời gian một chu trình"
+  }
+ ],
+ "principle": [
+  "PLC giữ trong đầu một con số: **đang ở bước mấy**. Nó liên tục hỏi: điều kiện để sang bước sau đã đủ chưa?",
+  {
+   "type": "list",
+   "items": [
+    "Đủ thì sang bước mới và ra lệnh mới.",
+    "Chưa đủ thì đứng chờ."
+   ]
+  },
+  "Chờ quá lâu so với bình thường, máy sẽ dừng và báo lỗi, ví dụ \"Xi lanh không xuống tới\". Vì vậy thông báo lỗi luôn cho bạn biết **máy đang chờ cái gì**.",
+  {
+   "type": "note",
+   "text": "Máy dừng giữa chu trình thường là vì **đang chờ một điều kiện**, không phải vì hỏng nặng."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp01-04-so-do.svg",
+  "caption": "Bảy bước xếp thành một vòng",
+  "blocks": [
+   "Bắt đầu từ ô vàng, đi theo chiều kim đồng hồ. Hết vòng lại về ô vàng."
+  ]
+ },
+ "example": [
+  {
+   "type": "table",
+   "head": [
+    "Bước",
+    "Máy bắt vít",
+    "Điều kiện để sang bước sau"
+   ],
+   "rows": [
+    [
+     "1",
+     "Chờ sản phẩm",
+     "Cảm biến báo có sản phẩm"
+    ],
+    [
+     "2",
+     "Kẹp sản phẩm",
+     "Cảm biến báo đã kẹp"
+    ],
+    [
+     "3",
+     "Hạ đầu vít và vặn",
+     "Đủ lực siết"
+    ],
+    [
+     "4",
+     "Nâng đầu vít",
+     "Cảm biến báo đã lên hết"
+    ],
+    [
+     "5",
+     "Nhả kẹp, đưa ra",
+     "Cảm biến báo đã hết hàng"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [],
+  "sim": {
+   "type": "steps",
+   "title": "Mô phỏng: một chu trình ép",
+   "diagram": "assets/diagrams/hp01-04-chu-trinh.svg",
+   "steps": [
+    {
+     "title": "Chờ ở vị trí gốc",
+     "text": "Đầu ép ở trên. Cảm biến trên đang sáng. Người vận hành nhấn Start.",
+     "on": [
+      "cb2",
+      "start"
+     ]
+    },
+    {
+     "title": "Nhận sản phẩm",
+     "text": "Băng tải chạy, đưa sản phẩm tới chốt chặn. Cảm biến có hàng sáng lên.",
+     "on": [
+      "bt",
+      "cb1",
+      "cb2"
+     ],
+     "move": {
+      "mv-sp": [
+       164,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Giữ chặt",
+     "text": "Băng tải dừng. Chốt giữ sản phẩm đúng chỗ.",
+     "on": [
+      "mv-chot",
+      "cb1",
+      "cb2"
+     ],
+     "move": {
+      "mv-sp": [
+       164,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Ép xuống",
+     "text": "Van mở, xi lanh đẩy đầu ép xuống. Cảm biến trên tắt.",
+     "on": [
+      "xl",
+      "cb1"
+     ],
+     "move": {
+      "mv-sp": [
+       164,
+       0
+      ],
+      "mv-dau": [
+       0,
+       33
+      ]
+     }
+    },
+    {
+     "title": "Giữ lực",
+     "text": "Cảm biến dưới sáng. PLC đếm đủ 2 giây.",
+     "on": [
+      "xl",
+      "cb1",
+      "cb3"
+     ],
+     "move": {
+      "mv-sp": [
+       164,
+       0
+      ],
+      "mv-dau": [
+       0,
+       33
+      ]
+     }
+    },
+    {
+     "title": "Rút lên",
+     "text": "Van đổi chiều, đầu ép đi lên cho tới khi cảm biến trên sáng.",
+     "on": [
+      "xl",
+      "cb1",
+      "cb2"
+     ],
+     "move": {
+      "mv-sp": [
+       164,
+       0
+      ]
+     }
+    },
+    {
+     "title": "Đưa ra",
+     "text": "Chốt hạ xuống, băng tải đưa sản phẩm đi. Cảm biến có hàng tắt. Chu trình lặp lại.",
+     "on": [
+      "bt",
+      "cb2"
+     ],
+     "move": {
+      "mv-sp": [
+       212,
+       0
+      ],
+      "mv-chot": [
+       0,
+       29
+      ]
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đi từng bước",
+    "look": "Hình trạm ép trong khung mô phỏng. Bộ phận đang làm việc có màu vàng.",
+    "choose": "Chọn khung mô phỏng phía trên.",
+    "press": "Bấm **Bước tiếp**.",
+    "input": "Không cần nhập số.",
+    "expect": "Dòng chữ đổi thành \"Bước 2/7\" và sản phẩm chạy vào dưới đầu ép.",
+    "ifWrong": "Hình chưa hiện thì chờ vài giây cho hình tải xong."
+   },
+   {
+    "do": "Xác định điều kiện ở bước 4 và 5",
+    "look": "Hai cảm biến nhỏ cạnh xi lanh.",
+    "choose": "Dừng ở bước 5.",
+    "press": "Bấm **Bước tiếp** cho tới \"Bước 5/7\", bấm **Lùi** nếu đi quá.",
+    "input": "Không cần nhập số.",
+    "expect": "Ở bước 5, cảm biến **dưới** có màu vàng. Đó là điều kiện để bắt đầu đếm 2 giây.",
+    "ifWrong": "Thấy cảm biến trên sáng thì bạn đang ở bước khác."
+   },
+   {
+    "do": "Xem cả chu trình",
+    "look": "Toàn bộ hình.",
+    "choose": "Chọn chế độ chạy liên tục.",
+    "press": "Bấm **Tự chạy**. Bấm **Dừng** để kết thúc.",
+    "input": "Không cần nhập số.",
+    "expect": "Máy chạy đủ 7 bước rồi quay lại bước 1.",
+    "ifWrong": "Muốn xem chậm thì bấm **Dừng** rồi dùng **Bước tiếp**."
+   }
+  ]
+ },
+ "expected": [
+  "Kể lại được 7 bước theo đúng thứ tự.",
+  "Nói được mỗi bước chờ điều kiện gì."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ máy tự động là máy biết suy nghĩ",
+   "why": "Máy chạy trơn tru nên trông như thông minh.",
+   "fix": "Máy chỉ làm theo trình tự và điều kiện đã được viết sẵn."
+  },
+  {
+   "wrong": "Máy dừng là nhấn Start liên tục",
+   "why": "Không biết máy đang thiếu điều kiện.",
+   "fix": "Đọc thông báo trên màn hình, tìm xem máy đang chờ gì, rồi báo kỹ thuật nếu không thuộc việc của mình."
+  }
+ ],
+ "check": [
+  "Chạy mô phỏng, che dòng chữ và tự nói tên bước.",
+  "Trả lời: nếu cảm biến dưới hỏng, máy sẽ kẹt ở bước mấy? Đáp án: bước 4, vì không bao giờ biết đầu ép đã xuống tới."
+ ],
+ "mnemonic": "**Xong mới sang.** Bước trước chưa xong thì máy đứng chờ.",
+ "remember": "Máy dừng giữa chừng thường là đang chờ một điều kiện.",
+ "quiz": [
+  {
+   "q": "Chu trình là gì?",
+   "options": [
+    "Một vòng các bước làm ra một sản phẩm rồi lặp lại",
+    "Một loại động cơ",
+    "Thời gian nghỉ của máy",
+    "Tên một cảm biến"
+   ],
+   "answer": 0,
+   "explain": "Hết vòng, máy quay lại đầu để làm sản phẩm tiếp theo."
+  },
+  {
+   "q": "PLC dựa vào đâu để sang bước sau?",
+   "options": [
+    "Điều kiện của bước đó đã đủ",
+    "Đoán ngẫu nhiên",
+    "Tiếng ồn của máy",
+    "Màu của sản phẩm luôn luôn"
+   ],
+   "answer": 0,
+   "explain": "Điều kiện có thể là cảm biến, thời gian hoặc nút nhấn."
+  },
+  {
+   "q": "Cảm biến dưới của xi lanh ép bị hỏng, không báo. Máy sẽ thế nào?",
+   "options": [
+    "Dừng chờ ở bước ép xuống rồi báo lỗi",
+    "Chạy nhanh hơn",
+    "Bỏ qua bước ép",
+    "Tự sửa cảm biến"
+   ],
+   "answer": 0,
+   "explain": "PLC không nhận được tin đã xuống tới nên không sang bước sau."
+  },
+  {
+   "q": "Vị trí gốc (Home) là gì?",
+   "options": [
+    "Tư thế ban đầu trước khi chạy chu trình",
+    "Nơi đặt tủ điện",
+    "Nhà của công nhân",
+    "Vị trí đầu ép thấp nhất"
+   ],
+   "answer": 0,
+   "explain": "Trong bài này, vị trí gốc là đầu ép ở trên và chưa có hàng."
+  },
+  {
+   "q": "Máy đang chạy tự động thì dừng, màn hình báo \"Chờ sản phẩm\". Nghĩa là gì?",
+   "options": [
+    "Cảm biến có hàng chưa báo",
+    "Động cơ cháy",
+    "Mất điện",
+    "PLC hỏng"
+   ],
+   "answer": 0,
+   "explain": "Máy đang thiếu điều kiện \"có hàng\". Xem sản phẩm đã tới chưa."
+  }
+ ],
+ "symbols": [
+  "cb-hanh-trinh-no",
+  "cuon-on",
+  "nut-nhan",
+  "w-tu-chay"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

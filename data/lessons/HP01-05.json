@@ -1,0 +1,283 @@
+{
+ "id": "HP01-05",
+ "title": "Người vận hành và kỹ thuật viên khác nhau thế nào?",
+ "minutes": 12,
+ "summary": "Ai được làm gì trên máy, và khi máy lỗi thì phải làm theo thứ tự nào.",
+ "keywords": [
+  "LOTO",
+  "khoá nguồn",
+  "báo lỗi",
+  "vận hành",
+  "bảo trì"
+ ],
+ "goals": [
+  "Phân biệt việc của người vận hành và việc của kỹ thuật viên.",
+  "Biết 5 thông tin cần báo khi máy lỗi.",
+  "Hiểu khoá nguồn và treo thẻ dùng để làm gì."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Người lái xe biết đổ xăng, kiểm tra lốp, đọc đèn báo. Thợ máy mới tháo động cơ. Người lái giỏi không cần biết tháo máy, nhưng phải kể đúng xe bị gì."
+  },
+  {
+   "type": "table",
+   "head": [
+    "",
+    "Người vận hành",
+    "Kỹ thuật viên"
+   ],
+   "rows": [
+    [
+     "Việc chính",
+     "Cho máy chạy, cấp vật liệu, xem chất lượng",
+     "Tìm lỗi, sửa, bảo trì, chỉnh thông số"
+    ],
+    [
+     "Khi có lỗi",
+     "Dừng máy, đọc báo lỗi, làm theo hướng dẫn, báo lại",
+     "Khoá nguồn, đo, tìm nguyên nhân, sửa"
+    ],
+    [
+     "Tủ điện",
+     "Không mở",
+     "Chỉ mở khi được giao và đã qua đào tạo"
+    ],
+    [
+     "Cửa bảo vệ, khoá liên động",
+     "Không vô hiệu hoá",
+     "Cũng **không** vô hiệu hoá để chạy sản xuất"
+    ]
+   ]
+  },
+  "Muốn trở thành kỹ thuật viên, việc đầu tiên là tập **quan sát và báo lỗi thật rõ**. Bạn làm được điều này ngay từ hôm nay."
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp01-05-cau-tao.svg",
+  "caption": "Các vị trí quanh một máy",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Màn hình vận hành (HMI)",
+    "desc": "Người vận hành xem trạng thái và mã lỗi ở đây."
+   },
+   {
+    "n": 2,
+    "vi": "Tháp đèn",
+    "desc": "Xanh: đang chạy. Vàng: cần chú ý. Đỏ: lỗi hoặc dừng. Từng nhà máy có thể quy ước khác, hãy hỏi lại."
+   },
+   {
+    "n": 3,
+    "vi": "Cửa bảo vệ có khoá liên động",
+    "desc": "Mở cửa thì máy dừng."
+   },
+   {
+    "n": 4,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Ai cũng được phép nhấn khi thấy nguy hiểm."
+   },
+   {
+    "n": 5,
+    "vi": "Tủ điện",
+    "desc": "Có biển tia sét. Chỉ người được giao mới mở."
+   },
+   {
+    "n": 6,
+    "vi": "Ổ khoá nguồn",
+    "desc": "Người sửa khoá lại để không ai bật máy trong lúc họ đang sửa."
+   },
+   {
+    "n": 7,
+    "vi": "Phiếu ghi sự cố",
+    "desc": "Nơi ghi lại lỗi và cách đã xử lý."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Operator",
+   "say": "o-pờ-rây-tờ",
+   "vi": "Người vận hành"
+  },
+  {
+   "en": "Technician",
+   "say": "téc-ni-sần",
+   "vi": "Kỹ thuật viên"
+  },
+  {
+   "en": "Maintenance",
+   "say": "mên-tơ-nần",
+   "vi": "Bảo trì"
+  },
+  {
+   "en": "Alarm",
+   "say": "ờ-lam",
+   "vi": "Báo động, báo lỗi"
+  },
+  {
+   "en": "Interlock",
+   "say": "in-tờ-lốc",
+   "vi": "Khoá liên động"
+  },
+  {
+   "en": "Lockout / Tagout (LOTO)",
+   "say": "lốc-ao / thách-ao",
+   "vi": "Khoá nguồn / treo thẻ"
+  },
+  {
+   "en": "HMI",
+   "say": "ếch-em-ai",
+   "vi": "Màn hình giao tiếp người và máy"
+  }
+ ],
+ "principle": [
+  "**Khoá liên động** là mạch bảo vệ: cửa mở thì máy không chạy được. Nối tắt nó giống như tháo thắng xe để đi nhanh hơn.",
+  "**LOTO** là khoá nguồn và treo thẻ. Người sửa tự khoá, tự giữ chìa. Nhờ vậy không ai bật máy khi họ còn đang ở bên trong.",
+  {
+   "type": "warn",
+   "text": "Nhấn dừng khẩn cấp **không phải** là ngắt nguồn. Trong tủ vẫn còn điện, trong ống vẫn còn khí. Muốn sửa thì phải khoá nguồn."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp01-05-so-do.svg",
+  "caption": "Khi máy báo lỗi thì đi theo đường nào",
+  "blocks": [
+   "Câu hỏi ở giữa rất quan trọng. Việc không có trong hướng dẫn vận hành thì không tự làm."
+  ]
+ },
+ "example": [
+  "Hai cách báo cùng một lỗi:",
+  {
+   "type": "list",
+   "items": [
+    "Báo chưa rõ: \"Máy ép hư rồi anh ơi.\"",
+    "Báo rõ: \"Máy ép số 3, 9 giờ 15, màn hình báo E12 Xi lanh không xuống. Lỗi lần thứ hai trong sáng nay. Em đã dừng máy, chưa chạm gì thêm.\""
+   ]
+  },
+  "Cách thứ hai giúp kỹ thuật viên mang đúng đồ nghề và biết bắt đầu từ đâu. (E12 là mã ví dụ, mỗi máy có bảng mã riêng.)"
+ ],
+ "practice": {
+  "mode": "theory",
+  "safety": "Bài này chỉ tập ghi và báo. Không mở cửa máy, không mở tủ điện.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "steps": [
+   {
+    "do": "Tìm vị trí an toàn quanh máy của bạn",
+    "look": "Nút dừng khẩn, cửa bảo vệ, tháp đèn.",
+    "choose": "Chọn máy bạn hay đứng gần nhất.",
+    "press": "Không nhấn thử. Chỉ cần biết nút ở đâu.",
+    "input": "Vẽ sơ đồ nhỏ, đánh dấu nút dừng khẩn.",
+    "expect": "Bạn chỉ được nút dừng khẩn gần nhất trong 3 giây.",
+    "ifWrong": "Không tìm thấy thì hỏi tổ trưởng ngay hôm nay."
+   },
+   {
+    "do": "Viết một phiếu báo lỗi",
+    "look": "Tình huống: máy bắt vít số 2 dừng lúc 14 giờ 20, màn hình ghi \"Không có vít\".",
+    "choose": "Kẻ 5 dòng: Máy nào, Lúc nào, Báo lỗi gì, Đang làm gì khi lỗi, Đã làm gì rồi.",
+    "press": "Không cần nhấn nút.",
+    "input": "Điền đủ 5 dòng.",
+    "expect": "Người khác đọc phiếu mà không cần hỏi thêm.",
+    "ifWrong": "Dòng nào để trống thì đó là chỗ kỹ thuật viên sẽ phải hỏi lại bạn."
+   },
+   {
+    "do": "Phân loại việc",
+    "look": "Danh sách: lau cảm biến theo hướng dẫn, mở tủ điện, thêm vít vào phễu, thay van khí, nhấn dừng khẩn.",
+    "choose": "Chia hai cột: Vận hành và Kỹ thuật.",
+    "press": "Không cần nhấn nút.",
+    "input": "Viết từng việc vào một cột.",
+    "expect": "Vận hành: thêm vít, nhấn dừng khẩn, lau cảm biến nếu hướng dẫn cho phép. Kỹ thuật: mở tủ, thay van.",
+    "ifWrong": "Phân vân thì hỏi: việc này có trong hướng dẫn vận hành không?"
+   }
+  ]
+ },
+ "expected": [
+  "Có một phiếu báo lỗi đủ 5 dòng.",
+  "Biết nút dừng khẩn gần nhất ở đâu."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Xoá lỗi rồi chạy tiếp mà không ghi lại",
+   "why": "Muốn kịp sản lượng.",
+   "fix": "Ghi mã lỗi và giờ trước khi xoá. Lỗi lặp lại là manh mối quý nhất."
+  },
+  {
+   "wrong": "Tự mở tủ điện vì \"nhìn một chút thôi\"",
+   "why": "Không biết trong tủ còn điện kể cả khi máy dừng.",
+   "fix": "Đọc màn hình và báo lại. Việc trong tủ là của người được giao."
+  }
+ ],
+ "check": [
+  "Đưa phiếu cho bạn cùng làm đọc. Họ kể lại đúng sự việc là đạt.",
+  "Tự hỏi: sau khi nhấn dừng khẩn, trong tủ còn điện không? Đáp án là **còn**."
+ ],
+ "mnemonic": "Báo lỗi nhớ 5 chữ: **Máy – Giờ – Mã – Lúc – Làm** (máy nào, giờ nào, mã lỗi gì, lúc đang làm gì, đã làm gì rồi).",
+ "remember": "Dừng khẩn không phải là ngắt nguồn.",
+ "quiz": [
+  {
+   "q": "Nhấn dừng khẩn cấp xong, trong tủ điện thế nào?",
+   "options": [
+    "Vẫn có thể còn điện nguy hiểm",
+    "Chắc chắn hết điện",
+    "Tủ tự khoá",
+    "Điện giảm còn 24 V"
+   ],
+   "answer": 0,
+   "explain": "Dừng khẩn chỉ làm máy dừng. Muốn sửa phải ngắt và khoá nguồn."
+  },
+  {
+   "q": "Ai được phép nhấn nút dừng khẩn cấp khi thấy nguy hiểm?",
+   "options": [
+    "Bất cứ ai",
+    "Chỉ kỹ thuật viên",
+    "Chỉ tổ trưởng",
+    "Chỉ người đã ký tên"
+   ],
+   "answer": 0,
+   "explain": "Khi có nguy hiểm, ai thấy trước thì nhấn trước."
+  },
+  {
+   "q": "Khoá nguồn và treo thẻ (LOTO) để làm gì?",
+   "options": [
+    "Không cho ai bật máy khi có người đang sửa",
+    "Chống trộm máy",
+    "Tiết kiệm điện",
+    "Đánh dấu máy mới"
+   ],
+   "answer": 0,
+   "explain": "Người sửa giữ chìa khoá, nên không ai có thể vô tình bật máy."
+  },
+  {
+   "q": "Thông báo lỗi nào tốt nhất?",
+   "options": [
+    "Máy ép 3, 9 giờ 15, mã E12, đã dừng, chưa chạm gì",
+    "Máy hư rồi",
+    "Máy kêu lạ lắm",
+    "Anh ra xem đi"
+   ],
+   "answer": 0,
+   "explain": "Đủ máy, giờ, mã lỗi và việc đã làm."
+  },
+  {
+   "q": "Cửa bảo vệ mở nên máy không chạy. Việc nào đúng?",
+   "options": [
+    "Đóng cửa lại, vẫn lỗi thì báo kỹ thuật",
+    "Nối tắt công tắc cửa",
+    "Dán băng keo giữ công tắc",
+    "Tháo cửa ra"
+   ],
+   "answer": 0,
+   "explain": "Khoá liên động bảo vệ tay và mạng sống. Không bao giờ vô hiệu hoá."
+  }
+ ],
+ "symbols": [
+  "w-dien",
+  "m-ngat-dien",
+  "dung-khan",
+  "khoa-lien-dong"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

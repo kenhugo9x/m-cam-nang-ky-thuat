@@ -1,0 +1,303 @@
+{
+ "id": "HP02-02",
+ "title": "Dòng điện và điện trở",
+ "minutes": 15,
+ "summary": "Dòng điện là lượng điện chạy qua. Điện trở là mức cản trở dòng điện.",
+ "keywords": [
+  "ampe",
+  "ampere",
+  "A",
+  "ôm",
+  "ohm",
+  "mA",
+  "current",
+  "resistance"
+ ],
+ "goals": [
+  "Phân biệt dòng điện với điện áp.",
+  "Hiểu điện trở là gì và vì sao dây nhỏ dễ nóng.",
+  "Đổi được ampe sang miliampe và ngược lại."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Trên một con đường, **dòng điện** là số xe chạy qua mỗi phút. **Điện áp** là độ dốc khiến xe muốn chạy. **Điện trở** là đoạn đường hẹp và nhiều ổ gà."
+  },
+  "**Dòng điện** (Current) là lượng điện chạy qua một điểm trong mỗi giây. Ký hiệu là chữ **I**. Đơn vị là **ampe**, viết là **A**.",
+  "**Điện trở** (Resistance) là mức cản trở dòng điện. Ký hiệu là chữ **R**. Đơn vị là **ôm**, viết là **Ω**.",
+  "Trong mạch điều khiển, dòng điện thường nhỏ nên hay dùng **miliampe (mA)**.",
+  {
+   "type": "formula",
+   "formula": "1 A = 1000 mA",
+   "where": [
+    "**A** là ampe.",
+    "**mA** là miliampe, bằng một phần nghìn ampe."
+   ],
+   "calc": "Từ A sang mA: nhân 1000. Ví dụ 0,2 × 1000 = 200, vậy 0,2 A = 200 mA. Từ mA sang A: chia 1000. Ví dụ 50 : 1000 = 0,05, vậy 50 mA = 0,05 A."
+  },
+  {
+   "type": "warn",
+   "text": "Thứ làm hại cơ thể là **dòng điện chạy qua người**. Chỉ khoảng 30 mA điện xoay chiều qua người trong thời gian đủ lâu đã có thể nguy hiểm tính mạng. Con số này nhỏ hơn nhiều so với dòng của một bóng đèn."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-02-cau-tao.svg",
+  "caption": "Bên trong sợi dây và một điện trở",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Lõi đồng",
+    "desc": "Cho điện chạy qua dễ dàng, vì đồng có điện trở rất nhỏ."
+   },
+   {
+    "n": 2,
+    "vi": "Vỏ nhựa",
+    "desc": "Không cho điện đi qua, bảo vệ người chạm vào."
+   },
+   {
+    "n": 3,
+    "vi": "Electron",
+    "desc": "Hạt mang điện âm, trôi về phía cực dương."
+   },
+   {
+    "n": 4,
+    "vi": "Chiều dòng điện quy ước",
+    "desc": "Từ dương sang âm, ngược với chiều electron. Mọi bản vẽ đều dùng chiều này."
+   },
+   {
+    "n": 5,
+    "vi": "Điện trở (linh kiện)",
+    "desc": "Khối nhỏ có vòng màu, cố ý cản bớt dòng điện."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Current",
+   "say": "cơ-rần",
+   "vi": "Dòng điện"
+  },
+  {
+   "en": "Ampere (A)",
+   "say": "am-pe",
+   "vi": "Ampe, đơn vị dòng điện"
+  },
+  {
+   "en": "Resistance",
+   "say": "ri-dít-tần",
+   "vi": "Điện trở (tính chất)"
+  },
+  {
+   "en": "Resistor",
+   "say": "ri-dít-tờ",
+   "vi": "Điện trở (linh kiện)"
+  },
+  {
+   "en": "Ohm (Ω)",
+   "say": "âum",
+   "vi": "Ôm, đơn vị điện trở"
+  },
+  {
+   "en": "Conductor",
+   "say": "cần-đắc-tờ",
+   "vi": "Vật dẫn điện"
+  },
+  {
+   "en": "Insulator",
+   "say": "in-xu-lây-tờ",
+   "vi": "Vật cách điện"
+  }
+ ],
+ "principle": [
+  "Điện trở của một sợi dây phụ thuộc vào ba thứ:",
+  {
+   "type": "list",
+   "items": [
+    "**Dây càng dài** thì cản càng nhiều.",
+    "**Dây càng nhỏ** thì cản càng nhiều.",
+    "**Chất liệu**: đồng cản ít, sắt cản nhiều hơn, nhựa cản gần như hoàn toàn."
+   ]
+  },
+  "Dòng điện đi qua chỗ bị cản sẽ sinh ra **nhiệt**. Bếp điện lợi dụng điều này. Nhưng một mối nối lỏng trong tủ điện cũng bị cản và nóng lên, lâu ngày có thể cháy.",
+  {
+   "type": "note",
+   "text": "Trong một vòng kín không có nhánh, dòng điện ở mọi chỗ **bằng nhau**. Điện không bị \"dùng hết\" dọc đường. Thứ được dùng là năng lượng."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-02-so-do.svg",
+  "caption": "Ampe kế mắc nối tiếp để đo dòng điện",
+  "blocks": [
+   "Muốn đếm xe thì phải đứng ngay trên đường. Vì vậy ampe kế phải nằm **trong** vòng mạch. Hình chữ nhật là [[kh:dien-tro|ký hiệu điện trở]].",
+   {
+    "type": "warn",
+    "text": "Không bao giờ mắc ampe kế thẳng vào hai cực của nguồn. Nó gần như không cản điện nên sẽ gây chập."
+   }
+  ]
+ },
+ "example": [
+  {
+   "type": "table",
+   "head": [
+    "Thiết bị",
+    "Dòng điện thường gặp"
+   ],
+   "rows": [
+    [
+     "Đèn LED báo nhỏ",
+     "Khoảng 10 đến 20 mA"
+    ],
+    [
+     "Cảm biến tiệm cận 24 V",
+     "Vài mA tới vài chục mA"
+    ],
+    [
+     "Van điện từ 24 V",
+     "Khoảng 0,1 đến 0,5 A"
+    ],
+    [
+     "Ấm điện 220 V",
+     "Khoảng 7 đến 10 A"
+    ]
+   ]
+  },
+  "Đây là các mức thường gặp để hình dung. Khi làm việc thật phải đọc nhãn của đúng thiết bị đó."
+ ],
+ "practice": {
+  "mode": "theory",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "steps": [
+   {
+    "do": "Đổi ampe sang miliampe",
+    "look": "Số 0,35 A.",
+    "choose": "Chọn phép **nhân** 1000, vì mA nhỏ hơn nên số phải lớn lên.",
+    "press": "Dùng máy tính trên điện thoại, bấm 0,35 × 1000 =",
+    "input": "0,35 và 1000.",
+    "expect": "350 mA.",
+    "ifWrong": "Ra 0,00035 là bạn đã chia thay vì nhân."
+   },
+   {
+    "do": "Đổi miliampe sang ampe",
+    "look": "Số 80 mA.",
+    "choose": "Chọn phép **chia** 1000.",
+    "press": "Bấm 80 ÷ 1000 =",
+    "input": "80 và 1000.",
+    "expect": "0,08 A.",
+    "ifWrong": "Ra 80000 là bạn đã nhân thay vì chia."
+   },
+   {
+    "do": "Cộng dòng điện của nhiều thiết bị",
+    "look": "Một bộ nguồn 24 V nuôi 4 cảm biến, mỗi cảm biến 20 mA, và 2 van, mỗi van 200 mA.",
+    "choose": "Tính từng nhóm rồi cộng lại.",
+    "press": "Bấm 4 × 20 + 2 × 200 =",
+    "input": "4, 20, 2, 200.",
+    "expect": "480 mA, tức 0,48 A. Bộ nguồn phải cấp được nhiều hơn số này.",
+    "ifWrong": "Ra 220 là bạn quên nhân số lượng."
+   },
+   {
+    "do": "Đọc dòng điện trên một nhãn",
+    "look": "Nhãn của cục sạc điện thoại, dòng chữ OUTPUT.",
+    "choose": "Tìm số đứng trước chữ A.",
+    "press": "Không cần nhấn nút. Không tháo sạc.",
+    "input": "Ghi lại số vôn và số ampe.",
+    "expect": "Ví dụ 5V 2A: cấp được tối đa 2 ampe ở 5 vôn.",
+    "ifWrong": "Chỉ thấy INPUT thì đó là phía cắm vào ổ điện. Tìm dòng khác ghi OUTPUT."
+   }
+  ]
+ },
+ "expected": [
+  "Đổi đúng 0,35 A = 350 mA và 80 mA = 0,08 A.",
+  "Tính đúng tổng 480 mA."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ dòng điện yếu dần sau khi qua bóng đèn",
+   "why": "Tưởng điện bị tiêu hết.",
+   "fix": "Trong vòng không có nhánh, dòng điện vào và ra khỏi đèn bằng nhau."
+  },
+  {
+   "wrong": "Quên đổi mA sang A khi tính",
+   "why": "Trộn hai đơn vị trong một phép tính.",
+   "fix": "Đổi tất cả về ampe trước rồi mới tính."
+  }
+ ],
+ "check": [
+  "Lấy kết quả mA chia lại cho 1000. Ra đúng số ampe ban đầu là đúng.",
+  "Kể ba thứ làm dây cản điện nhiều hơn: dài, nhỏ, chất liệu."
+ ],
+ "mnemonic": "**V đẩy, A chạy, Ω cản.**",
+ "remember": "Điện áp đẩy, dòng điện chạy, điện trở cản.",
+ "quiz": [
+  {
+   "q": "Dòng điện đo bằng đơn vị nào?",
+   "options": [
+    "Ampe (A)",
+    "Vôn (V)",
+    "Ôm (Ω)",
+    "Bar"
+   ],
+   "answer": 0,
+   "explain": "Vôn đo điện áp, ôm đo điện trở, bar đo áp suất."
+  },
+  {
+   "q": "0,5 A bằng bao nhiêu mA?",
+   "options": [
+    "500 mA",
+    "5 mA",
+    "50 mA",
+    "5000 mA"
+   ],
+   "answer": 0,
+   "explain": "0,5 × 1000 = 500."
+  },
+  {
+   "q": "Dây nào nóng hơn khi cho cùng một dòng điện chạy qua?",
+   "options": [
+    "Dây nhỏ",
+    "Dây to",
+    "Như nhau",
+    "Không dây nào nóng"
+   ],
+   "answer": 0,
+   "explain": "Dây nhỏ có điện trở lớn hơn nên sinh nhiều nhiệt hơn (cùng chiều dài và chất liệu)."
+  },
+  {
+   "q": "Ampe kế được mắc thế nào?",
+   "options": [
+    "Nối tiếp, nằm trong vòng mạch",
+    "Thẳng vào hai cực nguồn",
+    "Không cần nối",
+    "Vào vỏ máy"
+   ],
+   "answer": 0,
+   "explain": "Dòng điện phải chạy qua ampe kế thì mới đo được. Mắc thẳng vào nguồn sẽ gây chập."
+  },
+  {
+   "q": "Mối nối dây bị lỏng trong tủ điện thì sao?",
+   "options": [
+    "Bị cản nhiều hơn, nóng lên, có thể cháy",
+    "Điện chạy tốt hơn",
+    "Không ảnh hưởng gì",
+    "Điện áp tăng gấp đôi"
+   ],
+   "answer": 0,
+   "explain": "Chỗ tiếp xúc kém có điện trở lớn nên sinh nhiệt."
+  }
+ ],
+ "symbols": [
+  "dien-tro",
+  "von-ke",
+  "cau-chi"
+ ],
+ "sources": [
+  {
+   "title": "Electrical Installation Guide: Electric shock (mức 30 mA)",
+   "url": "https://www.electrical-installation.org/enwiki/Electric_shock"
+  }
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

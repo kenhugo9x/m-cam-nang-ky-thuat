@@ -1,0 +1,41 @@
+{
+ "dataVersion": "2026.12.25",
+ "symbolGroups": [
+  {
+   "id": "dien",
+   "title": "Điện"
+  },
+  {
+   "id": "dientu",
+   "title": "Điện tử"
+  },
+  {
+   "id": "dieukhien",
+   "title": "Điều khiển"
+  },
+  {
+   "id": "plc",
+   "title": "PLC"
+  },
+  {
+   "id": "khinen",
+   "title": "Khí nén"
+  },
+  {
+   "id": "thuyluc",
+   "title": "Thủy lực"
+  },
+  {
+   "id": "cokhi",
+   "title": "Cơ khí"
+  },
+  {
+   "id": "cambien",
+   "title": "Cảm biến"
+  },
+  {
+   "id": "antoan",
+   "title": "An toàn"
+  }
+ ]
+}

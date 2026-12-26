@@ -1,0 +1,193 @@
+{
+ "group": "cambien",
+ "symbols": [
+  {
+   "id": "cb-tiem-can",
+   "code": "B (hoặc S)",
+   "en": "Proximity switch, make contact",
+   "vi": "Công tắc tiệm cận",
+   "standard": "IEC 60617 (số hiệu cũ 07-20-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cb-tiem-can.svg",
+   "function": "Nhận ra vật đến gần mà không cần chạm.",
+   "principle": "Vật vào vùng nhận biết thì mạch bên trong đóng tiếp điểm.",
+   "example": "Báo pít-tông, báo có pallet.",
+   "recognize": "Tiếp điểm NO nối với **hình thoi có hai vạch đứng** bên trong.",
+   "distinguish": "Có thêm hình nam châm ở đầu là loại nhận từ. Hình thoi có nét đứt ở giữa lại là bộ lọc.",
+   "similar": [
+    "cb-tu",
+    "cb-quang-3day",
+    "cb-hanh-trinh-no"
+   ],
+   "keywords": [
+    "proximity",
+    "tiem can",
+    "inductive"
+   ]
+  },
+  {
+   "id": "cb-tu",
+   "code": "B",
+   "en": "Magnetic proximity switch",
+   "vi": "Cảm biến từ",
+   "standard": "IEC 60617 (số hiệu cũ 07-20-03)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cb-tu.svg",
+   "function": "Nhận ra nam châm đến gần.",
+   "principle": "Nam châm gắn trong pít-tông đi ngang qua thì cảm biến đóng mạch.",
+   "example": "Kẹp ngoài thân xi lanh để báo cần đã ra hết hoặc về hết.",
+   "recognize": "Ký hiệu tiệm cận có thêm **khối đen hình nam châm** ở đầu.",
+   "distinguish": "Không có khối nam châm là loại tiệm cận chung.",
+   "similar": [
+    "cb-tiem-can",
+    "xl-tac-dong-kep"
+   ],
+   "keywords": [
+    "reed switch",
+    "cam bien xi lanh"
+   ]
+  },
+  {
+   "id": "cb-quang-3day",
+   "code": "B",
+   "en": "Photoelectric sensor, 3-wire, NO",
+   "vi": "Cảm biến quang 3 dây, thường mở",
+   "standard": "Vẽ theo thành phần của IEC 60617",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/cb-quang-3day.svg",
+   "function": "Nhận ra vật bằng ánh sáng.",
+   "principle": "Một bên phát sáng, một bên nhận. Vật che hoặc phản xạ ánh sáng làm ngõ ra đổi.",
+   "example": "Đếm sản phẩm trên băng tải. Dây **BN nâu** là +24 V, **BU xanh dương** là 0 V, **BK đen** là tín hiệu.",
+   "recognize": "Khung vuông có hình phát sáng, nhận sáng, tiếp điểm và **ba dây** BN, BK, BU.",
+   "distinguish": "Cảm biến 2 dây chỉ có hai đường ra.",
+   "similar": [
+    "cb-tiem-can",
+    "led"
+   ],
+   "keywords": [
+    "photo sensor",
+    "photoelectric",
+    "quang"
+   ]
+  },
+  {
+   "id": "cb-hanh-trinh-no",
+   "code": "S hoặc B (bản vẽ cũ: SQ)",
+   "en": "Limit switch, make contact",
+   "vi": "Công tắc hành trình thường mở",
+   "standard": "IEC 60617 (số hiệu cũ 07-08-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cb-hanh-trinh-no.svg",
+   "function": "Báo máy đã tới một vị trí.",
+   "principle": "Bộ phận máy chạm vào cần gạt, tiếp điểm đóng lại.",
+   "example": "Báo cửa đã đóng, bàn máy đã tới cuối.",
+   "recognize": "Tiếp điểm NO có **tam giác nhỏ** gắn trên thanh.",
+   "distinguish": "Tiếp điểm NO thường không có tam giác. Nút nhấn có hình chữ E.",
+   "similar": [
+    "cb-hanh-trinh-nc",
+    "no"
+   ],
+   "keywords": [
+    "limit switch",
+    "LS",
+    "hanh trinh"
+   ]
+  },
+  {
+   "id": "cb-hanh-trinh-nc",
+   "code": "S hoặc B (bản vẽ cũ: SQ)",
+   "en": "Limit switch, break contact",
+   "vi": "Công tắc hành trình thường đóng",
+   "standard": "IEC 60617 (số hiệu cũ 07-08-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cb-hanh-trinh-nc.svg",
+   "function": "Ngắt mạch khi máy tới vị trí giới hạn.",
+   "principle": "Bình thường mạch nối. Bị chạm thì mạch hở, máy dừng.",
+   "example": "Giới hạn an toàn cuối hành trình.",
+   "recognize": "Tiếp điểm NC có **tam giác nhỏ** gắn trên thanh.",
+   "distinguish": "Loại NO không có vạch ngang ở đầu dây.",
+   "similar": [
+    "cb-hanh-trinh-no",
+    "nc"
+   ],
+   "keywords": [
+    "limit switch",
+    "LS"
+   ]
+  },
+  {
+   "id": "cb-ap-suat",
+   "code": "S hoặc B (bản vẽ cũ: SP)",
+   "en": "Pressure switch, NO",
+   "vi": "Công tắc áp suất",
+   "standard": "Vẽ theo thành phần của IEC 60617",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/cb-ap-suat.svg",
+   "function": "Báo khi áp suất đạt mức đã chỉnh.",
+   "principle": "Áp suất thắng lực lò xo thì đẩy tiếp điểm đóng lại.",
+   "example": "Không cho máy ép chạy khi khí nén yếu.",
+   "recognize": "Tiếp điểm nối với **ô vuông có chữ P**.",
+   "distinguish": "Đồng hồ áp suất chỉ để nhìn, không có tiếp điểm.",
+   "similar": [
+    "dong-ho-ap",
+    "no"
+   ],
+   "keywords": [
+    "pressure switch",
+    "ap suat"
+   ]
+  },
+  {
+   "id": "cap-nhiet",
+   "code": "B",
+   "en": "Thermocouple",
+   "vi": "Cặp nhiệt điện",
+   "standard": "IEC 60617 (số hiệu cũ 08-06-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cap-nhiet.svg",
+   "function": "Đo nhiệt độ cao.",
+   "principle": "Hai dây kim loại khác nhau hàn ở một đầu. Đầu hàn nóng lên thì sinh ra điện áp rất nhỏ.",
+   "example": "Khuôn gia nhiệt, lò sấy.",
+   "recognize": "Hai đường gặp nhau thành **chữ V**, có dấu cộng và trừ.",
+   "distinguish": "Lắp ngược cực thì nhiệt độ hiển thị giảm khi vật nóng lên.",
+   "similar": [
+    "cb-tiem-can"
+   ],
+   "keywords": [
+    "thermocouple",
+    "nhiet do",
+    "can nhiet"
+   ]
+  },
+  {
+   "id": "von-ke",
+   "code": "P (hoặc V, PV)",
+   "en": "Voltmeter",
+   "vi": "Vôn kế",
+   "standard": "IEC 60617 (số hiệu cũ 08-02-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/von-ke.svg",
+   "function": "Đo điện áp giữa hai điểm.",
+   "principle": "Mắc **song song** với phần cần đo.",
+   "example": "Mặt tủ điện, xem điện áp nguồn.",
+   "recognize": "Vòng tròn có chữ **V**.",
+   "distinguish": "Chữ A là ampe kế, mắc nối tiếp. Chữ M là động cơ.",
+   "similar": [
+    "dong-co-3pha",
+    "dong-ho-ap"
+   ],
+   "keywords": [
+    "voltmeter",
+    "do dien ap"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "group": "plc",
+ "symbols": [
+  {
+   "id": "ld-no",
+   "code": "LD, A, XIC (tuỳ hãng)",
+   "en": "Normally open contact (Ladder)",
+   "vi": "Tiếp điểm thường mở trong Ladder",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-no.svg",
+   "function": "Cho \"điện\" đi qua khi bit bằng 1.",
+   "principle": "PLC nhìn giá trị của địa chỉ, ví dụ I0.0. Bằng 1 thì nhánh thông.",
+   "example": "Đọc nút Start nối vào I0.0 (Siemens) hoặc X0 (Mitsubishi).",
+   "recognize": "**Hai vạch đứng** như dấu ngoặc vuông hở, phía trên ghi địa chỉ.",
+   "distinguish": "Đây là phép kiểm tra trong chương trình, không phải tiếp điểm có thật.",
+   "similar": [
+    "ld-nc",
+    "no",
+    "ld-out"
+   ],
+   "keywords": [
+    "ladder",
+    "contact"
+   ]
+  },
+  {
+   "id": "ld-nc",
+   "code": "LDI, AN, XIO (tuỳ hãng)",
+   "en": "Normally closed contact (Ladder)",
+   "vi": "Tiếp điểm thường đóng trong Ladder",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-nc.svg",
+   "function": "Cho \"điện\" đi qua khi bit bằng 0.",
+   "principle": "PLC lấy giá trị ngược lại. Bit bằng 0 thì nhánh thông, bằng 1 thì nhánh tắt.",
+   "example": "Khoá chéo: không cho chạy thuận khi đang chạy ngược.",
+   "recognize": "Hai vạch đứng có **gạch chéo** ở giữa.",
+   "distinguish": "Nút Stop thật đấu kiểu NC thì khi chưa nhấn, bit đã bằng 1. Lúc đó trong Ladder lại dùng tiếp điểm thường **mở**. Đây là chỗ người mới hay nhầm nhất.",
+   "similar": [
+    "ld-no",
+    "nc"
+   ],
+   "keywords": [
+    "ladder",
+    "contact"
+   ]
+  },
+  {
+   "id": "ld-p",
+   "code": "P (R_TRIG)",
+   "en": "Positive edge contact",
+   "vi": "Tiếp điểm bắt cạnh lên",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-p.svg",
+   "function": "Chỉ thông trong một vòng quét, đúng lúc bit đổi từ 0 sang 1.",
+   "principle": "PLC so giá trị vòng này với vòng trước. Vừa đổi 0 thành 1 thì thông một lần.",
+   "example": "Đếm sản phẩm: giữ tay trước cảm biến lâu cũng chỉ đếm một.",
+   "recognize": "Hai vạch đứng, giữa có chữ **P**.",
+   "distinguish": "Chữ N là bắt cạnh xuống, lúc bit đổi từ 1 về 0.",
+   "similar": [
+    "ld-n",
+    "ld-no"
+   ],
+   "keywords": [
+    "edge",
+    "xung",
+    "canh len"
+   ]
+  },
+  {
+   "id": "ld-n",
+   "code": "N (F_TRIG)",
+   "en": "Negative edge contact",
+   "vi": "Tiếp điểm bắt cạnh xuống",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-n.svg",
+   "function": "Chỉ thông trong một vòng quét, đúng lúc bit đổi từ 1 về 0.",
+   "principle": "PLC phát hiện khoảnh khắc tín hiệu vừa mất.",
+   "example": "Bắt đầu làm việc khi sản phẩm vừa rời khỏi cảm biến.",
+   "recognize": "Hai vạch đứng, giữa có chữ **N**.",
+   "distinguish": "Chữ P là bắt cạnh lên.",
+   "similar": [
+    "ld-p"
+   ],
+   "keywords": [
+    "edge",
+    "xung",
+    "canh xuong"
+   ]
+  },
+  {
+   "id": "ld-out",
+   "code": "OUT, OTE, = (tuỳ hãng)",
+   "en": "Output coil (Ladder)",
+   "vi": "Cuộn dây ngõ ra trong Ladder",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-out.svg",
+   "function": "Ghi giá trị vào một bit: nhánh thông thì bằng 1, nhánh tắt thì bằng 0.",
+   "principle": "Chạy lại mỗi vòng quét. Bit có thể là ngõ ra thật như Q0.0, Y0 hoặc bit nhớ.",
+   "example": "Bật van khí nén nối ở ngõ ra Q0.0.",
+   "recognize": "**Hai dấu ngoặc tròn** ở cuối nhánh bên phải.",
+   "distinguish": "Có chữ S hoặc R bên trong là lệnh giữ và lệnh xoá.",
+   "similar": [
+    "ld-s",
+    "ld-r",
+    "nema-coil"
+   ],
+   "keywords": [
+    "coil",
+    "output"
+   ]
+  },
+  {
+   "id": "ld-s",
+   "code": "S (SET)",
+   "en": "Set coil",
+   "vi": "Cuộn dây đặt và giữ",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-s.svg",
+   "function": "Bật bit lên 1 và giữ nguyên, dù nhánh đã tắt.",
+   "principle": "Bit chỉ về 0 khi gặp lệnh Reset cùng địa chỉ.",
+   "example": "Nhớ rằng máy đã được cho chạy.",
+   "recognize": "Hai ngoặc tròn, giữa có chữ **S**.",
+   "distinguish": "Cuộn dây thường tắt ngay khi nhánh tắt.",
+   "similar": [
+    "ld-r",
+    "ld-out"
+   ],
+   "keywords": [
+    "SET",
+    "latch"
+   ]
+  },
+  {
+   "id": "ld-r",
+   "code": "R (RST, RESET)",
+   "en": "Reset coil",
+   "vi": "Cuộn dây xoá về 0",
+   "standard": "IEC 61131-3 (ngôn ngữ Ladder Diagram)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/ld-r.svg",
+   "function": "Đưa bit về 0.",
+   "principle": "Có tín hiệu thì bit bằng 0 và ở yên đó cho tới khi được đặt lại.",
+   "example": "Nút Stop xoá bit cho phép chạy.",
+   "recognize": "Hai ngoặc tròn, giữa có chữ **R**.",
+   "distinguish": "Chữ S là đặt lên 1.",
+   "similar": [
+    "ld-s"
+   ],
+   "keywords": [
+    "RESET",
+    "unlatch"
+   ]
+  }
+ ]
+}

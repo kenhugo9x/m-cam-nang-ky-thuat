@@ -1,0 +1,348 @@
+{
+ "group": "dieukhien",
+ "symbols": [
+  {
+   "id": "no",
+   "code": "NO",
+   "en": "Normally open contact (make contact)",
+   "vi": "Tiếp điểm thường mở",
+   "standard": "IEC 60617 (số hiệu cũ 07-02-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/no.svg",
+   "function": "Bình thường mạch hở, khi có tác động thì mạch nối.",
+   "principle": "**NO = Normally Open = Thường mở.** \"Bình thường\" nghĩa là chưa nhấn, chưa có điện, chưa bị tác động.",
+   "example": "Nút Start, tiếp điểm tự giữ. Số chân tận cùng là **3 và 4** (ví dụ 13-14).",
+   "recognize": "Thanh tiếp điểm nằm xiên và **không chạm** đường dây phía trên.",
+   "distinguish": "NC có thêm một vạch ngang nhỏ để thanh tiếp điểm chạm vào.",
+   "similar": [
+    "nc",
+    "co",
+    "nema-no"
+   ],
+   "keywords": [
+    "NO",
+    "thuong mo",
+    "normally open"
+   ]
+  },
+  {
+   "id": "nc",
+   "code": "NC",
+   "en": "Normally closed contact (break contact)",
+   "vi": "Tiếp điểm thường đóng",
+   "standard": "IEC 60617 (số hiệu cũ 07-02-03)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/nc.svg",
+   "function": "Bình thường mạch nối, khi có tác động thì mạch hở ra.",
+   "principle": "**NC = Normally Closed = Thường đóng.** Dây đứt cũng giống như bị nhấn, nên NC hay dùng cho nút dừng.",
+   "example": "Nút Stop, tiếp điểm 95-96 của rơ-le nhiệt. Số chân tận cùng là **1 và 2** (ví dụ 11-12, 21-22).",
+   "recognize": "Đầu đường dây phía trên có **vạch ngang nhỏ**, thanh tiếp điểm chạm vào vạch đó.",
+   "distinguish": "NO không có vạch ngang và thanh tiếp điểm không chạm.",
+   "similar": [
+    "no",
+    "co",
+    "nema-nc"
+   ],
+   "keywords": [
+    "NC",
+    "thuong dong",
+    "normally closed"
+   ]
+  },
+  {
+   "id": "co",
+   "code": "CO",
+   "en": "Change-over contact",
+   "vi": "Tiếp điểm chuyển đổi",
+   "standard": "IEC 60617 (số hiệu cũ 07-02-04)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/co.svg",
+   "function": "Một chân chung, lúc nối bên này, lúc nối bên kia.",
+   "principle": "Bình thường chân chung nối với chân NC. Khi tác động thì rời NC rồi nối sang NO.",
+   "example": "Rơ-le kiếng: chân chung 11, thường đóng 12, thường mở 14.",
+   "recognize": "Một thanh tiếp điểm nằm giữa **hai đường ra**.",
+   "distinguish": "NO và NC riêng lẻ chỉ có hai chân.",
+   "similar": [
+    "no",
+    "nc"
+   ],
+   "keywords": [
+    "COM",
+    "SPDT",
+    "changeover"
+   ]
+  },
+  {
+   "id": "nut-nhan",
+   "code": "S (bản vẽ cũ: SB)",
+   "en": "Push-button, make contact",
+   "vi": "Nút nhấn thường mở",
+   "standard": "IEC 60617 (số hiệu cũ 07-07-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/nut-nhan.svg",
+   "function": "Nhấn thì mạch nối, thả tay thì mạch hở.",
+   "principle": "Lò xo tự đẩy nút trở về khi thả tay.",
+   "example": "Nút Start màu xanh lục.",
+   "recognize": "Tiếp điểm NO nối nét đứt với hình **chữ E** nằm ngang.",
+   "distinguish": "Công tắc xoay giữ nguyên vị trí sau khi thả tay. Nút dừng khẩn có đầu hình nấm.",
+   "similar": [
+    "cong-tac",
+    "dung-khan",
+    "no"
+   ],
+   "keywords": [
+    "push button",
+    "PB",
+    "start"
+   ]
+  },
+  {
+   "id": "cong-tac",
+   "code": "S (bản vẽ cũ: SA)",
+   "en": "Manually operated switch, general symbol",
+   "vi": "Công tắc tác động bằng tay (ký hiệu chung)",
+   "standard": "IEC 60617 (số hiệu cũ 07-07-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cong-tac.svg",
+   "function": "Đóng, mở mạch bằng tay.",
+   "principle": "Ký hiệu chung chỉ nói là dùng tay để tác động, chưa nói rõ gạt hay xoay.",
+   "example": "Công tắc bật đèn trong tủ, công tắc chọn Tự động / Bằng tay.",
+   "recognize": "Tiếp điểm nối nét đứt với **một vạch đứng** ở đầu.",
+   "distinguish": "Nút nhấn có đầu hình chữ E và tự trở về khi thả tay.",
+   "similar": [
+    "nut-nhan"
+   ],
+   "keywords": [
+    "selector switch",
+    "auto manual"
+   ]
+  },
+  {
+   "id": "dung-khan",
+   "code": "S (bản vẽ cũ: SB)",
+   "en": "Emergency stop",
+   "vi": "Nút dừng khẩn cấp",
+   "standard": "IEC 60617 (số hiệu cũ 07-07-06)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dung-khan.svg",
+   "function": "Dừng máy ngay khi có nguy hiểm.",
+   "principle": "Nhấn thì tiếp điểm **thường đóng** mở ra và chốt lại. Phải xoay hoặc kéo nút mới nhả. Nhả nút xong máy cũng không được tự chạy lại.",
+   "example": "Nút đỏ hình nấm trên nền vàng ở chỗ dễ với tới.",
+   "recognize": "Đầu tác động **hình nấm**, tiếp điểm có mũi tên trong vòng tròn chỉ việc tách mạch chắc chắn.",
+   "distinguish": "Nút Stop thường không có đầu nấm và không tự chốt. **Không bao giờ nối tắt mạch này.**",
+   "similar": [
+    "nut-nhan",
+    "nc"
+   ],
+   "keywords": [
+    "E-stop",
+    "emergency",
+    "dung khan"
+   ]
+  },
+  {
+   "id": "cuon-day",
+   "code": "K (bản vẽ cũ: KM, KA)",
+   "en": "Relay or contactor coil",
+   "vi": "Cuộn dây rơ-le, khởi động từ",
+   "standard": "IEC 60617 (số hiệu cũ 07-15-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cuon-day.svg",
+   "function": "Có điện thì hút, làm các tiếp điểm cùng tên đổi trạng thái.",
+   "principle": "Dòng điện qua cuộn dây biến lõi sắt thành nam châm, hút thanh gắn tiếp điểm.",
+   "example": "Cuối nhánh mạch điều khiển, hai chân luôn là **A1 và A2**.",
+   "recognize": "**Hình chữ nhật trống**, dây vào giữa hai cạnh dài.",
+   "distinguish": "Điện trở cũng là chữ nhật trống nhưng dây nối vào hai **cạnh ngắn** và thân dài, hẹp. Kiểu Mỹ vẽ cuộn dây bằng hình tròn.",
+   "similar": [
+    "nema-coil",
+    "dien-tro",
+    "cuon-on"
+   ],
+   "keywords": [
+    "coil",
+    "A1",
+    "A2",
+    "relay",
+    "role"
+   ]
+  },
+  {
+   "id": "cuon-on",
+   "code": "K (hoặc KT)",
+   "en": "Coil of slow-operating relay (on-delay)",
+   "vi": "Cuộn dây rơ-le đóng trễ",
+   "standard": "IEC 60617 (số hiệu cũ 07-15-08)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cuon-on.svg",
+   "function": "Cấp điện rồi phải chờ một lúc tiếp điểm mới đổi.",
+   "principle": "Bộ đếm giờ bắt đầu tính khi cuộn dây có điện. Mất điện thì về ngay.",
+   "example": "Timer ON delay: chờ 3 giây rồi mới chạy băng tải.",
+   "recognize": "Chữ nhật cuộn dây có thêm ô nhỏ gạch **dấu X** ở đầu.",
+   "distinguish": "Ô nhỏ **tô đen** là loại ngắt trễ.",
+   "similar": [
+    "cuon-off",
+    "tiep-diem-on",
+    "cuon-day"
+   ],
+   "keywords": [
+    "timer",
+    "TON",
+    "on delay"
+   ]
+  },
+  {
+   "id": "tiep-diem-on",
+   "code": "KT",
+   "en": "Make contact, delayed closing",
+   "vi": "Tiếp điểm thường mở, đóng trễ",
+   "standard": "IEC 60617 (số hiệu cũ 07-05-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/tiep-diem-on.svg",
+   "function": "Chờ đủ thời gian mới đóng, khi ngắt thì mở ngay.",
+   "principle": "Đi cùng cuộn dây đóng trễ có cùng tên.",
+   "example": "Tiếp điểm 67-68 của timer ON delay.",
+   "recognize": "Tiếp điểm NO nối với **hình vòng cung**. Coi vòng cung như cái dù: chiều nào dù căng gió thì chiều đó chậm.",
+   "distinguish": "Vòng cung quay ngược lại là loại mở trễ.",
+   "similar": [
+    "tiep-diem-off",
+    "cuon-on"
+   ],
+   "keywords": [
+    "timer",
+    "TON"
+   ]
+  },
+  {
+   "id": "cuon-off",
+   "code": "K (hoặc KT)",
+   "en": "Coil of slow-releasing relay (off-delay)",
+   "vi": "Cuộn dây rơ-le ngắt trễ",
+   "standard": "IEC 60617 (số hiệu cũ 07-15-07)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cuon-off.svg",
+   "function": "Mất điện rồi một lúc sau tiếp điểm mới trở về.",
+   "principle": "Có điện thì tiếp điểm đổi ngay. Mất điện thì mới bắt đầu tính giờ.",
+   "example": "Timer OFF delay: quạt chạy thêm 1 phút sau khi tắt máy.",
+   "recognize": "Chữ nhật cuộn dây có ô nhỏ **tô đen** ở đầu.",
+   "distinguish": "Ô nhỏ gạch **dấu X** là loại đóng trễ.",
+   "similar": [
+    "cuon-on",
+    "tiep-diem-off"
+   ],
+   "keywords": [
+    "timer",
+    "TOF",
+    "off delay"
+   ]
+  },
+  {
+   "id": "tiep-diem-off",
+   "code": "KT",
+   "en": "Make contact, delayed opening",
+   "vi": "Tiếp điểm thường mở, mở trễ",
+   "standard": "IEC 60617 (số hiệu cũ 07-05-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/tiep-diem-off.svg",
+   "function": "Đóng ngay khi có tác động, khi ngắt thì chờ rồi mới mở.",
+   "principle": "Đi cùng cuộn dây ngắt trễ có cùng tên.",
+   "example": "Giữ quạt làm mát chạy thêm sau khi dừng.",
+   "recognize": "Tiếp điểm NO nối với vòng cung **quay ngược** so với loại đóng trễ.",
+   "distinguish": "So chiều vòng cung với tiếp điểm đóng trễ.",
+   "similar": [
+    "tiep-diem-on",
+    "cuon-off"
+   ],
+   "keywords": [
+    "timer",
+    "TOF"
+   ]
+  },
+  {
+   "id": "nema-no",
+   "code": "NO",
+   "en": "Normally open contact (NEMA/JIC)",
+   "vi": "Tiếp điểm thường mở kiểu Mỹ",
+   "standard": "Kiểu Mỹ: NEMA/JIC (ANSI)",
+   "verify": "web",
+   "source": "Hình tự vẽ theo mô tả trong tài liệu về ký hiệu kiểu NEMA/JIC.",
+   "svg": "assets/symbols/nema-no.svg",
+   "function": "Giống tiếp điểm NO của IEC, chỉ khác cách vẽ.",
+   "principle": "Cuộn dây cùng tên có điện thì tiếp điểm nối.",
+   "example": "Bản vẽ máy nhập từ Mỹ, vẽ dạng bậc thang.",
+   "recognize": "**Hai vạch đứng** song song, ở giữa trống.",
+   "distinguish": "Bản vẽ IEC vẽ NO bằng thanh xiên. Tụ điện cũng là hai vạch, nhưng không nằm trong sơ đồ bậc thang.",
+   "similar": [
+    "no",
+    "nema-nc",
+    "ld-no"
+   ],
+   "keywords": [
+    "JIC",
+    "ANSI",
+    "NEMA"
+   ]
+  },
+  {
+   "id": "nema-nc",
+   "code": "NC",
+   "en": "Normally closed contact (NEMA/JIC)",
+   "vi": "Tiếp điểm thường đóng kiểu Mỹ",
+   "standard": "Kiểu Mỹ: NEMA/JIC (ANSI)",
+   "verify": "web",
+   "source": "Hình tự vẽ theo mô tả trong tài liệu về ký hiệu kiểu NEMA/JIC.",
+   "svg": "assets/symbols/nema-nc.svg",
+   "function": "Giống tiếp điểm NC của IEC, chỉ khác cách vẽ.",
+   "principle": "Cuộn dây cùng tên có điện thì tiếp điểm hở ra.",
+   "example": "Tiếp điểm OL của rơ-le nhiệt trên bản vẽ Mỹ.",
+   "recognize": "Hai vạch đứng có **gạch chéo** cắt qua.",
+   "distinguish": "Không có gạch chéo là thường mở.",
+   "similar": [
+    "nc",
+    "nema-no",
+    "ld-nc"
+   ],
+   "keywords": [
+    "JIC",
+    "ANSI",
+    "NEMA"
+   ]
+  },
+  {
+   "id": "nema-coil",
+   "code": "CR, M",
+   "en": "Relay coil (NEMA/JIC)",
+   "vi": "Cuộn dây kiểu Mỹ",
+   "standard": "Kiểu Mỹ: NEMA/JIC (ANSI)",
+   "verify": "web",
+   "source": "Hình tự vẽ theo mô tả trong tài liệu về ký hiệu kiểu NEMA/JIC.",
+   "svg": "assets/symbols/nema-coil.svg",
+   "function": "Giống cuộn dây IEC, có điện thì đổi trạng thái các tiếp điểm cùng tên.",
+   "principle": "Dòng điện qua cuộn dây tạo lực từ hút tiếp điểm.",
+   "example": "Bên phải mỗi bậc thang. **CR** là rơ-le điều khiển, **M** là khởi động từ của động cơ.",
+   "recognize": "**Vòng tròn** có chữ bên trong.",
+   "distinguish": "Chữ M trong vòng tròn ở bản vẽ IEC là động cơ. Ở bản vẽ Mỹ, vòng tròn M nằm trên bậc thang điều khiển thường là cuộn dây khởi động từ.",
+   "similar": [
+    "cuon-day",
+    "dong-co-3pha",
+    "ld-out"
+   ],
+   "keywords": [
+    "CR",
+    "JIC",
+    "ANSI",
+    "NEMA"
+   ]
+  }
+ ]
+}

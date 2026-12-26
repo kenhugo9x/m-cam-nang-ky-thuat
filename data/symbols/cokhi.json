@@ -1,0 +1,115 @@
+{
+ "group": "cokhi",
+ "symbols": [
+  {
+   "id": "lien-ket",
+   "code": "không có chữ",
+   "en": "Mechanical link",
+   "vi": "Liên kết cơ khí",
+   "standard": "IEC 60617 (số hiệu cũ 02-12-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/lien-ket.svg",
+   "function": "Cho biết các phần chuyển động cùng nhau.",
+   "principle": "Phần này di chuyển thì kéo phần kia theo, dù không nối điện.",
+   "example": "Nối ba tiếp điểm của máy cắt 3 cực, nối nút nhấn với tiếp điểm.",
+   "recognize": "**Nét đứt** nối giữa các ký hiệu.",
+   "distinguish": "Dây điện là nét liền.",
+   "similar": [
+    "khoa-lien-dong"
+   ],
+   "keywords": [
+    "mechanical link"
+   ]
+  },
+  {
+   "id": "banh-rang",
+   "code": "không có chữ",
+   "en": "Gearing",
+   "vi": "Bộ bánh răng",
+   "standard": "IEC 60617 (số hiệu cũ 02-12-23)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/banh-rang.svg",
+   "function": "Truyền chuyển động quay và đổi tốc độ.",
+   "principle": "Bánh nhỏ kéo bánh lớn thì chậm lại nhưng khoẻ hơn.",
+   "example": "Giữa động cơ và băng tải.",
+   "recognize": "**Hai vòng tròn** chạm nhau, nối với hai trục nét đứt.",
+   "distinguish": "Máy biến áp là hai vòng tròn lồng vào nhau, nối bằng dây nét liền.",
+   "similar": [
+    "bien-ap",
+    "ly-hop"
+   ],
+   "keywords": [
+    "gearbox",
+    "hop so"
+   ]
+  },
+  {
+   "id": "ly-hop",
+   "code": "không có chữ",
+   "en": "Clutch, mechanical coupling",
+   "vi": "Khớp nối, ly hợp",
+   "standard": "IEC 60617 (số hiệu cũ 02-12-16)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/ly-hop.svg",
+   "function": "Nối hai trục lại với nhau. Ly hợp thì nối và tách được.",
+   "principle": "Khi hai nửa ép vào nhau thì trục này kéo trục kia quay.",
+   "example": "Đầu bắt vít có ly hợp để ngắt khi đủ lực siết.",
+   "recognize": "Hai **vạch đứng đối diện** nhau giữa đường nét đứt.",
+   "distinguish": "Phanh là hình thang.",
+   "similar": [
+    "phanh",
+    "banh-rang"
+   ],
+   "keywords": [
+    "clutch",
+    "coupling"
+   ]
+  },
+  {
+   "id": "phanh",
+   "code": "không có chữ",
+   "en": "Brake",
+   "vi": "Phanh",
+   "standard": "IEC 60617 (số hiệu cũ 02-12-20)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/phanh.svg",
+   "function": "Giữ trục đứng yên hoặc dừng nhanh.",
+   "principle": "Má phanh ép chặt vào phần quay. Nhiều phanh động cơ nhả ra khi có điện và tự kẹp khi mất điện.",
+   "example": "Động cơ của trục nâng, để vật không rơi khi mất điện.",
+   "recognize": "**Hình thang** nét đậm.",
+   "distinguish": "Ly hợp là hai vạch đối diện.",
+   "similar": [
+    "ly-hop"
+   ],
+   "keywords": [
+    "brake"
+   ]
+  },
+  {
+   "id": "khoa-lien-dong",
+   "code": "không có chữ",
+   "en": "Mechanical interlock",
+   "vi": "Khoá liên động cơ khí",
+   "standard": "IEC 60617 (số hiệu cũ 02-12-11)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/khoa-lien-dong.svg",
+   "function": "Không cho hai thiết bị cùng làm việc một lúc.",
+   "principle": "Khi bên này đã đóng thì chốt cơ khí chặn bên kia lại.",
+   "example": "Giữa hai khởi động từ chạy thuận và chạy ngược.",
+   "recognize": "**Tam giác** nằm trên đường nét đứt.",
+   "distinguish": "Nét đứt không có tam giác là liên kết cùng chuyển động.",
+   "similar": [
+    "lien-ket"
+   ],
+   "keywords": [
+    "interlock",
+    "lien dong"
+   ]
+  }
+ ]
+}

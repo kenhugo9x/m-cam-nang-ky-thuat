@@ -1,0 +1,86 @@
+{
+ "title": "IEC, ISO và ANSI/JIC khác nhau thế nào?",
+ "blocks": [
+  {
+   "type": "like",
+   "text": "Cùng là chữ \"xin chào\" nhưng mỗi nước viết một kiểu. Ký hiệu kỹ thuật cũng vậy. Cùng một linh kiện, bản vẽ châu Âu và bản vẽ Mỹ vẽ khác nhau."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Tiêu chuẩn",
+    "Dùng cho",
+    "Gặp ở đâu"
+   ],
+   "rows": [
+    [
+     "**IEC 60617**",
+     "Ký hiệu trên sơ đồ điện",
+     "Máy châu Âu và phần lớn máy ở Việt Nam"
+    ],
+    [
+     "**IEC 81346**",
+     "Chữ đặt tên thiết bị: K, Q, F, S, B, M",
+     "Bản vẽ điện đời mới"
+    ],
+    [
+     "**IEC 61131-3**",
+     "Ngôn ngữ lập trình PLC",
+     "Phần mềm PLC các hãng"
+    ],
+    [
+     "**ISO 1219-1**",
+     "Ký hiệu khí nén và thủy lực",
+     "Sơ đồ khí, sơ đồ dầu"
+    ],
+    [
+     "**ISO 7010**",
+     "Biển báo an toàn",
+     "Dán trên máy, tủ điện"
+    ],
+    [
+     "**ANSI, NEMA, JIC**",
+     "Ký hiệu điện kiểu Mỹ",
+     "Máy nhập từ Mỹ, nhiều máy Nhật và Đài Loan đời cũ"
+    ]
+   ]
+  },
+  "Cách nhận ra nhanh bản vẽ điện kiểu nào:",
+  {
+   "type": "table",
+   "head": [
+    "Linh kiện",
+    "IEC",
+    "NEMA/JIC (Mỹ)"
+   ],
+   "rows": [
+    [
+     "Tiếp điểm thường mở",
+     "Thanh xiên: [[kh:no|xem hình]]",
+     "Hai vạch đứng: [[kh:nema-no|xem hình]]"
+    ],
+    [
+     "Tiếp điểm thường đóng",
+     "Thanh chạm vạch ngang: [[kh:nc|xem hình]]",
+     "Hai vạch có gạch chéo: [[kh:nema-nc|xem hình]]"
+    ],
+    [
+     "Cuộn dây",
+     "Hình chữ nhật: [[kh:cuon-day|xem hình]]",
+     "Hình tròn: [[kh:nema-coil|xem hình]]"
+    ],
+    [
+     "Tên cuộn dây",
+     "K1, KM1, chân A1 và A2",
+     "CR1, M1"
+    ]
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Bản vẽ thật hay pha trộn. Luôn tìm **trang chú giải ký hiệu** ở đầu tập bản vẽ, vì trang đó có quyền quyết định cao nhất."
+  },
+  "**Chữ đặt tên thay đổi theo thời gian.** Ví dụ đèn báo trước đây ghi **H1**, theo IEC 81346-2 ghi **P1**. Vì vậy trong sổ tay này có ghi thêm chữ của bản vẽ cũ.",
+  "**Về độ chính xác:** hình điện lấy từ thư viện mở QElectroTech, có đánh số theo EN 60617. Hình khí nén, thủy lực lấy từ cùng thư viện, theo quy ước ISO 1219-1. Chúng tôi chưa so từng nét với bản tiêu chuẩn gốc (tài liệu phải mua). Mỗi ký hiệu đều ghi rõ tình trạng này."
+ ]
+}

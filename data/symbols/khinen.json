@@ -1,0 +1,371 @@
+{
+ "group": "khinen",
+ "symbols": [
+  {
+   "id": "may-nen",
+   "code": "không có chữ",
+   "en": "Air compressor",
+   "vi": "Máy nén khí",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/may-nen.svg",
+   "function": "Hút không khí và nén lại để có áp suất.",
+   "principle": "Động cơ làm quay máy nén, không khí bị ép vào thể tích nhỏ nên áp suất tăng.",
+   "example": "Đầu hệ thống khí nén của nhà máy.",
+   "recognize": "Vòng tròn có **tam giác rỗng** chỉ ra phía cửa ra.",
+   "distinguish": "Tam giác **tô đen** là bơm dầu thủy lực. Rỗng là khí, đen là dầu.",
+   "similar": [
+    "bom-dau"
+   ],
+   "keywords": [
+    "compressor"
+   ]
+  },
+  {
+   "id": "loc-khi",
+   "code": "không có chữ",
+   "en": "Air filter with water separator",
+   "vi": "Bộ lọc khí có tách nước",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/loc-khi.svg",
+   "function": "Giữ lại bụi và nước trong khí nén.",
+   "principle": "Khí đi qua lõi lọc, nước rơi xuống cốc và xả ra ngoài.",
+   "example": "Phần đầu tiên của cụm xử lý khí ở đầu máy.",
+   "recognize": "**Hình thoi** có nét đứt ở giữa (lõi lọc) và vạch ngang phía dưới (chỗ chứa nước).",
+   "distinguish": "Hình thoi không có nét đứt và có vạch ngắn ở đỉnh là bộ tra dầu.",
+   "similar": [
+    "tra-dau",
+    "dieu-ap",
+    "bo-loc-dau"
+   ],
+   "keywords": [
+    "filter",
+    "loc"
+   ]
+  },
+  {
+   "id": "dieu-ap",
+   "code": "không có chữ",
+   "en": "Pressure regulator, relieving",
+   "vi": "Van điều áp",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/dieu-ap.svg",
+   "function": "Giữ áp suất phía sau ở mức đã chỉnh.",
+   "principle": "Lò xo mở van, áp suất phía sau đẩy ngược lại. Hai lực cân nhau thì van giữ đúng áp.",
+   "example": "Núm xoay kèm đồng hồ ở đầu máy.",
+   "recognize": "Ô vuông có **một mũi tên**, bên phải có lò xo với mũi tên xiên (chỉnh được), bên trái có nét đứt đưa áp suất về.",
+   "distinguish": "Van phân phối có từ hai ô vuông trở lên.",
+   "similar": [
+    "van-5-2",
+    "loc-khi",
+    "cum-frl"
+   ],
+   "keywords": [
+    "regulator",
+    "chinh ap"
+   ]
+  },
+  {
+   "id": "tra-dau",
+   "code": "không có chữ",
+   "en": "Lubricator",
+   "vi": "Bộ tra dầu",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/tra-dau.svg",
+   "function": "Đưa dầu dạng sương vào khí nén để bôi trơn.",
+   "principle": "Khí chạy qua hút từng giọt dầu lên và thổi thành sương.",
+   "example": "Dùng cho dụng cụ khí nén cần dầu. Nhiều van, xi lanh đời mới không cần. Hãy xem tài liệu máy.",
+   "recognize": "Hình thoi có một **vạch ngắn ở đỉnh**.",
+   "distinguish": "Hình thoi có nét đứt ở giữa là bộ lọc.",
+   "similar": [
+    "loc-khi"
+   ],
+   "keywords": [
+    "lubricator",
+    "dau"
+   ]
+  },
+  {
+   "id": "cum-frl",
+   "code": "FRL",
+   "en": "Air service unit",
+   "vi": "Cụm xử lý khí",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/cum-frl.svg",
+   "function": "Lọc, chỉnh áp cho khí trước khi vào máy.",
+   "principle": "Khí đi lần lượt qua lọc, van điều áp, có đồng hồ để xem áp suất.",
+   "example": "Đầu vào khí của máy ép, máy bắt vít.",
+   "recognize": "Khung **nét chấm gạch** bao quanh nhiều ký hiệu nhỏ.",
+   "distinguish": "Khung chấm gạch nghĩa là các phần bên trong được lắp thành một cụm.",
+   "similar": [
+    "loc-khi",
+    "dieu-ap",
+    "dong-ho-ap"
+   ],
+   "keywords": [
+    "FRL",
+    "service unit"
+   ]
+  },
+  {
+   "id": "dong-ho-ap",
+   "code": "không có chữ",
+   "en": "Pressure gauge",
+   "vi": "Đồng hồ áp suất",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/dong-ho-ap.svg",
+   "function": "Cho biết áp suất hiện tại.",
+   "principle": "Áp suất đẩy cơ cấu bên trong làm kim quay.",
+   "example": "Trên van điều áp. Đơn vị thường là bar hoặc MPa (1 MPa = 10 bar).",
+   "recognize": "Vòng tròn có **một mũi tên xiên** bên trong.",
+   "distinguish": "Vôn kế là vòng tròn có chữ V.",
+   "similar": [
+    "von-ke"
+   ],
+   "keywords": [
+    "manometer",
+    "ap ke"
+   ]
+  },
+  {
+   "id": "binh-khi",
+   "code": "không có chữ",
+   "en": "Air receiver",
+   "vi": "Bình chứa khí nén",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/binh-khi.svg",
+   "function": "Trữ khí nén, giữ áp suất ổn định.",
+   "principle": "Máy nén nạp đầy bình. Khi máy dùng nhiều khí, bình bù vào.",
+   "example": "Sau máy nén khí. **Tắt máy nén rồi trong bình vẫn còn áp suất.**",
+   "recognize": "Hình **viên thuốc** nằm ngang.",
+   "distinguish": "Bình tích áp dầu nằm dọc và có vạch ngăn bên trong.",
+   "similar": [
+    "binh-tich-ap"
+   ],
+   "keywords": [
+    "tank",
+    "receiver"
+   ]
+  },
+  {
+   "id": "xl-tac-dong-don",
+   "code": "A, C hoặc CY",
+   "en": "Single-acting cylinder",
+   "vi": "Xi lanh một tác động",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/xl-tac-dong-don.svg",
+   "function": "Khí đẩy ra, lò xo tự kéo về.",
+   "principle": "Chỉ có một cửa khí. Cấp khí thì cần đi ra, xả khí thì lò xo đẩy cần về.",
+   "example": "Kẹp nhỏ, chốt chặn sản phẩm.",
+   "recognize": "Hình chữ nhật có pít-tông và **lò xo** bên trong.",
+   "distinguish": "Xi lanh hai tác động không có lò xo và có hai cửa khí.",
+   "similar": [
+    "xl-tac-dong-kep"
+   ],
+   "keywords": [
+    "cylinder",
+    "xy lanh",
+    "xi lanh"
+   ]
+  },
+  {
+   "id": "xl-tac-dong-kep",
+   "code": "A, C hoặc CY",
+   "en": "Double-acting cylinder",
+   "vi": "Xi lanh hai tác động",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/xl-tac-dong-kep.svg",
+   "function": "Khí đẩy ra, khí cũng đẩy về.",
+   "principle": "Có hai cửa khí. Cấp cửa này thì đi ra, cấp cửa kia thì đi về, cửa còn lại phải xả.",
+   "example": "Xi lanh ép, xi lanh đưa phôi.",
+   "recognize": "Hình chữ nhật có pít-tông và cần, **hai cửa**, không có lò xo.",
+   "distinguish": "Có lò xo bên trong là loại một tác động.",
+   "similar": [
+    "xl-tac-dong-don",
+    "xl-dau",
+    "van-5-2"
+   ],
+   "keywords": [
+    "cylinder",
+    "xy lanh",
+    "xi lanh"
+   ]
+  },
+  {
+   "id": "van-3-2",
+   "code": "Y, YV",
+   "en": "3/2-way solenoid valve, spring return",
+   "vi": "Van điện từ 3/2, lò xo trả về",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/van-3-2.svg",
+   "function": "Cấp hoặc xả khí cho một đường ra.",
+   "principle": "**3 cửa, 2 vị trí.** Cuộn điện có điện thì đẩy sang vị trí mới, mất điện thì lò xo đẩy về.",
+   "example": "Điều khiển xi lanh một tác động, khoá khí tổng.",
+   "recognize": "**Hai ô vuông** cạnh nhau, mỗi ô có 3 cửa. Hình chữ nhật có gạch chéo ở đầu là cuộn điện.",
+   "distinguish": "Đếm số ô là số vị trí, đếm số cửa trên một ô là số cửa.",
+   "similar": [
+    "van-5-2",
+    "xl-tac-dong-don"
+   ],
+   "keywords": [
+    "solenoid valve",
+    "van dien tu"
+   ]
+  },
+  {
+   "id": "van-5-2",
+   "code": "Y, YV",
+   "en": "5/2-way solenoid valve, spring return",
+   "vi": "Van điện từ 5/2, một cuộn điện",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/van-5-2.svg",
+   "function": "Đổi chiều xi lanh hai tác động.",
+   "principle": "**5 cửa, 2 vị trí.** Có điện thì xi lanh đi ra, mất điện thì lò xo đưa van về và xi lanh đi về.",
+   "example": "Van phổ biến nhất trên máy tự động.",
+   "recognize": "Hai ô vuông, mỗi ô 5 cửa, **một đầu cuộn điện, một đầu lò xo**.",
+   "distinguish": "Hai đầu đều là cuộn điện thì van giữ vị trí khi mất điện.",
+   "similar": [
+    "van-5-2-kep",
+    "van-5-3",
+    "van-3-2"
+   ],
+   "keywords": [
+    "solenoid valve",
+    "van dien tu"
+   ]
+  },
+  {
+   "id": "van-5-2-kep",
+   "code": "Y1, Y2",
+   "en": "5/2-way double solenoid valve",
+   "vi": "Van điện từ 5/2, hai cuộn điện",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/van-5-2-kep.svg",
+   "function": "Đổi chiều xi lanh và nhớ vị trí cuối.",
+   "principle": "Cấp điện cuộn nào thì van sang bên đó và **ở yên** khi mất điện.",
+   "example": "Dùng khi không muốn xi lanh tự chạy về lúc mất điện.",
+   "recognize": "Hai ô vuông, **hai đầu đều có cuộn điện**, không có lò xo.",
+   "distinguish": "Có lò xo ở một đầu là loại tự trả về.",
+   "similar": [
+    "van-5-2",
+    "van-5-3"
+   ],
+   "keywords": [
+    "double solenoid"
+   ]
+  },
+  {
+   "id": "van-5-3",
+   "code": "Y1, Y2",
+   "en": "5/3-way solenoid valve, centre closed",
+   "vi": "Van điện từ 5/3, giữa đóng",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/van-5-3.svg",
+   "function": "Cho xi lanh dừng giữa chừng.",
+   "principle": "Có thêm vị trí giữa. Cả hai cuộn mất điện thì lò xo đưa van về giữa, các cửa đều bị chặn.",
+   "example": "Xi lanh cần dừng ở vị trí bất kỳ. **Khí vẫn bị nhốt trong xi lanh khi dừng.**",
+   "recognize": "**Ba ô vuông**, hai đầu có cả cuộn điện và lò xo.",
+   "distinguish": "Hai ô vuông là van 2 vị trí, không có vị trí giữa.",
+   "similar": [
+    "van-5-2",
+    "van-4-3"
+   ],
+   "keywords": [
+    "solenoid valve"
+   ]
+  },
+  {
+   "id": "tiet-luu-1c",
+   "code": "không có chữ",
+   "en": "One-way flow control valve",
+   "vi": "Van tiết lưu một chiều",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/tiet-luu-1c.svg",
+   "function": "Chỉnh tốc độ xi lanh theo một chiều.",
+   "principle": "Chiều này khí phải chui qua khe hẹp nên chậm. Chiều kia khí đi qua van một chiều nên nhanh.",
+   "example": "Vặn ngay ở cửa xi lanh.",
+   "recognize": "Hai vòng cung ép vào nhau có **mũi tên xiên**, song song với một van một chiều.",
+   "distinguish": "Chỉ có khe hẹp, không có van một chiều thì chậm cả hai chiều.",
+   "similar": [
+    "van-mot-chieu"
+   ],
+   "keywords": [
+    "speed controller",
+    "throttle",
+    "chinh toc do"
+   ]
+  },
+  {
+   "id": "van-mot-chieu",
+   "code": "không có chữ",
+   "en": "Check valve, non-return valve",
+   "vi": "Van một chiều",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/van-mot-chieu.svg",
+   "function": "Cho khí hoặc dầu đi một chiều.",
+   "principle": "Viên bi bị đẩy ra khỏi chỗ tì khi dòng đi đúng chiều, và bịt kín khi dòng đi ngược.",
+   "example": "Giữ áp khi mất nguồn khí.",
+   "recognize": "**Vòng tròn nhỏ** nằm trong góc nhọn chữ V.",
+   "distinguish": "Đi-ốt làm việc tương tự với dòng điện nhưng vẽ bằng tam giác và vạch.",
+   "similar": [
+    "tiet-luu-1c",
+    "diode"
+   ],
+   "keywords": [
+    "check valve"
+   ]
+  },
+  {
+   "id": "giam-thanh",
+   "code": "không có chữ",
+   "en": "Silencer, muffler",
+   "vi": "Bộ giảm thanh",
+   "standard": "ISO 1219-1 (quy ước vẽ khí nén, thủy lực)",
+   "verify": "web",
+   "source": "QElectroTech, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG.",
+   "svg": "assets/symbols/giam-thanh.svg",
+   "function": "Giảm tiếng ồn khi xả khí.",
+   "principle": "Khí xả đi qua vật liệu xốp nên ra từ từ.",
+   "example": "Vặn ở cửa xả 3 và 5 của van. Bị bẩn, tắc sẽ làm xi lanh chạy chậm.",
+   "recognize": "Hình chữ nhật có các **vạch so le** bên trong và tam giác xả ở cuối.",
+   "distinguish": "Tam giác xả đứng một mình là xả thẳng ra ngoài.",
+   "similar": [
+    "van-5-2"
+   ],
+   "keywords": [
+    "silencer",
+    "muffler",
+    "xa khi"
+   ]
+  }
+ ]
+}

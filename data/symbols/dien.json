@@ -1,0 +1,406 @@
+{
+ "group": "dien",
+ "symbols": [
+  {
+   "id": "cau-chi",
+   "code": "F",
+   "en": "Fuse",
+   "vi": "Cầu chì",
+   "standard": "IEC 60617 (số hiệu cũ 07-21-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cau-chi.svg",
+   "function": "Cắt mạch khi dòng điện quá lớn, để dây và thiết bị không cháy.",
+   "principle": "Bên trong có dây chảy mảnh. Dòng quá lớn làm dây nóng chảy và đứt, mạch hở ra. Đứt rồi phải thay cầu chì mới đúng loại.",
+   "example": "Nằm ngay đầu đường cấp nguồn, trước bộ nguồn 24 V. Tên thường ghi F1, F2.",
+   "recognize": "Hình chữ nhật hẹp, có một đường thẳng chạy xuyên từ đầu này sang đầu kia.",
+   "distinguish": "Điện trở cũng là hình chữ nhật nhưng **không có** đường thẳng chạy xuyên qua bên trong.",
+   "similar": [
+    "dien-tro",
+    "cb"
+   ],
+   "keywords": [
+    "fuse",
+    "bao ve",
+    "chay"
+   ]
+  },
+  {
+   "id": "cb",
+   "code": "Q (bản vẽ cũ: QF)",
+   "en": "Circuit breaker",
+   "vi": "Máy cắt, áp tô mát (MCB, MCCB)",
+   "standard": "IEC 60617 (số hiệu cũ 07-13-05)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cb.svg",
+   "function": "Đóng cắt mạch bằng tay và tự nhảy khi quá tải hoặc chập điện.",
+   "principle": "Khi dòng điện vượt mức, cơ cấu bên trong tự nhả tiếp điểm. Sau khi tìm và khắc phục nguyên nhân mới được gạt lên lại.",
+   "example": "Đầu tủ điện, trước khởi động từ. Loại 3 cực vẽ ba tiếp điểm nối nhau bằng nét đứt.",
+   "recognize": "Tiếp điểm thường mở có **dấu X** ở đầu tiếp điểm cố định.",
+   "distinguish": "Dấu X là máy cắt. Nửa vòng tròn nhỏ là khởi động từ. Vạch ngang là dao cách ly.",
+   "similar": [
+    "contactor",
+    "dao-cach-ly",
+    "cau-chi"
+   ],
+   "keywords": [
+    "MCB",
+    "MCCB",
+    "CB",
+    "aptomat",
+    "ap to mat",
+    "circuit breaker"
+   ]
+  },
+  {
+   "id": "contactor",
+   "code": "KM, K hoặc Q",
+   "en": "Contactor, main contact",
+   "vi": "Tiếp điểm chính của khởi động từ",
+   "standard": "IEC 60617 (số hiệu cũ 07-13-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/contactor.svg",
+   "function": "Đóng cắt điện cho tải lớn như động cơ.",
+   "principle": "Cuộn dây của khởi động từ có điện thì hút tiếp điểm chính đóng lại, động cơ được cấp điện. Cuộn dây mất điện thì lò xo đẩy tiếp điểm mở ra.",
+   "example": "Ba tiếp điểm nằm giữa máy cắt và động cơ 3 pha, đánh số 1-2, 3-4, 5-6.",
+   "recognize": "Tiếp điểm thường mở có **nửa vòng tròn nhỏ** ở đầu tiếp điểm cố định.",
+   "distinguish": "Không có nửa vòng tròn thì chỉ là tiếp điểm điều khiển thông thường.",
+   "similar": [
+    "cb",
+    "no",
+    "cuon-day"
+   ],
+   "keywords": [
+    "khoi dong tu",
+    "KM"
+   ]
+  },
+  {
+   "id": "dao-cach-ly",
+   "code": "Q (hoặc QS)",
+   "en": "Disconnector, isolator",
+   "vi": "Dao cách ly",
+   "standard": "IEC 60617 (số hiệu cũ 07-13-06)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dao-cach-ly.svg",
+   "function": "Tạo khoảng hở nhìn thấy được để cách ly nguồn điện khi sửa chữa.",
+   "principle": "Mở dao thì phần sau dao được tách khỏi nguồn. Loại này không dùng để cắt khi đang có dòng tải lớn.",
+   "example": "Đầu vào tủ điện, thường có tay gạt khoá được bằng ổ khoá.",
+   "recognize": "Tiếp điểm thường mở có một **vạch ngang** ở đầu tiếp điểm cố định.",
+   "distinguish": "Máy cắt có dấu X và tự nhảy khi quá tải. Dao cách ly không tự nhảy.",
+   "similar": [
+    "cb",
+    "contactor"
+   ],
+   "keywords": [
+    "cach ly",
+    "isolator",
+    "LOTO"
+   ]
+  },
+  {
+   "id": "dong-co-3pha",
+   "code": "M (M1, M2)",
+   "en": "Three-phase induction motor",
+   "vi": "Động cơ không đồng bộ 3 pha",
+   "standard": "IEC 60617 (số hiệu cũ 06-08-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dong-co-3pha.svg",
+   "function": "Biến điện 3 pha thành chuyển động quay.",
+   "principle": "Ba dây pha tạo ra từ trường quay trong vỏ động cơ, kéo phần quay bên trong quay theo.",
+   "example": "Cuối mạch động lực, sau khởi động từ và rơ-le nhiệt.",
+   "recognize": "Vòng tròn có chữ **M**, bên dưới ghi **3~**, có ba dây đi vào.",
+   "distinguish": "Chữ M trong vòng tròn là động cơ. Nhưng trên bản vẽ kiểu Mỹ, chữ M cạnh cuộn dây hình tròn lại là khởi động từ, và trong PLC Mitsubishi, M0, M1 là bit nhớ bên trong. Phải nhìn vị trí và tiêu chuẩn của bản vẽ.",
+   "similar": [
+    "dong-co-buoc",
+    "von-ke",
+    "nema-coil"
+   ],
+   "keywords": [
+    "motor",
+    "M",
+    "dong co"
+   ]
+  },
+  {
+   "id": "dong-co-buoc",
+   "code": "M",
+   "en": "Stepping motor",
+   "vi": "Động cơ bước",
+   "standard": "IEC 60617 (số hiệu cũ 06-04-03)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dong-co-buoc.svg",
+   "function": "Quay từng góc nhỏ theo từng xung điện, dùng khi cần quay đúng vị trí.",
+   "principle": "Bộ điều khiển (driver) phát một xung thì trục quay một bước. Đếm số xung là biết đã quay bao nhiêu.",
+   "example": "Trục nhỏ của máy tự động, luôn đi kèm driver.",
+   "recognize": "Vòng tròn chữ **M**, bên dưới có hình bậc xung vuông.",
+   "distinguish": "Động cơ thường có ghi 3~ hoặc 1~ thay cho hình xung.",
+   "similar": [
+    "dong-co-3pha"
+   ],
+   "keywords": [
+    "step motor",
+    "stepper"
+   ]
+  },
+  {
+   "id": "bien-ap",
+   "code": "T",
+   "en": "Transformer",
+   "vi": "Máy biến áp",
+   "standard": "IEC 60617 (số hiệu cũ 06-09-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/bien-ap.svg",
+   "function": "Đổi điện áp xoay chiều cao thành thấp, hoặc ngược lại.",
+   "principle": "Hai cuộn dây quấn trên lõi sắt, không nối nhau. Điện ở cuộn thứ nhất tạo từ trường, từ trường tạo ra điện ở cuộn thứ hai.",
+   "example": "Lấy 380 V đổi thành 220 V hoặc 24 V AC cho mạch điều khiển.",
+   "recognize": "**Hai vòng tròn** lồng một phần vào nhau.",
+   "distinguish": "Biến áp chỉ dùng cho điện AC. Bộ nguồn đổi AC thành DC vẽ bằng ô vuông có gạch chéo.",
+   "similar": [
+    "chinh-luu"
+   ],
+   "keywords": [
+    "transformer",
+    "bien the"
+   ]
+  },
+  {
+   "id": "role-nhiet",
+   "code": "F (bản vẽ cũ: FR)",
+   "en": "Thermal overload relay",
+   "vi": "Rơ-le nhiệt",
+   "standard": "IEC 60617 (số hiệu cũ 07-15-21)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/role-nhiet.svg",
+   "function": "Bảo vệ động cơ khi bị quá tải kéo dài.",
+   "principle": "Dòng điện chạy qua làm thanh kim loại nóng lên và cong đi. Quá dòng lâu thì thanh cong đủ để gạt tiếp điểm, ngắt khởi động từ.",
+   "example": "Nằm giữa khởi động từ và động cơ. Tiếp điểm 95-96 của nó nằm trong mạch điều khiển.",
+   "recognize": "Hình chữ nhật, bên trong có đường dây gấp khúc hình **móc vuông**.",
+   "distinguish": "Cuộn dây rơ-le thường là hình chữ nhật trống, không có đường gấp bên trong.",
+   "similar": [
+    "cuon-day",
+    "cb"
+   ],
+   "keywords": [
+    "OL",
+    "overload",
+    "qua tai"
+   ]
+  },
+  {
+   "id": "noi-dat",
+   "code": "E",
+   "en": "Earth, ground (general)",
+   "vi": "Nối đất (chung)",
+   "standard": "IEC 60617 (số hiệu cũ 02-15-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/noi-dat.svg",
+   "function": "Chỉ điểm được nối xuống đất.",
+   "principle": "Đất là điểm chuẩn. Ký hiệu chung này không nói rõ nối đất để làm gì.",
+   "example": "Bản vẽ nguồn, bản vẽ chống nhiễu.",
+   "recognize": "Một đường dọc đi xuống **ba vạch ngang ngắn dần**.",
+   "distinguish": "Có thêm vòng tròn bao quanh là tiếp địa bảo vệ PE. Ba vạch xiên là nối vỏ máy.",
+   "similar": [
+    "pe",
+    "noi-vo"
+   ],
+   "keywords": [
+    "ground",
+    "GND",
+    "tiep dia"
+   ]
+  },
+  {
+   "id": "pe",
+   "code": "PE",
+   "en": "Protective earth",
+   "vi": "Tiếp địa bảo vệ",
+   "standard": "IEC 60617 (số hiệu cũ 02-15-03)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/pe.svg",
+   "function": "Dẫn điện rò xuống đất để người chạm vào vỏ máy không bị điện giật.",
+   "principle": "Vỏ kim loại được nối với dây PE. Khi dây pha chạm vỏ, dòng điện lớn chạy qua dây PE và làm thiết bị bảo vệ cắt điện.",
+   "example": "Vỏ động cơ, vỏ tủ, cửa tủ. Dây màu **vàng sọc xanh lục**.",
+   "recognize": "Ký hiệu nối đất nằm trong **vòng tròn**, hoặc ghi chữ PE.",
+   "distinguish": "N là dây trung tính, có dòng điện khi máy chạy. PE chỉ có dòng khi có sự cố. **Không bao giờ dùng PE thay cho N.**",
+   "similar": [
+    "noi-dat",
+    "noi-vo"
+   ],
+   "keywords": [
+    "protective earth",
+    "tiep dia",
+    "day mat"
+   ]
+  },
+  {
+   "id": "noi-vo",
+   "code": "FE hoặc không ghi",
+   "en": "Frame, chassis",
+   "vi": "Nối vỏ máy, nối khung",
+   "standard": "IEC 60617 (số hiệu cũ 02-15-04)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/noi-vo.svg",
+   "function": "Chỉ điểm nối với khung hoặc vỏ kim loại.",
+   "principle": "Khung máy là một điểm chung. Khung chưa chắc đã nối xuống đất.",
+   "example": "Bản vẽ mạch điện tử, xe nâng, máy dùng ắc quy.",
+   "recognize": "Một vạch ngang có **ba vạch xiên** bên dưới.",
+   "distinguish": "Nối đất là ba vạch ngang ngắn dần, không phải vạch xiên.",
+   "similar": [
+    "noi-dat",
+    "pe"
+   ],
+   "keywords": [
+    "chassis",
+    "khung"
+   ]
+  },
+  {
+   "id": "cau-dau",
+   "code": "X (X1:5)",
+   "en": "Terminal",
+   "vi": "Điểm đấu dây",
+   "standard": "IEC 60617 (số hiệu cũ 03-02-02)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/cau-dau.svg",
+   "function": "Chỗ kẹp nối dây trong tủ với dây ngoài máy.",
+   "principle": "Hai dây kẹp vào cùng một điểm đấu thì nối điện với nhau.",
+   "example": "X1:5 nghĩa là hàng cầu đấu X1, điểm số 5.",
+   "recognize": "Một **chấm tròn** hoặc vòng tròn nhỏ, có số ghi cạnh.",
+   "distinguish": "Chấm ở chỗ hai dây giao nhau chỉ là mối nối trên bản vẽ. Điểm đấu có ghi số.",
+   "similar": [
+    "moi-noi"
+   ],
+   "keywords": [
+    "terminal",
+    "cau dau day",
+    "domino"
+   ]
+  },
+  {
+   "id": "moi-noi",
+   "code": "không có chữ",
+   "en": "T-connection",
+   "vi": "Dây rẽ nhánh",
+   "standard": "IEC 60617 (số hiệu cũ 03-02-04)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/moi-noi.svg",
+   "function": "Cho biết hai dây có nối điện với nhau.",
+   "principle": "Điện đi tới chỗ rẽ thì chạy được sang cả hai nhánh.",
+   "example": "Một dây 24 V rẽ ra cấp cho nhiều cảm biến.",
+   "recognize": "Hai đường gặp nhau thành hình **chữ T**, có thể thêm chấm đậm.",
+   "distinguish": "Hai đường cắt nhau kiểu dấu cộng mà không có chấm là **không nối** với nhau.",
+   "similar": [
+    "cau-dau"
+   ],
+   "keywords": [
+    "re nhanh",
+    "junction"
+   ]
+  },
+  {
+   "id": "den-bao",
+   "code": "P (bản vẽ cũ: H)",
+   "en": "Lamp, signal lamp",
+   "vi": "Đèn, đèn báo",
+   "standard": "IEC 60617 (số hiệu cũ 08-10-01)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/den-bao.svg",
+   "function": "Báo trạng thái: có nguồn, đang chạy, đang lỗi.",
+   "principle": "Có đủ điện áp ở hai đầu thì đèn sáng.",
+   "example": "Đèn trên mặt tủ. Hai chữ cạnh ký hiệu chỉ màu: RD đỏ, GN xanh lục, YE vàng.",
+   "recognize": "Vòng tròn có **dấu X** kín bên trong.",
+   "distinguish": "Động cơ là vòng tròn chữ M. Dấu X của máy cắt rất nhỏ và không có vòng tròn.",
+   "similar": [
+    "led",
+    "dong-co-3pha",
+    "cb"
+   ],
+   "keywords": [
+    "lamp",
+    "pilot light",
+    "den"
+   ]
+  },
+  {
+   "id": "coi",
+   "code": "P (bản vẽ cũ: H)",
+   "en": "Horn",
+   "vi": "Còi",
+   "standard": "IEC 60617 (số hiệu cũ 08-10-05)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/coi.svg",
+   "function": "Báo động bằng âm thanh.",
+   "principle": "Có điện thì còi kêu.",
+   "example": "Tháp đèn trên nóc máy, kêu khi máy lỗi hoặc sắp chạy.",
+   "recognize": "Khối chữ nhật nhỏ gắn **loa hình phễu**.",
+   "distinguish": "Đèn báo là vòng tròn có dấu X.",
+   "similar": [
+    "den-bao"
+   ],
+   "keywords": [
+    "horn",
+    "buzzer",
+    "chuong"
+   ]
+  },
+  {
+   "id": "ac",
+   "code": "AC",
+   "en": "Alternating current",
+   "vi": "Điện xoay chiều",
+   "standard": "IEC 60617 (số hiệu cũ 02-02-04)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/ac.svg",
+   "function": "Cho biết dòng điện đổi chiều liên tục.",
+   "principle": "Ở Việt Nam, điện lưới đổi chiều với tần số 50 Hz, tức 50 chu kỳ mỗi giây.",
+   "example": "3~ 380 V 50 Hz trên nhãn động cơ.",
+   "recognize": "Một **đường lượn sóng**.",
+   "distinguish": "Điện một chiều là một vạch liền và một vạch đứt.",
+   "similar": [
+    "dc"
+   ],
+   "keywords": [
+    "xoay chieu",
+    "~"
+   ]
+  },
+  {
+   "id": "dc",
+   "code": "DC",
+   "en": "Direct current",
+   "vi": "Điện một chiều",
+   "standard": "IEC 60617 (số hiệu cũ 02-02-03)",
+   "verify": "lib",
+   "source": "QElectroTech, bộ EN 60617, giấy phép CC BY 3.0. Chỉ đổi định dạng sang SVG, giữ nguyên nét vẽ.",
+   "svg": "assets/symbols/dc.svg",
+   "function": "Cho biết dòng điện chỉ chạy một chiều, có cực dương và cực âm.",
+   "principle": "Điện đi từ cực dương, qua tải, về cực âm. Nhiều thiết bị DC lắp ngược cực sẽ không chạy hoặc hỏng.",
+   "example": "24 V DC trên cảm biến, PLC, van điện từ.",
+   "recognize": "Một **vạch liền** nằm trên một **vạch đứt**.",
+   "distinguish": "Đường lượn sóng là điện xoay chiều.",
+   "similar": [
+    "ac"
+   ],
+   "keywords": [
+    "mot chieu",
+    "24V"
+   ]
+  }
+ ]
+}

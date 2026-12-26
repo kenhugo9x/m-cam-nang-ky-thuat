@@ -1,0 +1,291 @@
+{
+ "id": "HP01-01",
+ "title": "Máy móc công nghiệp là gì?",
+ "minutes": 12,
+ "summary": "Máy nhận vật liệu và năng lượng, làm một việc lặp đi lặp lại rồi đưa ra sản phẩm.",
+ "keywords": [
+  "máy",
+  "nhà máy",
+  "phôi",
+  "năng lượng",
+  "machine"
+ ],
+ "goals": [
+  "Nói được máy công nghiệp là gì bằng lời của mình.",
+  "Chỉ ra ba thứ của mọi máy: đưa vào, làm việc, lấy ra.",
+  "Kể tên 7 phần nhìn thấy trên một máy ép nhỏ."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Máy xay sinh tố nhận trái cây và điện. Nó quay lưỡi dao. Bạn lấy ra ly sinh tố. Máy trong nhà máy cũng y như vậy, chỉ to hơn, khoẻ hơn và làm cả ngày."
+  },
+  "**Máy công nghiệp** là thiết bị dùng năng lượng để làm một việc có ích trong sản xuất: cắt, ép, bắt vít, in, đóng gói, vận chuyển.",
+  "Đứng trước máy lạ, bạn chỉ cần hỏi ba câu:",
+  {
+   "type": "list",
+   "items": [
+    "**Đưa vào cái gì?** Vật liệu cần làm, gọi là **phôi**, và năng lượng như điện hoặc khí nén.",
+    "**Máy làm gì với nó?** Ép, vặn, khắc, di chuyển.",
+    "**Lấy ra cái gì?** Sản phẩm. Kèm theo luôn có nhiệt, tiếng ồn và đôi khi có phế liệu."
+   ],
+   "ordered": true
+  },
+  {
+   "type": "note",
+   "text": "Trả lời được ba câu này là bạn đã hiểu một nửa chiếc máy, dù chưa biết gì về điện."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp01-01-cau-tao.svg",
+  "caption": "Bảy phần nhìn thấy trên một máy ép nhỏ",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Khung máy",
+    "desc": "Đỡ mọi thứ và giữ cho máy không rung lắc."
+   },
+   {
+    "n": 2,
+    "vi": "Động cơ",
+    "desc": "Khối tròn có gân, tạo ra chuyển động quay. Ở đây nó kéo băng tải."
+   },
+   {
+    "n": 3,
+    "vi": "Băng tải",
+    "desc": "Đưa sản phẩm vào và ra khỏi chỗ làm việc."
+   },
+   {
+    "n": 4,
+    "vi": "Đầu ép",
+    "desc": "Phần trực tiếp chạm vào sản phẩm. Đây cũng là chỗ **nguy hiểm nhất**."
+   },
+   {
+    "n": 5,
+    "vi": "Bảng điều khiển",
+    "desc": "Nơi người vận hành xem trạng thái và ra lệnh."
+   },
+   {
+    "n": 6,
+    "vi": "Nút dừng khẩn cấp",
+    "desc": "Nút đỏ hình nấm trên nền vàng. Nhấn khi có nguy hiểm."
+   },
+   {
+    "n": 7,
+    "vi": "Tấm che bảo vệ",
+    "desc": "Ngăn tay người vào vùng ép. Không được tháo khi máy chạy."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Machine",
+   "say": "mờ-sin",
+   "vi": "Máy"
+  },
+  {
+   "en": "Workpiece",
+   "say": "uốc-pít",
+   "vi": "Phôi, vật đang được gia công"
+  },
+  {
+   "en": "Frame",
+   "say": "phrêm",
+   "vi": "Khung"
+  },
+  {
+   "en": "Motor",
+   "say": "mâu-tờ",
+   "vi": "Động cơ"
+  },
+  {
+   "en": "Conveyor",
+   "say": "cần-vây-ờ",
+   "vi": "Băng tải"
+  },
+  {
+   "en": "Emergency stop",
+   "say": "i-mơ-dần-xi xtóp",
+   "vi": "Dừng khẩn cấp"
+  },
+  {
+   "en": "Guard",
+   "say": "ga-đ",
+   "vi": "Tấm che, rào chắn"
+  }
+ ],
+ "principle": [
+  "Máy không tự tạo ra năng lượng. Nó chỉ **đổi** năng lượng từ dạng này sang dạng khác.",
+  {
+   "type": "list",
+   "items": [
+    "Điện đi vào động cơ thành chuyển động quay.",
+    "Khí nén đi vào xi lanh thành lực đẩy thẳng.",
+    "Điện đi vào nguồn laser thành tia sáng mạnh."
+   ]
+  },
+  "Khi đổi như vậy luôn có một phần biến thành nhiệt. Vì thế động cơ đang chạy sờ vào thấy ấm. Nóng bất thường là dấu hiệu có vấn đề."
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp01-01-so-do.svg",
+  "caption": "Mọi máy đều có ba phần: đưa vào, làm việc, lấy ra",
+  "blocks": [
+   "Đọc hình từ trái sang phải. Đường nét đứt phía dưới cho biết người và cảm biến luôn theo dõi kết quả để máy chạy đúng."
+  ]
+ },
+ "example": [
+  {
+   "type": "table",
+   "head": [
+    "Máy",
+    "Đưa vào",
+    "Làm việc",
+    "Lấy ra"
+   ],
+   "rows": [
+    [
+     "Máy bắt vít tự động",
+     "Sản phẩm, vít, điện, khí nén",
+     "Đưa vít tới lỗ và vặn chặt",
+     "Sản phẩm đã bắt vít"
+    ],
+    [
+     "Máy ép",
+     "Hai chi tiết rời, khí hoặc dầu",
+     "Ép chúng vào nhau",
+     "Chi tiết đã lắp chặt"
+    ],
+    [
+     "Máy khắc laser",
+     "Sản phẩm, điện",
+     "Chiếu tia sáng làm đổi bề mặt",
+     "Sản phẩm có chữ, có mã"
+    ]
+   ]
+  }
+ ],
+ "practice": {
+  "mode": "theory",
+  "safety": "Khi quan sát máy thật, đứng ngoài vạch kẻ hoặc rào chắn. Không chạm vào máy, không với tay qua tấm che.",
+  "tools": [
+   "giấy",
+   "bút"
+  ],
+  "steps": [
+   {
+    "do": "Chọn một máy để quan sát",
+    "look": "Một máy ở chỗ làm, hoặc quạt điện, máy giặt ở nhà.",
+    "choose": "Chọn máy bạn nhìn thấy được lúc nó đang chạy.",
+    "press": "Không nhấn nút nào. Chỉ đứng nhìn từ khoảng cách an toàn.",
+    "input": "Ghi tên máy lên giấy.",
+    "expect": "Bạn có tên một chiếc máy cụ thể.",
+    "ifWrong": "Không biết tên thì nhìn tấm nhãn kim loại trên thân máy, hoặc hỏi người đang vận hành."
+   },
+   {
+    "do": "Ghi ba cột: đưa vào, làm việc, lấy ra",
+    "look": "Chỗ vật liệu đi vào và chỗ sản phẩm đi ra.",
+    "choose": "Kẻ ba cột trên giấy.",
+    "press": "Không cần nhấn nút.",
+    "input": "Mỗi cột ghi ít nhất một dòng. Nhớ ghi cả điện hoặc khí nén.",
+    "expect": "Ba cột đều có chữ.",
+    "ifWrong": "Cột \"lấy ra\" trống thì hãy nhìn xem máy vừa làm thay đổi cái gì. Quạt điện lấy ra là gió."
+   },
+   {
+    "do": "Tìm 7 phần trên hình 4 ở máy của bạn",
+    "look": "Khung, động cơ, bảng điều khiển, nút đỏ hình nấm.",
+    "choose": "Mở hình ở mục 4 trong bài này.",
+    "press": "Bấm vào từng số trên hình để xem tên.",
+    "input": "Đánh dấu phần nào tìm thấy.",
+    "expect": "Tìm được ít nhất 4 phần.",
+    "ifWrong": "Không thấy động cơ là bình thường, vì nó hay nằm trong vỏ máy. Hãy nghe chỗ phát ra tiếng quay."
+   }
+  ]
+ },
+ "expected": [
+  "Có một tờ giấy ghi ba cột cho một chiếc máy thật.",
+  "Chỉ được nút dừng khẩn cấp của máy đó nằm ở đâu."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nghĩ rằng đưa vào chỉ có vật liệu",
+   "why": "Điện và khí nén không nhìn thấy nên dễ quên.",
+   "fix": "Tìm dây điện và ống khí đi vào máy, rồi ghi thêm vào cột đầu."
+  },
+  {
+   "wrong": "Nghĩ máy đứng yên là máy đã tắt",
+   "why": "Máy tự động có thể đang chờ tín hiệu và sẽ chạy bất ngờ.",
+   "fix": "Luôn coi máy là đang có điện cho tới khi người phụ trách xác nhận đã khoá nguồn."
+  }
+ ],
+ "check": [
+  "Che cột \"lấy ra\" lại, đọc hai cột đầu. Đoán đúng sản phẩm là bạn ghi đủ ý.",
+  "Kể cho một người khác nghe máy đó làm gì trong 20 giây. Họ hiểu là đạt."
+ ],
+ "mnemonic": "**Vào – Làm – Ra.** Gặp máy lạ, hỏi ba chữ này trước tiên.",
+ "remember": "Mọi máy đều có: Vào – Làm – Ra.",
+ "quiz": [
+  {
+   "q": "Phôi là gì?",
+   "options": [
+    "Vật liệu hoặc chi tiết đưa vào máy để gia công",
+    "Phần khung đỡ máy",
+    "Người điều khiển máy",
+    "Sản phẩm bị hỏng"
+   ],
+   "answer": 0,
+   "explain": "Phôi là thứ máy sẽ tác động lên để biến thành sản phẩm."
+  },
+  {
+   "q": "Quạt điện lấy ra cái gì có ích?",
+   "options": [
+    "Gió",
+    "Điện",
+    "Cánh quạt",
+    "Tiếng ồn"
+   ],
+   "answer": 0,
+   "explain": "Quạt nhận điện và tạo ra gió. Tiếng ồn cũng đi ra nhưng không có ích."
+  },
+  {
+   "q": "Vì sao động cơ đang chạy thì ấm lên?",
+   "options": [
+    "Một phần điện biến thành nhiệt",
+    "Vì có lửa bên trong",
+    "Vì trời nóng",
+    "Vì động cơ sắp nổ"
+   ],
+   "answer": 0,
+   "explain": "Khi đổi năng lượng luôn có một phần thành nhiệt. Ấm là bình thường, quá nóng thì cần báo kỹ thuật."
+  },
+  {
+   "q": "Nút đỏ hình nấm trên nền vàng dùng để làm gì?",
+   "options": [
+    "Dừng máy khẩn cấp khi có nguy hiểm",
+    "Bật máy buổi sáng",
+    "Tăng tốc độ",
+    "Gọi thêm vật liệu"
+   ],
+   "answer": 0,
+   "explain": "Đó là nút dừng khẩn cấp. Hãy biết nó nằm ở đâu trước khi đứng gần máy."
+  },
+  {
+   "q": "Máy tự động đang đứng yên. Điều nào đúng?",
+   "options": [
+    "Nó có thể chạy lại bất cứ lúc nào",
+    "Chắc chắn đã tắt điện",
+    "Đưa tay vào là an toàn",
+    "Máy đã hỏng"
+   ],
+   "answer": 0,
+   "explain": "Máy có thể chỉ đang chờ tín hiệu. Đứng yên không có nghĩa là an toàn."
+  }
+ ],
+ "symbols": [
+  "dong-co-3pha",
+  "dung-khan",
+  "w-tu-chay",
+  "w-kep-tay"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

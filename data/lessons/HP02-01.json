@@ -1,0 +1,301 @@
+{
+ "id": "HP02-01",
+ "title": "Điện là gì? Điện áp là gì?",
+ "minutes": 15,
+ "summary": "Điện là các hạt rất nhỏ di chuyển trong dây. Điện áp là sức đẩy làm chúng chuyển động.",
+ "keywords": [
+  "vôn",
+  "volt",
+  "V",
+  "hiệu điện thế",
+  "pin",
+  "voltage"
+ ],
+ "goals": [
+  "Giải thích điện là gì mà không cần dùng công thức.",
+  "Hiểu điện áp giống mực nước trong bồn.",
+  "Đọc được số vôn trên pin, trên bộ nguồn và biết mức nào nguy hiểm."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Bồn nước đặt trên cao thì nước ở vòi phun mạnh. Đặt thấp thì nước chảy yếu. Độ cao tạo ra sức đẩy. Trong điện, sức đẩy đó gọi là **điện áp**."
+  },
+  "Trong dây đồng có vô số hạt cực nhỏ tên là **electron**, đọc là ê-lếch-trôn. Bình thường chúng chuyển động lộn xộn. Khi có sức đẩy và có đường đi khép kín, chúng cùng trôi về một hướng. Đó là **điện đang chạy**.",
+  "**Điện áp** (Voltage) là sức đẩy đó. Ký hiệu là chữ **U** hoặc **V**. Đơn vị là **vôn**, viết là **V**.",
+  {
+   "type": "note",
+   "text": "Điện áp luôn đo giữa **hai điểm**, giống như chiều cao luôn tính từ chỗ này tới chỗ kia. Nói \"24 V\" nghĩa là dây 24 V cao hơn dây 0 V là 24 vôn."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Nơi gặp",
+    "Điện áp",
+    "Mức nguy hiểm"
+   ],
+   "rows": [
+    [
+     "Pin tiểu",
+     "1,5 V DC",
+     "Không gây giật"
+    ],
+    [
+     "Ắc quy xe máy",
+     "12 V DC",
+     "Không gây giật khi khô ráo, nhưng chập có thể gây bỏng, cháy"
+    ],
+    [
+     "Cảm biến, PLC trong máy",
+     "24 V DC",
+     "Mức điện áp thấp thường dùng để điều khiển"
+    ],
+    [
+     "Ổ điện trong nhà",
+     "220 V AC",
+     "**Có thể chết người**"
+    ],
+    [
+     "Điện 3 pha trong xưởng",
+     "380 V AC",
+     "**Có thể chết người**"
+    ]
+   ]
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-01-cau-tao.svg",
+  "caption": "Mạch điện đơn giản nhất",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Cực dương (+)",
+    "desc": "Đầu có núm nhô lên của pin."
+   },
+   {
+    "n": 2,
+    "vi": "Cực âm (–)",
+    "desc": "Đầu phẳng của pin."
+   },
+   {
+    "n": 3,
+    "vi": "Viên pin (nguồn)",
+    "desc": "Tạo ra điện áp. 1,5 V là sức đẩy giữa hai đầu."
+   },
+   {
+    "n": 4,
+    "vi": "Dây dẫn",
+    "desc": "Đường cho điện đi. Bên trong là đồng, bên ngoài là nhựa."
+   },
+   {
+    "n": 5,
+    "vi": "Bóng đèn (tải)",
+    "desc": "Thứ dùng điện để làm việc có ích."
+   },
+   {
+    "n": 6,
+    "vi": "Công tắc",
+    "desc": "Đóng thì đường đi khép kín, mở thì đường đi bị đứt."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Electricity",
+   "say": "i-lếch-tri-xi-ti",
+   "vi": "Điện"
+  },
+  {
+   "en": "Voltage",
+   "say": "vâu-tịch",
+   "vi": "Điện áp"
+  },
+  {
+   "en": "Volt (V)",
+   "say": "vâu-t",
+   "vi": "Vôn, đơn vị điện áp"
+  },
+  {
+   "en": "Battery",
+   "say": "bát-tơ-ri",
+   "vi": "Pin, ắc quy"
+  },
+  {
+   "en": "Positive / Negative",
+   "say": "po-zi-tiv / ne-gơ-tiv",
+   "vi": "Dương / Âm"
+  },
+  {
+   "en": "Load",
+   "say": "lâu-đ",
+   "vi": "Tải, thứ dùng điện"
+  },
+  {
+   "en": "Circuit",
+   "say": "xơ-kịt",
+   "vi": "Mạch điện"
+  }
+ ],
+ "principle": [
+  "Muốn điện chạy phải có đủ hai điều kiện:",
+  {
+   "type": "list",
+   "items": [
+    "Có **điện áp**, tức là có sức đẩy.",
+    "Có **đường khép kín** đi từ cực dương, qua tải, về cực âm."
+   ],
+   "ordered": true
+  },
+  "Mở công tắc thì đường bị đứt, điện ngừng chạy ngay. Nhưng điện áp **vẫn còn** ở phía trước công tắc.",
+  {
+   "type": "warn",
+   "text": "Đèn tắt không có nghĩa là dây hết điện. Điện áp vẫn chờ sẵn. Chạm vào là cơ thể bạn trở thành đường đi khép kín."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-01-so-do.svg",
+  "caption": "Điện áp giống như độ cao của mực nước",
+  "blocks": [
+   "Hai bồn giống nhau, chỉ khác mực nước. Mực nước cao thì tia nước bắn xa. Điện áp cao thì đẩy được nhiều điện hơn qua cùng một thiết bị."
+  ]
+ },
+ "example": [
+  "Trong tủ điều khiển có bộ nguồn ghi **OUTPUT 24V DC**. Nó tạo ra 24 V giữa hai cọc **+V** và **–V** để nuôi cảm biến và PLC. Đo giữa hai cọc này thường thấy khoảng 24 V. Nếu chỉ còn 15 V, cảm biến có thể chập chờn, lúc nhận lúc không.",
+  "Thiết bị ghi 24 V mà cắm vào 220 V sẽ cháy ngay. Vì vậy luôn đọc số vôn trước khi thay thiết bị."
+ ],
+ "practice": {
+  "mode": "lowvolt",
+  "safety": "Chỉ dùng pin 1,5 V. Không làm với ổ điện, sạc điện thoại đã tháo vỏ hay bình ắc quy. Không nối thẳng hai đầu pin với nhau vì dây sẽ nóng, có thể gây bỏng.",
+  "tools": [
+   "1 pin tiểu 1,5 V",
+   "1 bóng đèn pin loại 1,5 V",
+   "2 đoạn dây điện nhỏ đã tuốt đầu",
+   "băng keo"
+  ],
+  "steps": [
+   {
+    "do": "Đọc điện áp trên pin",
+    "look": "Dòng chữ nhỏ trên thân pin.",
+    "choose": "Tìm số đứng trước chữ V.",
+    "press": "Không có nút.",
+    "input": "Ghi lại số đó.",
+    "expect": "Pin tiểu ghi 1.5V (nghĩa là 1,5 vôn).",
+    "ifWrong": "Ghi 1.2V là pin sạc, vẫn dùng được. Ghi 3.7V là pin lithium, **không dùng** cho bài này."
+   },
+   {
+    "do": "Nối dây vào pin",
+    "look": "Hai đầu pin: đầu có núm là (+), đầu phẳng là (–).",
+    "choose": "Dây thứ nhất vào đầu (+), dây thứ hai vào đầu (–).",
+    "press": "Dán chặt bằng băng keo.",
+    "input": "Không cần nhập số.",
+    "expect": "Hai dây dính chắc, hai đầu còn lại **không chạm nhau**.",
+    "ifWrong": "Dây nóng lên là hai đầu đang chạm nhau. Tách ra ngay."
+   },
+   {
+    "do": "Chạm hai dây vào bóng đèn",
+    "look": "Đáy bóng (chấm chì) và thân kim loại có ren.",
+    "choose": "Một dây chạm đáy, một dây chạm thân.",
+    "press": "Giữ nhẹ bằng tay.",
+    "input": "Không cần nhập số.",
+    "expect": "Đèn sáng.",
+    "ifWrong": "Không sáng thì kiểm tra lần lượt: dây có dính pin không, đầu dây đã tuốt nhựa chưa, pin còn điện không, bóng có đứt tóc không."
+   },
+   {
+    "do": "Nhấc một dây ra",
+    "look": "Bóng đèn.",
+    "choose": "Chọn dây bất kỳ.",
+    "press": "Nhấc dây khỏi bóng.",
+    "input": "Không cần nhập số.",
+    "expect": "Đèn tắt ngay, dù pin vẫn còn điện áp.",
+    "ifWrong": "Đèn vẫn sáng thì dây vẫn còn chạm."
+   }
+  ]
+ },
+ "expected": [
+  "Đèn sáng khi mạch kín và tắt khi hở mạch.",
+  "Nói được: tắt đèn không có nghĩa là hết điện áp."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Nói \"điện áp chạy qua dây\"",
+   "why": "Nhầm sức đẩy với thứ được đẩy.",
+   "fix": "Điện áp **đặt vào** hai điểm. Thứ **chạy qua** dây là dòng điện, bài sau sẽ học."
+  },
+  {
+   "wrong": "Nghĩ rằng 24 V DC và 24 V AC như nhau",
+   "why": "Chỉ nhìn con số.",
+   "fix": "Đọc cả chữ DC hoặc AC phía sau. Hai loại này không thay cho nhau được."
+  }
+ ],
+ "check": [
+  "Nhìn ba nhãn bất kỳ trong nhà, đọc số vôn và chữ AC hoặc DC.",
+  "Tự giải thích vì sao nhấc một dây ra thì đèn tắt."
+ ],
+ "mnemonic": "**Vôn là sức đẩy.** Nước cao đẩy mạnh, vôn cao đẩy mạnh.",
+ "remember": "Điện áp là sức đẩy, đo giữa hai điểm, đơn vị là vôn (V).",
+ "quiz": [
+  {
+   "q": "Điện áp giống cái gì trong bồn nước?",
+   "options": [
+    "Độ cao của mực nước",
+    "Màu của nước",
+    "Độ dài ống",
+    "Cái vòi"
+   ],
+   "answer": 0,
+   "explain": "Mực nước cao tạo sức đẩy mạnh, giống như điện áp cao."
+  },
+  {
+   "q": "Đơn vị của điện áp là gì?",
+   "options": [
+    "Vôn (V)",
+    "Ampe (A)",
+    "Ôm (Ω)",
+    "Oát (W)"
+   ],
+   "answer": 0,
+   "explain": "Ampe đo dòng điện, ôm đo điện trở, oát đo công suất."
+  },
+  {
+   "q": "Tắt công tắc, đèn tắt. Dây phía trước công tắc thế nào?",
+   "options": [
+    "Vẫn còn điện áp",
+    "Hết điện hoàn toàn",
+    "Chuyển thành 24 V",
+    "Tự nối đất"
+   ],
+   "answer": 0,
+   "explain": "Công tắc chỉ làm hở đường đi. Điện áp vẫn chờ ở phía trước."
+  },
+  {
+   "q": "Muốn điện chạy phải có gì?",
+   "options": [
+    "Điện áp và đường đi khép kín",
+    "Chỉ cần dây dài",
+    "Chỉ cần công tắc",
+    "Chỉ cần bóng đèn"
+   ],
+   "answer": 0,
+   "explain": "Thiếu một trong hai thì điện không chạy."
+  },
+  {
+   "q": "Điện áp nào có thể gây chết người?",
+   "options": [
+    "220 V AC từ ổ điện",
+    "1,5 V của pin tiểu",
+    "1,2 V của pin sạc",
+    "Không loại nào"
+   ],
+   "answer": 0,
+   "explain": "Điện lưới 220 V và 380 V đủ sức đẩy dòng điện nguy hiểm qua người."
+  }
+ ],
+ "symbols": [
+  "dc",
+  "ac",
+  "den-bao",
+  "w-dien"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

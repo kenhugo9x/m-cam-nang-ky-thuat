@@ -1,0 +1,285 @@
+{
+ "id": "HP02-03",
+ "title": "Định luật Ohm",
+ "minutes": 18,
+ "summary": "Một phép chia nối ba đại lượng: dòng điện bằng điện áp chia cho điện trở.",
+ "keywords": [
+  "ohm",
+  "U=IR",
+  "tính dòng điện",
+  "công thức"
+ ],
+ "goals": [
+  "Đọc được công thức I = U : R và hiểu từng chữ.",
+  "Tính được một đại lượng khi biết hai đại lượng kia.",
+  "Dùng mô phỏng để thấy dòng điện thay đổi."
+ ],
+ "explain": [
+  {
+   "type": "like",
+   "text": "Vẫn là vòi nước. Mực nước cao hơn thì nước chảy nhiều hơn. Bóp nhỏ vòi lại thì nước chảy ít đi. Dòng điện cũng vậy."
+  },
+  "Ông Ohm tìm ra rằng ba đại lượng này luôn gắn với nhau:",
+  {
+   "type": "formula",
+   "formula": "I = U : R",
+   "where": [
+    "**I** là dòng điện, tính bằng ampe (A).",
+    "**U** là điện áp, tính bằng vôn (V).",
+    "**R** là điện trở, tính bằng ôm (Ω).",
+    "Dấu **:** là phép chia."
+   ],
+   "calc": "Ví dụ: U = 12 V, R = 6 Ω. Vậy I = 12 : 6 = 2 A."
+  },
+  "Từ một công thức, ta suy ra hai công thức còn lại:",
+  {
+   "type": "list",
+   "items": [
+    "Biết I và R, tìm điện áp: **U = I × R**",
+    "Biết U và I, tìm điện trở: **R = U : I**"
+   ]
+  },
+  {
+   "type": "note",
+   "text": "Điện áp tăng gấp đôi thì dòng điện tăng gấp đôi. Điện trở tăng gấp đôi thì dòng điện còn một nửa."
+  }
+ ],
+ "structure": {
+  "diagram": "assets/diagrams/hp02-03-cau-tao.svg",
+  "caption": "Bộ thí nghiệm định luật Ohm, dùng nguồn điện áp thấp",
+  "parts": [
+   {
+    "n": 1,
+    "vi": "Bộ nguồn DC chỉnh được",
+    "desc": "Tạo ra điện áp thấp. Ở đây đang chỉnh 5 V."
+   },
+   {
+    "n": 2,
+    "vi": "Màn hình điện áp",
+    "desc": "Cho biết U = 5,0 V."
+   },
+   {
+    "n": 3,
+    "vi": "Điện trở 220 Ω",
+    "desc": "Vòng màu đỏ, đỏ, nâu nghĩa là 220 ôm. Vòng vàng kim là sai số 5%."
+   },
+   {
+    "n": 4,
+    "vi": "Đồng hồ đo dòng điện",
+    "desc": "Mắc nối tiếp, hiện 22,7 mA."
+   },
+   {
+    "n": 5,
+    "vi": "Dây về cực âm",
+    "desc": "Khép kín vòng mạch."
+   }
+  ]
+ },
+ "vocab": [
+  {
+   "en": "Ohm's law",
+   "say": "âumz-lo",
+   "vi": "Định luật Ohm"
+  },
+  {
+   "en": "Formula",
+   "say": "pho-miu-lờ",
+   "vi": "Công thức"
+  },
+  {
+   "en": "Divide",
+   "say": "đi-vai-đ",
+   "vi": "Chia"
+  },
+  {
+   "en": "Multiply",
+   "say": "mâu-ti-plai",
+   "vi": "Nhân"
+  },
+  {
+   "en": "Short circuit",
+   "say": "so-t xơ-kịt",
+   "vi": "Ngắn mạch, chập điện"
+  },
+  {
+   "en": "Multimeter",
+   "say": "mâu-ti-mi-tờ",
+   "vi": "Đồng hồ vạn năng"
+  }
+ ],
+ "principle": [
+  "Nhìn vào công thức, nếu R rất nhỏ thì I rất lớn. Đó chính là **chập điện**: dây chạm nhau, điện trở gần bằng 0, dòng điện tăng vọt, dây nóng đỏ.",
+  "Ví dụ: U = 24 V, chỗ chập chỉ còn 0,1 Ω. Theo công thức I = 24 : 0,1 = 240 A. Bộ nguồn thật không cấp nổi nên nó tự ngắt hoặc cầu chì đứt.",
+  {
+   "type": "note",
+   "text": "[[kh:cau-chi|Cầu chì]] và [[kh:cb|áp tô mát]] có mặt là để cắt điện khi I lớn quá mức."
+  }
+ ],
+ "schematic": {
+  "diagram": "assets/diagrams/hp02-03-so-do.svg",
+  "caption": "Tam giác U, I, R",
+  "blocks": [
+   "Lấy ngón tay che chữ cần tìm:",
+   {
+    "type": "list",
+    "items": [
+     "Che **U**: còn I và R nằm cạnh nhau, nên **I nhân R**.",
+     "Che **I**: còn U nằm trên R, nên **U chia R**.",
+     "Che **R**: còn U nằm trên I, nên **U chia I**."
+    ]
+   }
+  ]
+ },
+ "example": [
+  "Van điện từ 24 V có dòng điện 0,2 A. Điện trở cuộn dây là bao nhiêu?",
+  "R = U : I = 24 : 0,2 = **120 Ω**.",
+  "Kỹ thuật viên đo cuộn dây khi đã tháo ra khỏi mạch. Gần 120 Ω là bình thường. Không đo được, tức là vô cùng lớn, thì cuộn dây đã **đứt**. Gần 0 Ω thì cuộn dây bị **chập**. (Đúng với van dùng điện một chiều DC.)"
+ ],
+ "practice": {
+  "mode": "sim",
+  "tools": [
+   "máy tính trên điện thoại"
+  ],
+  "sim": {
+   "type": "ohm",
+   "title": "Mô phỏng định luật Ohm",
+   "u": [
+    0,
+    24,
+    1,
+    12
+   ],
+   "r": [
+    10,
+    500,
+    10,
+    100
+   ]
+  },
+  "steps": [
+   {
+    "do": "Đặt điện áp 24 V, điện trở 120 Ω",
+    "look": "Hai thanh trượt trong khung mô phỏng.",
+    "choose": "Thanh trên là U, thanh dưới là R.",
+    "press": "Kéo thanh U hết sang phải, rồi kéo thanh R tới 120.",
+    "input": "U = 24, R = 120.",
+    "expect": "Dòng chữ hiện I = 0,2 A (200 mA).",
+    "ifWrong": "Số R chưa đúng 120 thì kéo nhẹ từng chút. Trên máy tính dùng phím mũi tên."
+   },
+   {
+    "do": "Giảm điện áp còn một nửa",
+    "look": "Con số I.",
+    "choose": "Chọn thanh U, giữ nguyên R.",
+    "press": "Kéo thanh U về 12.",
+    "input": "U = 12, R = 120.",
+    "expect": "I = 0,1 A (100 mA), cũng giảm còn một nửa.",
+    "ifWrong": "Khác số này thì xem lại R có còn là 120 không."
+   },
+   {
+    "do": "Tăng điện trở gấp đôi",
+    "look": "Con số I và tốc độ các chấm vàng.",
+    "choose": "Chọn thanh R, giữ U = 12.",
+    "press": "Kéo thanh R tới 240.",
+    "input": "U = 12, R = 240.",
+    "expect": "I = 0,05 A (50 mA). Các chấm chạy chậm hơn.",
+    "ifWrong": "I tăng lên thì bạn đã kéo R về phía nhỏ hơn."
+   },
+   {
+    "do": "Tự tính rồi mới kiểm tra",
+    "look": "Đề bài: U = 10 V, R = 50 Ω, tìm I.",
+    "choose": "Che chữ I trong tam giác, còn lại U chia R.",
+    "press": "Bấm máy tính 10 ÷ 50 =",
+    "input": "Sau đó đặt U = 10, R = 50 trên mô phỏng.",
+    "expect": "Cả hai đều ra 0,2 A.",
+    "ifWrong": "Ra 5 là bạn đã lấy R chia U. Ra 500 là bạn đã nhân."
+   }
+  ]
+ },
+ "expected": [
+  "Tự tính ra 0,2 A và mô phỏng cho cùng kết quả.",
+  "Nói được: chập điện là khi R gần bằng 0 nên I rất lớn."
+ ],
+ "mistakes": [
+  {
+   "wrong": "Lấy R chia cho U",
+   "why": "Nhớ công thức mà quên thứ tự.",
+   "fix": "Dùng tam giác. U luôn ở trên đỉnh nên U là số bị chia."
+  },
+  {
+   "wrong": "Đưa mA thẳng vào công thức",
+   "why": "Công thức cần ampe.",
+   "fix": "Đổi mA sang A trước: chia cho 1000."
+  }
+ ],
+ "check": [
+  "Tính xong, lấy I × R. Ra lại đúng U là tính đúng.",
+  "Bài tập: U = 24 V, I = 0,1 A. Tìm R. Đáp án: 24 : 0,1 = 240 Ω."
+ ],
+ "mnemonic": "Tam giác **U trên đỉnh, I và R dưới chân**. Che chữ nào thì tìm được chữ đó.",
+ "remember": "I = U : R. Điện áp tăng thì dòng tăng, điện trở tăng thì dòng giảm.",
+ "quiz": [
+  {
+   "q": "U = 24 V, R = 48 Ω. I bằng bao nhiêu?",
+   "options": [
+    "0,5 A",
+    "2 A",
+    "72 A",
+    "1152 A"
+   ],
+   "answer": 0,
+   "explain": "I = U : R = 24 : 48 = 0,5 A."
+  },
+  {
+   "q": "I = 2 A, R = 5 Ω. U bằng bao nhiêu?",
+   "options": [
+    "10 V",
+    "2,5 V",
+    "7 V",
+    "0,4 V"
+   ],
+   "answer": 0,
+   "explain": "U = I × R = 2 × 5 = 10 V."
+  },
+  {
+   "q": "Giữ nguyên điện áp, tăng điện trở gấp đôi thì dòng điện thế nào?",
+   "options": [
+    "Còn một nửa",
+    "Tăng gấp đôi",
+    "Không đổi",
+    "Bằng 0"
+   ],
+   "answer": 0,
+   "explain": "R nằm ở số chia. Số chia tăng gấp đôi thì kết quả còn một nửa."
+  },
+  {
+   "q": "Vì sao chập điện nguy hiểm?",
+   "options": [
+    "Điện trở gần bằng 0 nên dòng điện rất lớn",
+    "Vì điện áp tăng cao",
+    "Vì không có dòng điện",
+    "Vì điện trở quá lớn"
+   ],
+   "answer": 0,
+   "explain": "Dòng rất lớn làm dây nóng lên cực nhanh và có thể cháy."
+  },
+  {
+   "q": "Cuộn dây van 24 V DC bình thường 120 Ω. Tháo ra đo thấy vô cùng lớn. Nghĩa là gì?",
+   "options": [
+    "Cuộn dây bị đứt",
+    "Cuộn dây bị chập",
+    "Cuộn dây tốt",
+    "Van thiếu khí"
+   ],
+   "answer": 0,
+   "explain": "Vô cùng lớn nghĩa là không còn đường cho điện đi, tức là dây đã đứt."
+  }
+ ],
+ "symbols": [
+  "dien-tro",
+  "cau-chi",
+  "cb",
+  "von-ke"
+ ],
+ "photos": [],
+ "photoNote": "Bài này chưa có ảnh chụp thật có giấy phép phù hợp. Hãy xem hình vẽ có đánh số ở mục 4. Khi có ảnh thật, ảnh sẽ được thêm vào đây kèm nguồn."
+}

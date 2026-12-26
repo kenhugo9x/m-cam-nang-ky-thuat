@@ -1,0 +1,957 @@
+{
+ "note": "Mỗi từ: en, abbr (viết tắt, có thể trống), say (cách đọc gần đúng), vi, desc. Thêm từ mới vào cuối danh sách.",
+ "terms": [
+  {
+   "en": "Voltage",
+   "abbr": "U, V",
+   "say": "vâu-tịch",
+   "vi": "Điện áp",
+   "desc": "Sức đẩy làm điện chạy, đo giữa hai điểm. Đơn vị vôn (V)."
+  },
+  {
+   "en": "Current",
+   "abbr": "I",
+   "say": "cơ-rần",
+   "vi": "Dòng điện",
+   "desc": "Lượng điện chạy qua mỗi giây. Đơn vị ampe (A)."
+  },
+  {
+   "en": "Resistance",
+   "abbr": "R",
+   "say": "ri-dít-tần",
+   "vi": "Điện trở",
+   "desc": "Mức cản trở dòng điện. Đơn vị ôm (Ω)."
+  },
+  {
+   "en": "Power",
+   "abbr": "P",
+   "say": "pao-ờ",
+   "vi": "Công suất",
+   "desc": "Năng lượng dùng trong mỗi giây. Đơn vị oát (W)."
+  },
+  {
+   "en": "Energy",
+   "abbr": "",
+   "say": "en-nơ-gi",
+   "vi": "Năng lượng",
+   "desc": "Khả năng làm việc. Tiền điện tính theo kilôoát giờ (kWh)."
+  },
+  {
+   "en": "Frequency",
+   "abbr": "f",
+   "say": "phri-quần-xi",
+   "vi": "Tần số",
+   "desc": "Số chu kỳ lặp lại trong một giây. Đơn vị héc (Hz)."
+  },
+  {
+   "en": "Direct current",
+   "abbr": "DC",
+   "say": "đai-réc cơ-rần",
+   "vi": "Điện một chiều",
+   "desc": "Chỉ chạy một chiều, có cực dương và cực âm."
+  },
+  {
+   "en": "Alternating current",
+   "abbr": "AC",
+   "say": "on-tơ-nây-ting cơ-rần",
+   "vi": "Điện xoay chiều",
+   "desc": "Đổi chiều liên tục. Điện lưới Việt Nam là 50 Hz."
+  },
+  {
+   "en": "Phase",
+   "abbr": "L",
+   "say": "phây",
+   "vi": "Pha",
+   "desc": "Dây mang điện áp nguy hiểm. Ba pha ghi L1, L2, L3."
+  },
+  {
+   "en": "Neutral",
+   "abbr": "N",
+   "say": "niu-trồ",
+   "vi": "Trung tính",
+   "desc": "Dây đưa dòng điện quay về nguồn."
+  },
+  {
+   "en": "Protective earth",
+   "abbr": "PE",
+   "say": "prồ-téc-tiv ớt",
+   "vi": "Tiếp địa bảo vệ",
+   "desc": "Nối vỏ máy xuống đất để chống giật. Dây vàng sọc xanh lục."
+  },
+  {
+   "en": "Ground",
+   "abbr": "GND",
+   "say": "grao-đ",
+   "vi": "Nối đất, điểm chung",
+   "desc": "Trong mạch điện tử thường chỉ điểm 0 V."
+  },
+  {
+   "en": "Short circuit",
+   "abbr": "",
+   "say": "so-t xơ-kịt",
+   "vi": "Ngắn mạch, chập điện",
+   "desc": "Hai dây chạm nhau, dòng điện tăng vọt."
+  },
+  {
+   "en": "Open circuit",
+   "abbr": "",
+   "say": "ôu-pừn xơ-kịt",
+   "vi": "Hở mạch",
+   "desc": "Đường điện bị đứt, điện không chạy."
+  },
+  {
+   "en": "Overload",
+   "abbr": "OL",
+   "say": "ô-vờ-lâu-đ",
+   "vi": "Quá tải",
+   "desc": "Thiết bị phải làm quá sức trong thời gian dài."
+  },
+  {
+   "en": "Overcurrent",
+   "abbr": "OC",
+   "say": "ô-vờ-cơ-rần",
+   "vi": "Quá dòng",
+   "desc": "Dòng điện vượt mức cho phép."
+  },
+  {
+   "en": "Leakage current",
+   "abbr": "",
+   "say": "lích-kịt cơ-rần",
+   "vi": "Dòng rò",
+   "desc": "Điện rò ra vỏ hoặc xuống đất."
+  },
+  {
+   "en": "Wire",
+   "abbr": "",
+   "say": "oai-ờ",
+   "vi": "Dây điện",
+   "desc": "Dây dẫn, thường là đồng bọc nhựa."
+  },
+  {
+   "en": "Cable",
+   "abbr": "",
+   "say": "cây-bồ",
+   "vi": "Cáp",
+   "desc": "Nhiều dây nằm chung trong một vỏ."
+  },
+  {
+   "en": "Terminal block",
+   "abbr": "X, TB",
+   "say": "tơ-mi-nồ blóc",
+   "vi": "Cầu đấu dây",
+   "desc": "Hàng kẹp nối dây trong tủ điện."
+  },
+  {
+   "en": "Power supply",
+   "abbr": "PS",
+   "say": "pao-ờ xờ-plai",
+   "vi": "Bộ nguồn",
+   "desc": "Thường đổi 220 V AC thành 24 V DC."
+  },
+  {
+   "en": "Transformer",
+   "abbr": "T",
+   "say": "tranx-pho-mờ",
+   "vi": "Máy biến áp",
+   "desc": "Đổi điện áp xoay chiều cao thành thấp hoặc ngược lại."
+  },
+  {
+   "en": "Fuse",
+   "abbr": "F",
+   "say": "phiu-z",
+   "vi": "Cầu chì",
+   "desc": "Dây chảy đứt khi quá dòng."
+  },
+  {
+   "en": "Circuit breaker",
+   "abbr": "CB",
+   "say": "xơ-kịt brây-cờ",
+   "vi": "Máy cắt, áp tô mát",
+   "desc": "Tự nhảy khi quá tải hoặc chập, gạt lên lại được."
+  },
+  {
+   "en": "Miniature circuit breaker",
+   "abbr": "MCB",
+   "say": "mi-ni-chờ xơ-kịt brây-cờ",
+   "vi": "Áp tô mát tép",
+   "desc": "Loại nhỏ gắn trên thanh ray."
+  },
+  {
+   "en": "Moulded case circuit breaker",
+   "abbr": "MCCB",
+   "say": "mâu-đựt cây-xờ",
+   "vi": "Áp tô mát khối",
+   "desc": "Loại lớn, vỏ đúc, dùng cho dòng điện cao."
+  },
+  {
+   "en": "Residual current device",
+   "abbr": "RCD",
+   "say": "ri-zi-đu-ồ cơ-rần",
+   "vi": "Thiết bị chống giật",
+   "desc": "Tự ngắt khi phát hiện dòng rò."
+  },
+  {
+   "en": "Contactor",
+   "abbr": "KM",
+   "say": "con-tắc-tờ",
+   "vi": "Khởi động từ",
+   "desc": "Công tắc điều khiển bằng cuộn dây, dùng cho tải lớn như động cơ."
+  },
+  {
+   "en": "Relay",
+   "abbr": "K",
+   "say": "ri-lây",
+   "vi": "Rơ-le",
+   "desc": "Công tắc nhỏ điều khiển bằng cuộn dây điện."
+  },
+  {
+   "en": "Timer",
+   "abbr": "T, KT",
+   "say": "tai-mờ",
+   "vi": "Bộ định thời",
+   "desc": "Chờ một khoảng thời gian rồi mới tác động."
+  },
+  {
+   "en": "Counter",
+   "abbr": "C",
+   "say": "cao-n-tờ",
+   "vi": "Bộ đếm",
+   "desc": "Đếm số lần tín hiệu xuất hiện."
+  },
+  {
+   "en": "Coil",
+   "abbr": "A1, A2",
+   "say": "coi-ồ",
+   "vi": "Cuộn dây",
+   "desc": "Có điện thì thành nam châm, hút tiếp điểm."
+  },
+  {
+   "en": "Contact",
+   "abbr": "",
+   "say": "con-tắc",
+   "vi": "Tiếp điểm",
+   "desc": "Chỗ đóng hoặc mở mạch điện."
+  },
+  {
+   "en": "Normally open",
+   "abbr": "NO",
+   "say": "no-mờ-li ôu-pừn",
+   "vi": "Thường mở",
+   "desc": "Chưa tác động thì hở, tác động thì nối."
+  },
+  {
+   "en": "Normally closed",
+   "abbr": "NC",
+   "say": "no-mờ-li clâu-z",
+   "vi": "Thường đóng",
+   "desc": "Chưa tác động thì nối, tác động thì hở."
+  },
+  {
+   "en": "Push button",
+   "abbr": "PB",
+   "say": "pút bớt-tần",
+   "vi": "Nút nhấn",
+   "desc": "Nhấn thì tác động, thả ra thì trở về."
+  },
+  {
+   "en": "Selector switch",
+   "abbr": "SS",
+   "say": "xờ-léc-tờ xuýt",
+   "vi": "Công tắc xoay",
+   "desc": "Chọn chế độ, ví dụ Auto hoặc Manual."
+  },
+  {
+   "en": "Limit switch",
+   "abbr": "LS",
+   "say": "li-mít xuýt",
+   "vi": "Công tắc hành trình",
+   "desc": "Bị bộ phận máy chạm vào thì đổi trạng thái."
+  },
+  {
+   "en": "Pilot light",
+   "abbr": "PL",
+   "say": "pai-lợt lai",
+   "vi": "Đèn báo",
+   "desc": "Đèn nhỏ trên mặt tủ báo trạng thái."
+  },
+  {
+   "en": "Buzzer",
+   "abbr": "BZ",
+   "say": "bớt-zờ",
+   "vi": "Còi báo",
+   "desc": "Phát âm thanh khi có lỗi."
+  },
+  {
+   "en": "Latching circuit",
+   "abbr": "",
+   "say": "lát-chinh xơ-kịt",
+   "vi": "Mạch tự giữ",
+   "desc": "Nhấn một lần rồi thả, máy vẫn chạy tiếp."
+  },
+  {
+   "en": "Motor",
+   "abbr": "M",
+   "say": "mâu-tờ",
+   "vi": "Động cơ",
+   "desc": "Biến điện thành chuyển động quay."
+  },
+  {
+   "en": "Stator",
+   "abbr": "",
+   "say": "xtây-tờ",
+   "vi": "Phần đứng yên",
+   "desc": "Vỏ và cuộn dây của động cơ."
+  },
+  {
+   "en": "Rotor",
+   "abbr": "",
+   "say": "rô-tờ",
+   "vi": "Phần quay",
+   "desc": "Phần quay bên trong động cơ."
+  },
+  {
+   "en": "Speed",
+   "abbr": "n",
+   "say": "xpít",
+   "vi": "Tốc độ",
+   "desc": "Động cơ thường tính bằng vòng/phút."
+  },
+  {
+   "en": "Revolutions per minute",
+   "abbr": "RPM",
+   "say": "a-pi-em",
+   "vi": "Vòng mỗi phút",
+   "desc": "Trục quay bao nhiêu vòng trong một phút."
+  },
+  {
+   "en": "Torque",
+   "abbr": "T, M",
+   "say": "to-k",
+   "vi": "Mô-men xoắn",
+   "desc": "Sức xoay. Đơn vị niutơn mét (N·m)."
+  },
+  {
+   "en": "Nameplate",
+   "abbr": "",
+   "say": "nêm-plây-t",
+   "vi": "Nhãn máy",
+   "desc": "Tấm ghi thông số gắn trên thiết bị."
+  },
+  {
+   "en": "Bearing",
+   "abbr": "",
+   "say": "be-rinh",
+   "vi": "Vòng bi, ổ bi",
+   "desc": "Đỡ trục quay êm và ít ma sát."
+  },
+  {
+   "en": "Brake",
+   "abbr": "",
+   "say": "brây-c",
+   "vi": "Phanh",
+   "desc": "Giữ trục đứng yên."
+  },
+  {
+   "en": "Sensor",
+   "abbr": "B",
+   "say": "xen-xờ",
+   "vi": "Cảm biến",
+   "desc": "Nhận biết và báo tin về bộ điều khiển."
+  },
+  {
+   "en": "Proximity sensor",
+   "abbr": "",
+   "say": "prốc-xi-mi-ti xen-xờ",
+   "vi": "Cảm biến tiệm cận",
+   "desc": "Phát hiện vật đến gần mà không chạm."
+  },
+  {
+   "en": "Photoelectric sensor",
+   "abbr": "",
+   "say": "phô-tô-i-léc-trích",
+   "vi": "Cảm biến quang",
+   "desc": "Phát hiện vật bằng ánh sáng."
+  },
+  {
+   "en": "Reed switch",
+   "abbr": "",
+   "say": "rít xuýt",
+   "vi": "Công tắc từ",
+   "desc": "Đóng khi có nam châm đến gần, hay gắn trên xi lanh."
+  },
+  {
+   "en": "Load cell",
+   "abbr": "",
+   "say": "lâu-đ xeo",
+   "vi": "Cảm biến lực",
+   "desc": "Đo lực ép hoặc trọng lượng."
+  },
+  {
+   "en": "Pressure sensor",
+   "abbr": "",
+   "say": "pre-sờ xen-xờ",
+   "vi": "Cảm biến áp suất",
+   "desc": "Đo áp suất khí hoặc dầu."
+  },
+  {
+   "en": "Thermocouple",
+   "abbr": "TC",
+   "say": "thơ-mô-cắp-pồ",
+   "vi": "Cặp nhiệt điện",
+   "desc": "Đo nhiệt độ bằng hai dây kim loại khác nhau."
+  },
+  {
+   "en": "Sourcing output",
+   "abbr": "PNP",
+   "say": "xo-xinh ao-pút",
+   "vi": "Ngõ ra PNP",
+   "desc": "Khi tác động thì đưa +24 V ra dây tín hiệu."
+  },
+  {
+   "en": "Sinking output",
+   "abbr": "NPN",
+   "say": "xinh-kinh ao-pút",
+   "vi": "Ngõ ra NPN",
+   "desc": "Khi tác động thì nối dây tín hiệu về 0 V."
+  },
+  {
+   "en": "Signal",
+   "abbr": "",
+   "say": "xích-nồ",
+   "vi": "Tín hiệu",
+   "desc": "Thông tin truyền bằng điện, ví dụ 0 V hoặc 24 V."
+  },
+  {
+   "en": "Digital",
+   "abbr": "",
+   "say": "đi-gi-tồ",
+   "vi": "Dạng số",
+   "desc": "Chỉ có hai trạng thái: có hoặc không."
+  },
+  {
+   "en": "Analog",
+   "abbr": "",
+   "say": "a-nơ-lóc",
+   "vi": "Dạng tương tự",
+   "desc": "Thay đổi liên tục, ví dụ 0 đến 10 V hoặc 4 đến 20 mA."
+  },
+  {
+   "en": "Calibration",
+   "abbr": "",
+   "say": "ca-li-brây-sần",
+   "vi": "Hiệu chuẩn",
+   "desc": "So và chỉnh thiết bị đo cho đúng."
+  },
+  {
+   "en": "Pneumatic",
+   "abbr": "",
+   "say": "niu-ma-tíc",
+   "vi": "Khí nén (thuộc về)",
+   "desc": "Dùng không khí nén để tạo chuyển động."
+  },
+  {
+   "en": "Hydraulic",
+   "abbr": "",
+   "say": "hai-đrô-lích",
+   "vi": "Thủy lực (thuộc về)",
+   "desc": "Dùng dầu áp suất cao để tạo lực lớn."
+  },
+  {
+   "en": "Pressure",
+   "abbr": "P",
+   "say": "pre-sờ",
+   "vi": "Áp suất",
+   "desc": "Lực đè lên một diện tích. Đơn vị bar, MPa."
+  },
+  {
+   "en": "Flow",
+   "abbr": "",
+   "say": "phlâu",
+   "vi": "Lưu lượng",
+   "desc": "Lượng khí hoặc dầu chảy qua mỗi phút."
+  },
+  {
+   "en": "Air compressor",
+   "abbr": "",
+   "say": "e cầm-prét-xờ",
+   "vi": "Máy nén khí",
+   "desc": "Tạo ra khí nén."
+  },
+  {
+   "en": "Filter",
+   "abbr": "",
+   "say": "phiu-tờ",
+   "vi": "Bộ lọc",
+   "desc": "Giữ lại bụi, nước, cặn."
+  },
+  {
+   "en": "Regulator",
+   "abbr": "",
+   "say": "re-gu-lây-tờ",
+   "vi": "Van điều áp",
+   "desc": "Giữ áp suất ở mức đã chỉnh."
+  },
+  {
+   "en": "Lubricator",
+   "abbr": "",
+   "say": "lu-bri-cây-tờ",
+   "vi": "Bộ tra dầu",
+   "desc": "Đưa dầu bôi trơn vào khí nén."
+  },
+  {
+   "en": "Cylinder",
+   "abbr": "",
+   "say": "xi-lin-đờ",
+   "vi": "Xi lanh",
+   "desc": "Biến áp suất thành chuyển động thẳng."
+  },
+  {
+   "en": "Piston",
+   "abbr": "",
+   "say": "pít-xtần",
+   "vi": "Pít-tông",
+   "desc": "Phần chạy bên trong xi lanh."
+  },
+  {
+   "en": "Solenoid valve",
+   "abbr": "SV, Y",
+   "say": "xô-lơ-noi-đ vanv",
+   "vi": "Van điện từ",
+   "desc": "Có điện thì đổi đường khí hoặc dầu."
+  },
+  {
+   "en": "Flow control valve",
+   "abbr": "",
+   "say": "phlâu cần-trâu vanv",
+   "vi": "Van tiết lưu",
+   "desc": "Chỉnh tốc độ xi lanh."
+  },
+  {
+   "en": "Check valve",
+   "abbr": "",
+   "say": "chéc vanv",
+   "vi": "Van một chiều",
+   "desc": "Chỉ cho đi một chiều."
+  },
+  {
+   "en": "Relief valve",
+   "abbr": "",
+   "say": "ri-líp vanv",
+   "vi": "Van an toàn, van tràn",
+   "desc": "Mở ra xả khi áp suất quá cao."
+  },
+  {
+   "en": "Hydraulic pump",
+   "abbr": "",
+   "say": "hai-đrô-lích păm",
+   "vi": "Bơm thủy lực",
+   "desc": "Đẩy dầu đi trong hệ thống."
+  },
+  {
+   "en": "Seal",
+   "abbr": "",
+   "say": "xiu",
+   "vi": "Phớt, gioăng",
+   "desc": "Ngăn rò khí hoặc dầu."
+  },
+  {
+   "en": "Leak",
+   "abbr": "",
+   "say": "lích",
+   "vi": "Rò rỉ",
+   "desc": "Khí hoặc dầu thoát ra ngoài."
+  },
+  {
+   "en": "Control panel",
+   "abbr": "",
+   "say": "cần-trâu pa-nồ",
+   "vi": "Tủ điều khiển",
+   "desc": "Tủ chứa thiết bị điện và PLC."
+  },
+  {
+   "en": "Wiring diagram",
+   "abbr": "",
+   "say": "oai-rinh đai-ơ-gram",
+   "vi": "Sơ đồ đấu dây",
+   "desc": "Cho biết dây nào nối vào chân nào."
+  },
+  {
+   "en": "Schematic diagram",
+   "abbr": "",
+   "say": "xki-ma-tíc",
+   "vi": "Sơ đồ nguyên lý",
+   "desc": "Cho biết mạch hoạt động thế nào."
+  },
+  {
+   "en": "Wire number",
+   "abbr": "",
+   "say": "oai-ờ năm-bờ",
+   "vi": "Số dây",
+   "desc": "Số in trên đầu dây để dò theo bản vẽ."
+  },
+  {
+   "en": "Programmable logic controller",
+   "abbr": "PLC",
+   "say": "pi-eo-xi",
+   "vi": "Bộ điều khiển lập trình",
+   "desc": "Bộ não của máy tự động."
+  },
+  {
+   "en": "Central processing unit",
+   "abbr": "CPU",
+   "say": "xi-pi-du",
+   "vi": "Bộ xử lý trung tâm",
+   "desc": "Phần chạy chương trình trong PLC."
+  },
+  {
+   "en": "Input",
+   "abbr": "I, X",
+   "say": "in-pút",
+   "vi": "Ngõ vào",
+   "desc": "Nơi nhận tín hiệu từ nút nhấn, cảm biến."
+  },
+  {
+   "en": "Output",
+   "abbr": "Q, Y",
+   "say": "ao-pút",
+   "vi": "Ngõ ra",
+   "desc": "Nơi phát lệnh ra van, đèn, rơ-le."
+  },
+  {
+   "en": "Ladder diagram",
+   "abbr": "LD, LAD",
+   "say": "lát-đờ đai-ơ-gram",
+   "vi": "Sơ đồ bậc thang",
+   "desc": "Ngôn ngữ PLC giống sơ đồ rơ-le."
+  },
+  {
+   "en": "Function block diagram",
+   "abbr": "FBD",
+   "say": "phăng-sần blóc",
+   "vi": "Sơ đồ khối chức năng",
+   "desc": "Lập trình bằng cách nối các khối."
+  },
+  {
+   "en": "Structured text",
+   "abbr": "ST",
+   "say": "xtrắc-chờ téc",
+   "vi": "Văn bản có cấu trúc",
+   "desc": "Lập trình PLC bằng dòng lệnh."
+  },
+  {
+   "en": "Scan cycle",
+   "abbr": "",
+   "say": "xcan xai-cồ",
+   "vi": "Vòng quét",
+   "desc": "Một lần PLC đọc ngõ vào, chạy chương trình, ghi ngõ ra."
+  },
+  {
+   "en": "Variable frequency drive",
+   "abbr": "VFD",
+   "say": "ve-ri-ờ-bồ phri-quần-xi đrai",
+   "vi": "Biến tần",
+   "desc": "Đổi tần số điện để chỉnh tốc độ động cơ."
+  },
+  {
+   "en": "Servo motor",
+   "abbr": "",
+   "say": "xơ-vô mâu-tờ",
+   "vi": "Động cơ servo",
+   "desc": "Quay đúng góc, đúng tốc độ nhờ có báo vị trí về."
+  },
+  {
+   "en": "Stepper motor",
+   "abbr": "",
+   "say": "xtép-pờ mâu-tờ",
+   "vi": "Động cơ bước",
+   "desc": "Quay từng bước nhỏ theo xung."
+  },
+  {
+   "en": "Encoder",
+   "abbr": "",
+   "say": "en-câu-đờ",
+   "vi": "Bộ mã hoá góc quay",
+   "desc": "Báo trục đã quay bao nhiêu."
+  },
+  {
+   "en": "Human machine interface",
+   "abbr": "HMI",
+   "say": "ếch-em-ai",
+   "vi": "Màn hình vận hành",
+   "desc": "Nơi người và máy trao đổi thông tin."
+  },
+  {
+   "en": "Parameter",
+   "abbr": "",
+   "say": "pơ-ra-mi-tờ",
+   "vi": "Thông số cài đặt",
+   "desc": "Con số quyết định cách thiết bị làm việc."
+  },
+  {
+   "en": "Setpoint",
+   "abbr": "SP, SV",
+   "say": "xét-poi",
+   "vi": "Giá trị đặt",
+   "desc": "Mức mong muốn, ví dụ lực ép 500 N."
+  },
+  {
+   "en": "Actual value",
+   "abbr": "PV",
+   "say": "ác-chu-ồ va-liu",
+   "vi": "Giá trị thực tế",
+   "desc": "Mức đo được lúc này."
+  },
+  {
+   "en": "Alarm",
+   "abbr": "",
+   "say": "ờ-lam",
+   "vi": "Báo động, báo lỗi",
+   "desc": "Thông báo máy đang có vấn đề."
+  },
+  {
+   "en": "Reset",
+   "abbr": "",
+   "say": "ri-xét",
+   "vi": "Đặt lại",
+   "desc": "Xoá trạng thái lỗi sau khi đã xử lý nguyên nhân."
+  },
+  {
+   "en": "Actuator",
+   "abbr": "",
+   "say": "ác-chu-ây-tờ",
+   "vi": "Cơ cấu chấp hành",
+   "desc": "Phần tạo ra chuyển động: động cơ, xi lanh."
+  },
+  {
+   "en": "Controller",
+   "abbr": "",
+   "say": "cần-trâu-lờ",
+   "vi": "Bộ điều khiển",
+   "desc": "Nhận thông tin và ra lệnh."
+  },
+  {
+   "en": "Conveyor",
+   "abbr": "",
+   "say": "cần-vây-ờ",
+   "vi": "Băng tải",
+   "desc": "Chuyển sản phẩm đi."
+  },
+  {
+   "en": "Gear",
+   "abbr": "",
+   "say": "ghia",
+   "vi": "Bánh răng",
+   "desc": "Truyền chuyển động quay bằng răng ăn khớp."
+  },
+  {
+   "en": "Gearbox",
+   "abbr": "",
+   "say": "ghia-bóc",
+   "vi": "Hộp số",
+   "desc": "Bộ bánh răng để đổi tốc độ và mô-men."
+  },
+  {
+   "en": "Belt",
+   "abbr": "",
+   "say": "beo",
+   "vi": "Dây đai",
+   "desc": "Truyền chuyển động giữa hai bánh."
+  },
+  {
+   "en": "Chain",
+   "abbr": "",
+   "say": "chên",
+   "vi": "Xích",
+   "desc": "Truyền chuyển động, không bị trượt."
+  },
+  {
+   "en": "Shaft",
+   "abbr": "",
+   "say": "sáp",
+   "vi": "Trục",
+   "desc": "Thanh quay mang chuyển động."
+  },
+  {
+   "en": "Coupling",
+   "abbr": "",
+   "say": "cấp-plinh",
+   "vi": "Khớp nối",
+   "desc": "Nối hai trục với nhau."
+  },
+  {
+   "en": "Ball screw",
+   "abbr": "",
+   "say": "bo xcru",
+   "vi": "Vít me bi",
+   "desc": "Biến chuyển động quay thành thẳng, rất chính xác."
+  },
+  {
+   "en": "Linear guide",
+   "abbr": "",
+   "say": "li-ni-ờ gai",
+   "vi": "Ray trượt",
+   "desc": "Dẫn bộ phận máy chạy thẳng."
+  },
+  {
+   "en": "Backlash",
+   "abbr": "",
+   "say": "bách-lát",
+   "vi": "Độ rơ",
+   "desc": "Khe hở giữa các chi tiết ăn khớp."
+  },
+  {
+   "en": "Wear",
+   "abbr": "",
+   "say": "que-ờ",
+   "vi": "Mài mòn",
+   "desc": "Bề mặt bị mòn dần khi làm việc."
+  },
+  {
+   "en": "Screwdriver",
+   "abbr": "",
+   "say": "xcru-đrai-vờ",
+   "vi": "Tua vít, đầu vặn vít",
+   "desc": "Dụng cụ vặn vít bằng tay hoặc bằng máy."
+  },
+  {
+   "en": "Screw feeder",
+   "abbr": "",
+   "say": "xcru phi-đờ",
+   "vi": "Bộ cấp vít",
+   "desc": "Xếp và đưa vít tới đầu bắt vít."
+  },
+  {
+   "en": "Press machine",
+   "abbr": "",
+   "say": "prét mờ-sin",
+   "vi": "Máy ép",
+   "desc": "Dùng lực lớn để ép chi tiết."
+  },
+  {
+   "en": "Laser marking",
+   "abbr": "",
+   "say": "lây-zờ mác-kinh",
+   "vi": "Khắc, đánh dấu bằng laser",
+   "desc": "Dùng tia sáng mạnh tạo chữ, mã trên bề mặt."
+  },
+  {
+   "en": "Lens",
+   "abbr": "",
+   "say": "len-z",
+   "vi": "Thấu kính",
+   "desc": "Gom tia laser vào một điểm nhỏ."
+  },
+  {
+   "en": "Focus",
+   "abbr": "",
+   "say": "phâu-cợt",
+   "vi": "Tiêu điểm",
+   "desc": "Chỗ tia laser gom nhỏ nhất và mạnh nhất."
+  },
+  {
+   "en": "Emergency stop",
+   "abbr": "E-stop",
+   "say": "i-mơ-dần-xi xtóp",
+   "vi": "Dừng khẩn cấp",
+   "desc": "Nút đỏ để dừng máy ngay khi nguy hiểm."
+  },
+  {
+   "en": "Interlock",
+   "abbr": "",
+   "say": "in-tờ-lốc",
+   "vi": "Khoá liên động",
+   "desc": "Không cho máy chạy khi điều kiện an toàn chưa đủ."
+  },
+  {
+   "en": "Light curtain",
+   "abbr": "",
+   "say": "lai cơ-tần",
+   "vi": "Rèm quang an toàn",
+   "desc": "Dãy tia sáng, tay che vào là máy dừng."
+  },
+  {
+   "en": "Lockout Tagout",
+   "abbr": "LOTO",
+   "say": "lốc-ao thách-ao",
+   "vi": "Khoá nguồn, treo thẻ",
+   "desc": "Khoá mọi nguồn năng lượng trước khi sửa."
+  },
+  {
+   "en": "Personal protective equipment",
+   "abbr": "PPE",
+   "say": "pi-pi-i",
+   "vi": "Đồ bảo hộ cá nhân",
+   "desc": "Kính, găng, giày, nút tai."
+  },
+  {
+   "en": "Troubleshooting",
+   "abbr": "",
+   "say": "trắp-bồ-su-tinh",
+   "vi": "Chẩn đoán sự cố",
+   "desc": "Tìm nguyên nhân lỗi theo từng bước."
+  },
+  {
+   "en": "Root cause",
+   "abbr": "",
+   "say": "rút co-z",
+   "vi": "Nguyên nhân gốc",
+   "desc": "Lý do sâu nhất, sửa nó thì lỗi không lặp lại."
+  },
+  {
+   "en": "Preventive maintenance",
+   "abbr": "PM",
+   "say": "pri-ven-tiv mên-tơ-nần",
+   "vi": "Bảo trì phòng ngừa",
+   "desc": "Kiểm tra, thay trước khi hỏng."
+  },
+  {
+   "en": "Multimeter",
+   "abbr": "DMM",
+   "say": "mâu-ti-mi-tờ",
+   "vi": "Đồng hồ vạn năng",
+   "desc": "Đo điện áp, dòng điện, điện trở."
+  },
+  {
+   "en": "Continuity",
+   "abbr": "",
+   "say": "con-ti-niu-i-ti",
+   "vi": "Thông mạch",
+   "desc": "Hai điểm có nối điện với nhau hay không."
+  },
+  {
+   "en": "Workpiece",
+   "abbr": "",
+   "say": "uốc-pít",
+   "vi": "Phôi, vật gia công",
+   "desc": "Chi tiết đang được máy xử lý."
+  },
+  {
+   "en": "Jig",
+   "abbr": "",
+   "say": "gích",
+   "vi": "Đồ gá",
+   "desc": "Giữ sản phẩm đúng vị trí khi gia công."
+  },
+  {
+   "en": "Cycle time",
+   "abbr": "CT",
+   "say": "xai-cồ tham",
+   "vi": "Thời gian chu trình",
+   "desc": "Thời gian làm xong một sản phẩm."
+  },
+  {
+   "en": "Operator",
+   "abbr": "",
+   "say": "o-pờ-rây-tờ",
+   "vi": "Người vận hành",
+   "desc": "Người cho máy chạy hằng ngày."
+  },
+  {
+   "en": "Technician",
+   "abbr": "",
+   "say": "téc-ni-sần",
+   "vi": "Kỹ thuật viên",
+   "desc": "Người sửa và chỉnh máy."
+  }
+ ]
+}
