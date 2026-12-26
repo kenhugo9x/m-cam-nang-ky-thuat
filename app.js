@@ -1,7 +1,7 @@
 import * as D from './js/data.js';
 import * as S from './js/store.js';
 import * as P from './js/pages.js';
-import { lessonPage } from './js/lesson.js';
+import { lessonPage, stopReading, trackReading } from './js/lesson.js';
 import { APP } from './js/config.js';
 import { esc, toast } from './js/ui.js';
 
@@ -17,6 +17,7 @@ addEventListener('popstate', () => { back = true; });
 
 async function route() {
   const hash = location.hash, [name = '', a, b] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  stopReading();
   if (lastHash !== null) scrolls.set(lastHash, scrollY);
   const goBack = back && scrolls.has(hash); back = false; lastHash = hash;
   const [fn, tab, title] = ROUTES[name] || ROUTES[''], my = ++token;
@@ -27,8 +28,9 @@ async function route() {
   catch (e) { console.error(e); if (my !== token) return; el.innerHTML = `<h1>Chưa mở được trang này</h1><p>${navigator.onLine ? 'Có lỗi khi đọc nội dung.' : 'Phần này chưa được tải về máy và hiện không có mạng.'}</p><p class="muted">${esc(e.message)}</p><button type="button" class="btn">Thử lại</button>`; el.querySelector('button').onclick = route; }
   if (my !== token) return;
   document.title = (title ? (el.querySelector('h1')?.textContent || title) + ' · ' : '') + APP.name;
-  if (name !== 'lo-trinh' || goBack) scrollTo(0, goBack ? scrolls.get(hash) : 0);
+  if (name !== 'lo-trinh' || goBack) scrollTo(0, goBack && name !== 'bai' ? scrolls.get(hash) : 0);
   if (name !== 'tim') main.focus({ preventScroll: true });
+  const les = name === 'bai' && el.querySelector('.lesson'); if (les) trackReading(les, a);
 }
 
 function show(msg, btn, act) {

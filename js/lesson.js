@@ -8,6 +8,53 @@ import { mountSim } from './sims.js';
 const sec = (n, id, title, body) => `<section class="sec" id="${id}"><h2><span class="n">${n}</span>${title}</h2>${body}</section>`;
 const ul = (a, c = '') => `<ul class="${c}">${a.map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
 
+/* Nhớ chỗ đang đọc. Lưu theo mục + đoạn + phần trăm trong đoạn (không theo pixel),
+ * nên đổi cỡ chữ, xoay máy hay hình tải chậm vẫn về đúng chỗ. Nằm ở kho kv, khoá "pos:<mã bài>". */
+const line = () => document.querySelector('.top').getBoundingClientRect().bottom + 8;   // mép dưới thanh tiêu đề
+const secs = a => [...a.querySelectorAll('.sec')];
+function whereAmI(a) {
+  const y = line(), under = list => list.filter(e => e.getBoundingClientRect().top <= y).pop();
+  const s = under(secs(a)); if (!s) return null;                       // còn ở đầu bài
+  let el = under([...s.children]) || s; const path = [];
+  if (el !== s) {
+    path.push([...s.children].indexOf(el));
+    const li = /^(OL|UL)$/.test(el.tagName) && under([...el.children]);
+    if (li) { path.push([...el.children].indexOf(li)); el = li; }
+  }
+  const r = el.getBoundingClientRect();
+  return { sec: s.id || secs(a).indexOf(s), path, f: r.height ? Math.min(1, (y - r.top) / r.height) : 0 };
+}
+function goTo(a, pos) {
+  let el = typeof pos.sec === 'number' ? secs(a)[pos.sec] : secs(a).find(s => s.id === pos.sec);
+  if (!el) return;
+  for (const i of pos.path) { if (!el.children[i]) break; el = el.children[i]; }
+  const r = el.getBoundingClientRect(), d = r.top + r.height * pos.f - line();
+  if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' });
+}
+let stop = null;
+export const stopReading = () => { stop?.(); stop = null; };
+/* Đưa về chỗ đang đọc dở rồi theo dõi tiếp. */
+export function trackReading(a, id) {
+  const key = 'pos:' + id, hash = location.hash, ac = new AbortController(), on = { signal: ac.signal, passive: true };
+  let old = S.cache.kv[key], pos, dirty = false, timer, pinned = false, ro;
+  if (old && S.isDone(id) && !secs(a).slice(0, 14).some(s => s.id === old.sec)) old = null;   // đã học xong và dừng ở cuối bài: mở lại từ đầu
+  const flush = () => { clearTimeout(timer); if (!dirty) return; dirty = false; (pos ? S.put('kv', key, pos) : S.del('kv', key)).catch(() => {}); };
+  const unpin = () => { pinned = false; ro?.disconnect(); };
+  if (old) {                                  // hình phía trên tải xong làm trang dài ra: giữ chỗ cho tới khi người học chạm vào
+    pinned = true; goTo(a, old);
+    ro = new ResizeObserver(() => pinned && goTo(a, old)); ro.observe(a);
+    for (const e of ['pointerdown', 'touchstart', 'wheel', 'keydown']) addEventListener(e, unpin, on);
+    setTimeout(unpin, 5000);
+  }
+  addEventListener('scroll', () => {
+    if (pinned || location.hash !== hash || !a.isConnected) return;
+    pos = whereAmI(a); dirty = true; clearTimeout(timer); timer = setTimeout(flush, 300);
+  }, on);
+  document.addEventListener('visibilitychange', () => document.hidden && flush(), on);
+  addEventListener('pagehide', flush, on);
+  stop = () => { flush(); unpin(); ac.abort(); };
+}
+
 export async function lessonPage(main, id, force) {
   const meta = D.lessonMeta(id);
   if (!meta) { main.innerHTML = '<h1>Không tìm thấy bài này</h1><p><a class="btn" href="#/giao-trinh">Về giáo trình</a></p>'; return; }

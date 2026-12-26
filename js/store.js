@@ -13,6 +13,16 @@ const open = () => new Promise((ok, no) => {
   r.onerror = () => no(r.error);
 });
 
+/* Xin trình duyệt giữ dữ liệu lâu dài. Có trình duyệt (Firefox) hiện hộp thoại xin phép,
+ * nên chỉ xin đúng một lần trên mỗi máy; đã được phép hoặc đã hỏi rồi thì không hỏi lại. */
+async function askPersist() {
+  try {
+    if (!navigator.storage?.persist || localStorage.getItem('mcn-asked') || await navigator.storage.persisted()) return;
+    localStorage.setItem('mcn-asked', '1');
+    await navigator.storage.persist();
+  } catch { /* không xin được thì thôi, dữ liệu vẫn lưu bình thường */ }
+}
+
 export async function initStore() {
   try {
     db = await open();
@@ -22,7 +32,7 @@ export async function initStore() {
       q.onerror = () => no(q.error);
     })));
   } catch (e) { console.warn('Không mở được IndexedDB', e); db = null; persistent = false; }
-  navigator.storage?.persist?.().catch(() => {});
+  askPersist();
 }
 
 function write(store, fn) {
